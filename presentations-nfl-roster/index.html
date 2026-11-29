@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Farmers and Bounty Hunters</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a 1920x1080 film-room stage, letterboxed and scaled; a 100-yard drive chart along the bottom tracks progress. Single dark look by choice. */
+:root{
+  --turf:#0b1510; --turf-2:#10201a; --turf-3:#183026;
+  --chalk:#eef1ea; --dim:#9aab9f; --faint:rgba(238,241,234,.10); --rule:rgba(238,241,234,.18);
+  --farm:#93d36c; --bounty:#f2a93b; --pylon:#ff5b22; --cold:#7fc8e8;
+  --t-grown:#93d36c; --t-ss:#58c9b5; --t-merc:#f2a93b; --t-churn:#e2604b;
+  --panel:rgba(9,17,13,.95);
+  --f-disp:"Big Shoulders Display","Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#050806;color:var(--chalk);font-family:var(--f-body)}
+#viewport{position:fixed;inset:0;overflow:hidden;background:#050806}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background-color:var(--turf);
+  background-image:
+    radial-gradient(ellipse at 50% 38%, rgba(40,80,58,.35), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 191px, var(--faint) 191px 193px),
+    repeating-linear-gradient(90deg, transparent 0 37px, rgba(238,241,234,.035) 37px 39px);
+  background-position:0 0, var(--yard,0px) 0, var(--yard,0px) 0;
+  transition:background-position 1.1s cubic-bezier(.65,0,.35,1)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(5,8,6,.55), transparent 18%, transparent 80%, rgba(5,8,6,.75));}
+.slide{position:absolute;inset:0;padding:84px 112px 120px;box-sizing:border-box;opacity:0;visibility:hidden;transition:opacity .5s ease, visibility 0s linear .5s;z-index:1}
+.slide.active{opacity:1;visibility:visible;transition:opacity .5s ease}
+.kick{font:600 26px/1 var(--f-cond);letter-spacing:.18em;text-transform:uppercase;color:var(--bounty);margin:0 0 18px}
+.kick .n{color:var(--dim);margin-right:16px;font-family:var(--f-mono);letter-spacing:.04em}
+h1,h2{font-family:var(--f-disp);font-weight:800;margin:0;letter-spacing:.01em;text-wrap:balance;line-height:.98}
+h2{font-size:76px;max-width:1500px}
+.sub{font-size:31px;line-height:1.4;color:var(--dim);max-width:1320px;margin:20px 0 0}
+p,li{font-size:29px;line-height:1.42}
+.farm{color:var(--farm)}.bounty{color:var(--bounty)}.pylon{color:var(--pylon)}.cold{color:var(--cold)}
+.mono{font-family:var(--f-mono)}
+.b{opacity:0;transform:translateY(14px);transition:opacity .45s ease, transform .45s ease}
+.b.on{opacity:1;transform:none}
+.cols{display:grid;gap:56px;align-items:start}
+.card{background:rgba(16,32,26,.82);border:1px solid var(--rule);border-radius:6px;padding:28px 32px}
+.stat{font:800 112px/0.9 var(--f-disp);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.stat small{font-size:.42em;font-weight:700}
+.lbl{font:600 22px/1.2 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.takeaway{position:absolute;left:112px;right:112px;bottom:112px;font:500 30px/1.35 var(--f-body);padding:18px 26px;border-left:6px solid var(--pylon);background:rgba(9,17,13,.86);max-width:1640px}
+.takeaway b{font-family:var(--f-cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pylon);margin-right:14px;font-size:24px}
+svg text{font-family:var(--f-cond)}
+svg .axis line, svg .axis path{stroke:var(--rule)}
+.ix{cursor:auto}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;font:600 22px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;padding:12px 22px;color:var(--dim)}
+.seg button[aria-pressed="true"]{background:var(--chalk);color:var(--turf)}
+.seg button:focus-visible{outline:3px solid var(--bounty);outline-offset:-3px}
+.ctl{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ctl label{font:600 22px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+input[type=range]{accent-color:var(--bounty);width:420px;height:30px}
+select{font:600 24px/1 var(--f-cond);background:var(--turf-2);color:var(--chalk);border:1px solid var(--rule);border-radius:4px;padding:8px 12px}
+select:focus-visible,input:focus-visible{outline:3px solid var(--bounty);outline-offset:2px}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--rule);padding:10px 14px;font:500 22px/1.3 var(--f-body);border-radius:4px;opacity:0;transition:opacity .15s;z-index:5;white-space:nowrap}
+.tip b{font-family:var(--f-cond);letter-spacing:.06em}
+/* drive chart progress */
+#drive{position:absolute;left:112px;right:112px;bottom:38px;height:30px;z-index:3;pointer-events:none}
+#drive .track{position:absolute;left:0;right:0;top:14px;height:2px;background:var(--rule)}
+#drive .tick{position:absolute;top:6px;width:2px;height:18px;background:var(--rule)}
+#drive .yd{position:absolute;top:30px;font:600 16px/1 var(--f-cond);color:var(--dim);transform:translateX(-50%);letter-spacing:.05em}
+#drive .ball{position:absolute;top:5px;width:30px;height:20px;margin-left:-15px;border-radius:50%;background:#8b4a23;box-shadow:0 0 0 2px #2c160a inset;transition:left .9s cubic-bezier(.65,0,.35,1)}
+#drive .ball::after{content:"";position:absolute;left:8px;right:8px;top:9px;height:2px;background:#f4ead8}
+#drive .fill{position:absolute;left:0;top:13px;height:4px;background:var(--bounty);opacity:.7;transition:width .9s cubic-bezier(.65,0,.35,1)}
+#counter{position:absolute;right:112px;top:40px;z-index:3;font:500 20px/1 var(--f-mono);color:var(--dim);letter-spacing:.04em}
+#brand{position:absolute;left:112px;top:40px;z-index:3;font:700 20px/1 var(--f-cond);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+/* UI layer (outside the stage) */
+#ui{position:fixed;inset:0;pointer-events:none;z-index:10}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--rule);
+  padding-block:14px calc(14px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{margin:0;max-width:78ch;min-width:0;flex:1 1 320px;font-size:17px;line-height:1.55;white-space:pre-line}
+.notes .meta{font:13px/1.5 var(--f-mono);color:var(--dim);white-space:nowrap}
+.over{position:absolute;inset:0;background:rgba(5,8,6,.97);overflow:auto;box-sizing:border-box;
+  padding-block:calc(28px + env(safe-area-inset-top,0px)) 28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:8px;padding:16px;border:1px solid var(--rule);border-radius:4px;min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current="true"]{border-color:var(--bounty)}
+.over span{font:13px/1 var(--f-mono);color:var(--dim)}
+.over b{font:700 22px/1.1 var(--f-disp);letter-spacing:.02em}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--panel);border:1px solid var(--rule);padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font-size:15px;max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{color:var(--dim);font-family:var(--f-mono);font-size:13px}
+.black{position:absolute;inset:0;background:#000}
+.toast{position:absolute;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel);border:1px solid var(--rule);padding:8px 16px;font:13px var(--f-mono);transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){
+  .slide,.b,#drive .ball,#drive .fill,#stage{transition:none!important}
+}
+/* ---------- slide-specific ---------- */
+#s-title h1{font-size:190px;line-height:.86;letter-spacing:.005em}
+#s-title h1 .amp{font-size:.5em;color:var(--dim);display:block;margin:10px 0}
+#s-title .by{font:600 34px/1.3 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;margin-top:40px}
+#s-title canvas{position:absolute;right:60px;top:110px;width:860px;height:760px}
+.bigq{font:800 64px/1.05 var(--f-disp);max-width:1100px}
+.legend{display:flex;gap:26px;flex-wrap:wrap;font:600 22px/1 var(--f-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.hyp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:46px}
+.hyp button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-height:420px;padding:24px;border:1px solid var(--rule);border-radius:6px;background:rgba(16,32,26,.8);box-sizing:border-box}
+.hyp button:focus-visible{outline:3px solid var(--bounty)}
+.hyp .code{font:800 70px/1 var(--f-disp)}
+.hyp .name{font:700 26px/1.1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase}
+.hyp .txt{font-size:24px;line-height:1.38;color:var(--chalk)}
+.hyp .test{font-size:22px;line-height:1.35;color:var(--dim);border-top:1px solid var(--rule);padding-top:12px;margin-top:auto}
+.hyp button[aria-pressed="true"]{border-color:var(--bounty);background:rgba(40,40,20,.6)}
+.tree text{font-family:var(--f-body)}
+.ladder-row{transition:opacity .4s}
+.verdict{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.verdict button{all:unset;cursor:pointer;border:1px solid var(--rule);border-radius:6px;padding:20px;display:grid;gap:10px;align-content:start;background:rgba(16,32,26,.8)}
+.verdict button[aria-pressed="true"]{border-color:var(--bounty)}
+.verdict button:focus-visible{outline:3px solid var(--bounty)}
+.chip{display:inline-block;font:700 20px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+</style>
+
+<div id="viewport"><div id="stage" aria-live="polite">
+<div id="brand">Farmers &amp; Bounty Hunters</div>
+<div id="counter"></div>
+
+<!-- 1 TITLE -->
+<section class="slide" id="s-title" data-title="Title">
+  <canvas id="playcv" width="1720" height="1520" aria-hidden="true"></canvas>
+  <p class="kick" style="margin-top:150px">Roster construction · NFL · 2013–2025</p>
+  <h1><span class="farm">Farmers</span><span class="amp">and</span><span class="bounty">Bounty Hunters</span></h1>
+  <p class="sub" style="max-width:900px">Roster construction, continuity, and winning in the NFL, 2013–2025</p>
+  <p class="by">Jonathan Walberg &nbsp;·&nbsp; Ethan Connell</p>
+  <aside class="sn" hidden>Thanks for having us. This is a paper about the two ways NFL front offices put a roster together, and what that has to do with winning.
+Farming means drafting and developing your own players. Bounty hunting means acquiring players through free agency and trades. We measure how much each team leans on each approach, snap by snap, for every team-season from 2013 to 2025.</aside>
+</section>
+
+<!-- 2 TWO WAYS -->
+<section class="slide" id="s-twoways" data-title="Two ways to build a roster" data-beats="3">
+  <p class="kick"><span class="n">01</span>The puzzle</p>
+  <h2>Same cap, same draft, same 53. Two ways to build.</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:40px">
+    <div class="card b" data-b="1" style="border-top:6px solid var(--bounty)">
+      <div class="lbl bounty">Bounty hunting · the 2021 Rams</div>
+      <p style="margin:14px 0 0">Accumulate talent at the positions that matter most, pay in cash or picks, and have a coach make it work. Los Angeles traded first-round picks for <b>Jalen Ramsey</b> and <b>Matthew Stafford</b>, then traded for <b>Von Miller</b> at the deadline. They won the Super Bowl.</p>
+    </div>
+    <div class="card b" data-b="2" style="border-top:6px solid var(--farm)">
+      <div class="lbl farm">Farming · Green Bay</div>
+      <p style="margin:14px 0 0">Be very selective in the draft, find players who fit the system, and keep them as they learn and grow inside it.</p>
+    </div>
+  </div>
+  <div class="b" data-b="3" style="margin-top:34px">
+    <div class="ctl" style="justify-content:space-between"><span class="lbl">Homegrown share of offensive + defensive snaps, 2013–2025 average · hover a bar</span><span class="legend"><span><i style="background:var(--farm)"></i>Green Bay</span><span><i style="background:var(--bounty)"></i>Rams</span></span></div>
+    <svg id="teambar" class="ix" viewBox="0 0 1696 250" width="1696" height="250"></svg>
+  </div>
+  <aside class="sn" hidden>All 32 GMs work under the same constraints: a hard salary cap, seven rounds of draft picks and a 53-man roster. There are two ways to approach it.
+The first: accumulate the most talent at the most important positions, pay for it in cash or picks, and have a coach make it all work. The 2021 Rams are the best example. They traded first-round picks for Jalen Ramsey and Matthew Stafford, traded for Von Miller at the deadline, and won the Super Bowl.
+The second: be very selective in the draft, find players who fit the system, and keep them as they learn and grow. Green Bay is the best example.
+The bar chart is every franchise's average homegrown snap share over the panel. Green Bay is at the top. The Rams are near the middle: 66 percent homegrown on average, even though they have sent more first- and second-round picks away for veterans than anyone, eight from 2013 to 2025.</aside>
+</section>
+
+<!-- 3 HYPOTHESES -->
+<section class="slide" id="s-hyp" data-title="What could make farming pay" data-beats="1">
+  <p class="kick"><span class="n">02</span>Framework</p>
+  <h2>Four claims and one rival</h2>
+  <p class="sub">Team quality is the snap-weighted sum of player quality plus a continuity term: <span class="mono" style="color:var(--chalk)">Q = Σ ω·θ + γ·C</span>. If γ = 0, a team is just the sum of its parts. Click a card for the test.</p>
+  <div class="hyp b ix" data-b="1" id="hypcards"></div>
+  <aside class="sn" hidden>A simple framework organizes the hypotheses. It is not estimated structurally; its job is to show which observable patterns separate the explanations.
+Team quality is the snap-weighted sum of player quality plus gamma times continuity, the share of snaps played by players who were on the roster last season. Gamma is team-specific coordination capital.
+H1, cohesion: teams whose snaps go to returning players do better if gamma is positive. Homegrown share carries continuity mechanically, so once both are in the model, continuity should take over.
+H1 prime, the rival, is rookie surplus: if the premium is only cheap rookie deals, it should vanish for homegrown players on second contracts.
+H2, selection on stars: teams see their own players' quality, so homegrown stars should beat acquired stars at a similar price.
+H3, borrowing: older rosters convert future quality into current quality, good now, worse next year.
+H4, efficiency: if construction is public and predictive, betting markets should price it.</aside>
+</section>
+
+<!-- 4 WINNER'S CURSE -->
+<section class="slide" id="s-curse" data-title="The winner's curse" data-beats="1">
+  <p class="kick"><span class="n">03</span>Why bought stars might disappoint</p>
+  <h2>The team that wins the bidding is the one that overestimated most</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;margin-top:36px">
+    <div>
+      <svg id="cursechart" class="ix" viewBox="0 0 980 560" width="980" height="560"></svg>
+      <div class="ctl ix" style="margin-top:8px"><label for="bidders">Bidders for the free agent</label><input type="range" id="bidders" min="1" max="10" step="1" value="5"><span class="mono" id="bidval" style="font-size:28px">J = 5</span></div>
+    </div>
+    <div>
+      <p style="margin-top:0">Each bidder reads the player's quality with noise: <span class="mono">x = θ + ε</span>. If every team bids its own signal, the winner's expected overestimate is <span class="mono">σ·e<sub>J</sub></span>, the expected maximum of J standard-normal draws.</p>
+      <div class="card" style="margin-top:24px"><div class="lbl">Expected overestimate of the winning bid</div><div class="stat bounty" id="curseval">1.16<small>σ</small></div></div>
+      <p class="b" data-b="1" style="color:var(--dim);font-size:26px;margin-top:22px">Homegrown players are different: the team watched them on their first contract and re-signs the ones whose quality clears its bar.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>This is the mechanism behind H2. Suppose J teams want a veteran on the open market, and each reads the player's value with noise. A bidder that values the player at its own signal, without shading, wins when its signal is the highest. So the winner's expected overestimate is sigma times e sub J, the expected maximum of J standard normals: about 0.56 with two bidders and 1.16 with five.
+Rational bidders should shade their bids to compensate. Evidence from baseball suggests teams do not shade enough (Burger and Walters 2008).
+Acquired players also contribute zero continuity in their first season, and since players reach free agency only after their first contract, the players you can buy are older on average than the players you can develop.</aside>
+</section>
+
+<!-- 5 DATA -->
+<section class="slide" id="s-data" data-title="Every snap, 2013–2025" data-beats="1">
+  <p class="kick"><span class="n">04</span>Data</p>
+  <h2>Every snap of every team-season</h2>
+  <div class="cols" style="grid-template-columns:520px 1fr;margin-top:30px;gap:48px">
+    <div style="display:grid;gap:30px">
+      <div><div class="stat" style="font-size:92px;margin-bottom:6px" data-count="416">416</div><div class="lbl">team-seasons</div></div>
+      <div><div class="stat" style="font-size:92px;margin-bottom:6px" data-count="3407">3,407</div><div class="lbl">games</div></div>
+      <div><div class="stat" style="font-size:92px;margin-bottom:6px" data-count="28234">28,234</div><div class="lbl">player-team-seasons</div></div>
+      <div><div class="stat" style="font-size:92px;margin-bottom:6px" data-count="7090">7,090</div><div class="lbl">individual players</div></div>
+    </div>
+    <div>
+      <div class="ctl" style="justify-content:space-between"><span class="lbl">32 franchises × 13 seasons · shaded by homegrown snap share · hover a cell</span><span class="legend" id="gridleg"></span></div>
+      <svg id="grid416" class="ix" viewBox="0 0 1120 620" width="1120" height="620"></svg>
+      <p class="b" data-b="1" style="font-size:24px;color:var(--dim);margin:6px 0 0">Sources: nflverse (PFR snap counts, rosters, draft, OverTheCap contracts, trade ledger, results and closing lines, nflfastR play-by-play). Snap counts begin in 2013. Next-season models use the 384 team-seasons of 2013–2024.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>All data come from the nflverse project. Snap counts from Pro Football Reference start in 2013, which sets the start of the panel. They are joined with weekly rosters, draft data, OverTheCap contract histories, a player-level ledger of every trade, game results and closing lines, and nflfastR play-by-play.
+In total: 416 team-seasons, 3,407 games, and 28,234 player-team-seasons for 7,090 players, over the 2013 to 2025 regular seasons. 2026 is ongoing and excluded. Models that predict the next season use the 384 team-seasons from 2013 to 2024.
+Each cell in the grid is one team-season, shaded by its homegrown snap share.</aside>
+</section>
+
+<!-- 6 CLASSIFY -->
+<section class="slide" id="s-classify" data-title="How every player arrived" data-beats="3">
+  <p class="kick"><span class="n">05</span>Measurement</p>
+  <h2>Every snap gets a label: how did this player get here?</h2>
+  <div class="cols" style="grid-template-columns:1.05fr 1fr;margin-top:28px;gap:56px">
+    <svg id="tree" class="tree ix" viewBox="0 0 900 640" width="900" height="640"></svg>
+    <div>
+      <div class="b" data-b="2">
+        <div class="lbl">Share of offensive + defensive snaps, average team</div>
+        <svg id="mixbar" class="ix" viewBox="0 0 780 150" width="780" height="150"></svg>
+      </div>
+      <div class="b" data-b="3" style="margin-top:20px">
+        <div class="lbl">Homegrown share by season (mean of 32 teams) · hover</div>
+        <svg id="trend" class="ix" viewBox="0 0 780 330" width="780" height="330"></svg>
+      </div>
+    </div>
+  </div>
+  <aside class="sn" hidden>Every player-season is classified by how the player joined that franchise. Drafted by the franchise and never left: draftee. Never drafted and first appeared on that franchise's regular-season roster: undrafted free agent. Traded to the team in the current stint: trade. Everything else is free agency, which includes veteran signings, waiver claims and homegrown players returning after time elsewhere. Draftees and UDFAs together are homegrown. Relocated franchises count as one franchise.
+The main measure is the homegrown share of offensive plus defensive snaps. Weighting matters: a practice-squad call-up is not a starter playing a thousand snaps.
+The average team: 53 percent drafted, 9 percent own UDFAs, 33 percent veteran free agents, 5 percent trades. The homegrown share fell from 65.5 percent in 2013 to 59.1 percent in 2025, while the traded share rose from 4.4 to 6.9 percent.</aside>
+</section>
+
+<!-- 7 SCATTER -->
+<section class="slide" id="s-scatter" data-title="Homegrown share and winning" data-beats="3">
+  <p class="kick"><span class="n">06</span>Headline association</p>
+  <h2>More homegrown, more wins</h2>
+  <div class="cols" style="grid-template-columns:1080px 1fr;margin-top:18px;gap:46px">
+    <div>
+      <svg id="scatter" class="ix" viewBox="0 0 1080 640" width="1080" height="640"></svg>
+      <div class="ctl ix" style="margin-top:4px">
+        <label for="seasonr">Season</label><input type="range" id="seasonr" min="2012" max="2025" step="1" value="2012"><span class="mono" id="seasonv" style="font-size:26px;width:80px">All</span>
+        <label for="teamsel">Team</label><select id="teamsel"><option value="">None</option></select>
+      </div>
+    </div>
+    <div style="display:grid;gap:22px;align-content:start">
+      <div class="b" data-b="1"><div class="lbl">+1 SD homegrown (10.5 pts) →</div><div class="stat farm">+5.6<small> pts win %</small></div><div class="lbl" style="margin-top:6px">about one win in 17</div></div>
+      <div class="b" data-b="2"><div class="stat" style="font-size:80px">+2.1<small> pts / game</small></div><div class="stat" style="font-size:80px;margin-top:8px">+0.040<small> net EPA / play</small></div><div class="lbl" style="margin-top:6px">holding roster age and season fixed</div></div>
+      <div class="b legend" data-b="3" style="flex-direction:column;gap:12px"><span><i style="background:rgba(238,241,234,.45)"></i>Team-season</span><span><i style="background:var(--farm)"></i>Decile mean</span><span><i style="background:var(--pylon)"></i>Super Bowl champion</span></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>This is the raw relationship: every team-season, homegrown snap share against regular-season win percentage, with decile means and the 13 Super Bowl champions starred.
+In the between-team model, with season fixed effects and snap-weighted age, one standard deviation more homegrown snaps, 10.5 percentage points, is associated with 5.6 points of win percentage, about one win over a 17-game season, 2.1 points of point differential per game, and 0.040 net EPA per play. It comes through both offense and defense.
+Use the season slider to show one year at a time, or pick a team to trace its path through the panel.</aside>
+</section>
+
+<!-- 8 BETWEEN / WITHIN -->
+<section class="slide" id="s-within" data-title="Between and within franchises" data-beats="2">
+  <p class="kick"><span class="n">07</span>Fixed effects</p>
+  <h2>Inside a franchise, the effect shrinks, except on defense</h2>
+  <div class="ctl ix b on" data-b="0" style="margin-top:26px"><div class="seg" id="bwseg"><button type="button" aria-pressed="true" data-m="between">Between teams</button><button type="button" aria-pressed="false" data-m="within">+ Team fixed effects</button></div><span class="lbl">Bars scaled to the between-team estimate = 100 · whiskers ±1.96 SE · hover for coefficients</span></div>
+  <svg id="bwchart" class="ix" viewBox="0 0 1696 470" width="1696" height="470" style="margin-top:18px"></svg>
+  <div class="takeaway b" data-b="2"><b>Read</b>Within a franchise, net EPA (p = .013), point differential (p = .035) and defensive EPA (p = .007) stay significant with team-clustered errors. Win percentage (p = .135) does not.</div>
+  <aside class="sn" hidden>Table 1 in the paper. The between model compares teams within a season. The within model adds team fixed effects, so it asks how a team does in seasons when its roster is more or less homegrown than usual. Within-franchise variation is smaller: the standard deviation drops to 7.6 points.
+The net EPA and point-differential estimates are roughly cut in half. Win percentage drops by about 60 percent. Surprisingly, the defensive estimate does not decrease at all.
+With conventional team-clustered errors, net EPA, point differential and defensive EPA are all significant within franchise; win percentage is not. Wins are a noisier function of underlying team quality than EPA is. The next slide asks whether those within estimates survive small-cluster inference.</aside>
+</section>
+
+<!-- 9 INFERENCE -->
+<section class="slide" id="s-infer" data-title="Thirty-two clusters" data-beats="1">
+  <p class="kick"><span class="n">08</span>Robustness</p>
+  <h2>With only 32 clusters, the within estimates thin out</h2>
+  <div class="ctl ix" style="margin-top:26px"><div class="seg" id="pseg"><button type="button" aria-pressed="true" data-k="0">Team-clustered</button><button type="button" aria-pressed="false" data-k="1">Wild bootstrap</button><button type="button" aria-pressed="false" data-k="2">Two-way</button><button type="button" aria-pressed="false" data-k="3">Holm</button><button type="button" aria-pressed="false" data-k="4">Benjamini–Hochberg</button></div></div>
+  <svg id="pchart" class="ix" viewBox="0 0 1696 500" width="1696" height="500" style="margin-top:20px"></svg>
+  <div class="takeaway b" data-b="1"><b>Read</b>Every between-team estimate survives every correction, even Holm. Within franchises, the most defensible statement is that the effect is primarily defensive.</div>
+  <aside class="sn" hidden>Cluster-robust errors can over-reject with few clusters, so the ten Table 1 coefficients are re-tested with the restricted wild cluster bootstrap using Webb weights and 1,999 draws, two-way clustering by team and season, and permutation tests. The wild-bootstrap p-values are then corrected with Holm, for the family-wise error rate, and Benjamini-Hochberg, for the false discovery rate.
+These are the five within-franchise estimates. Under the wild bootstrap, net EPA (p = .026) and defensive EPA (p = .009) survive; point differential (.052) becomes marginal; win percentage (.164) and offensive EPA (.196) do not. Under Holm, only defensive EPA survives (p = .048). Under BH, net EPA (q = .037) and defensive EPA (q = .016) survive.
+So the abstract's line: the net EPA result is significant within franchise and driven by defense, but does not survive Holm.</aside>
+</section>
+
+<!-- 10 HORSE RACE -->
+<section class="slide" id="s-race" data-title="Continuity versus homegrown" data-beats="3">
+  <p class="kick"><span class="n">09</span>Mechanism</p>
+  <h2>Put both in the model: continuity carries it</h2>
+  <div class="ctl ix" style="margin-top:26px"><div class="seg" id="raceseg"><button type="button" aria-pressed="true" data-s="0">Homegrown alone</button><button type="button" aria-pressed="false" data-s="1">Continuity alone</button><button type="button" aria-pressed="false" data-s="2">Both together</button></div><span class="lbl">Coefficient (SE) · season FE + snap-weighted age · N = 416</span></div>
+  <svg id="racechart" class="ix" viewBox="0 0 1696 520" width="1696" height="520" style="margin-top:16px"></svg>
+  <div class="takeaway b" data-b="3"><b>Read</b>It is not mainly that homegrown players are better. They have shared more time in the building with their teammates.</div>
+  <aside class="sn" hidden>Continuity is the share of snaps played by players who were on the team the year before. Alone, continuity predicts at least as well as homegrown share: 0.439 versus 0.384 for net EPA.
+The test of H1 is the joint model. Continuity keeps most of its effect, 0.334 net EPA with p below .001, while homegrown share falls to 0.166 with p = .061. Per standard deviation of continuity that is 0.035 net EPA per play.
+Read this as consistent with H1: homegrown players help because they have more shared time with teammates. By construction homegrown players carry continuity and acquired players start at zero. Continuity also partly captures quality, because teams keep the players they like, so the joint model does not rule out selection.</aside>
+</section>
+
+<!-- 11 DECILES -->
+<section class="slide" id="s-deciles" data-title="Diminishing returns" data-beats="1">
+  <p class="kick"><span class="n">10</span>Functional form</p>
+  <h2>Homegrown share flattens out. Continuity keeps climbing.</h2>
+  <div class="cols" style="grid-template-columns:1100px 1fr;margin-top:24px;gap:48px">
+    <div>
+      <div class="ctl ix"><div class="seg" id="decseg"><button type="button" aria-pressed="true" data-v="both">Both</button><button type="button" aria-pressed="false" data-v="hg_share">Homegrown</button><button type="button" aria-pressed="false" data-v="continuity">Continuity</button></div></div>
+      <svg id="decchart" class="ix" viewBox="0 0 1100 600" width="1100" height="600" style="margin-top:12px"></svg>
+    </div>
+    <div style="display:grid;gap:26px;align-content:start">
+      <div class="card"><div class="lbl farm">Homegrown, squared term</div><div class="stat" style="font-size:84px">−0.769</div><div class="lbl">net EPA · p = .008</div></div>
+      <div class="card b" data-b="1"><div class="lbl cold">Continuity, squared term</div><div class="stat" style="font-size:84px">p = .98</div><div class="lbl">no curvature</div></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>Mean net EPA per play by decile, with 95 percent intervals, computed from the team-season panel. Homegrown share rises up to about the fifth decile and then flattens: the squared term on net EPA is negative and significant, minus 0.769 with p = .008. For win percentage the quadratic is not significant (p = .134).
+Continuity shows no curvature (p = .98 on the quadratic), and its decile means rise steadily.
+So no NBA-style U-shape of the kind Sieweke and Zhao find for coordination errors, and no inverted U either. The pattern is diminishing returns.</aside>
+</section>
+
+<!-- 12 SECOND CONTRACT -->
+<section class="slide" id="s-contract" data-title="Rookie deals or second contracts?" data-beats="2">
+  <p class="kick"><span class="n">11</span>The rival: rookie surplus</p>
+  <h2>Homegrown players on second contracts predict winning at least as well</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;margin-top:26px;gap:56px">
+    <div>
+      <div class="ctl ix"><div class="seg" id="ctrseg"><button type="button" aria-pressed="true" data-o="0">Net EPA / play</button><button type="button" aria-pressed="false" data-o="1">Win %</button></div></div>
+      <svg id="ctrchart" class="ix" viewBox="0 0 1000 520" width="1000" height="520" style="margin-top:12px"></svg>
+    </div>
+    <div style="display:grid;gap:22px;align-content:start">
+      <div class="card"><div class="lbl">Average team's snaps</div><p style="margin:10px 0 0"><span class="stat farm" style="font-size:72px">44.8%</span> homegrown, first contract<br><span class="stat cold" style="font-size:72px">16.8%</span> homegrown, beyond it</p></div>
+      <div class="card b" data-b="1"><div class="lbl">Add all first-contract snaps, any origin</div><p style="margin:10px 0 0">Homegrown stays at <b>0.409</b>; first-contract share is <b>−0.162</b> (p = .22) for net EPA.</p></div>
+      <p class="b" data-b="2" style="font-size:24px;color:var(--dim);margin:0">First contract approximated as three or fewer seasons in the league, which biases toward finding no difference. Differences are not significant (p = .57 and .28).</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>If the homegrown premium came only from cheap rookie contracts, it should disappear once a homegrown player signs a second contract at a market wage. Mulholland and Jensen argue that rookie deals are the exploitable inefficiency.
+The split model enters both shares. Homegrown snaps beyond the first contract predict net EPA at 0.405 and win percentage at 0.611, versus 0.337 and 0.379 for homegrown players on rookie deals. The differences are not significant (p = .57 and .28), but the point estimate is larger for second-contract players, which is inconsistent with a pure rookie-surplus story. It is also consistent with selective retention.
+Adding the share of snaps by all first-contract players, homegrown or not, leaves the homegrown coefficient essentially unchanged at 0.409, and the first-contract coefficient is not positive.</aside>
+</section>
+
+<!-- 13 STARS -->
+<section class="slide" id="s-stars" data-title="Grown stars, bought stars" data-beats="2">
+  <p class="kick"><span class="n">12</span>Selection on stars</p>
+  <h2>Grown stars predict winning. Bought stars do not.</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1.1fr;margin-top:34px;gap:36px">
+    <div class="card" style="border-top:6px solid var(--farm)"><div class="lbl farm">Each homegrown star</div><div class="stat farm">+3.4<small> pts</small></div><div class="lbl">win % · p &lt; .001</div></div>
+    <div class="card b" data-b="1" style="border-top:6px solid var(--bounty)"><div class="lbl bounty">Each acquired star</div><div class="stat bounty">+0.8<small> pts</small></div><div class="lbl">win % · p = .444</div></div>
+    <div class="b" data-b="2"><div class="lbl">882 homegrown-star player-seasons · hover</div><svg id="waffle" class="ix" viewBox="0 0 620 320" width="620" height="320" style="margin-top:10px"></svg></div>
+  </div>
+  <p class="b" data-b="1" style="margin-top:22px;max-width:1150px">Star = 5% or more of the league cap. The gap is significant for win % (p = .018) and net EPA (p = .004). Not causal: teams pay their own players only after seeing them play.</p>
+  <aside class="sn" hidden>H2. A homegrown player taking 5 percent or more of the cap is associated with 3.4 points of win percentage, p below .001. An acquired player at that price: 0.8 points, not distinguishable from zero (p = .444). The difference is significant for win percentage (p = .018) and net EPA (p = .004).
+These are not causal. Homegrown players become expensive only after the team has seen them play well, so there is selection. Acquired players come through an open market where the winner's curse can operate; market pricing erases the inside information teams have about their own players.
+Homegrown stars are not cheap: of the 882 homegrown-star player-seasons, 846, or 96 percent, are players with more than three prior seasons. So this result also bears on the rookie-surplus rival.</aside>
+</section>
+
+<!-- 14 TIMING -->
+<section class="slide" id="s-timing" data-title="Does construction lead results?" data-beats="3">
+  <p class="kick"><span class="n">13</span>Reverse causality</p>
+  <h2>Is it just good teams keeping their players?</h2>
+  <svg id="timeline" class="ix" viewBox="0 0 1696 300" width="1696" height="300" style="margin-top:30px"></svg>
+  <div class="cols" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:14px">
+    <div class="card b" data-b="1"><div class="lbl farm">Weeks 1–4 → weeks 5–18</div><div class="stat" style="font-size:84px">+2.7<small> pts win %</small></div><p style="margin:8px 0 0;font-size:25px">p = .005 · +1.1 pts margin per game (p &lt; .001), holding early results fixed</p></div>
+    <div class="card b" data-b="2"><div class="lbl farm">This season → next season</div><div class="stat" style="font-size:84px">0.167<small> net EPA</small></div><p style="margin:8px 0 0;font-size:25px">p = .006 · +1 SD acquired-cap share predicts −2.3 pts win % next year</p></div>
+    <div class="card b" data-b="3"><div class="lbl bounty">Older rosters borrow</div><div class="stat" style="font-size:84px">+8.8<small> pts now</small></div><p style="margin:8px 0 0;font-size:25px">win % per year of age · −0.023 net EPA next year (p = .011)</p></div>
+  </div>
+  <aside class="sn" hidden>Winning teams re-sign players and losing teams churn, and injuries force replacement signings in bad years. Four checks.
+Early-season construction: homegrown share measured over weeks 1 to 4 predicts weeks 5 to 18, holding the early results fixed. One SD more early homegrown share goes with 2.7 points of win percentage the rest of the way (p = .005) and 1.1 points of margin per game (p < .001). This is the strongest evidence in the paper that construction leads results, because it is fixed before most injury churn.
+Next season: on the 384 team-seasons from 2013 to 2024, homegrown share predicts next season's net EPA (0.167, p = .006), controlling for this season. Acquired-cap share predicts declines in net EPA and win percentage; one SD predicts 2.3 points less win percentage.
+Borrowing: older rosters are better this year, 8.8 points of win percentage per year of age, and worse next year. The youngest third gain 0.029 net EPA the next season; the oldest third lose 0.023. That is the H3 pattern.
+Draft picks traded for veterans: no detectable association with this year's win percentage or next year's change, though these trades are rare.</aside>
+</section>
+
+<!-- 15 CONTROLS LADDER -->
+<section class="slide" id="s-ladder" data-title="Quarterbacks and coaches" data-beats="3">
+  <p class="kick"><span class="n">14</span>Quarterbacks and coaches</p>
+  <h2>Head-coach fixed effects are our main weakness</h2>
+  <div class="ctl ix" style="margin-top:22px"><div class="seg" id="ladseg"><button type="button" aria-pressed="true" data-o="0">Net EPA / play</button><button type="button" aria-pressed="false" data-o="1">Win %</button></div><span class="lbl">Coefficient on homegrown share · ±1.96 SE</span></div>
+  <svg id="ladder" class="ix" viewBox="0 0 1696 600" width="1696" height="600" style="margin-top:10px"></svg>
+  <aside class="sn" hidden>Table 4 adds controls one at a time. A franchise quarterback could make a team look homegrown and good, so we control for a homegrown starting QB and QB age (0.340 net EPA), and for QB fixed effects (0.309, p < .001; 0.318 win percentage, p = .031). Coach tenure and coaching changes leave it in place. Lagged performance and players used, a direct churn measure, also leave it significant.
+The weakness is the coach. With head-coach fixed effects alone, net EPA stays significant (0.243, p = .027) but win percentage does not. With team and head-coach fixed effects together, neither is significant: net EPA is 0.170, p = .29. There are 121 team-coach pairs across 416 team-seasons, a median of three seasons each, so there is very little independent variation. Roster philosophy changes with the coach.
+This does not prove coaching explains the association. It says we cannot cleanly separate roster construction from coaching regime with these data. We treat them as a package. An Oster bound on the other controls needs selection on unobservables about 9 to 21 times as strong as the observables to zero the result, but those controls explain little variance, so the coach result is the sharper one.</aside>
+</section>
+
+<!-- 16 FRANCHISES -->
+<section class="slide" id="s-franchise" data-title="Franchises and their regimes" data-beats="1">
+  <p class="kick"><span class="n">15</span>Bounty hunting, reconsidered</p>
+  <h2>Farmers in one corner, mercenaries in the other</h2>
+  <div class="cols" style="grid-template-columns:1000px 1fr;margin-top:16px;gap:44px">
+    <svg id="franchise" class="ix" viewBox="0 0 1000 690" width="1000" height="690"></svg>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="lbl">Click a franchise to see its seasons</div>
+      <div id="fname" style="font:800 64px/1 var(--f-disp)">LA</div>
+      <svg id="strip" class="ix" viewBox="0 0 640 250" width="640" height="250"></svg>
+      <div class="legend" id="typeleg" style="gap:16px"></div>
+      <p id="fnote" style="font-size:25px;color:var(--dim);margin:4px 0 0"></p>
+    </div>
+  </div>
+  <aside class="sn" hidden>Each franchise's 2013 to 2025 average: homegrown snap share across, share of observed cap paid to acquired players up, shaded by win percentage. At the team-season level the two measures correlate at minus 0.80. Across franchises, homegrown share correlates 0.60 with win percentage and acquired-cap share minus 0.62. Green Bay, Dallas, Baltimore, Pittsburgh and Cincinnati sit in the farming corner; the Jets, Giants, Raiders, Bears and Dolphins toward the other.
+The Rams are the public face of bounty hunting and have sent more first- and second-round picks away for veterans than anyone, eight. But their panel average, 66 percent homegrown and 39 percent of cap on acquired players, is on the farming side of both medians. They were homegrown in 2013 to 2017, 2020 and 2023; a bought base with bought stars in 2018, 2019 and 2021, including the title team with Stafford, Ramsey and Miller; a homegrown base with bought stars in 2024 and 2025. The paper calls 2022 borderline. A homegrown team that went mercenary for a few years, won a title, then went 5 and 12.</aside>
+</section>
+
+<!-- 17 TYPOLOGY -->
+<section class="slide" id="s-typology" data-title="Four ways teams are built" data-beats="2">
+  <p class="kick"><span class="n">16</span>A two-axis typology</p>
+  <h2>Where the base comes from, and where the stars come from</h2>
+  <div class="cols" style="grid-template-columns:900px 1fr;margin-top:16px;gap:44px">
+    <svg id="quad" class="ix" viewBox="0 0 900 690" width="900" height="690"></svg>
+    <div>
+      <div class="lbl" style="margin-bottom:10px">Click a type · 2013–2025</div>
+      <svg id="typetable" class="ix" viewBox="0 0 760 420" width="760" height="420"></svg>
+      <p class="b" data-b="2" style="font-size:25px;margin:16px 0 0">Stars-and-scrubs teams win <b>0.51</b> more playoff games than other playoff teams, conditional on making it and on regular-season record. <span style="color:var(--dim)">p = .187, 17 appearances: suggestive only.</span></p>
+    </div>
+  </div>
+  <aside class="sn" hidden>Split every team-season at the medians: 61.6 percent homegrown snap share and 45.1 percent acquired-cap share. Four types. Grown: homegrown base, homegrown stars. Stars-and-scrubs: homegrown base, bought stars. Mercenary: bought base, bought stars. Churn: bought base, cheap stars.
+Grown teams have the best record this season, .541, and next, .551. Mercenaries are at .470, falling to .454 next season. Churn teams, only 40, are worst at .442 and .446.
+Stars-and-scrubs teams, also only 40, average more playoff wins per appearance, 1.47 against 0.79 for Grown, and won three titles: Seattle 2013, Tampa Bay 2020 and Seattle 2025. Conditional on making the playoffs and on record, they win 0.51 more playoff games than other playoff teams, but p = .187 on 17 appearances. Plausibly, concentrated star power matters more in single-elimination games against good teams, and depth and continuity matter more over 17 games.</aside>
+</section>
+
+<!-- 18 MARKET -->
+<section class="slide" id="s-market" data-title="Does the market know?" data-beats="2">
+  <p class="kick"><span class="n">17</span>Betting markets</p>
+  <h2>The spread misses a little. Not enough to bet on.</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr;margin-top:24px;gap:56px">
+    <div><div class="lbl">Cover rate against the closing spread, by quintile of homegrown share · hover</div><svg id="cover" class="ix" viewBox="0 0 980 560" width="980" height="560" style="margin-top:10px"></svg></div>
+    <div style="display:grid;gap:22px;align-content:start">
+      <div class="card"><div class="lbl">+1 SD homegrown vs. the closing spread</div><div class="stat">+0.43<small> pts / game</small></div><div class="lbl">p = .009 · 5,566 team-games</div></div>
+      <div class="card b" data-b="1"><div class="lbl">But it does not pay</div><p style="margin:10px 0 0;font-size:26px">Cover rate p = .292 · wins vs. vig-free moneyline p = .462 · early-season share vs. season win expectation p = .349</p></div>
+      <p class="b" data-b="2" style="font-size:25px;color:var(--dim);margin:0">At −110 pricing a bettor must cover 52.4% to break even. No quintile gets there.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>H4: if construction is public and predictive, betting markets should price it. Starting with each team's fourth game, we use the homegrown share from prior games that season, demeaned within season, which is known before kickoff.
+Against the closing spread, one SD more homegrown is worth 0.43 points per game (p = .009). That is a small rejection of the claim that the spread fully prices construction.
+It does not translate into covering. Cover rates by quintile, lowest to highest: 48.6, 49.5, 51.2, 50.9 and 49.9 percent, against the 52.4 percent needed at minus 110. The cover coefficient is not significant (p = .292), nor is winning relative to the vig-free moneyline (p = .462), nor early-season share against season win expectations (p = .349). The market is not perfect, but it is close.</aside>
+</section>
+
+<!-- 19 SCORECARD -->
+<section class="slide" id="s-score" data-title="What we can and cannot say" data-beats="1">
+  <p class="kick"><span class="n">18</span>Scorecard</p>
+  <h2>What the evidence supports, and where it stops</h2>
+  <div class="verdict ix" id="verdict" style="margin-top:36px"></div>
+  <div class="card b" data-b="1" style="margin-top:26px;border-left:6px solid var(--pylon)"><div class="lbl pylon">Limits</div><p style="margin:8px 0 0;font-size:26px">Observational, not the causal effect of any front-office policy. Construction and coaching regime come as a package. Within franchises the result holds for defensive EPA and, under FDR control, net EPA; not for win %, offensive EPA, or net EPA after Holm. First contracts are approximated; cap data cover 77–85% of the cap.</p></div>
+  <aside class="sn" hidden>Pulling it together. Farming is correlated with winning in the regular season, even before injury churn, and for EPA into the following season. Within a franchise it is mostly a defensive effect. It runs through second-contract homegrown players at least as much as rookie deals, and continuity matters more than draft origin. Acquired stars do not move the needle the way grown stars do, and spending on acquired players predicts decline. Older rosters are better now and worse next year. Bounty hunting at both the base and the apex goes with losing in this sample: the Jets, Giants, Raiders and Bears are 4 of the bottom 7 in win percentage.
+Limits: this is observational; it is not the causal effect of any front-office policy, and scouting quality could confound it. Construction and coaching cannot be separated within franchises. Measurement approximates first contracts and misses some cap money.
+If the associations are partly causal: protect continuity on the offensive line, at linebacker and in the secondary; be willing to buy at running back and sometimes at the top of the roster; and if you build old, know it has a one- or two-year expiry date.</aside>
+</section>
+
+<!-- 20 THANKS -->
+<section class="slide" id="s-end" data-title="Thank you">
+  <p class="kick" style="margin-top:220px">Questions and comments welcome</p>
+  <h1 style="font-size:170px">Teams can buy talent.<br><span class="farm">They cannot buy continuity.</span></h1>
+  <p class="by" style="font:600 34px/1.3 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;margin-top:50px">Jonathan Walberg &nbsp;·&nbsp; Ethan Connell</p>
+  <aside class="sn" hidden>Why has this not been competed away, the way the analogous baseball mispricing was? Football may have systematic non-maximizing behavior, as fourth-down decisions suggest. The more likely explanation is that teams can buy talent in the offseason, but they cannot buy continuity. And the coaching result is not only a confound; it is part of the mechanism. Coaches carry routines, and a coach who stays long enough to benefit from continuity is also a coach whose roster has continuity. Thank you.</aside>
+</section>
+
+<div id="drive" aria-hidden="true"><div class="track"></div><div class="fill"></div><div class="ball"></div></div>
+<div class="tip" id="tip"></div>
+</div></div>
+<div id="ui"></div>
+
+<script>
+const DATA = {"rows":[["ARI",2013,0.501,0.462,0.413,0.625,0.064,"C",0],["ARI",2014,0.587,0.634,0.453,0.688,0.026,"M",0],["ARI",2015,0.691,0.805,0.424,0.812,0.228,"G",0],["ARI",2016,0.616,0.805,0.438,0.469,0.082,"G",0],["ARI",2017,0.522,0.761,0.565,0.5,-0.035,"M",0],["ARI",2018,0.54,0.603,0.441,0.188,-0.267,"C",0],["ARI",2019,0.461,0.511,0.5,0.344,-0.076,"M",0],["ARI",2020,0.486,0.712,0.605,0.5,0.02,"M",0],["ARI",2021,0.471,0.737,0.595,0.647,0.135,"M",0],["ARI",2022,0.486,0.758,0.578,0.235,-0.092,"M",0],["ARI",2023,0.511,0.503,0.425,0.235,-0.149,"C",0],["ARI",2024,0.529,0.684,0.407,0.471,0.017,"C",0],["ARI",2025,0.569,0.716,0.449,0.176,-0.102,"C",0],["ATL",2013,0.824,0.716,0.233,0.25,-0.086,"G",0],["ATL",2014,0.729,0.684,0.288,0.375,-0.068,"G",0],["ATL",2015,0.626,0.605,0.364,0.5,-0.014,"G",0],["ATL",2016,0.642,0.672,0.385,0.688,0.142,"G",0],["ATL",2017,0.707,0.892,0.414,0.625,0.056,"G",0],["ATL",2018,0.703,0.802,0.352,0.438,-0.004,"G",0],["ATL",2019,0.746,0.75,0.252,0.438,-0.034,"G",0],["ATL",2020,0.678,0.807,0.298,0.25,-0.03,"G",0],["ATL",2021,0.634,0.594,0.257,0.412,-0.158,"G",0],["ATL",2022,0.664,0.607,0.336,0.412,-0.061,"G",0],["ATL",2023,0.592,0.537,0.451,0.412,-0.043,"C",0],["ATL",2024,0.566,0.752,0.454,0.471,-0.003,"M",0],["ATL",2025,0.576,0.783,0.573,0.471,-0.017,"M",0],["BAL",2013,0.697,0.727,0.177,0.5,-0.063,"G",0],["BAL",2014,0.618,0.637,0.224,0.625,0.099,"G",0],["BAL",2015,0.616,0.771,0.392,0.312,-0.129,"G",0],["BAL",2016,0.686,0.696,0.291,0.5,-0.02,"G",0],["BAL",2017,0.699,0.75,0.285,0.562,0.061,"G",0],["BAL",2018,0.768,0.77,0.224,0.625,0.106,"G",0],["BAL",2019,0.74,0.728,0.34,0.875,0.289,"G",0],["BAL",2020,0.751,0.757,0.325,0.688,0.136,"G",0],["BAL",2021,0.703,0.673,0.268,0.471,-0.069,"G",0],["BAL",2022,0.663,0.689,0.31,0.588,0.009,"G",0],["BAL",2023,0.625,0.797,0.275,0.765,0.199,"G",0],["BAL",2024,0.806,0.862,0.247,0.706,0.215,"G",0],["BAL",2025,0.752,0.743,0.221,0.471,0.014,"G",0],["BUF",2013,0.626,0.673,0.365,0.375,-0.003,"G",0],["BUF",2014,0.635,0.708,0.473,0.562,0.028,"S",0],["BUF",2015,0.551,0.698,0.511,0.5,-0.002,"M",0],["BUF",2016,0.467,0.784,0.452,0.438,0.037,"M",0],["BUF",2017,0.372,0.504,0.632,0.562,-0.087,"M",0],["BUF",2018,0.47,0.642,0.747,0.375,-0.06,"M",0],["BUF",2019,0.45,0.565,0.807,0.625,0.064,"M",0],["BUF",2020,0.447,0.686,0.738,0.812,0.13,"M",0],["BUF",2021,0.567,0.889,0.587,0.647,0.201,"M",0],["BUF",2022,0.663,0.741,0.437,0.812,0.158,"G",0],["BUF",2023,0.602,0.744,0.464,0.647,0.149,"M",0],["BUF",2024,0.669,0.783,0.274,0.765,0.19,"G",0],["BUF",2025,0.68,0.753,0.299,0.706,0.148,"G",0],["CAR",2013,0.697,0.681,0.222,0.75,0.143,"G",0],["CAR",2014,0.646,0.61,0.274,0.469,-0.011,"G",0],["CAR",2015,0.561,0.767,0.307,0.938,0.194,"C",0],["CAR",2016,0.671,0.815,0.357,0.375,-0.046,"G",0],["CAR",2017,0.656,0.756,0.33,0.688,0.038,"G",0],["CAR",2018,0.613,0.74,0.364,0.438,0.01,"C",0],["CAR",2019,0.562,0.759,0.428,0.312,-0.14,"C",0],["CAR",2020,0.462,0.523,0.556,0.312,-0.066,"M",0],["CAR",2021,0.543,0.605,0.528,0.294,-0.095,"M",0],["CAR",2022,0.633,0.724,0.463,0.412,-0.045,"S",0],["CAR",2023,0.5,0.534,0.354,0.118,-0.186,"C",0],["CAR",2024,0.419,0.493,0.528,0.294,-0.195,"M",0],["CAR",2025,0.527,0.68,0.519,0.471,-0.087,"M",0],["CHI",2013,0.511,0.591,0.536,0.5,-0.004,"M",0],["CHI",2014,0.498,0.619,0.669,0.312,-0.129,"M",0],["CHI",2015,0.46,0.533,0.719,0.375,-0.061,"M",0],["CHI",2016,0.504,0.513,0.717,0.188,-0.112,"M",0],["CHI",2017,0.509,0.676,0.733,0.312,-0.062,"M",0],["CHI",2018,0.601,0.697,0.642,0.75,0.169,"M",0],["CHI",2019,0.601,0.812,0.609,0.5,-0.03,"M",0],["CHI",2020,0.554,0.674,0.617,0.5,-0.031,"M",0],["CHI",2021,0.611,0.699,0.665,0.353,-0.116,"M",0],["CHI",2022,0.625,0.463,0.459,0.176,-0.167,"S",0],["CHI",2023,0.589,0.517,0.581,0.412,-0.028,"M",0],["CHI",2024,0.471,0.592,0.681,0.294,-0.073,"M",0],["CHI",2025,0.44,0.586,0.673,0.647,0.04,"M",0],["CIN",2013,0.764,0.89,0.228,0.688,0.129,"G",0],["CIN",2014,0.76,0.823,0.192,0.656,-0.007,"G",0],["CIN",2015,0.824,0.911,0.147,0.75,0.138,"G",0],["CIN",2016,0.811,0.863,0.167,0.406,0.033,"G",0],["CIN",2017,0.847,0.839,0.194,0.438,-0.068,"G",0],["CIN",2018,0.848,0.785,0.17,0.375,-0.095,"G",0],["CIN",2019,0.814,0.821,0.204,0.125,-0.194,"G",0],["CIN",2020,0.644,0.596,0.277,0.281,-0.136,"G",0],["CIN",2021,0.575,0.657,0.532,0.588,0.072,"M",0],["CIN",2022,0.561,0.729,0.503,0.75,0.125,"M",0],["CIN",2023,0.616,0.827,0.454,0.529,-0.031,"S",0],["CIN",2024,0.608,0.76,0.451,0.529,0.052,"C",0],["CIN",2025,0.644,0.72,0.391,0.353,-0.113,"G",0],["CLE",2013,0.741,0.754,0.37,0.25,-0.085,"G",0],["CLE",2014,0.598,0.585,0.428,0.438,-0.036,"C",0],["CLE",2015,0.588,0.733,0.557,0.188,-0.16,"M",0],["CLE",2016,0.556,0.573,0.544,0.062,-0.187,"M",0],["CLE",2017,0.698,0.615,0.423,0.0,-0.162,"G",0],["CLE",2018,0.546,0.523,0.655,0.469,-0.019,"M",0],["CLE",2019,0.423,0.621,0.687,0.375,-0.077,"M",0],["CLE",2020,0.409,0.604,0.667,0.688,0.011,"M",0],["CLE",2021,0.507,0.718,0.561,0.471,0.002,"M",0],["CLE",2022,0.6,0.695,0.522,0.412,-0.016,"M",0],["CLE",2023,0.559,0.643,0.51,0.647,0.032,"M",0],["CLE",2024,0.485,0.793,0.511,0.176,-0.193,"M",0],["CLE",2025,0.595,0.597,0.392,0.294,-0.092,"C",0],["DAL",2013,0.754,0.692,0.156,0.5,-0.012,"G",0],["DAL",2014,0.747,0.77,0.272,0.75,0.114,"G",0],["DAL",2015,0.733,0.745,0.332,0.25,-0.121,"G",0],["DAL",2016,0.82,0.769,0.194,0.812,0.114,"G",0],["DAL",2017,0.86,0.823,0.116,0.562,-0.018,"G",0],["DAL",2018,0.804,0.748,0.15,0.625,0.044,"G",0],["DAL",2019,0.755,0.821,0.272,0.5,0.138,"G",0],["DAL",2020,0.724,0.716,0.205,0.375,-0.098,"G",0],["DAL",2021,0.771,0.729,0.264,0.706,0.172,"G",0],["DAL",2022,0.852,0.807,0.128,0.706,0.119,"G",0],["DAL",2023,0.801,0.849,0.222,0.706,0.211,"G",0],["DAL",2024,0.765,0.755,0.199,0.412,-0.157,"G",0],["DAL",2025,0.676,0.614,0.291,0.441,-0.051,"G",0],["DEN",2013,0.637,0.772,0.548,0.812,0.21,"S",0],["DEN",2014,0.56,0.72,0.568,0.75,0.142,"M",0],["DEN",2015,0.542,0.681,0.566,0.75,0.063,"M",1],["DEN",2016,0.606,0.752,0.421,0.562,0.061,"C",0],["DEN",2017,0.642,0.756,0.433,0.312,-0.032,"G",0],["DEN",2018,0.624,0.735,0.491,0.375,-0.031,"S",0],["DEN",2019,0.708,0.691,0.32,0.438,-0.052,"G",0],["DEN",2020,0.658,0.685,0.559,0.312,-0.111,"S",0],["DEN",2021,0.586,0.64,0.553,0.412,0.015,"M",0],["DEN",2022,0.539,0.699,0.459,0.294,-0.034,"M",0],["DEN",2023,0.529,0.699,0.461,0.471,-0.064,"M",0],["DEN",2024,0.572,0.729,0.527,0.588,0.108,"M",0],["DEN",2025,0.606,0.833,0.609,0.824,0.097,"M",0],["DET",2013,0.586,0.701,0.358,0.438,0.007,"C",0],["DET",2014,0.544,0.738,0.313,0.688,0.092,"C",0],["DET",2015,0.587,0.755,0.391,0.438,-0.064,"C",0],["DET",2016,0.645,0.665,0.365,0.562,-0.053,"G",0],["DET",2017,0.604,0.653,0.47,0.562,0.004,"M",0],["DET",2018,0.571,0.613,0.427,0.375,-0.066,"C",0],["DET",2019,0.555,0.653,0.487,0.219,-0.112,"M",0],["DET",2020,0.523,0.614,0.586,0.312,-0.193,"M",0],["DET",2021,0.581,0.5,0.583,0.206,-0.156,"M",0],["DET",2022,0.598,0.701,0.543,0.529,-0.006,"M",0],["DET",2023,0.614,0.724,0.486,0.706,0.068,"M",0],["DET",2024,0.605,0.734,0.486,0.882,0.2,"M",0],["DET",2025,0.569,0.76,0.496,0.529,0.061,"M",0],["GB",2013,0.899,0.814,0.105,0.531,-0.007,"G",0],["GB",2014,0.929,0.75,0.06,0.75,0.182,"G",0],["GB",2015,0.901,0.813,0.128,0.625,0.05,"G",0],["GB",2016,0.938,0.852,0.119,0.625,0.07,"G",0],["GB",2017,0.857,0.739,0.08,0.438,-0.067,"G",0],["GB",2018,0.811,0.701,0.161,0.406,-0.001,"G",0],["GB",2019,0.654,0.708,0.295,0.812,0.094,"G",0],["GB",2020,0.662,0.89,0.353,0.812,0.191,"G",0],["GB",2021,0.666,0.767,0.305,0.765,0.114,"G",0],["GB",2022,0.665,0.782,0.293,0.471,-0.013,"G",0],["GB",2023,0.8,0.777,0.156,0.529,0.063,"G",0],["GB",2024,0.802,0.82,0.166,0.647,0.148,"G",0],["GB",2025,0.742,0.814,0.352,0.559,0.082,"G",0],["HOU",2013,0.715,0.821,0.472,0.125,-0.149,"S",0],["HOU",2014,0.699,0.761,0.304,0.562,0.085,"G",0],["HOU",2015,0.686,0.682,0.303,0.562,0.05,"G",0],["HOU",2016,0.697,0.772,0.386,0.562,-0.027,"G",0],["HOU",2017,0.705,0.74,0.263,0.25,-0.085,"G",0],["HOU",2018,0.71,0.689,0.354,0.688,0.094,"G",0],["HOU",2019,0.551,0.591,0.462,0.625,0.0,"M",0],["HOU",2020,0.505,0.801,0.481,0.25,-0.079,"M",0],["HOU",2021,0.337,0.406,0.775,0.235,-0.21,"M",0],["HOU",2022,0.381,0.53,0.746,0.206,-0.181,"M",0],["HOU",2023,0.394,0.441,0.679,0.588,0.004,"M",0],["HOU",2024,0.529,0.693,0.617,0.588,0.014,"M",0],["HOU",2025,0.552,0.643,0.504,0.706,0.097,"M",0],["IND",2013,0.526,0.644,0.513,0.688,0.033,"M",0],["IND",2014,0.502,0.71,0.672,0.688,0.064,"M",0],["IND",2015,0.548,0.693,0.567,0.5,-0.084,"M",0],["IND",2016,0.663,0.675,0.407,0.5,-0.026,"G",0],["IND",2017,0.572,0.532,0.514,0.25,-0.176,"M",0],["IND",2018,0.651,0.585,0.369,0.625,0.09,"G",0],["IND",2019,0.666,0.834,0.495,0.438,0.012,"S",0],["IND",2020,0.636,0.706,0.485,0.688,0.091,"S",0],["IND",2021,0.636,0.773,0.436,0.529,0.056,"G",0],["IND",2022,0.734,0.675,0.419,0.265,-0.14,"G",0],["IND",2023,0.806,0.755,0.271,0.529,-0.008,"G",0],["IND",2024,0.856,0.815,0.158,0.471,-0.053,"G",0],["IND",2025,0.717,0.69,0.313,0.471,0.064,"G",0],["JAX",2013,0.587,0.565,0.374,0.25,-0.24,"C",0],["JAX",2014,0.621,0.604,0.577,0.188,-0.171,"S",0],["JAX",2015,0.585,0.649,0.668,0.312,-0.102,"M",0],["JAX",2016,0.624,0.65,0.585,0.188,-0.043,"S",0],["JAX",2017,0.654,0.709,0.539,0.625,0.211,"S",0],["JAX",2018,0.537,0.788,0.615,0.312,-0.097,"M",0],["JAX",2019,0.691,0.725,0.598,0.375,-0.13,"S",0],["JAX",2020,0.691,0.581,0.369,0.062,-0.218,"G",0],["JAX",2021,0.563,0.539,0.431,0.176,-0.19,"C",0],["JAX",2022,0.547,0.575,0.616,0.529,0.064,"M",0],["JAX",2023,0.58,0.877,0.502,0.529,0.006,"M",0],["JAX",2024,0.627,0.726,0.486,0.235,-0.149,"S",0],["JAX",2025,0.564,0.636,0.422,0.765,0.117,"C",0],["KC",2013,0.633,0.583,0.264,0.688,0.073,"G",0],["KC",2014,0.491,0.688,0.349,0.562,0.052,"C",0],["KC",2015,0.629,0.771,0.434,0.688,0.13,"G",0],["KC",2016,0.73,0.843,0.368,0.75,0.041,"G",0],["KC",2017,0.698,0.868,0.323,0.625,0.054,"G",0],["KC",2018,0.603,0.713,0.261,0.75,0.163,"C",0],["KC",2019,0.463,0.647,0.597,0.75,0.135,"M",1],["KC",2020,0.599,0.829,0.541,0.875,0.116,"M",0],["KC",2021,0.663,0.678,0.546,0.706,0.104,"S",0],["KC",2022,0.652,0.69,0.378,0.824,0.181,"G",1],["KC",2023,0.665,0.768,0.368,0.647,0.094,"G",1],["KC",2024,0.695,0.843,0.466,0.882,0.063,"S",0],["KC",2025,0.734,0.849,0.322,0.353,0.05,"G",0],["LA",2013,0.663,0.782,0.429,0.438,-0.048,"G",0],["LA",2014,0.689,0.747,0.388,0.375,-0.068,"G",0],["LA",2015,0.759,0.777,0.27,0.438,-0.076,"G",0],["LA",2016,0.807,0.854,0.186,0.25,-0.224,"G",0],["LA",2017,0.683,0.617,0.305,0.688,0.127,"G",0],["LA",2018,0.549,0.793,0.481,0.812,0.156,"M",0],["LA",2019,0.586,0.773,0.471,0.562,0.039,"M",0],["LA",2020,0.636,0.879,0.283,0.625,0.153,"G",0],["LA",2021,0.601,0.855,0.511,0.706,0.106,"M",1],["LA",2022,0.615,0.766,0.458,0.294,-0.099,"M",0],["LA",2023,0.721,0.682,0.26,0.588,0.054,"G",0],["LA",2024,0.673,0.666,0.472,0.588,-0.016,"S",0],["LA",2025,0.642,0.81,0.606,0.706,0.216,"S",0],["LAC",2013,0.655,0.565,0.448,0.562,0.046,"G",0],["LAC",2014,0.604,0.806,0.469,0.562,0.012,"M",0],["LAC",2015,0.586,0.732,0.451,0.25,-0.063,"C",0],["LAC",2016,0.559,0.637,0.513,0.312,0.025,"M",0],["LAC",2017,0.638,0.774,0.444,0.562,0.154,"G",0],["LAC",2018,0.684,0.83,0.485,0.75,0.15,"S",0],["LAC",2019,0.705,0.88,0.507,0.312,-0.002,"S",0],["LAC",2020,0.7,0.737,0.353,0.438,0.013,"G",0],["LAC",2021,0.617,0.672,0.379,0.529,0.045,"G",0],["LAC",2022,0.637,0.635,0.355,0.588,-0.004,"G",0],["LAC",2023,0.703,0.811,0.365,0.294,-0.087,"G",0],["LAC",2024,0.621,0.54,0.364,0.647,0.101,"G",0],["LAC",2025,0.571,0.672,0.474,0.647,0.061,"M",0],["LV",2013,0.412,0.425,0.396,0.25,-0.136,"C",0],["LV",2014,0.492,0.466,0.617,0.188,-0.204,"M",0],["LV",2015,0.476,0.558,0.693,0.438,-0.058,"M",0],["LV",2016,0.525,0.664,0.664,0.75,0.002,"M",0],["LV",2017,0.555,0.764,0.55,0.375,-0.098,"M",0],["LV",2018,0.452,0.453,0.586,0.25,-0.2,"M",0],["LV",2019,0.47,0.565,0.57,0.438,-0.082,"M",0],["LV",2020,0.491,0.705,0.617,0.5,-0.072,"M",0],["LV",2021,0.609,0.585,0.468,0.588,-0.067,"M",0],["LV",2022,0.506,0.51,0.511,0.353,-0.063,"M",0],["LV",2023,0.516,0.567,0.453,0.471,-0.029,"M",0],["LV",2024,0.592,0.699,0.429,0.235,-0.146,"C",0],["LV",2025,0.462,0.493,0.425,0.176,-0.22,"C",0],["MIA",2013,0.657,0.697,0.472,0.5,-0.043,"S",0],["MIA",2014,0.616,0.683,0.598,0.5,0.025,"S",0],["MIA",2015,0.67,0.716,0.47,0.375,-0.082,"S",0],["MIA",2016,0.507,0.583,0.514,0.625,-0.022,"M",0],["MIA",2017,0.514,0.646,0.625,0.375,-0.156,"M",0],["MIA",2018,0.534,0.675,0.622,0.438,-0.179,"M",0],["MIA",2019,0.494,0.398,0.401,0.312,-0.207,"C",0],["MIA",2020,0.558,0.516,0.58,0.625,0.051,"M",0],["MIA",2021,0.636,0.721,0.526,0.529,-0.018,"S",0],["MIA",2022,0.542,0.636,0.468,0.529,0.029,"M",0],["MIA",2023,0.512,0.79,0.519,0.647,0.123,"M",0],["MIA",2024,0.398,0.613,0.631,0.471,-0.019,"M",0],["MIA",2025,0.422,0.512,0.586,0.412,-0.108,"M",0],["MIN",2013,0.724,0.857,0.363,0.344,-0.097,"G",0],["MIN",2014,0.696,0.707,0.301,0.438,-0.041,"G",0],["MIN",2015,0.699,0.769,0.272,0.688,0.057,"G",0],["MIN",2016,0.636,0.882,0.346,0.5,0.045,"G",0],["MIN",2017,0.608,0.781,0.466,0.812,0.161,"M",0],["MIN",2018,0.679,0.784,0.431,0.531,0.021,"G",0],["MIN",2019,0.803,0.807,0.354,0.625,0.124,"G",0],["MIN",2020,0.774,0.778,0.319,0.438,-0.002,"G",0],["MIN",2021,0.649,0.677,0.437,0.471,0.014,"G",0],["MIN",2022,0.654,0.695,0.396,0.765,0.002,"G",0],["MIN",2023,0.651,0.754,0.436,0.412,-0.006,"G",0],["MIN",2024,0.477,0.646,0.515,0.824,0.126,"M",0],["MIN",2025,0.492,0.653,0.534,0.529,-0.008,"M",0],["NE",2013,0.699,0.736,0.241,0.75,0.063,"G",0],["NE",2014,0.664,0.716,0.27,0.75,0.113,"G",1],["NE",2015,0.69,0.718,0.268,0.75,0.136,"G",0],["NE",2016,0.685,0.711,0.345,0.875,0.172,"G",1],["NE",2017,0.617,0.741,0.392,0.812,0.108,"G",0],["NE",2018,0.609,0.809,0.339,0.688,0.13,"C",1],["NE",2019,0.6,0.79,0.332,0.75,0.226,"C",0],["NE",2020,0.685,0.742,0.411,0.438,-0.074,"G",0],["NE",2021,0.587,0.602,0.471,0.588,0.137,"M",0],["NE",2022,0.579,0.804,0.621,0.471,0.036,"M",0],["NE",2023,0.561,0.733,0.627,0.235,-0.138,"M",0],["NE",2024,0.525,0.673,0.387,0.235,-0.162,"C",0],["NE",2025,0.464,0.462,0.564,0.824,0.198,"M",0],["NO",2013,0.581,0.771,0.513,0.688,0.146,"M",0],["NO",2014,0.614,0.86,0.504,0.438,-0.024,"M",0],["NO",2015,0.629,0.582,0.573,0.438,-0.064,"S",0],["NO",2016,0.55,0.614,0.539,0.438,0.012,"M",0],["NO",2017,0.634,0.664,0.468,0.688,0.12,"S",0],["NO",2018,0.629,0.785,0.543,0.812,0.135,"S",0],["NO",2019,0.624,0.783,0.501,0.812,0.117,"S",0],["NO",2020,0.674,0.803,0.484,0.75,0.138,"S",0],["NO",2021,0.69,0.821,0.252,0.529,0.034,"G",0],["NO",2022,0.635,0.717,0.24,0.412,0.0,"G",0],["NO",2023,0.62,0.75,0.303,0.529,0.073,"G",0],["NO",2024,0.583,0.69,0.371,0.294,-0.094,"C",0],["NO",2025,0.635,0.592,0.327,0.353,-0.03,"G",0],["NYG",2013,0.598,0.691,0.466,0.438,-0.076,"M",0],["NYG",2014,0.504,0.521,0.573,0.375,-0.033,"M",0],["NYG",2015,0.513,0.607,0.617,0.375,-0.038,"M",0],["NYG",2016,0.584,0.64,0.676,0.688,0.011,"M",0],["NYG",2017,0.58,0.741,0.696,0.188,-0.119,"M",0],["NYG",2018,0.431,0.445,0.777,0.312,-0.054,"M",0],["NYG",2019,0.448,0.497,0.74,0.25,-0.137,"M",0],["NYG",2020,0.486,0.53,0.67,0.375,-0.087,"M",0],["NYG",2021,0.475,0.633,0.598,0.235,-0.165,"M",0],["NYG",2022,0.54,0.485,0.502,0.559,-0.014,"M",0],["NYG",2023,0.559,0.696,0.459,0.353,-0.159,"M",0],["NYG",2024,0.616,0.558,0.462,0.176,-0.162,"S",0],["NYG",2025,0.572,0.74,0.566,0.235,-0.055,"M",0],["NYJ",2013,0.628,0.632,0.383,0.5,-0.108,"G",0],["NYJ",2014,0.585,0.744,0.425,0.25,-0.125,"C",0],["NYJ",2015,0.478,0.59,0.528,0.625,0.122,"M",0],["NYJ",2016,0.528,0.742,0.612,0.312,-0.115,"M",0],["NYJ",2017,0.456,0.579,0.58,0.312,-0.082,"M",0],["NYJ",2018,0.481,0.657,0.684,0.25,-0.156,"M",0],["NYJ",2019,0.416,0.533,0.715,0.438,-0.131,"M",0],["NYJ",2020,0.413,0.591,0.66,0.125,-0.221,"M",0],["NYJ",2021,0.432,0.51,0.634,0.235,-0.211,"M",0],["NYJ",2022,0.336,0.541,0.707,0.412,-0.041,"M",0],["NYJ",2023,0.519,0.765,0.62,0.412,-0.12,"M",0],["NYJ",2024,0.506,0.697,0.588,0.294,-0.045,"M",0],["NYJ",2025,0.566,0.496,0.543,0.176,-0.271,"M",0],["PHI",2013,0.651,0.642,0.486,0.625,0.094,"S",0],["PHI",2014,0.615,0.762,0.487,0.625,0.021,"M",0],["PHI",2015,0.537,0.719,0.624,0.438,-0.072,"M",0],["PHI",2016,0.556,0.641,0.545,0.438,0.014,"M",0],["PHI",2017,0.54,0.706,0.475,0.812,0.163,"M",1],["PHI",2018,0.517,0.817,0.593,0.562,0.016,"M",0],["PHI",2019,0.61,0.835,0.507,0.562,0.035,"M",0],["PHI",2020,0.669,0.772,0.369,0.281,-0.08,"G",0],["PHI",2021,0.694,0.72,0.313,0.529,0.058,"G",0],["PHI",2022,0.648,0.756,0.416,0.824,0.164,"G",0],["PHI",2023,0.656,0.738,0.324,0.647,0.001,"G",0],["PHI",2024,0.666,0.678,0.313,0.824,0.196,"G",1],["PHI",2025,0.695,0.812,0.297,0.647,0.083,"G",0],["PIT",2013,0.788,0.794,0.154,0.5,0.001,"G",0],["PIT",2014,0.751,0.778,0.153,0.688,0.085,"G",0],["PIT",2015,0.622,0.849,0.2,0.625,0.128,"G",0],["PIT",2016,0.761,0.766,0.173,0.688,0.068,"G",0],["PIT",2017,0.859,0.818,0.188,0.812,0.115,"G",0],["PIT",2018,0.815,0.866,0.206,0.594,0.077,"G",0],["PIT",2019,0.718,0.74,0.178,0.5,-0.015,"G",0],["PIT",2020,0.735,0.86,0.234,0.75,0.138,"G",0],["PIT",2021,0.651,0.661,0.38,0.559,-0.056,"G",0],["PIT",2022,0.613,0.661,0.412,0.529,-0.007,"C",0],["PIT",2023,0.485,0.614,0.403,0.588,-0.009,"C",0],["PIT",2024,0.581,0.62,0.543,0.588,-0.008,"M",0],["PIT",2025,0.537,0.63,0.498,0.588,0.005,"M",0],["SEA",2013,0.708,0.841,0.552,0.812,0.209,"S",1],["SEA",2014,0.773,0.806,0.358,0.75,0.2,"G",0],["SEA",2015,0.738,0.807,0.369,0.625,0.18,"G",0],["SEA",2016,0.765,0.797,0.291,0.656,0.072,"G",0],["SEA",2017,0.66,0.655,0.428,0.562,0.033,"G",0],["SEA",2018,0.659,0.737,0.286,0.625,0.092,"G",0],["SEA",2019,0.658,0.767,0.392,0.688,0.001,"G",0],["SEA",2020,0.619,0.703,0.373,0.75,0.063,"G",0],["SEA",2021,0.546,0.802,0.384,0.412,0.016,"C",0],["SEA",2022,0.553,0.586,0.483,0.529,-0.024,"M",0],["SEA",2023,0.568,0.598,0.526,0.529,-0.035,"M",0],["SEA",2024,0.568,0.673,0.549,0.588,0.003,"M",0],["SEA",2025,0.669,0.727,0.543,0.824,0.151,"S",1],["SF",2013,0.666,0.807,0.414,0.75,0.112,"G",0],["SF",2014,0.729,0.737,0.296,0.5,-0.011,"G",0],["SF",2015,0.72,0.688,0.386,0.312,-0.155,"G",0],["SF",2016,0.647,0.764,0.354,0.125,-0.175,"G",0],["SF",2017,0.606,0.436,0.448,0.375,-0.072,"C",0],["SF",2018,0.585,0.696,0.654,0.25,-0.092,"M",0],["SF",2019,0.593,0.762,0.587,0.812,0.213,"M",0],["SF",2020,0.597,0.78,0.594,0.375,0.023,"M",0],["SF",2021,0.572,0.776,0.511,0.588,0.081,"M",0],["SF",2022,0.609,0.74,0.358,0.765,0.198,"C",0],["SF",2023,0.62,0.831,0.41,0.706,0.234,"G",0],["SF",2024,0.636,0.646,0.464,0.353,0.009,"S",0],["SF",2025,0.579,0.713,0.445,0.706,0.024,"C",0],["TB",2013,0.693,0.634,0.449,0.25,-0.108,"G",0],["TB",2014,0.455,0.519,0.639,0.125,-0.145,"M",0],["TB",2015,0.536,0.545,0.556,0.375,-0.039,"M",0],["TB",2016,0.678,0.752,0.497,0.562,-0.006,"S",0],["TB",2017,0.645,0.761,0.521,0.312,-0.037,"S",0],["TB",2018,0.697,0.719,0.433,0.312,-0.059,"G",0],["TB",2019,0.704,0.755,0.334,0.438,0.067,"G",0],["TB",2020,0.655,0.745,0.539,0.688,0.184,"S",1],["TB",2021,0.643,0.93,0.426,0.765,0.203,"G",0],["TB",2022,0.685,0.727,0.36,0.471,-0.006,"G",0],["TB",2023,0.807,0.712,0.195,0.529,0.028,"G",0],["TB",2024,0.807,0.756,0.187,0.588,0.115,"G",0],["TB",2025,0.768,0.751,0.286,0.471,-0.01,"G",0],["TEN",2013,0.653,0.612,0.34,0.438,0.003,"G",0],["TEN",2014,0.552,0.711,0.483,0.125,-0.193,"M",0],["TEN",2015,0.622,0.582,0.436,0.188,-0.121,"G",0],["TEN",2016,0.521,0.579,0.504,0.562,-0.002,"M",0],["TEN",2017,0.534,0.727,0.614,0.562,-0.038,"M",0],["TEN",2018,0.578,0.752,0.506,0.562,-0.016,"M",0],["TEN",2019,0.587,0.776,0.459,0.562,0.084,"M",0],["TEN",2020,0.519,0.818,0.593,0.688,0.064,"M",0],["TEN",2021,0.521,0.758,0.474,0.706,0.045,"M",0],["TEN",2022,0.554,0.593,0.617,0.412,-0.079,"M",0],["TEN",2023,0.603,0.539,0.507,0.353,-0.054,"M",0],["TEN",2024,0.539,0.505,0.458,0.176,-0.151,"M",0],["TEN",2025,0.472,0.517,0.644,0.176,-0.252,"M",0],["WAS",2013,0.483,0.902,0.565,0.188,-0.094,"M",0],["WAS",2014,0.539,0.662,0.519,0.25,-0.129,"M",0],["WAS",2015,0.629,0.652,0.616,0.562,0.019,"S",0],["WAS",2016,0.562,0.768,0.476,0.531,0.044,"M",0],["WAS",2017,0.646,0.754,0.396,0.438,-0.014,"G",0],["WAS",2018,0.579,0.765,0.488,0.438,-0.107,"M",0],["WAS",2019,0.654,0.562,0.436,0.188,-0.217,"G",0],["WAS",2020,0.618,0.598,0.442,0.438,0.027,"G",0],["WAS",2021,0.513,0.61,0.53,0.412,-0.116,"M",0],["WAS",2022,0.51,0.786,0.561,0.5,-0.008,"M",0],["WAS",2023,0.652,0.807,0.496,0.235,-0.173,"S",0],["WAS",2024,0.475,0.373,0.424,0.706,0.096,"C",0],["WAS",2025,0.412,0.653,0.611,0.294,-0.118,"M",0]],"dec":{"hg_share":[[-0.0623,0.0352],[-0.0555,0.0255],[-0.0287,0.0298],[-0.0174,0.0322],[0.0301,0.0335],[0.017,0.0314],[0.0329,0.0349],[0.0318,0.0313],[0.0143,0.0324],[0.0392,0.0322]],"continuity":[[-0.1057,0.0299],[-0.0533,0.0303],[-0.0169,0.0267],[-0.0095,0.0281],[0.0071,0.0296],[0.011,0.032],[0.0146,0.0306],[0.0405,0.0304],[0.0505,0.0324],[0.0613,0.0336]]},"teams":[["GB",0.794,0.787,0.198,2,0.692,26.372,26.001,0.613,0.07,7.0],["DAL",0.774,0.757,0.215,3,0.538,26.382,26.504,0.565,0.035,3.0],["CIN",0.717,0.786,0.301,1,1.0,26.639,26.376,0.498,-0.007,5.0],["BAL",0.702,0.738,0.275,1,0.692,26.961,26.785,0.591,0.065,4.0],["PIT",0.686,0.743,0.286,2,0.538,27.101,26.758,0.616,0.04,3.0],["TB",0.675,0.716,0.417,1,1.923,26.714,26.631,0.453,0.014,6.0],["ATL",0.668,0.708,0.358,1,0.538,27.04,27.032,0.441,-0.025,3.0],["LA",0.663,0.769,0.394,8,1.615,26.557,25.947,0.544,0.025,10.0],["MIN",0.657,0.753,0.398,3,1.231,27.161,26.604,0.567,0.03,2.0],["IND",0.655,0.699,0.432,5,1.385,26.764,26.654,0.511,-0.006,4.0],["SEA",0.653,0.731,0.426,7,1.615,26.618,26.414,0.642,0.074,11.0],["LAC",0.637,0.715,0.431,1,1.615,26.788,26.572,0.497,0.035,2.0],["KC",0.635,0.751,0.401,5,1.692,26.528,26.388,0.7,0.097,18.0],["SF",0.628,0.721,0.456,3,1.462,26.988,26.787,0.509,0.03,11.0],["NO",0.623,0.725,0.432,0,0.846,27.337,27.04,0.552,0.043,4.0],["PHI",0.62,0.738,0.442,2,1.385,27.034,26.534,0.601,0.053,10.0],["NE",0.613,0.71,0.405,3,0.846,27.3,26.935,0.628,0.073,16.0],["JAX",0.605,0.663,0.522,0,2.0,26.172,25.991,0.35,-0.073,3.0],["DEN",0.601,0.722,0.501,6,2.308,26.984,26.528,0.531,0.029,6.0],["DET",0.583,0.678,0.461,1,1.077,26.623,26.597,0.496,-0.017,2.0],["CAR",0.576,0.668,0.402,1,0.615,26.912,26.87,0.451,-0.037,3.0],["HOU",0.574,0.659,0.488,5,1.231,26.642,26.696,0.458,-0.03,5.0],["CLE",0.562,0.65,0.525,5,2.077,26.277,25.962,0.344,-0.075,1.0],["WAS",0.559,0.684,0.505,3,1.846,26.999,26.818,0.398,-0.061,2.0],["TEN",0.558,0.651,0.51,1,1.615,26.782,26.86,0.424,-0.055,3.0],["BUF",0.554,0.706,0.522,1,1.615,26.856,26.858,0.602,0.073,8.0],["MIA",0.543,0.63,0.539,5,2.0,26.686,26.509,0.488,-0.046,0.0],["CHI",0.536,0.613,0.638,5,2.692,26.718,26.725,0.409,-0.046,1.0],["ARI",0.536,0.668,0.484,3,1.692,27.222,26.937,0.453,-0.011,1.0],["NYG",0.531,0.599,0.6,1,2.769,26.477,26.477,0.351,-0.084,1.0],["LV",0.504,0.573,0.537,2,1.615,26.836,26.61,0.385,-0.106,0.0],["NYJ",0.488,0.621,0.591,3,2.0,26.743,26.565,0.334,-0.116,0.0]]};
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={farm:'#93d36c',bounty:'#f2a93b',pylon:'#ff5b22',cold:'#7fc8e8',chalk:'#eef1ea',dim:'#9aab9f',rule:'rgba(238,241,234,.18)',faint:'rgba(238,241,234,.08)',
+  G:'#93d36c',S:'#58c9b5',M:'#f2a93b',C:'#e2604b'};
+const TYPE={G:'Grown',S:'Stars-and-scrubs',M:'Mercenary',C:'Churn'};
+const TYPEDESC={G:'homegrown base, homegrown stars',S:'homegrown base, bought stars',M:'bought base, bought stars',C:'bought base, cheap stars'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,t,attrs={}){const e=s('text',Object.assign({x,y,fill:'#9aab9f'},attrs),parent);e.textContent=t;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+const fmt=(v,d=3)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
+const pct=v=>(v*100).toFixed(1)+'%';
+const stage=$('#stage'), tip=$('#tip');
+function showTip(html,evt){tip.innerHTML=html;const r=stage.getBoundingClientRect(),k=r.width/1920;
+  let x=(evt.clientX-r.left)/k+18,y=(evt.clientY-r.top)/k-14;tip.style.opacity=1;
+  const w=tip.offsetWidth;if(x+w>1900)x=x-w-36;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.opacity=0}
+function hover(el,html){el.addEventListener('pointermove',e=>showTip(typeof html==='function'?html():html,e));el.addEventListener('pointerleave',hideTip)}
+function seg(id,fn){const g=$(id);$$('button',g).forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();$$('button',g).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(b.dataset)}));
+  return k=>{const b=$$('button',g)[k];if(b){$$('button',g).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(b.dataset)}}}
+function axisY(g,ys,ticks,x0,x1,f){ticks.forEach(t=>{s('line',{x1:x0,x2:x1,y1:ys(t),y2:ys(t),stroke:C.faint},g);txt(g,x0-12,ys(t)+7,f(t),{'text-anchor':'end','font-size':22})})}
+function axisX(g,xs,ticks,y0,y1,f){ticks.forEach(t=>{s('line',{x1:xs(t),x2:xs(t),y1:y0,y2:y1,stroke:C.faint},g);txt(g,xs(t),y1+30,f(t),{'text-anchor':'middle','font-size':22})})}
+
+const ROWS=DATA.rows.map(r=>({team:r[0],season:r[1],hg:r[2],cont:r[3],cap:r[4],win:r[5],epa:r[6],t:r[7],sb:r[8]}));
+const TEAMS=DATA.teams; // [team,hg,cont,cap,picks,acqstars,snapage,rosterage,win,netepa,pw]
+const HG_MED=0.616, CAP_MED=0.451;
+
+/* ---------- title canvas: chalk play diagram ---------- */
+const cv=$('#playcv'),cx=cv.getContext('2d');
+const marks=[];{const R=Math.random;let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  for(let i=0;i<11;i++)marks.push({k:'o',x:240+i*112,y:820+(i%2)*10});
+  const xs=[[300,560],[460,540],[700,600],[900,560],[1180,520],[1380,600],[560,300],[860,260],[1160,300],[760,420],[1040,420]];
+  xs.forEach(([x,y])=>marks.push({k:'x',x,y}));
+  marks.forEach(m=>m.r=rnd());}
+const routes=[[[240,820],[240,560],[420,420]],[[1360,820],[1360,500],[1560,360]],[[800,820],[800,900],[700,980]],[[464,820],[520,640],[760,560],[900,420]],[[1136,830],[1080,620],[980,500]]];
+let t0=performance.now();
+function drawPlay(now){const p=RM?1:Math.min(1,(now-t0)/2600);cx.clearRect(0,0,cv.width,cv.height);
+  cx.strokeStyle='rgba(238,241,234,.10)';cx.lineWidth=3;for(let y=140;y<1520;y+=200){cx.beginPath();cx.moveTo(0,y);cx.lineTo(1720,y);cx.stroke()}
+  cx.lineCap='round';cx.lineJoin='round';
+  marks.forEach(m=>{cx.strokeStyle=m.k==='o'?'rgba(147,211,108,.9)':'rgba(242,169,59,.9)';cx.lineWidth=7;
+    if(m.k==='o'){cx.beginPath();cx.arc(m.x,m.y,30,0,Math.PI*2);cx.stroke()}else{cx.beginPath();cx.moveTo(m.x-26,m.y-26);cx.lineTo(m.x+26,m.y+26);cx.moveTo(m.x+26,m.y-26);cx.lineTo(m.x-26,m.y+26);cx.stroke()}});
+  routes.forEach((r,i)=>{const q=Math.max(0,Math.min(1,p*1.6-i*.12));if(!q)return;cx.strokeStyle='rgba(238,241,234,.75)';cx.lineWidth=6;cx.setLineDash([]);
+    let tot=0;const seg=[];for(let k=1;k<r.length;k++){const l=Math.hypot(r[k][0]-r[k-1][0],r[k][1]-r[k-1][1]);seg.push(l);tot+=l}
+    let rem=tot*q;cx.beginPath();cx.moveTo(r[0][0],r[0][1]);let last=r[0],dir=[0,-1];
+    for(let k=1;k<r.length&&rem>0;k++){const l=seg[k-1],f=Math.min(1,rem/l);const x=r[k-1][0]+(r[k][0]-r[k-1][0])*f,y=r[k-1][1]+(r[k][1]-r[k-1][1])*f;cx.lineTo(x,y);dir=[(r[k][0]-r[k-1][0])/l,(r[k][1]-r[k-1][1])/l];last=[x,y];rem-=l}
+    cx.stroke();if(q>=1){const [x,y]=last,a=Math.atan2(dir[1],dir[0]);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-28*Math.cos(a-.5),y-28*Math.sin(a-.5));cx.moveTo(x,y);cx.lineTo(x-28*Math.cos(a+.5),y-28*Math.sin(a+.5));cx.stroke()}});
+  if(p<1)requestAnimationFrame(drawPlay)}
+
+/* ---------- 2: team bar ---------- */
+(()=>{const g=$('#teambar'),sorted=[...TEAMS].sort((a,b)=>b[1]-a[1]);const W=1696,H=250,bw=W/32;
+  const ys=lin(0.4,0.82,H-40,10);
+  axisY(g,ys,[0.5,0.6,0.7,0.8],66,W,t=>Math.round(t*100)+'%');
+  sorted.forEach((t,i)=>{const x=70+i*(W-70)/32,c=t[0]==='GB'?C.farm:t[0]==='LA'?C.bounty:'rgba(238,241,234,.28)';
+    const r=s('rect',{x:x+3,y:ys(t[1]),width:(W-70)/32-6,height:H-40-ys(t[1]),fill:c,rx:2},g);
+    txt(g,x+(W-70)/64,H-12,t[0],{'text-anchor':'middle','font-size':17,fill:t[0]==='GB'||t[0]==='LA'?C.chalk:C.dim});
+    hover(r,`<b>${t[0]}</b> · ${pct(t[1])} homegrown · win ${t[8].toFixed(3)} · ${t[4]} R1/R2 picks for veterans`)})})();
+
+/* ---------- 3: hypothesis cards ---------- */
+(()=>{const H=[['H1','Cohesion','Snaps to players returning from last season help, if γ > 0. Homegrown share carries continuity mechanically.','Test: put continuity and homegrown share in one model. Continuity should take over.',C.farm],
+ ['H1′','Rookie surplus · rival','The premium is only cheap rookie deals. Once a player signs a market-wage second contract, it should vanish.','Test: compare first-contract and second-contract homegrown snaps.',C.cold],
+ ['H2','Selection on stars','Teams observe their own players; bought stars are priced on noisy signals and can suffer the winner\'s curse.','Test: at similar pay, homegrown stars should predict more winning than acquired stars.',C.farm],
+ ['H3','Borrowing','Age curves are concave, so older rosters trade future quality for current quality.','Test: older rosters better this year, worse next year.',C.bounty],
+ ['H4','Efficiency','If construction is public and predicts results, betting markets should price it.','Test: construction should not predict results against the closing line.',C.chalk]];
+ const box=$('#hypcards');H.forEach(h=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<span class="code" style="color:${h[4]}">${h[0]}</span><span class="name">${h[1]}</span><span class="txt">${h[2]}</span><span class="test" hidden>${h[3]}</span>`;
+  b.addEventListener('click',e=>{e.stopPropagation();const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.querySelector('.test').hidden=!on});box.appendChild(b)})})();
+
+/* ---------- 4: winner's curse ---------- */
+const eJ=(()=>{const n=4000,a=-8,b=8,h=(b-a)/n,phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+  const Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+  return J=>{let sum=0;for(let i=0;i<=n;i++){const x=a+i*h,w=(i===0||i===n)?1:(i%2?4:2);sum+=w*x*J*phi(x)*Math.pow(Phi(x),J-1)}return sum*h/3}})();
+(()=>{const g=$('#cursechart'),W=980,H=560,xs=lin(1,10,90,W-30),ys=lin(0,1.8,H-60,30);
+  axisY(g,ys,[0,0.5,1,1.5],90,W-30,t=>t.toFixed(1)+'σ');axisX(g,xs,[1,2,3,4,5,6,7,8,9,10],H-60,H-60,t=>t);
+  txt(g,(W+60)/2,H-2,'Number of bidders, J',{'text-anchor':'middle','font-size':22});
+  const pts=[];for(let J=1;J<=10;J++)pts.push([xs(J),ys(eJ(J))]);
+  s('path',{d:'M'+pts.map(p=>p.join(',')).join('L'),fill:'none',stroke:C.bounty,'stroke-width':4},g);
+  pts.forEach((p,i)=>{const c=s('circle',{cx:p[0],cy:p[1],r:7,fill:C.turf||'#0b1510',stroke:C.bounty,'stroke-width':3},g);hover(c,`J = ${i+1}: ${eJ(i+1).toFixed(2)}σ`)});
+  [[2,'e₂ ≈ 0.56'],[5,'e₅ ≈ 1.16']].forEach(([J,l])=>txt(g,xs(J)+12,ys(eJ(J))+34,l,{'font-size':24,fill:C.chalk}));
+  const dot=s('circle',{r:15,fill:C.pylon},g);
+  const set=J=>{dot.setAttribute('cx',xs(J));dot.setAttribute('cy',ys(eJ(J)));$('#curseval').innerHTML=eJ(J).toFixed(2)+'<small>σ</small>';$('#bidval').textContent='J = '+J};
+  $('#bidders').addEventListener('input',e=>set(+e.target.value));set(5)})();
+
+/* ---------- 5: 416 grid ---------- */
+const hgColor=v=>{const t=Math.max(0,Math.min(1,(v-0.40)/(0.85-0.40)));const a=[226,96,75],m=[242,169,59],b=[147,211,108];
+  const [p,q,u]=t<.5?[a,m,t*2]:[m,b,(t-.5)*2];return `rgb(${p.map((x,i)=>Math.round(x+(q[i]-x)*u)).join(',')})`};
+(()=>{const g=$('#grid416'),teams=[...TEAMS].map(t=>t[0]).sort(),seasons=[...Array(13)].map((_,i)=>2013+i);
+  const cw=(1120-70)/13,ch=(620-30)/32;
+  seasons.forEach((y,i)=>txt(g,70+i*cw+cw/2,22,String(y).slice(2),{'text-anchor':'middle','font-size':18}));
+  teams.forEach((tm,j)=>{txt(g,62,30+j*ch+ch*.72,tm,{'text-anchor':'end','font-size':15});
+    seasons.forEach((y,i)=>{const r=ROWS.find(r=>r.team===tm&&r.season===y);if(!r)return;
+      const el=s('rect',{x:70+i*cw+1,y:30+j*ch+1,width:cw-2,height:ch-2,fill:hgColor(r.hg),rx:2,class:'cell','data-i':i},g);
+      hover(el,`<b>${tm} ${y}</b> · ${pct(r.hg)} homegrown · win ${r.win.toFixed(3)}${r.sb?' · <span style="color:#ff5b22">Super Bowl</span>':''}`)})});
+  $('#gridleg').innerHTML=`<span><i style="background:${hgColor(.45)}"></i>45%</span><span><i style="background:${hgColor(.62)}"></i>62%</span><span><i style="background:${hgColor(.8)}"></i>80%</span>`})();
+
+/* ---------- 6: classification tree, mix bar, trend ---------- */
+(()=>{const g=$('#tree');
+  const node=(x,y,w,h,t,c,b)=>{const gg=s('g',{class:'b','data-b':b},g);s('rect',{x,y,width:w,height:h,rx:6,fill:'rgba(16,32,26,.9)',stroke:c,'stroke-width':2.5},gg);
+    t.split('\n').forEach((l,i,a)=>txt(gg,x+w/2,y+h/2+(i-(a.length-1)/2)*30+9,l,{'text-anchor':'middle','font-size':i&&a.length>1&&w<300?19:24,fill:i&&a.length>1&&w<300?'#9aab9f':C.chalk}));return gg};
+  const edge=(x1,y1,x2,y2,b,l)=>{const gg=s('g',{class:'b','data-b':b},g);s('path',{d:`M${x1},${y1}C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`,fill:'none',stroke:C.rule,'stroke-width':2.5},gg);if(l)txt(gg,(x1+x2)/2+8,(y1+y2)/2,l,{'font-size':20});};
+  node(300,10,300,64,'A player takes a snap',C.chalk,0);
+  edge(450,74,150,170,1,'');edge(450,74,450,170,1,'');edge(450,74,750,170,1,'');
+  node(20,170,260,96,'Draftee\ndrafted here, never left',C.farm,1);node(320,170,260,96,'Own UDFA\nundrafted, first roster here',C.farm,1);node(620,170,260,96,'Trade\ntraded in, this stint',C.bounty,1);
+  edge(450,266,450,330,1,'');
+  node(240,330,420,90,'Everything else: free agent\nvets, waiver claims, returnees',C.bounty,1);
+  const gg=s('g',{class:'b','data-b':1},g);s('rect',{x:30,y:470,width:540,height:120,rx:6,fill:'none',stroke:C.farm,'stroke-dasharray':'8 8','stroke-width':2.5},gg);
+  txt(gg,300,520,'Homegrown = draftees + own UDFAs',{'text-anchor':'middle','font-size':26,fill:C.farm,'font-weight':600});
+  txt(gg,300,560,'H = homegrown share of off + def snaps',{'text-anchor':'middle','font-size':22});
+  const mb=$('#mixbar');const parts=[['Drafted',53,C.farm],['UDFA',9,'#c4e6a8'],['Free agent',33,C.bounty],['Trade',5,'#f7cd86']];let x=0;
+  parts.forEach(([l,v,c])=>{const w=v/100*780;const r=s('rect',{x,y:20,width:w-3,height:70,fill:c,rx:2},mb);hover(r,`<b>${l}</b> · ${v}% of snaps`);
+    x+=w});parts.forEach(([l,v,c],i)=>{s('rect',{x:i*195,y:110,width:16,height:16,rx:3,fill:c},mb);txt(mb,i*195+24,125,`${l} ${v}%`,{'font-size':22,fill:C.chalk})});
+  const tr=$('#trend'),W=780,H=330,xs=lin(2013,2025,60,W-20),ys=lin(.56,.68,H-40,20);
+  axisY(tr,ys,[.58,.62,.66],60,W-20,t=>Math.round(t*100)+'%');axisX(tr,xs,[2013,2016,2019,2022,2025],H-40,H-40,t=>t);
+  const by={};ROWS.forEach(r=>(by[r.season]=by[r.season]||[]).push(r.hg));
+  const pts=Object.keys(by).map(y=>[+y,by[y].reduce((a,b)=>a+b,0)/by[y].length]);
+  s('path',{d:'M'+pts.map(([y,v])=>xs(y)+','+ys(v)).join('L'),fill:'none',stroke:C.farm,'stroke-width':4},tr);
+  pts.forEach(([y,v])=>{const c=s('circle',{cx:xs(y),cy:ys(v),r:7,fill:C.farm},tr);hover(c,`${y}: ${pct(v)} homegrown`)});
+  txt(tr,xs(2013)+10,ys(pts[0][1])-14,'65.5%',{'font-size':22,fill:C.chalk});txt(tr,xs(2025)-6,ys(pts[pts.length-1][1])+36,'59.1%',{'font-size':22,fill:C.chalk,'text-anchor':'end'})})();
+
+/* ---------- 7: scatter ---------- */
+const scatter=(()=>{const g=$('#scatter'),W=1080,H=640,xs=lin(.30,.96,80,W-20),ys=lin(0,1,H-80,16);
+  axisY(g,ys,[0,.25,.5,.75,1],80,W-20,t=>t.toFixed(2).replace(/^0/,''));axisX(g,xs,[.4,.5,.6,.7,.8,.9],H-80,H-80,t=>Math.round(t*100)+'%');
+  txt(g,(W+60)/2,H-2,'Homegrown share of offensive + defensive snaps',{'text-anchor':'middle','font-size':22});
+  txt(g,22,(H-80)/2,'Win %',{'font-size':22,transform:`rotate(-90 22 ${(H-80)/2})`,'text-anchor':'middle'});
+  const dots=ROWS.map(r=>{const c=s('circle',{cx:xs(r.hg),cy:ys(r.win),r:7,fill:'rgba(238,241,234,.38)'},g);c._r=r;
+    hover(c,()=>`<b>${r.team} ${r.season}</b> · ${pct(r.hg)} homegrown · win ${r.win.toFixed(3)} · ${TYPE[r.t]}${r.sb?' · Super Bowl':''}`);return c});
+  // deciles of win% computed from the panel
+  const srt=[...ROWS].sort((a,b)=>a.hg-b.hg),dec=[];for(let i=0;i<10;i++){const sl=srt.slice(Math.round(i*41.6),Math.round((i+1)*41.6));
+    dec.push([sl.reduce((a,b)=>a+b.hg,0)/sl.length,sl.reduce((a,b)=>a+b.win,0)/sl.length])}
+  const decG=s('g',{opacity:0},g);s('path',{d:'M'+dec.map(d=>xs(d[0])+','+ys(d[1])).join('L'),fill:'none',stroke:C.farm,'stroke-width':4},decG);
+  dec.forEach(d=>s('circle',{cx:xs(d[0]),cy:ys(d[1]),r:9,fill:C.farm,stroke:'#0b1510','stroke-width':2},decG));
+  const champG=s('g',{opacity:0},g);
+  ROWS.filter(r=>r.sb).forEach(r=>{const x=xs(r.hg),y=ys(r.win),R=15,p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?R*.45:R;p.push((x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1))}
+    const st=s('polygon',{points:p.join(' '),fill:C.pylon,stroke:'#0b1510','stroke-width':1.5},champG);hover(st,`<b>${r.team} ${r.season}</b> · Super Bowl · ${pct(r.hg)} homegrown`)});
+  const path=s('path',{fill:'none',stroke:C.bounty,'stroke-width':3,opacity:0},g);const lab=s('g',{},g);
+  const sel=$('#teamsel');[...new Set(ROWS.map(r=>r.team))].sort().forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o)});
+  const update=()=>{const yr=+$('#seasonr').value,tm=sel.value;$('#seasonv').textContent=yr===2012?'All':yr;
+    dots.forEach(d=>{const r=d._r,inY=yr===2012||r.season===yr,isT=tm&&r.team===tm;d.setAttribute('fill',isT?C.bounty:inY?'rgba(238,241,234,.42)':'rgba(238,241,234,.07)');d.setAttribute('r',isT?10:7)});
+    lab.innerHTML='';if(tm){const rs=ROWS.filter(r=>r.team===tm).sort((a,b)=>a.season-b.season);path.setAttribute('d','M'+rs.map(r=>xs(r.hg)+','+ys(r.win)).join('L'));path.setAttribute('opacity',.8);
+      rs.forEach(r=>txt(lab,xs(r.hg)+12,ys(r.win)-10,"'"+String(r.season).slice(2),{'font-size':17,fill:C.chalk}))}else path.setAttribute('opacity',0)};
+  $('#seasonr').addEventListener('input',update);sel.addEventListener('change',update);
+  ['pointerdown','click','keydown'].forEach(ev=>{sel.addEventListener(ev,e=>e.stopPropagation());$('#seasonr').addEventListener(ev,e=>e.stopPropagation())});
+  update();return b=>{decG.setAttribute('opacity',b>=1?1:0);champG.setAttribute('opacity',b>=3?1:0)}})();
+
+/* ---------- 8: between / within ---------- */
+const bw=(()=>{const D=[['Win %',.537,.102,.213,.143,1],['Point diff. / game',20.403,3.469,10.001,4.740,1],['Net EPA / play',.384,.063,.214,.087,1],['Offensive EPA / play',.265,.046,.092,.068,1],['Defensive EPA allowed',-.119,.038,-.122,.045,-1]];
+  const g=$('#bwchart'),W=1696,H=470,rowH=84,xs=lin(0,180,420,W-260);
+  [0,50,100,150].forEach(t=>{s('line',{x1:xs(t),x2:xs(t),y1:10,y2:H-40,stroke:t===100?C.rule:C.faint,'stroke-dasharray':t===100?'6 6':''},g);txt(g,xs(t),H-10,t,{'text-anchor':'middle','font-size':22})});
+  const bars=D.map((d,i)=>{const y=20+i*rowH;txt(g,400,y+46,d[0],{'text-anchor':'end','font-size':28,fill:C.chalk});
+    const bar=s('rect',{x:xs(0),y:y+16,height:44,width:0,fill:C.farm,rx:2},g),wl=s('line',{y1:y+38,y2:y+38,stroke:C.chalk,'stroke-width':3},g);
+    const val=txt(g,0,y+47,'',{'font-size':24,fill:C.chalk});hover(bar,()=>`<b>${d[0]}</b> · between ${fmt(d[1])} (${d[2].toFixed(3)}) · within ${fmt(d[3])} (${d[4].toFixed(3)})`);return {d,bar,wl,val}});
+  return m=>{bars.forEach(({d,bar,wl,val})=>{const w=m==='within',b=w?d[3]:d[1],se=w?d[4]:d[2],scale=100/d[1];
+      const v=b*scale,lo=(b-1.96*se)*scale,hi=(b+1.96*se)*scale;bar.setAttribute('width',Math.max(0,xs(v)-xs(0)));bar.setAttribute('fill',w?C.cold:C.farm);
+      wl.setAttribute('x1',xs(Math.max(0,Math.min(lo,hi))));wl.setAttribute('x2',xs(Math.min(180,Math.max(lo,hi))));
+      val.setAttribute('x',xs(Math.min(180,Math.max(v,lo,hi)))+14);val.textContent=`${fmt(b, Math.abs(b)>5?1:3)}${w?' · '+Math.round(v)+'% of between':''}`})}})();
+const bwSet=seg('#bwseg',ds=>bw(ds.m));
+
+/* ---------- 9: p-values ---------- */
+const pv=(()=>{const D=[['Win %',[.135,.164,.148,.328,.182]],['Point diff. / game',[.035,.052,.026,.158,.066]],['Net EPA / play',[.013,.026,.010,.104,.037]],['Offensive EPA',[.175,.196,.180,.328,.196]],['Defensive EPA allowed',[.007,.009,.001,.048,.016]]];
+  const g=$('#pchart'),W=1696,H=500,xs=lin(0,.35,420,W-60),rowH=88;
+  [0,.05,.1,.2,.3].forEach(t=>{s('line',{x1:xs(t),x2:xs(t),y1:10,y2:H-40,stroke:t===.05?C.pylon:C.faint,'stroke-width':t===.05?3:1,'stroke-dasharray':t===.05?'8 6':''},g);txt(g,xs(t),H-10,t===0?'0':String(t).replace(/^0/,''),{'text-anchor':'middle','font-size':22,fill:t===.05?C.pylon:C.dim})});
+  txt(g,xs(.05)+10,26,'p = .05',{'font-size':22,fill:C.pylon});
+  const dots=D.map((d,i)=>{const y=40+i*rowH;txt(g,400,y+12,d[0],{'text-anchor':'end','font-size':28,fill:C.chalk});s('line',{x1:xs(0),x2:xs(.35),y1:y+4,y2:y+4,stroke:C.faint},g);
+    const c=s('circle',{cy:y+4,r:16},g),l=txt(g,0,y+12,'',{'font-size':24,fill:C.chalk});return {d,c,l}});
+  const names=['team-clustered','wild bootstrap','two-way','Holm','BH (q)'];
+  return k=>dots.forEach(({d,c,l})=>{const p=d[1][k];c.setAttribute('cx',xs(p));const ok=p<.05;c.setAttribute('fill',ok?C.farm:'rgba(238,241,234,.25)');c.setAttribute('stroke',ok?'none':C.chalk);
+    l.setAttribute('x',xs(p)+26);l.textContent=(k===4?'q = ':'p = ')+String(p.toFixed(3)).replace(/^0/,'')+(ok?'  survives':'')})})();
+const pvSet=seg('#pseg',ds=>pv(+ds.k));
+
+/* ---------- 10: horse race ---------- */
+const race=(()=>{const S=[[{n:'Homegrown share',v:[.384,.537],se:[.063,.102],c:C.farm}],[{n:'Continuity',v:[.439,.587],se:[.059,.102],c:C.cold}],
+  [{n:'Homegrown share',v:[.166,.263],se:[.089,.160],c:C.farm},{n:'Continuity',v:[.334,.420],se:[.085,.158],c:C.cold}]];
+  const g=$('#racechart'),W=1696,H=520,xs=lin(0,1,170,W-330);
+  [0,.2,.4,.6,.8,1].forEach(t=>{s('line',{x1:xs(t),x2:xs(t),y1:10,y2:H-40,stroke:C.faint},g);txt(g,xs(t),H-8,t.toFixed(1),{'text-anchor':'middle','font-size':22})});
+  const outs=['Net EPA / play','Win %'];outs.forEach((o,i)=>txt(g,150,60+i*230,o,{'text-anchor':'end','font-size':28,fill:C.chalk}));
+  const bars=[];for(let i=0;i<2;i++)for(let k=0;k<2;k++){const y=24+i*230+k*86;const r=s('rect',{x:xs(0),y,height:66,width:0,rx:2},g),w=s('line',{y1:y+33,y2:y+33,stroke:C.chalk,'stroke-width':3},g),
+    l=txt(g,0,y+44,'',{'font-size':26,fill:C.chalk});bars.push({i,k,r,w,l})}
+  return st=>bars.forEach(({i,k,r,w,l})=>{const item=S[st][k];if(!item){r.setAttribute('width',0);w.setAttribute('opacity',0);l.textContent='';return}
+    const v=item.v[i],se=item.se[i];r.setAttribute('width',xs(v)-xs(0));r.setAttribute('fill',item.c);w.setAttribute('opacity',1);w.setAttribute('x1',xs(Math.max(0,v-1.96*se)));w.setAttribute('x2',xs(v+1.96*se));
+    l.setAttribute('x',xs(v+1.96*se)+14);l.textContent=`${item.n} ${v.toFixed(3)} (${se.toFixed(3)})`})})();
+const raceSet=seg('#raceseg',ds=>race(+ds.s));
+
+/* ---------- 11: deciles ---------- */
+const decSet=(()=>{const g=$('#decchart'),W=1100,H=600,xs=lin(1,10,90,W-40),ys=lin(-.14,.1,H-60,20);
+  axisY(g,ys,[-.1,-.05,0,.05,.1],90,W-40,t=>t.toFixed(2));axisX(g,xs,[1,2,3,4,5,6,7,8,9,10],H-60,H-60,t=>t);
+  s('line',{x1:90,x2:W-40,y1:ys(0),y2:ys(0),stroke:C.rule},g);
+  txt(g,(W+50)/2,H-4,'Decile (1 = lowest)',{'text-anchor':'middle','font-size':22});
+  const ser={};[['hg_share',C.farm,-0.12],['continuity',C.cold,0.12]].forEach(([k,c,off])=>{const gg=s('g',{},g),D=DATA.dec[k];
+    D.forEach((d,i)=>{s('line',{x1:xs(i+1+off),x2:xs(i+1+off),y1:ys(d[0]-d[1]),y2:ys(d[0]+d[1]),stroke:c,'stroke-width':3,opacity:.7},gg)});
+    s('path',{d:'M'+D.map((d,i)=>xs(i+1+off)+','+ys(d[0])).join('L'),fill:'none',stroke:c,'stroke-width':4},gg);
+    D.forEach((d,i)=>{const cc=s('circle',{cx:xs(i+1+off),cy:ys(d[0]),r:9,fill:c},gg);hover(cc,`${k==='hg_share'?'Homegrown':'Continuity'} decile ${i+1}: ${fmt(d[0])} net EPA (±${d[1].toFixed(3)})`)});ser[k]=gg});
+  return seg('#decseg',ds=>{ser.hg_share.setAttribute('opacity',ds.v==='continuity'?.08:1);ser.continuity.setAttribute('opacity',ds.v==='hg_share'?.08:1)})})();
+
+/* ---------- 12: contracts ---------- */
+const ctr=(()=>{const D=[{n:'Homegrown, first contract',v:[.337,.379],se:[.098,.167],c:C.farm},{n:'Homegrown, second contract or later',v:[.405,.611],se:[.078,.132],c:C.cold}];
+  const g=$('#ctrchart'),W=1000,H=520,ys=lin(0,1,H-60,20);const ax=s('g',{},g);const bars=D.map((d,i)=>{const x=170+i*380;const r=s('rect',{x,width:240,rx:2,fill:d.c},g),w=s('line',{x1:x+120,x2:x+120,stroke:C.chalk,'stroke-width':3},g),l=txt(g,x+120,0,'',{'text-anchor':'middle','font-size':30,fill:C.chalk});
+    d.n.split(', ').forEach((p,j)=>txt(g,x+120,H-28+j*26,p,{'text-anchor':'middle','font-size':22}));return {d,r,w,l}});
+  return o=>{ax.innerHTML='';const top=o?1:.6,yy=lin(0,top,H-80,30);axisY(ax,yy,o?[0,.25,.5,.75,1]:[0,.2,.4,.6],100,W-20,t=>t.toFixed(2));
+    bars.forEach(({d,r,w,l})=>{const v=d.v[o],se=d.se[o];r.setAttribute('y',yy(v));r.setAttribute('height',yy(0)-yy(v));w.setAttribute('y1',yy(v-1.96*se));w.setAttribute('y2',yy(Math.min(top,v+1.96*se)));l.setAttribute('y',yy(Math.min(top,v+1.96*se))-14);l.textContent=v.toFixed(3)+' ('+se.toFixed(3)+')'})}})();
+const ctrSet=seg('#ctrseg',ds=>ctr(+ds.o));
+
+/* ---------- 13: waffle ---------- */
+(()=>{const g=$('#waffle'),cols=42,sz=12,gap=1.2;for(let i=0;i<882;i++){const x=(i%cols)*sz*gap,y=Math.floor(i/cols)*sz*gap,vet=i<846;
+  s('rect',{x,y,width:sz,height:sz,rx:2,fill:vet?C.cold:C.farm},g)}
+  const r=s('rect',{x:0,y:0,width:620,height:320,fill:'transparent'},g);hover(r,'<b>846 of 882 (96%)</b> homegrown-star seasons are players with more than three prior seasons<br><span style="color:#93d36c">■</span> 36 on early contracts &nbsp; <span style="color:#7fc8e8">■</span> 846 beyond')})();
+
+/* ---------- 14: timeline ---------- */
+(()=>{const g=$('#timeline'),W=1696;const xs=lin(0,40,40,W-40);
+  s('line',{x1:xs(0),x2:xs(40),y1:150,y2:150,stroke:C.rule,'stroke-width':3},g);
+  const seasonBox=(x0,x1,label)=>{s('rect',{x:xs(x0),y:110,width:xs(x1)-xs(x0),height:80,rx:4,fill:'rgba(16,32,26,.8)',stroke:C.rule},g);txt(g,(xs(x0)+xs(x1))/2,90,label,{'text-anchor':'middle','font-size':24,fill:C.chalk})};
+  seasonBox(0,18,'This season · weeks 1–18');seasonBox(22,40,'');txt(g,(xs(22)+xs(40))/2,90,'Next season',{'text-anchor':'middle','font-size':24,fill:C.chalk});
+  for(let w=1;w<=18;w++){s('line',{x1:xs(w-.5),x2:xs(w-.5),y1:140,y2:160,stroke:C.rule},g);if(w===1||w===4||w===5||w===18)txt(g,xs(w-.5),222,'W'+w,{'text-anchor':'middle','font-size':20})}
+  const zone=(a,b,c,lab,beat,y)=>{const gg=s('g',{class:'b','data-b':beat},g);s('rect',{x:xs(a),y:118,width:xs(b)-xs(a),height:64,rx:3,fill:c,opacity:.35},gg);
+    s('path',{d:`M${(xs(a)+xs(b))/2},${y}`,stroke:'none'},gg);txt(gg,(xs(a)+xs(b))/2,y,lab,{'text-anchor':'middle','font-size':22,fill:C.chalk});return gg};
+  zone(0,4,C.farm,'measure share',1,262);zone(4,18,C.cold,'predict the rest',1,262);
+  const gap=(beat,y,c,lab)=>{const gg=s('g',{class:'b','data-b':beat},g);s('line',{x1:xs(18)+10,x2:xs(22)-16,y1:y,y2:y,stroke:c,'stroke-width':5},gg);s('path',{d:`M${xs(22)-28},${y-11} L${xs(22)-10},${y} L${xs(22)-28},${y+11}`,fill:'none',stroke:c,'stroke-width':5},gg);txt(gg,xs(31),y+(beat===2?-4:0),lab,{'text-anchor':'middle','font-size':24,fill:c})};
+  gap(2,134,C.farm,'homegrown share, acquired-cap share → next season');gap(3,170,C.bounty,'older roster: better now, worse next season')})();
+
+/* ---------- 15: ladder ---------- */
+const lad=(()=>{const D=[['Baseline',.384,.063,.537,.102],['+ lagged win % and net EPA',.271,.070,.319,.117],['+ players used (churn)',.307,.067,.395,.109],['+ homegrown QB and QB age',.340,.072,.434,.112],
+  ['+ QB fixed effects',.309,.082,.318,.148],['+ coach tenure, coaching change',.328,.071,.421,.123],['+ head-coach fixed effects',.243,.110,.217,.180],['+ team and head-coach FE',.170,.161,.054,.244],['All controls (no team/coach FE)',.146,.067,.065,.112]];
+  const g=$('#ladder'),W=1696,H=600,xs=lin(-.5,1,640,W-60),rowH=62;const ax=s('g',{},g);
+  [-.4,0,.4,.8].forEach(t=>{s('line',{x1:xs(t),x2:xs(t),y1:6,y2:H-30,stroke:t===0?C.rule:C.faint,'stroke-width':t===0?2:1},ax);txt(ax,xs(t),H-4,t.toFixed(1),{'text-anchor':'middle','font-size':22})});
+  const rows=D.map((d,i)=>{const y=22+i*rowH,coach=i===6||i===7;const gg=s('g',{class:'ladder-row'},g);
+    txt(gg,620,y+10,d[0],{'text-anchor':'end','font-size':26,fill:coach?C.pylon:C.chalk});const w=s('line',{y1:y+2,y2:y+2,stroke:coach?C.pylon:C.chalk,'stroke-width':3},gg),c=s('circle',{cy:y+2,r:11,fill:coach?C.pylon:C.farm},gg),l=txt(gg,0,y+10,'',{'font-size':22,fill:C.dim});
+    hover(c,()=>`<b>${d[0]}</b> · net EPA ${d[1].toFixed(3)} (${d[2].toFixed(3)}) · win % ${d[3].toFixed(3)} (${d[4].toFixed(3)})`);return {d,gg,w,c,l,i}});
+  let out=0,beat=0;const draw=()=>rows.forEach(({d,gg,w,c,l,i})=>{const v=d[1+out*2],se=d[2+out*2];c.setAttribute('cx',xs(v));w.setAttribute('x1',xs(v-1.96*se));w.setAttribute('x2',xs(v+1.96*se));l.setAttribute('x',xs(v+1.96*se)+14);l.textContent=v.toFixed(3);
+    const vis=beat>=3||(beat===2?i<8:beat===1?i<6:i<1);gg.setAttribute('opacity',vis?1:0)});
+  return {out:o=>{out=o;draw()},beat:b=>{beat=b;draw()}}})();
+const ladSet=seg('#ladseg',ds=>lad.out(+ds.o));
+
+/* ---------- 16: franchise map + strip ---------- */
+const typeLeg=()=>Object.keys(TYPE).map(k=>`<span><i style="background:${C[k]}"></i>${TYPE[k]}</span>`).join('');
+$('#typeleg').innerHTML=typeLeg();
+(()=>{const g=$('#franchise'),W=1000,H=690,xs=lin(.46,.82,90,W-30),ys=lin(.16,.68,H-60,20);
+  axisX(g,xs,[.5,.6,.7,.8],H-60,H-60,t=>Math.round(t*100)+'%');axisY(g,ys,[.2,.3,.4,.5,.6],90,W-30,t=>Math.round(t*100)+'%');
+  txt(g,(W+60)/2,H-4,'Homegrown snap share (2013–2025 mean)',{'text-anchor':'middle','font-size':22});
+  txt(g,22,(H-60)/2,'Cap share paid to acquired players',{'font-size':22,transform:`rotate(-90 22 ${(H-60)/2})`,'text-anchor':'middle'});
+  const med=a=>{const b=[...a].sort((x,y)=>x-y);return (b[15]+b[16])/2};const mh=med(TEAMS.map(t=>t[1])),mc=med(TEAMS.map(t=>t[3]));
+  s('line',{x1:xs(mh),x2:xs(mh),y1:20,y2:H-60,stroke:C.rule,'stroke-dasharray':'8 8'},g);s('line',{x1:90,x2:W-30,y1:ys(mc),y2:ys(mc),stroke:C.rule,'stroke-dasharray':'8 8'},g);
+  txt(g,W-34,ys(mc)-10,'median',{'text-anchor':'end','font-size':18});
+  txt(g,xs(.81),ys(.31),'FARMING',{'text-anchor':'end','font-size':26,fill:C.farm,'letter-spacing':'.15em'});txt(g,xs(.48),ys(.66),'BOUNTY HUNTING',{'font-size':26,fill:C.bounty,'letter-spacing':'.15em'});
+  const wc=v=>{const t=Math.max(0,Math.min(1,(v-.33)/(.70-.33)));return `rgba(${Math.round(226+(147-226)*t)},${Math.round(96+(211-96)*t)},${Math.round(75+(108-75)*t)},1)`};
+  const nodes=TEAMS.map(t=>{const gg=s('g',{style:'cursor:pointer'},g);const c=s('circle',{cx:xs(t[1]),cy:ys(t[3]),r:21,fill:wc(t[8]),stroke:'#0b1510','stroke-width':2},gg);
+    txt(gg,xs(t[1]),ys(t[3])+6,t[0],{'text-anchor':'middle','font-size':16,fill:'#0b1510','font-weight':700});
+    hover(gg,`<b>${t[0]}</b> · ${pct(t[1])} homegrown · ${pct(t[3])} cap on acquired · win ${t[8].toFixed(3)}`);
+    gg.addEventListener('click',e=>{e.stopPropagation();pick(t[0])});return {t,c,gg}});
+  txt(g,W-34,40,'shade = win %: red low, green high',{'text-anchor':'end','font-size':20});
+  const st=$('#strip');const pick=tm=>{const sel=nodes.find(n=>n.t[0]===tm);if(sel)g.appendChild(sel.gg);nodes.forEach(n=>{n.c.setAttribute('stroke',n.t[0]===tm?C.chalk:'#0b1510');n.c.setAttribute('stroke-width',n.t[0]===tm?5:2)});
+    $('#fname').textContent=tm;st.innerHTML='';const rs=ROWS.filter(r=>r.team===tm).sort((a,b)=>a.season-b.season),cw=640/13;
+    rs.forEach((r,i)=>{const rr=s('rect',{x:i*cw+2,y:20,width:cw-4,height:150,rx:3,fill:C[r.t]},st);
+      if(r.sb){txt(st,i*cw+cw/2,110,'★',{'text-anchor':'middle','font-size':40,fill:'#0b1510'})}
+      txt(st,i*cw+cw/2,200,"'"+String(r.season).slice(2),{'text-anchor':'middle','font-size':20});
+      hover(rr,`<b>${tm} ${r.season}</b> · ${TYPE[r.t]} · ${pct(r.hg)} homegrown · ${pct(r.cap)} cap on acquired · win ${r.win.toFixed(3)}${r.sb?' · Super Bowl':''}`)});
+    const t=TEAMS.find(x=>x[0]===tm);$('#fnote').textContent=`${pct(t[1])} homegrown · ${pct(t[3])} of cap on acquired · ${t[4]} R1/R2 picks traded for veterans · win ${t[8].toFixed(3)}${tm==='LA'?' · the paper calls 2022 borderline':''}`};
+  pick('LA')})();
+
+/* ---------- 17: typology quadrant + table ---------- */
+(()=>{const g=$('#quad'),W=900,H=690,xs=lin(.32,.97,80,W-20),ys=lin(.04,.82,H-60,20);
+  axisX(g,xs,[.4,.5,.6,.7,.8,.9],H-60,H-60,t=>Math.round(t*100)+'%');axisY(g,ys,[.2,.4,.6,.8],80,W-20,t=>Math.round(t*100)+'%');
+  txt(g,(W+60)/2,H-4,'Homegrown snap share',{'text-anchor':'middle','font-size':22});txt(g,20,(H-60)/2,'Acquired-cap share',{'font-size':22,transform:`rotate(-90 20 ${(H-60)/2})`,'text-anchor':'middle'});
+  s('line',{x1:xs(HG_MED),x2:xs(HG_MED),y1:20,y2:H-60,stroke:C.chalk,'stroke-width':2,opacity:.5},g);s('line',{x1:80,x2:W-20,y1:ys(CAP_MED),y2:ys(CAP_MED),stroke:C.chalk,'stroke-width':2,opacity:.5},g);
+  txt(g,xs(HG_MED)+8,36,'61.6%',{'font-size':20,fill:C.chalk});txt(g,W-24,ys(CAP_MED)-10,'45.1%',{'font-size':20,fill:C.chalk,'text-anchor':'end'});
+  const qlab=[['M',xs(.34),ys(.80),'start'],['S',xs(.95),ys(.80),'end'],['C',xs(.34),ys(.07),'start'],['G',xs(.95),ys(.40),'end']];
+  qlab.forEach(([k,x,y,a])=>txt(g,x,y,TYPE[k].toUpperCase(),{'font-size':26,fill:C[k],'text-anchor':a,'letter-spacing':'.12em','font-weight':700}));
+  const dots=ROWS.map(r=>{const c=s('circle',{cx:xs(r.hg),cy:ys(r.cap),r:r.sb?11:6.5,fill:C[r.t],opacity:.8,stroke:r.sb?C.chalk:'none','stroke-width':3},g);
+    hover(c,`<b>${r.team} ${r.season}</b> · ${TYPE[r.t]} · win ${r.win.toFixed(3)}${r.sb?' · Super Bowl':''}`);c._t=r.t;return c});
+  const T=[['C',40,.442,.446,.275,.25,1],['G',168,.541,.551,.393,.5,5],['M',168,.470,.454,.315,.339,4],['S',40,.514,.525,.625,.425,3]];
+  const tb=$('#typetable');const hdr=['','N','Win %','Next','PO wins','Titles'],cx=[0,300,390,500,600,710];
+  hdr.forEach((h,i)=>txt(tb,cx[i]+(i?0:0),30,h,{'font-size':20,'text-anchor':i?'end':'start','letter-spacing':'.08em'}));
+  let sel=null;const rowEls=['G','S','M','C'].map((k,j)=>{const d=T.find(x=>x[0]===k),y=60+j*88;const gg=s('g',{style:'cursor:pointer'},tb);
+    const bg=s('rect',{x:-4,y:y-6,width:768,height:80,rx:4,fill:'transparent',stroke:'transparent'},gg);
+    s('rect',{x:0,y:y+6,width:10,height:56,rx:2,fill:C[k]},gg);txt(gg,22,y+32,TYPE[k],{'font-size':28,fill:C.chalk,'font-weight':600});txt(gg,22,y+60,TYPEDESC[k],{'font-size':18});
+    [d[1],d[2].toFixed(3).replace(/^0/,''),d[3].toFixed(3).replace(/^0/,''),(d[4]/d[5]).toFixed(2),d[6]].forEach((v,i)=>txt(gg,cx[i+1],y+40,String(v),{'font-size':28,'text-anchor':'end',fill:C.chalk}));
+    gg.addEventListener('click',e=>{e.stopPropagation();sel=sel===k?null:k;rowEls.forEach(r=>r.bg.setAttribute('stroke',r.k===sel?C.chalk:'transparent'));dots.forEach(c=>c.setAttribute('opacity',!sel||c._t===sel?.85:.08))});
+    return {k,bg}});
+  txt(tb,0,418,'PO wins = playoff wins per playoff appearance · Next = win % next season (2013–2024)',{'font-size':17})})();
+
+/* ---------- 18: cover rates ---------- */
+(()=>{const g=$('#cover'),W=980,H=560,ys=lin(.44,.54,H-60,20),Q=[48.6,49.5,51.2,50.9,49.9];
+  axisY(g,ys,[.45,.47,.49,.51,.53],80,W-20,t=>(t*100).toFixed(0)+'%');
+  Q.forEach((q,i)=>{const x=110+i*172,r=s('rect',{x,y:ys(q/100),width:120,height:ys(.44)-ys(q/100),rx:2,fill:i===2||i===3?C.farm:'rgba(147,211,108,.55)'},g);
+    txt(g,x+60,ys(q/100)-12,q.toFixed(1)+'%',{'text-anchor':'middle','font-size':26,fill:C.chalk});txt(g,x+60,H-28,i===0?'Q1 · least':i===4?'Q5 · most':'Q'+(i+1),{'text-anchor':'middle','font-size':22});
+    hover(r,`<b>Quintile ${i+1}</b> of homegrown share · covered ${q.toFixed(1)}% · needed 52.4%`)});
+  const be=s('g',{class:'b','data-b':2},g);s('line',{x1:80,x2:W-20,y1:ys(.524),y2:ys(.524),stroke:C.pylon,'stroke-width':3,'stroke-dasharray':'10 8'},be);txt(be,W-24,ys(.524)-12,'break-even at −110: 52.4%',{'text-anchor':'end','font-size':22,fill:C.pylon});
+  s('line',{x1:80,x2:W-20,y1:ys(.5),y2:ys(.5),stroke:C.rule},g)})();
+
+/* ---------- 19: verdict ---------- */
+(()=>{const V=[['H1','Cohesion','Consistent','Joint model: continuity 0.334 (p < .001), homegrown 0.166 (p = .061). Consistent with H1; does not rule out selection.',C.farm],
+  ['H1′','Rookie surplus','Not the whole story','Second-contract homegrown snaps predict at least as well (0.405 vs 0.337 net EPA; difference not significant).',C.cold],
+  ['H2','Selection on stars','Consistent, not causal','Homegrown star +3.4 pts win % (p < .001); acquired star +0.8 (p = .444).',C.farm],
+  ['H3','Borrowing','Pattern as predicted','Older rosters: +8.8 pts win % now, −0.023 net EPA next year (p = .011).',C.bounty],
+  ['H4','Efficiency','Small rejection, no edge','+0.43 pts vs. the spread (p = .009); cover rate not significant (p = .292).',C.chalk]];
+  const box=$('#verdict');V.forEach(v=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','true');
+    b.innerHTML=`<span style="font:800 56px/1 var(--f-disp);color:${v[4]}">${v[0]}</span><span class="lbl" style="color:var(--chalk)">${v[1]}</span><span class="chip" style="background:${v[4]};color:#0b1510">${v[2]}</span><span class="ev" style="font-size:22px;line-height:1.35;color:var(--dim)">${v[3]}</span>`;
+    b.addEventListener('click',e=>{e.stopPropagation();const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.querySelector('.ev').hidden=!on});box.appendChild(b)})})();
+
+/* ---------- counters ---------- */
+function runCounters(sl){if(RM)return;$$('[data-count]',sl).forEach(el=>{const to=+el.dataset.count,t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+/* ---------- deck engine ---------- */
+const slides=$$('.slide');const N=slides.length;
+const maxB=sl=>+(sl.dataset.beats||0);
+let idx=0,beat=0;
+const HOOK={
+  's-title':b=>{t0=performance.now();requestAnimationFrame(drawPlay)},
+  's-data':(b,first)=>{if(first)runCounters(slides[idx])},
+  's-scatter':b=>scatter(b),
+  's-within':b=>bwSet(b>=1?1:0),
+  's-infer':b=>{},
+  's-race':b=>raceSet(Math.min(2,b)),
+  's-contract':b=>{},
+  's-ladder':b=>lad.beat(b),
+};
+// drive chart ticks
+(()=>{const d=$('#drive');for(let y=0;y<=100;y+=10){const t=document.createElement('div');t.className='tick';t.style.left=y+'%';d.appendChild(t);
+  const l=document.createElement('div');l.className='yd';l.style.left=y+'%';l.textContent=(y===0||y===100)?'G':(y<=50?y:100-y);if(y%20===0||y===50)d.appendChild(l)}})();
+let lastIdx=-1;
+function render(){const sl=slides[idx];slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('[data-b]',sl).forEach(e=>e.classList.toggle('on',+e.dataset.b<=beat));
+  const first=lastIdx!==idx;const h=HOOK[sl.id];if(h)h(beat,first);lastIdx=idx;
+  const p=N>1?idx/(N-1):0;$('#drive .ball').style.left=(p*100)+'%';$('#drive .fill').style.width=(p*100)+'%';
+  stage.style.setProperty('--yard',(-idx*96)+'px');
+  $('#counter').textContent=String(idx+1).padStart(2,'0')+' / '+N;
+  try{history.replaceState(null,'','#slide-'+(idx+1))}catch(e){}
+  if(notesEl)fillNotes();if(over)markOver()}
+function go(i,b=0){idx=Math.max(0,Math.min(N-1,i));beat=b;render()}
+function advance(){if(beat<maxB(slides[idx])){beat++;render()}else if(idx<N-1)go(idx+1,0)}
+function back(){if(beat>0){beat--;render()}else if(idx>0)go(idx-1,maxB(slides[idx-1]))}
+// initial: reset segmented defaults
+bwSet(0);pvSet(0);raceSet(0);ctrSet(0);ladSet(0);
+// scale
+function fit(){const W=innerWidth,H=innerHeight,k=Math.min(W/1920,H/1080);stage.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+// UI layer
+const ui=$('#ui');let notesEl=null,over=null,help=null,blk=null,toastT=0;
+function toast(m){let t=$('.toast',ui);if(!t){t=document.createElement('div');t.className='toast';ui.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,1400)}
+function fillNotes(){const n=$('aside.sn',slides[idx]);notesEl.querySelector('p').textContent=n?n.textContent.trim():'';
+  notesEl.querySelector('.meta').textContent=`${idx+1}/${N} · ${slides[idx].dataset.title}${maxB(slides[idx])?' · step '+(beat+1)+'/'+(maxB(slides[idx])+1):''}`}
+function tNotes(){if(notesEl){notesEl.remove();notesEl=null;return}notesEl=document.createElement('div');notesEl.className='notes';notesEl.innerHTML='<p></p><span class="meta"></span>';ui.appendChild(notesEl);fillNotes()}
+function markOver(){$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+function tOver(){if(over){over.remove();over=null;return}over=document.createElement('div');over.className='over';
+  slides.forEach((sl,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b>${sl.dataset.title}</b>`;b.onclick=()=>{tOver();go(i)};over.appendChild(b)});ui.appendChild(over);markOver();const c=$('[aria-current="true"]',over);c&&c.focus()}
+function tHelp(){if(help){help.remove();help=null;return}help=document.createElement('div');help.className='help';
+  help.innerHTML=[['Next','→  space  click'],['Back','←  right-click'],['First / last','Home  End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','.  B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('');ui.appendChild(help)}
+function tBlack(){if(blk){blk.remove();blk=null;return}blk=document.createElement('div');blk.className='black';blk.onclick=tBlack;ui.appendChild(blk)}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const tg=e.target;
+  if(tg&&(tg.tagName==='INPUT'||tg.tagName==='SELECT'||tg.tagName==='TEXTAREA')&&e.key!=='Escape')return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){if(k==='Enter'&&tg&&tg.tagName==='BUTTON')return;e.preventDefault();if(!e.repeat)advance()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')go(0);else if(k==='End')go(N-1);
+  else if(k==='f'||k==='F'){try{if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>toast('Full screen is not available here'))}}catch(_){toast('Full screen is not available here')}}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')tBlack();else if(k==='Escape'){over&&tOver();help&&tHelp();blk&&tBlack()}});
+const isIx=t=>t.closest&&t.closest('.ix,button,input,select,a,label');
+$('#viewport').addEventListener('click',e=>{if(isIx(e.target))return;advance()});
+$('#viewport').addEventListener('contextmenu',e=>{e.preventDefault();back()});
+let sx=0,sy=0;$('#viewport').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('#viewport').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){dx<0?advance():back()}},{passive:true});
+const fromHash=()=>{const m=/^#slide-(\d+)$/.exec(location.hash);return m?Math.max(0,Math.min(N-1,+m[1]-1)):0};
+addEventListener('hashchange',()=>{const i=fromHash();if(i!==idx)go(i)});
+go(fromHash());
+window.__deck={go,advance,back,get state(){return {idx,beat,N,max:maxB(slides[idx])}}};
+})();
+</script>
+
+</body>
+</html>

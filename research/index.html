@@ -33,6 +33,10 @@
             .research-subnav a[aria-current="true"] { border-bottom-color: var(--green-600); }
             #publications, #working-projects, #presentations { scroll-margin-top: calc(var(--nav-h) + 56px); }
         }
+        .pres-title-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px; row-gap: 4px; }
+        .pres-slides-note { margin: 0; color: var(--text-muted); font-size: .92rem; }
+        .pres-slides-note a { color: var(--green-700); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+        .pres-slides-note a:hover, .pres-slides-note a:focus-visible { color: var(--green-900); }
         .project-tool { display: inline-block; margin-top: 14px; font-size: .82rem; font-weight: 600; color: var(--green-700); text-decoration: none; border-bottom: 1px solid transparent; }
         .project-tool:hover, .project-tool:focus-visible { color: var(--green-900); border-bottom-color: currentColor; }
     </style>
@@ -300,8 +304,10 @@
 
         <!-- Presentations subsection -->
         <div class="research-subsection">
-            <h3 class="research-sub-title" id="presentations">Presentations</h3>
-            <a class="project-tool" href="/presentations/">Slides and interactive decks &rarr;</a>
+            <div class="pres-title-row">
+                <h3 class="research-sub-title" id="presentations">Presentations</h3>
+                <p class="pres-slides-note">To see the interactive slides and charts of my work, <a href="/presentations/">click here</a>.</p>
+            </div>
             <div class="pres-columns">
                 <div class="pres-category">
                     <h4 class="pres-heading">Conference Presentations</h4>

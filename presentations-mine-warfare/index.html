@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Weapons That Wait</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a 1920×1080 chart sheet scaled to the window; hydrographic vernacular (soundings, depth contours, hazard magenta used sparingly). PRC = chart red, ROC = chart blue throughout. Single light look by choice (projector-first). */
+:root{
+  --sea:#F4F8FA; --sea2:#E5EEF3; --sheet:#FBFCFC; --land:#ECE4CC; --land-edge:#B9AB86;
+  --ink:#0E2233; --muted:#55687A; --rule:#C9D6DF; --grid:#DCE6EC;
+  --prc:#B3261E; --prc-soft:#F6DEDA; --roc:#1D5BA6; --roc-soft:#DCE7F5;
+  --hazard:#A0197E; --gold:#B7791F; --ok:#2F6B4F;
+  --f-head:"Archivo Narrow","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;background:#1B2A36;color:var(--ink);font-family:var(--f-body);overflow:hidden}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;background:var(--sea);overflow:hidden;flex:none}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px;opacity:.55}
+.slide{position:absolute;inset:0;padding:64px 96px 96px;box-sizing:border-box;display:none;flex-direction:column}
+.slide.active{display:flex}
+.kicker{font:500 22px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1,h2{font-family:var(--f-head);font-weight:700;margin:0;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:64px;line-height:1.04;max-width:1600px}
+h3{font:600 30px/1.15 var(--f-head);margin:0 0 10px;letter-spacing:.01em}
+p{margin:0}
+.lede{font-size:32px;line-height:1.38;max-width:1500px;color:var(--ink)}
+.body{font-size:28px;line-height:1.42}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.prc{color:var(--prc)} .roc{color:var(--roc)}
+em{font-style:italic}
+.foot{position:absolute;left:96px;right:96px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+  font:400 18px/1.3 var(--f-mono);color:var(--muted);letter-spacing:.03em}
+.foot .src{max-width:1400px}
+.foot .src b{font-weight:500;color:var(--ink)}
+.pg{white-space:nowrap}
+/* beats */
+[data-b]{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+[data-b].on{opacity:1;transform:none}
+svg [data-b]{transform:none}
+.cols{display:grid;gap:48px;flex:1;min-height:0;margin-top:40px}
+.c2{grid-template-columns:1fr 1fr} .c32{grid-template-columns:1.25fr 1fr} .c23{grid-template-columns:1fr 1.25fr}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:26px 30px}
+.card.prcb{border-top:6px solid var(--prc)} .card.rocb{border-top:6px solid var(--roc)}
+.tag{display:inline-block;font:500 18px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:2px}
+.tag.prc{background:var(--prc);color:#fff} .tag.roc{background:var(--roc);color:#fff} .tag.gray{background:#6B7B89;color:#fff}
+.callout{border-left:6px solid var(--hazard);padding:6px 0 6px 24px;font:500 32px/1.3 var(--f-body);max-width:1500px}
+ul.tight{margin:0;padding-left:28px} ul.tight li{margin:0 0 12px}
+.big{font:700 120px/0.95 var(--f-head);letter-spacing:-.01em}
+.num{font-variant-numeric:tabular-nums}
+/* title */
+.title-wrap{margin-top:auto;margin-bottom:auto;max-width:1300px}
+.title-wrap h1{font-size:150px;line-height:.92}
+.title-wrap .sub{font:400 38px/1.3 var(--f-body);margin-top:28px;max-width:1150px}
+.title-wrap .by{font:500 32px/1.3 var(--f-body);margin-top:56px}
+.title-wrap .wp{font:500 22px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--hazard);margin-top:16px}
+.soundings{position:absolute;inset:0;pointer-events:none}
+/* table */
+table.ledger{width:100%;border-collapse:collapse;font-size:24px;line-height:1.3}
+table.ledger th{font:600 22px/1.2 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:10px 14px;border-bottom:2px solid var(--ink)}
+table.ledger td{padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.ledger td:first-child{font-weight:600;width:22%}
+table.ledger tr.grp td{font:500 18px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:0;padding-top:16px}
+table.ledger td.p{border-left:5px solid var(--prc);background:rgba(246,222,218,.45)}
+table.ledger td.r{border-left:5px solid var(--roc);background:rgba(220,231,245,.5)}
+table.bal{width:100%;border-collapse:collapse;font-size:25px;line-height:1.32}
+table.bal th{font:600 24px/1.2 var(--f-head);text-align:left;padding:12px 16px;border-bottom:2px solid var(--ink)}
+table.bal td{padding:16px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.bal td:first-child{font:600 28px/1.2 var(--f-head);width:13%}
+.chip{display:inline-block;font:500 17px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 9px;border-radius:2px;margin-bottom:8px;color:#fff}
+.chip.prc{background:var(--prc)} .chip.roc{background:var(--roc)} .chip.gray{background:#6B7B89}
+/* mine cards */
+.mines{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.mine{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.mine svg{height:120px;width:100%}
+.mine h3{font-size:28px;margin:0}
+.mine p{font-size:21px;line-height:1.35}
+.mine .who{font:500 17px/1.2 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+/* chrome */
+#ui{position:fixed;inset:0;pointer-events:none;font-family:var(--f-body)}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(14,34,51,.96);color:#EEF3F6;max-height:42vh;overflow:auto;box-sizing:border-box;
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.notes p{margin:0;max-width:80ch;font-size:18px;line-height:1.5;flex:1 1 320px;white-space:pre-line}
+.notes .meta{font:13px/1.5 var(--f-mono);color:#A9BCCB;text-align:right;white-space:nowrap}
+.over{position:absolute;inset:0;background:rgba(14,34,51,.97);overflow:auto;box-sizing:border-box;
+  padding-block:calc(28px + env(safe-area-inset-top,0px)) 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:6px;padding:16px;border:1px solid #33506A;color:#EEF3F6;min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:#E8A3D6}
+.over b{font:600 22px/1.2 var(--f-head)} .over span{font:12px/1.4 var(--f-mono);color:#A9BCCB}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(14,34,51,.96);color:#EEF3F6;
+  padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:5px 20px;font-size:15px;max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:#A9BCCB;font-size:13px}
+.black{position:absolute;inset:0;background:#000}
+.prog{position:absolute;left:0;bottom:0;height:4px;background:var(--hazard);transition:width .3s}
+/* roomier type on text-light slides */
+.roomy .body{font-size:29px!important;line-height:1.4}
+.roomy .card h3{font-size:34px}
+@media (prefers-reduced-motion:reduce){[data-b]{transition:none;transform:none}}
+</style>
+
+<div id="viewport"><div id="stage" tabindex="0" aria-label="Presentation: Weapons That Wait">
+
+<!-- 1 TITLE -->
+<section class="slide" data-title="Weapons That Wait" data-beats="0" id="s-title">
+  <svg class="soundings" viewBox="0 0 1920 1080" aria-hidden="true" id="title-soundings"></svg>
+  <div class="title-wrap">
+    <p class="kicker">Mine warfare and mine countermeasures across the Taiwan Strait</p>
+    <h1>Weapons That Wait</h1>
+    <p class="sub">A Comparative Assessment of Chinese and Taiwanese Mine Warfare and Mine Countermeasures Capability</p>
+    <p class="by">Ethan Connell and Jonathan Walberg</p>
+    <p class="wp">Working paper</p>
+  </div>
+  <aside class="notes-src" hidden>Thanks for having us. This is a paper Ethan and I wrote comparing Chinese and Taiwanese mine warfare and mine countermeasures. Mines get little attention in the cross-strait balance, and we think they could decide how a blockade or an invasion unfolds. The short version: both sides are better at laying minefields than clearing them, so the side that lays first and covers the field with fire has the edge.</aside>
+</section>
+
+<!-- 2 PRINCETON -->
+<section class="slide" data-title="Three mines, two ships" data-beats="3" id="s-cost">
+  <p class="kicker">February 18, 1991 · northern Persian Gulf</p>
+  <h2>Three mines costing thousands did millions in damage</h2>
+  <div class="cols c23" style="margin-top:30px">
+    <div class="body" style="display:flex;flex-direction:column;gap:22px">
+      <p>The <em>Ticonderoga</em>-class cruiser USS <em>Princeton</em> struck two Italian-designed Manta bottom influence mines. They buckled the hull and cracked the superstructure.</p>
+      <p>The amphibious assault ship USS <em>Tripoli</em> was mined the same morning.</p>
+      <p class="callout" data-b="3">Thirty-five years later, mines remain the most cost-effective way to deny sea access. Nowhere more so than in the Taiwan Strait.</p>
+    </div>
+    <div class="card" style="padding:20px 24px">
+      <svg id="costchart" viewBox="0 0 960 600" width="100%" height="100%" role="img" aria-label="Log-scale comparison of mine costs and repair cost"></svg>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>Sources (paper, fn. 1, 14):</b> Martin, Proceedings 1991 (“perhaps $3,000”); Truver, NWCR 2012 (“about $25,000”); GAO/NSIAD-96-104 (repairs); Savitz, Proceedings 2023 ($2,000–$500,000).</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>On February 18, 1991, USS Princeton struck two Manta bottom influence mines in the northern Gulf. USS Tripoli was mined the same morning. Press and Navy-affiliated sources put the mines at roughly 3,000 to 25,000 dollars each. Repairs to the two ships, hit by three mines in all, came to about 21.6 million dollars. The ratio on the chart is our arithmetic, repairs divided by the cost of three mines, so read it as an order of magnitude. More broadly, modern mines run from about 2,000 to 500,000 dollars each, and clearing them can tie up expensive platforms for days per mine.</aside>
+</section>
+
+<!-- 3 HORMUZ -->
+<section class="slide" data-title="Hormuz, 2026" data-beats="4" id="s-hormuz">
+  <p class="kicker">The 2026 Iran war</p>
+  <h2>A few dozen mines, months of disruption</h2>
+  <svg id="hormuz" viewBox="0 0 1728 560" style="margin-top:44px;width:100%;flex:1" role="img" aria-label="Timeline of the 2026 Hormuz mining"></svg>
+  <div class="foot"><span class="src"><b>Sources (paper, fn. 2–5, 84):</b> CNN, Mar. 10, 2026; IMO, Apr. 24, 2026; Joint War Committee JWLA-033 and press; gCaptain, Aug. 27, 2026. Counts are press estimates.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>According to press reports, Iran started mining the Strait of Hormuz in March 2026. Nobody knows exactly how many. Officials said a few dozen in the first tranche, delivered by small craft, and early U.S. estimates were lower still, fewer than ten. In late April the IMO Secretary-General said there was no safe way to transit. War-risk cover for a seven-day transit was reported at about 4 percent of ship value in June. Central Command announced the main shipping lanes cleared only in late August, five months after the mining started. A modest number of mines, uncertain in count and location, helped choke the world's most important energy chokepoint for months.</aside>
+</section>
+
+<!-- 4 QUESTION -->
+<section class="slide" data-title="The gap and the question" data-beats="2" id="s-q">
+  <p class="kicker">The gap</p>
+  <h2>The cross-strait balance is studied closely. Mines are not.</h2>
+  <div class="cols c2" style="margin-top:44px">
+    <div class="body" style="display:flex;flex-direction:column;gap:22px">
+      <p>Analysts track missiles, air power, surface forces, amphibious lift, and more recently unmanned systems and cyber.</p>
+      <p>Yet a Chinese blockade would almost certainly include extensive mining of Taiwan's harbors, and possibly channels such as the Bashi Channel that U.S. and allied forces might use. An invasion would almost certainly require the PLA to clear Taiwan's defensive minefields.</p>
+      <p class="muted">To the authors' knowledge, there is no current open-source analysis that systematically compares the two sides.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:28px;justify-content:center">
+      <div class="card" data-b="1"><h3>The question</h3><p class="lede" style="font-size:34px">How do Chinese and Taiwanese mine warfare (MIW) and mine countermeasures (MCM) capabilities compare, and what does that mean for a blockade and for an invasion?</p></div>
+      <div class="callout" data-b="2">Answer in one line: both sides lack a proven ability to clear mines under fire, so the side that lays first and covers the field with fire has the edge.</div>
+    </div>
+  </div>
+  <div class="foot"><span class="src"></span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>A great deal of attention goes to the cross-strait military balance: missiles, air power, surface forces, amphibious lift, unmanned systems, cyber. Mine warfare and mine countermeasures get comparatively little, yet they are likely to be crucial. A blockade would almost certainly include extensive mining of Taiwan's harbors, and possibly channels like the Bashi Channel that intervening forces might use. An invasion would almost certainly require the PLA to clear Taiwan's defensive minefields, and mines are an important part of Taiwan's asymmetric denial concept. So our question is how the two sides compare, and what that means in each of those two contests. The headline answer: neither side can count on clearing mines under fire, so whoever lays first and covers the field with fire has the advantage.</aside>
+</section>
+
+<!-- 5 FRAMEWORK -->
+<section class="slide" data-title="Two contests, four dimensions" data-beats="2" id="s-frame">
+  <p class="kicker">Framework · offense-defense variables, used one at a time</p>
+  <h2>Two mining contests, four dimensions</h2>
+  <div class="cols c2" style="margin-top:36px">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div class="card prcb"><h3>Blockade contest</h3><p class="body"><span class="prc">China lays</span> mines in and around Taiwan's ports. <span class="roc">Taiwan and its allies</span> must clear them.</p></div>
+      <div class="card rocb"><h3>Invasion contest</h3><p class="body"><span class="roc">Taiwan lays</span> mines off its beaches and in the Penghu Channel and covers them with fire from shore. <span class="prc">The PLA</span> must clear landing lanes.</p></div>
+      <p class="body muted" style="font-size:24px">Following Levy, the article does not call mines “offense-dominant” or “defense-dominant.” It applies individual variables to particular missions between particular opponents.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start">
+      <div class="card" data-b="1"><h3>Cost</h3><p class="body" style="font-size:24px">Ratio of the cost of clearing a minefield (or accepting losses to it) to the cost of laying and protecting it.</p></div>
+      <div class="card" data-b="1"><h3>Geography</h3><p class="body" style="font-size:24px">Depth, bottom type, currents, and distance from each coast, which raise or lower that ratio.</p></div>
+      <div class="card" data-b="2"><h3>Optimality</h3><p class="body" style="font-size:24px">Gap between optimal and likely employment given training, doctrine, and readiness: the <em>employment discount</em>.</p></div>
+      <div class="card" data-b="2"><h3>Efficiency</h3><p class="body" style="font-size:24px">Rates at which each side can lay or clear mines within the time a campaign allows.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Dimensions are not weighted or summed into a single balance.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>We borrow from the offense-defense literature, but carefully. Glaser and Kaufmann define the balance as the ratio of the cost of the attacker's forces to the defender's, assuming optimal use. Levy warned the balance as a single concept is too vague, but that some of its variables are useful, and Biddle reminds us that employment, not technology, usually decides outcomes. So we do not label mines offensive or defensive. There are two contests. In a blockade, China lays mines around Taiwan's ports and Taiwan and its allies must clear them. In an invasion, Taiwan lays mines off its beaches and in the Penghu Channel, covers them with shore fire, and the PLA must clear lanes. We look at four dimensions in each: cost, geography, optimality, which we call the employment discount, and efficiency. We do not weight or sum them.</aside>
+</section>
+
+<!-- 6 SOURCES -->
+<section class="slide roomy" data-title="Sources and method" data-beats="1" id="s-src">
+  <p class="kicker">Sources and method</p>
+  <h2>Open sources in English and Chinese</h2>
+  <div class="cols c2" style="margin-top:36px">
+    <div class="card"><h3>English-language</h3><ul class="tight body" style="font-size:25px">
+      <li>U.S. DoD annual reports on Chinese military power; Taiwan's <em>National Defense</em> Reports; Taiwan legislative procurement records</li>
+      <li>Naval War College China Maritime Studies Institute (incl. its PLA translations); IISS <em>Military Balance</em>; Jane's</li>
+      <li><em>Naval News</em>, <em>Defense News</em>, <em>Taipei Times</em>, USNI <em>Proceedings</em>; CSIS, RAND, ASPI, Sasakawa Peace Foundation</li></ul></div>
+    <div class="card"><h3>Chinese-language</h3><ul class="tight body" style="font-size:25px">
+      <li>Specialist and PLA journals via CNKI, e.g. 水雷战与舰船防护 and 国防</li>
+      <li><em>PLA Daily</em> (解放军报) and China Military Online (中国军网)</li>
+      <li>PRC defense-press magazines such as 舰船知识 and 国际展望</li>
+      <li class="muted">Notes say where a source was seen only as cited by others</li></ul></div>
+  </div>
+  <div class="callout" data-b="1" style="margin-top:30px;font-size:28px">Ranges where estimates diverge · every number traced to a source · verified fact kept apart from inference and speculation · stockpile ≠ delivery capacity</div>
+  <div class="foot"><span class="src"></span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>The article rests on open sources. On the English side: DoD's annual China reports, Taiwan's National Defense Reports and legislative procurement records, the China Maritime Studies Institute, the Military Balance, Jane's, defense media, and think tanks. On the Chinese side: specialist and PLA journals through CNKI, the PLA Daily and China Military Online, and defense-press magazines; the notes flag where we only saw a source as cited by someone else. Three method rules: where estimates diverge we give a range and say where the disagreement comes from; every number is traceable; and we keep verified fact apart from inference and speculation. We also keep stockpile estimates separate from delivery capacity, which popular writing often confuses.</aside>
+</section>
+
+<!-- 7 MAP -->
+<section class="slide" data-title="Geography of the Strait" data-beats="4" id="s-map">
+  <p class="kicker">Geography</p>
+  <h2>All of the Strait is mineable water</h2>
+  <div class="cols" style="grid-template-columns:1.35fr 1fr;margin-top:20px;gap:40px">
+    <div style="position:relative;min-height:0"><svg id="map" viewBox="0 0 1000 760" style="width:100%;height:100%" role="img" aria-label="Schematic map of the Taiwan Strait"></svg></div>
+    <div class="body" style="display:flex;flex-direction:column;gap:16px;font-size:25px">
+      <p><b>About 180 km wide, 350 km long</b>, average depth roughly <span class="mono">60 m</span>; the Penghu Channel runs <span class="mono">80–200 m</span>. Moored and bottom mines are used in water shallower than <span class="mono">200 m</span>.</p>
+      <p data-b="1"><b>Ports.</b> Five of seven international commercial ports (Kaohsiung, Keelung, Taichung, Hualien, Suao) are reached only through confined channels.</p>
+      <p data-b="2"><b>Penghu Channel and Taiwan Banks.</b> The channel is a preferred corridor for an invasion force, so the most valuable place for Taiwan to mine. The Banks to the south (<span class="mono">20–40 m</span>) are a natural barrier where even crude mines can slow an invasion.</p>
+      <p data-b="3"><b>East coast.</b> Approaches are more than <span class="mono">2,000 m</span> deep and the Kuroshio current prevents mooring mines; east-coast ports can mainly be mined in their own approaches.</p>
+      <p data-b="4"><b>Beaches.</b> Only 12–14 west-coast beaches suit large-scale landings, in shallow, well-surveyed water.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>Schematic, not for navigation.</b> Paper, fn. 7–11, 93–94: Huang &amp; Yu 2003; Cheney-Peters, CIMSEC 2014; J. Oceanography 2003; War on the Rocks 2026.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>Geography is why this matters. The Strait is about 180 kilometers wide and 350 long, with an average depth around 60 meters and 80 to 200 meters in the Penghu Channel. All of it lies within the depth range for moored and bottom mines, under 200 meters. Shallow depths, muddy bottoms, and strong tides on the western approaches are, as a retired Royal Navy mine warfare officer put it, much less conducive to countermeasures than most areas of the world. Five of Taiwan's seven international ports are reached only through confined channels that could be mined by submarine, aircraft, or surface vessels. The Penghu Channel is a preferred invasion corridor and the most valuable place for Taiwan to mine; the Taiwan Banks to the south, 20 to 40 meters deep, are a natural barrier. The east is over 2,000 meters deep and the Kuroshio prevents mooring there. And there are only 12 to 14 west-coast beaches suitable for large landings. This map is a schematic, not to scale for navigation.</aside>
+</section>
+
+<!-- 8 MINE TYPES -->
+<section class="slide" data-title="Mine types" data-beats="3" id="s-types">
+  <p class="kicker">What sits in the water</p>
+  <h2>Mixed fields are the slowest to clear</h2>
+  <div class="mines" id="minecards"></div>
+  <p class="callout" data-b="3" style="margin-top:28px;font-size:28px">Contact mines alone can be swept mechanically. Adding influence, rising, and smart mines forces multiple, much slower MCM methods.</p>
+  <div class="foot"><span class="src">Paper §3.1 (fn. 29–41). Chinese designations: 锚 <i>Mao</i> moored, 沉 <i>Chen</i> bottom, 特 <i>Te</i> special-purpose; export variants “EM”.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>A quick tour of the types, because the mix matters. Moored mines: China's indigenous Mao-4, in service since 1974, is moored but uses a non-contact acoustic fuze. Taiwan still uses the American Mk 6 moored contact mine, first produced in 1917; the Mod 14 is still in service. Influence and bottom mines detonate on magnetic, acoustic, or pressure signatures: China's Chen series, designed to be laid by submarines in harbor approaches, and Taiwan's Wan Hsiang Type 2 Bottom mine, which suits the shallow water off the west coast. Rising mines like China's EM-52, or Te-1, sit on the bottom in up to 200 meters and launch a rocket-propelled warhead upward. China also has the PMK-2 encapsulated torpedo mine, mobile mines like the Te-5 (the designation is unconfirmed), remotely controlled mines like the Te-2 that can be switched on and off by coded signal, and what PLA publications call smart mines with anti-sweep logic. The point: a field of only contact mines can be swept mechanically; add influence, rising, and smart mines and you need multiple, much slower clearance methods.</aside>
+</section>
+
+<!-- 9 ARSENALS -->
+<section class="slide" data-title="Mine arsenals" data-beats="3" id="s-arsenal">
+  <p class="kicker">3.1 · Mine arsenals</p>
+  <h2>Tens of thousands against a classified, “small and old” stock</h2>
+  <div class="cols c2" style="margin-top:30px">
+    <div class="card prcb" style="display:flex;flex-direction:column;gap:16px">
+      <span class="tag prc" style="align-self:flex-start">China (PLA)</span>
+      <svg id="stockbar" viewBox="0 0 760 150" style="width:100%" role="img" aria-label="China stockpile estimate range 50,000 to 100,000"></svg>
+      <p class="body" style="font-size:25px"><b>50,000–100,000 mines, 30+ types</b> is the most cited figure. If accurate, second only to Russia.</p>
+      <ul class="tight body" style="font-size:23px" data-b="1">
+        <li>The range brackets Bernard Cole's high figure (2001) and a 1997 <em>Lien-Ho Pao</em> report's low one; a 2009 CMSI monograph consolidated it</li>
+        <li>Open-source estimates from 1997–2001, not declassified intelligence; no re-estimate has come to light, and it is now more than two decades old</li>
+        <li>The PLA may have more today, or fewer. The order of magnitude is likely right.</li></ul>
+    </div>
+    <div class="card rocb" style="display:flex;flex-direction:column;gap:16px">
+      <span class="tag roc" style="align-self:flex-start">Taiwan (ROC)</span>
+      <p class="body" style="font-size:25px"><b>Stockpile classified;</b> reportedly relatively small and old.</p>
+      <ul class="tight body" style="font-size:23px" data-b="2">
+        <li><b>Mk 6 moored contact mine</b> (Mod 14 still in use): 635 kg, 136 kg TNT; maintenance contract to NCSIST, March 2026</li>
+        <li><b>Wan Hsiang</b> (萬象) family, four confirmed types, incl. the Type 2 Bottom mine (acoustic, magnetic, pressure)</li>
+        <li>“Smart” mine program reported in 2012; appears behind schedule</li>
+        <li>Sept. 2025: plan to co-produce the Copperhead C-500M autonomous mobile mine with Anduril</li></ul>
+    </div>
+  </div>
+  <p class="callout" data-b="3" style="margin-top:24px;font-size:27px">China: overwhelming numbers and variety. Taiwan: a small arsenal of influence mines, which matter most in the invasion contest.</p>
+  <div class="foot"><span class="src"><b>Sources (paper, fn. 25–41):</b> Erickson, Goldstein &amp; Murray, CMSI 2009 (citing Cole 2001; <i>Lien-Ho Pao</i> 1997); Taipei Times 2012; NCSIST/TADTE 2025.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>The most cited estimate is that China holds 50,000 to 100,000 mines of more than 30 types, which would be second only to Russia. Be careful with that number. It brackets Bernard Cole's high figure from 2001 and a 1997 Lien-Ho Pao report's low one; the 2009 CMSI monograph consolidated it, and DoD reports have repeated it since. It is an open-source estimate, not declassified intelligence, and no re-estimate has come to light. China could have more or fewer today, but tens of thousands is the likely order of magnitude. Taiwan's stockpile is classified and reportedly small and old. It has the Mk 6 contact mine, whose design dates to 1917, and the indigenous Wan Hsiang family, including a bottom influence mine. A smart-mine program reported in 2012 (Taipei Times; later classified) seems behind schedule, and in 2025 NCSIST announced plans to co-produce Anduril's Copperhead autonomous mobile mine. Net: China has overwhelming numbers and variety; Taiwan has a small set of influence mines that matter most near its own beaches.</aside>
+</section>
+
+<!-- 10 PRC LAYING -->
+<section class="slide" data-title="China: delivery platforms" data-beats="3" id="s-prclay">
+  <p class="kicker">3.2 · Delivery platforms · China</p>
+  <h2>China can lay from under the sea, the air, and the surface</h2>
+  <div class="cols c32" style="margin-top:28px;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card prcb" style="padding:16px 22px"><h3>Submarines</h3><p class="body" style="font-size:22px">All PLAN submarines can lay mines through torpedo tubes, trading torpedoes for mines. Type 035 about 32; Type 039 24–30; Type 039A/B/C a similar number; Type 091 credited with 28; Type 093 estimated similar.</p></div>
+      <div class="card prcb" style="padding:16px 22px" data-b="1"><h3>Aircraft</h3><p class="body" style="font-size:22px">H-6J bombers: minelaying drill broadcast by CCTV, December 2021, the best-documented air-laid exercise. The JH-7 reportedly can also lay mines.</p></div>
+      <div class="card prcb" style="padding:16px 22px" data-b="2"><h3>Surface and amphibious ships</h3><p class="body" style="font-size:22px">All Type 082 variants carry mine rails; the older Type 073 landing ship was designed partly to help lay defensive mines.</p></div>
+      <div class="card prcb" style="padding:16px 22px" data-b="3"><h3>Militia, coast guard, civilian hulls</h3><p class="body" style="font-size:22px">2003 article on civilian minelaying; Dec. 2004 fishing-boat drill off Sanya; 2007 Penglai militia minelaying detachment; 2008 white paper. Hard to detect and attribute.</p></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <h3>Covert submarine lay, the paper's arithmetic</h3>
+      <p class="body muted" style="font-size:21px">Type 039 boats at 24–30 mines each. The count steps up by itself.</p>
+      <svg id="subs" viewBox="0 0 700 420" style="width:100%;flex:1" role="img" aria-label="Submarines and mines counter"></svg>
+      <p class="body" style="font-size:22px">Paper: twelve boats on covert patrol could plant <b>several hundred mines</b> in the approaches to key ports. In a blockade, mining rate is not the binding constraint.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>Sources (paper, fn. 42–53):</b> Erickson, Goldstein &amp; Murray 2009, 27–28; Naval Encyclopedia; Naval Technology; Jane's and Defense Post, Dec. 2021. Counter values are computed from the per-boat loads.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>China's delivery capacity spans four categories. Every PLAN submarine can lay mines through its torpedo tubes, trading torpedoes for mines: about 32 for the old Type 035, 24 to 30 for the Type 039, a similar number for the Yuan class, 28 credited to the Type 091, with the Type 093 estimated by analogy. The counter on the right is just that arithmetic: twelve boats at 24 to 30 mines each gives a few hundred, which is the paper's "several hundred mines" laid covertly before hostilities. Aircraft: CCTV broadcast H-6J bombers laying mines in December 2021, with a second wave after refueling and rearming; the JH-7 reportedly can too. Surface ships: all Type 082 variants have mine rails, and the old Type 073 landing ship was designed partly for minelaying. Militia, coast guard, and requisitioned civilian hulls have been discussed for this since 2003; fishing boats drilled with the navy and militia in 2004, and a militia minelaying detachment formed in 2007. The coast guard role has only been discussed. Fishing boats matter less for the number of mines than for the warning they deny. Hormuz shows a blockade doesn't need high density, so the mining rate isn't China's binding constraint.</aside>
+</section>
+
+<!-- 11 ROC LAYING -->
+<section class="slide roomy" data-title="Taiwan: the Min Jiang minelayers" data-beats="2" id="s-roclay">
+  <p class="kicker">3.2 · Delivery platforms · Taiwan</p>
+  <h2>Taiwan has one modern way to lay mines</h2>
+  <div class="cols c2" style="margin-top:28px">
+    <div class="card rocb" style="display:flex;flex-direction:column;gap:14px">
+      <h3>Min Jiang-class (閩江級) fast minelayer</h3>
+      <ul class="tight body" style="font-size:23px">
+        <li>Four ships; first two commissioned 14 January 2022; 1st and 2nd Minelaying Squadrons, 192nd Fleet, Zuoying</li>
+        <li>About 315–376 t full load (sources differ) · 41 m · 14 kn · 1,200 nm</li>
+        <li>Four automated mine rails; trolleys for mines up to 1,500 kg</li>
+        <li data-b="1">16 April 2025: NT$1.548 billion (about US$48 million) for six more, due by 31 December 2026, for a total of <b>ten</b></li>
+        <li data-b="2">No operational air-delivered mining: a 2018 Quickstrike inquiry went nowhere; P-3Cs could in theory carry mines, with no sign of munitions or training</li></ul>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h3>Load per ship, by mine type</h3>
+      <p class="body muted" style="font-size:21px">Cycles through the three reported loads by itself.</p>
+      <svg id="mjload" viewBox="0 0 700 430" style="width:100%;flex:1" role="img" aria-label="Min Jiang load by mine type"></svg>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>Sources (paper, fn. 54–59):</b> CNA/GlobalSecurity 2022; Taipei Times, Mar. 4, 2025; Army Recognition, Apr. 17, 2025; Taiwan News, Apr. 16, 2025. Fleet totals are ships × reported load.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>Taiwan's big recent investment is the Min Jiang-class fast minelayer, its first purpose-built minelayers. Four are in service in two minelaying squadrons of the 192nd Fleet at Zuoying; the first two were commissioned in January 2022. They are small ships, roughly 315 to 376 tons depending on the source, with four automated mine rails. A ship carries 64 Mk 6 or Wan Hsiang Type 1 Conical mines, 40 Type 2 Moored mines, or 32 Type 2 Bottom mines. In April 2025 Taiwan contracted for six more, due by the end of 2026, for ten in total. A full ten-ship sortie could drop 320 to 640 mines off the few beaches suitable for landing, and reload for more. Before Min Jiang, Taiwan relied on converted landing craft and manual handling. It has no operational air-delivered mining capability. So Taiwan has exactly one modern delivery method, a surface force that must operate in waters China can watch and strike.</aside>
+</section>
+
+<!-- 12 PRC MCM -->
+<section class="slide roomy" data-title="China: mine countermeasures" data-beats="2" id="s-prcmcm">
+  <p class="kicker">3.3 · Mine countermeasures · China</p>
+  <h2>Platforms improving faster than training and doctrine</h2>
+  <div class="cols c32" style="margin-top:30px">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:baseline;gap:24px"><span class="big prc num">~60</span><p class="body" style="font-size:26px">MCM ships and craft, minehunters and minesweepers, most commissioned in the last decade</p></div>
+      <ul class="tight body" style="font-size:23px">
+        <li>Type 081 (Wochi): entered service 2007, four built, then ten Type 081A from 2012</li>
+        <li>Type 082 series: harbor sweeper (1987); 082I, over 400 t, about 12 after 2000; 082II lead ship <em>Huoqiu</em> (霍邱), June 2005</li>
+        <li>No operational airborne MCM; unmanned surface and underwater vehicles still developmental or limited</li>
+        <li>Combat-zone clearance experience: North Vietnam, 1972–73</li></ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card prcb" data-b="1"><p class="body" style="font-size:25px">“Experts affiliated with the PLAN and China's mine warfare development laboratory have serious reservations about the PLAN's current ability to respond to the full range of likely threats posed by naval mines in future contingencies.”</p><p class="mono muted" style="font-size:17px;margin-top:10px">CMSI, Waidelich &amp; Pollitt, July 2023</p></div>
+      <div class="card" data-b="2"><p class="body" style="font-size:23px">But a 2023 minehunter deployment to Singapore startled specialists, indicating, in retired Japanese Rear Adm. Yasuhiro Kawakami's words, that “China had succeeded in significantly upgrading its MCM capabilities.”</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>Sources (paper, fn. 60–68):</b> Waidelich &amp; Pollitt, <i>PLAN Mine Countermeasures</i>, CMSI China Maritime Report No. 29 (2023); Kawakami, SPF 2023.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>China's countermeasures get much less attention than its mining. The best open source is the July 2023 CMSI report by Waidelich and Pollitt. The PLAN operates around 60 MCM ships and craft, most commissioned in the last decade: the Type 081 and 081A, and the Type 082 family. There is no operational airborne MCM, and unmanned systems remain developmental. The most important finding is institutional: PLAN-affiliated experts themselves have serious reservations about the force's ability to handle the full range of mine threats. Training is assessed as suboptimal, and the force is organized for coastal work rather than high-intensity combat clearance. At the same time, platforms have advanced; the 2023 Singapore deployment impressed specialists. Our reading: platforms are improving faster than training, doctrine, and integration.</aside>
+</section>
+
+<!-- 13 ROC MCM -->
+<section class="slide" data-title="Taiwan: mine countermeasures" data-beats="3" id="s-rocmcm">
+  <p class="kicker">3.3 · Mine countermeasures · Taiwan</p>
+  <h2>Six aging hulls and no replacement program</h2>
+  <div class="cols c2" style="margin-top:28px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <svg id="hulls" viewBox="0 0 820 250" style="width:100%" role="img" aria-label="MCM hull counts: China about 60, Taiwan 6"></svg>
+      <ul class="tight body" style="font-size:23px">
+        <li><b>Yung Feng</b> (永豐級), four ships: built by Abeking &amp; Rasmussen, delivered 1991; about 500 t; Pinguin ROVs; SA 950 sonar after a 2010s upgrade</li>
+        <li><b>Yung Jin</b> (永靖級), two ships: ex-USS <em>Oriole</em> and <em>Falcon</em> (Osprey class), transferred 2012</li>
+        <li data-b="1">ROCS <em>Yung Yang</em> decommissioned 1 July 2025: Taiwan's ocean minesweeping capability gone</li></ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card rocb" data-b="2"><h3>The Ching Fu collapse</h3><p class="body" style="font-size:23px">2014: contract with Ching Fu Shipbuilding (慶富造船) for six ~700 t MCM ships, with Intermarine and Lockheed Martin. November 2017: Ching Fu defaulted amid a financial scandal. December 2017: contract terminated. No successor announced.</p></div>
+      <div class="card" data-b="3"><p class="body" style="font-size:23px">“Five years later, the navy's need for minesweepers is no closer to being filled.” <span class="muted">— <em>Taipei Times</em> editorial, 2022</span></p><p class="body" style="font-size:21px;margin-top:10px">Late 2025: about US$45 million for RDX minesweeping and clearance items, consumables without new platforms.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>Sources (paper, fn. 61, 69–74):</b> Waidelich &amp; Pollitt 2023 (~60); Navypedia; Taiwan News 2025; USNI News 2014; Global Taiwan Institute 2017; Taipei Times 2022.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>Taiwan's MCM fleet is small and aging. Six ships: four German-built Yung Feng minehunters delivered in 1991, the most capable it has, and two former U.S. Osprey-class coastal minehunters transferred in 2012. The last ocean minesweeper, Yung Yang, was decommissioned on July 1, 2025, which removed ocean minesweeping entirely. The biggest failure is the next-generation program: a 2014 contract with Ching Fu for six new ships collapsed in a 2017 financial scandal, and nothing has replaced it. In late 2025 Taiwan bought about 45 million dollars of clearance consumables, but no new hulls. China has roughly ten times as many MCM hulls. And Taiwan is building six more minelayers while its countermeasures fleet shrinks toward obsolescence.</aside>
+</section>
+
+<!-- 14 LEDGER -->
+<section class="slide" data-title="Side by side" data-beats="3" id="s-ledger">
+  <p class="kicker">Table 1 · comparative force composition</p>
+  <h2>The ledger</h2>
+  <div style="margin-top:20px;flex:1;min-height:0;overflow:hidden">
+  <table class="ledger">
+    <thead><tr><th>Metric</th><th class="prc">China (PLA)</th><th class="roc">Taiwan (ROC)</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">Mines</td></tr>
+      <tr><td>Estimated stockpile</td><td class="p">50,000–100,000 (30+ types)</td><td class="r">Classified; assessed as “small and old”</td></tr>
+      <tr data-b="1" class="grp"><td colspan="3">Laying</td></tr>
+      <tr data-b="1"><td>Dedicated minelayers</td><td class="p">Multiple classes; Type 082 dual-purpose</td><td class="r">4 Min Jiang-class (6 more by end-2026)</td></tr>
+      <tr data-b="1"><td>Submarine minelaying</td><td class="p">All classes; diesel-electric 24–30 mines; Type 091 28 (reported)</td><td class="r">Unconfirmed</td></tr>
+      <tr data-b="1"><td>Aerial minelaying</td><td class="p">H-6J (demonstrated Dec. 2021); JH-7</td><td class="r">None confirmed</td></tr>
+      <tr data-b="1"><td>Auxiliary / militia</td><td class="p">Type 073; Maritime Militia drills (2004–2007); CCG; requisitioned civilian</td><td class="r">Converted LCU/LCT (legacy)</td></tr>
+      <tr data-b="2" class="grp"><td colspan="3">Clearing</td></tr>
+      <tr data-b="2"><td>Dedicated MCM vessels</td><td class="p">About 60 (Type 081, Type 082 variants)</td><td class="r">6 (4 Yung Feng, 2 Yung Jin)</td></tr>
+      <tr data-b="2"><td>MCM helicopters · unmanned</td><td class="p">None dedicated · USVs/ROVs developmental</td><td class="r">None · none operational</td></tr>
+      <tr data-b="2"><td>Combat MCM experience</td><td class="p">North Vietnam, 1972–1973 (46 mines cleared)</td><td class="r">None</td></tr>
+      <tr data-b="3"><td>Trajectory</td><td class="p">Growing fleet; acknowledged training gaps</td><td class="r">Stalled since 2017 Ching Fu collapse</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="foot"><span class="src"><b>Source:</b> paper, Table 1, drawing on the sources cited in §3 (CMSI 2009, 2023; DoD; Taiwan MND and press).</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>Here is the whole comparison in one table. Mines: tens of thousands against a classified, small, old stock. Laying: China has every delivery route, submarine, air, surface, and militia; Taiwan has its Min Jiang minelayers and legacy landing craft; any submarine minelaying role is unconfirmed, and there is no confirmed air capability. Clearing: China has around sixty MCM vessels and one combat-zone experience from 1972 to 1973; Taiwan has six vessels, no helicopters, no operational unmanned systems, and no combat experience. Trajectory: China's fleet is growing but its own experts flag training gaps; Taiwan's MCM modernization has been stalled since Ching Fu collapsed in 2017. What the table can't show is readiness, crew proficiency, the condition of stored mines, and the fact that neither side has cleared a sophisticated influence field under fire.</aside>
+</section>
+
+<!-- 15 DOCTRINE -->
+<section class="slide roomy" data-title="Doctrine and institutions" data-beats="2" id="s-doc">
+  <p class="kicker">3.4 · Doctrine and institutions</p>
+  <h2>China plans to mine; Taiwan invests in laying, not clearing</h2>
+  <div class="cols c2" style="margin-top:30px">
+    <div class="card prcb" style="display:flex;flex-direction:column;gap:14px">
+      <p class="body" style="font-size:24px"><em>Science of Campaigns</em> (2006): a “joint blockade campaign” (联合封锁作战) with mining of maritime approaches at its core.</p>
+      <p class="body" style="font-size:27px;border-left:4px solid var(--prc);padding-left:18px">Sea mines are “easy to lay and difficult to sweep; their concealment potential is strong; their destructive power is high; and the threat value is long-lasting.”</p>
+      <p class="body" style="font-size:23px">Uses: deny ports, augment a blockade, slow U.S. intervention, prepare the area for an amphibious assault. Specialist research (710th Institute journal; Nov. 2024 CMSI translation on MCM in a cross-strait landing) covers both laying and clearing.</p>
+    </div>
+    <div class="card rocb" data-b="1" style="display:flex;flex-direction:column;gap:14px">
+      <p class="body" style="font-size:24px">Minelaying squadrons exercise in annual Han Kuang (漢光) war games. During Han Kuang 41 (July 2025), President Lai Ching-te watched mines loaded at Zuoying.</p>
+      <p class="body" style="font-size:24px">Taiwan's 2025 National Defense Report names “missiles, mines, and loitering munitions” as the three pillars of area denial.</p>
+      <p class="callout" data-b="2" style="font-size:25px">Offensive mining doctrine is developing; the Ching Fu scandal hollowed out MCM institutions.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Paper §3.4 (fn. 75–82).</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>On doctrine, China's 2006 Science of Campaigns describes a joint blockade campaign with mining of maritime approaches at its core. Chinese strategists describe mines as easy to lay, hard to sweep, concealable, destructive, and long-lasting in threat value. The specialist literature studies both the mix of mines for a blockade and the countermeasures the PLA would need for a landing, including a PLA assessment CMSI translated in November 2024. Taiwan's institutional investment is on the laying side: minelaying squadrons in Han Kuang every year, President Lai watching mines loaded in July 2025, and the 2025 National Defense Report naming mines as one of three pillars of area denial. Our judgment: China's mining doctrine is mature and integrated into joint campaigns; Taiwan's offensive mining doctrine is developing, but its MCM institutions were hollowed out by Ching Fu.</aside>
+</section>
+
+<!-- 16 CLEARANCE CLOCK -->
+<section class="slide" data-title="Who can clear under fire?" data-beats="2" id="s-clock">
+  <p class="kicker">4.2 · The question the balance turns on</p>
+  <h2>Clearance takes weeks to months, even uncontested</h2>
+  <div class="cols c32" style="margin-top:20px;gap:40px">
+    <div class="card" style="padding:18px 22px;display:flex;flex-direction:column"><svg id="clock" viewBox="0 0 1000 560" style="width:100%;flex:1" role="img" aria-label="Clearance durations on a common month scale"></svg></div>
+    <div class="body" style="display:flex;flex-direction:column;gap:18px;font-size:24px">
+      <p><b>No navy has ever run large-scale MCM against a force actively targeting it.</b></p>
+      <p>MCM ships are slow (8–14 kts), acoustically and magnetically large by necessity, and lightly armed.</p>
+      <p data-b="1"><span class="prc"><b>PLA clearing Taiwan's beach fields</b></span> would face Hsiung Feng (雄風) missiles, coastal defenses, and drones: an entirely new operating paradigm.</p>
+      <p data-b="2"><span class="roc"><b>Taiwan clearing China's port fields</b></span> would have six minehunters, no ocean sweeping, and an enemy able to re-lay, as the United States did at Haiphong from 17 December 1972.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>Sources (paper, fn. 85–89):</b> Proceedings, Aug. 2025 (Desert Storm); gCaptain and Stars and Stripes, 2026 (Hormuz); Chinese accounts via Sina/舰船知识, GlobalSecurity, Erickson et al. 2009 (Haiphong; dates differ by source).</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>This is the question the balance turns on, and the answer favors neither side. MCM has historically been done in permissive or semi-permissive conditions, and it is slow. After the 1991 Gulf War it took 51 days to clear about 200 square miles, uncontested, with dedicated squadrons. Hormuz in 2026 took several months; the main lanes were declared clear about five months after the mining began. The PLAN's own precedent is Haiphong: after Mao approved the mission in mid-1972, the South Sea Fleet sent 12 minesweeping boats; by November 25 they had cleared 19 mines and opened the main channel; the U.S. started re-mining on December 17; in total they cleared 46 mines over a deployment of thirteen to fifteen months. Sources disagree on the exact dates. The bars run on their own month scale. No navy has done large-scale MCM against an enemy actively targeting it. For the PLA, clearing Taiwan's influence fields while under missile, artillery, and drone fire would be new. For Taiwan, clearing Chinese fields off its ports with six minehunters against an enemy that can re-seed would be worse.</aside>
+</section>
+
+<!-- 17 SURVIVABILITY -->
+<section class="slide" data-title="Survivability, ISR, hydrography" data-beats="3" id="s-surv">
+  <p class="kicker">4.3–4.5 · Survivability, ISR, hydrographic familiarity</p>
+  <h2>Each side lays where the other cannot safely clear</h2>
+  <div class="cols c32" style="margin-top:18px;gap:40px">
+    <div class="card" style="padding:14px 18px;display:flex"><svg id="zones" viewBox="0 0 1000 560" style="width:100%" role="img" aria-label="Schematic of denial zones across the Strait"></svg></div>
+    <div class="body" style="display:flex;flex-direction:column;gap:16px;font-size:23px">
+      <p>A2/AD is strongest near the landmass it operates from and falls off with distance (Biddle and Oelrich); denial is cheaper than control (Beckley).</p>
+      <p data-b="1"><span class="roc"><b>Invasion:</b></span> Taiwan mines inside its own shore-fire zone, so PLA MCM must work in denied water.</p>
+      <p data-b="2"><span class="prc"><b>Blockade:</b></span> China can mine Taiwan's ports from outside Taiwan's reach, so Taiwanese or allied MCM works under Chinese air and missile power.</p>
+      <p data-b="3" class="muted">China's superior ISR may help it find and avoid fields; Taiwan's detailed hydrographic surveys help it lay effective fields. Survivability follows overall air and sea control.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Schematic, not to scale. Paper §4.3–4.5 (fn. 91–94).</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>Survivability depends less on the MCM platforms themselves than on who controls the air and sea around them. Biddle and Oelrich's point is that A2/AD is strongest near the landmass it operates from; Beckley's is that denial is cheaper than control. Put those together with the two contests. In an invasion, Taiwan lays its mines inside its own shore-fire umbrella, so Chinese MCM has to work in water Taiwan can hit. In a blockade, China can mine Taiwan's ports from outside Taiwan's reach, so any Taiwanese or allied clearance happens under Chinese air and missile power. China's better ISR may let it find and avoid Taiwanese fields; Taiwan's knowledge of its own hydrography helps it lay effective ones. In the end the side winning the wider air and surface fight has the safer mine war. This diagram is a schematic only.</aside>
+</section>
+
+<!-- 18 BALANCE -->
+<section class="slide" data-title="The balance by contest" data-beats="4" id="s-balance">
+  <p class="kicker">Table 2 · the mine warfare balance by contest and dimension</p>
+  <h2>China is favored in the blockade contest; Taiwan is favored in the invasion contest if it lays on warning</h2>
+  <table class="bal" style="margin-top:24px">
+    <thead><tr><th>Dimension</th><th>Blockade contest <span class="muted" style="font-weight:500">(China mines; Taiwan and allies clear)</span></th><th>Invasion contest <span class="muted" style="font-weight:500">(Taiwan mines; PLA clears)</span></th></tr></thead>
+    <tbody>
+      <tr data-b="1"><td>Cost</td><td><span class="chip prc">Strongly favors China</span><br>Cheap mines from many platforms against six aging Taiwanese hulls and a shrinking allied MCM force</td><td><span class="chip roc">Favors Taiwan</span><br>Inexpensive bottom mines against costly MCM hulls</td></tr>
+      <tr data-b="2"><td>Geography</td><td><span class="chip prc">Favors China</span><br>Confined port approaches reachable from the mainland; laying can occur outside Taiwan's denial zone</td><td><span class="chip roc">Favors Taiwan</span><br>Shallow, cluttered western approaches inside Taiwan's shore-fire umbrella</td></tr>
+      <tr data-b="3"><td>Optimality</td><td><span class="chip prc">Favors China</span><br>Mature blockade doctrine; Taiwan's MCM institutions hollowed out</td><td><span class="chip roc">Taiwan, only if it lays on warning</span><br>Large employment discount on PLAN clearance (training gaps)</td></tr>
+      <tr data-b="4"><td>Efficiency</td><td><span class="chip prc">Favors China</span><br>A few dozen mines helped deny transit; clearance takes months even uncontested; re-seeding outpaces clearance</td><td><span class="chip gray">Contested</span><br>PLAN has hull numbers and expeditionary experience, but clearance is slow and slower under fire</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="src">Source: paper, Table 2 and §5. Neither contest is decided by mines alone: both depend on who is winning the air and surface war.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>Here is the balance, dimension by dimension. Cost: in a blockade it strongly favors China, cheap mines from many platforms against six aging Taiwanese hulls; in an invasion it favors Taiwan, where inexpensive bottom mines face costly MCM hulls. As RAND's Scott Savitz notes, that is one of the best cost ratios available to Taiwan. Geography mirrors this: the miner's job is easier than the clearer's in both contests, because port approaches can be mined from outside Taiwan's fires while beach approaches sit under them. Optimality: China's blockade doctrine is mature and Taiwan's MCM institutions are hollowed out; in the invasion, Taiwan's edge depends on political leaders authorizing mines on warning, before air superiority is lost. It's a first-move advantage in Van Evera's sense. Efficiency: clearance is slow everywhere, and re-seeding can erase progress; in the invasion it's contested. Neither contest is decided by mines alone.</aside>
+</section>
+
+<!-- 19 ALLIES + LIMITS -->
+<section class="slide roomy" data-title="Allies and limits" data-beats="1" id="s-limits">
+  <p class="kicker">§6 · limitations and the allied picture</p>
+  <h2>Allied MCM is shrinking too, and much stays opaque</h2>
+  <div class="cols c2" style="margin-top:30px">
+    <div class="card" style="display:flex;flex-direction:column;gap:14px">
+      <h3>Allied MCM</h3>
+      <ul class="tight body" style="font-size:23px">
+        <li>U.S. Navy MCM has been in crisis: Bahrain-based Avengers retired; replacement systems plagued by problems</li>
+        <li>For Hormuz in 2026 the Navy reportedly sent its two Japan-based Avengers toward the Gulf, ahead of a coalition effort led by the UK and France</li>
+        <li>Japan's MCM force is capable but shrinking in hull numbers</li></ul>
+    </div>
+    <div class="card" data-b="1" style="display:flex;flex-direction:column;gap:14px">
+      <h3>What open sources cannot settle</h3>
+      <ul class="tight body" style="font-size:23px">
+        <li><b>Stockpiles:</b> China's figure is an old analytical estimate; Taiwan's is classified</li>
+        <li><b>Readiness and surge:</b> how many mines work; how many civilian hulls China could convert</li>
+        <li><b>Doctrine:</b> wartime plans are classified on both sides</li>
+        <li><b>Dated canon:</b> the 2009 CMSI study; even the 2023 MCM study is a few years old</li>
+        <li><b>Chinese sources:</b> quality varies; the Vietnam record comes from commemorative and popular histories</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Paper §6 (fn. 97–99).</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>Two last pieces of context. First, allies. Any Taiwan contingency would likely involve U.S. and possibly Japanese MCM. But U.S. Navy MCM has been in crisis: the Bahrain-based Avengers were retired and their replacements have struggled. In the Hormuz crisis the Navy reportedly moved its two Japan-based Avengers toward the Gulf, ahead of a UK- and France-led coalition. Japan is capable but shrinking. Second, limits. Stockpiles are opaque on both sides. We can't see readiness, mine condition, or how many civilian hulls China could press into service. Doctrine is classified. The canon is dated, and Chinese-language sources vary in quality; the Vietnam record in particular comes from commemorative and popular histories with conflicting dates and casualty figures.</aside>
+</section>
+
+<!-- 20 CONCLUSION -->
+<section class="slide roomy" data-title="Conclusion" data-beats="3" id="s-end">
+  <p class="kicker">Conclusion</p>
+  <h2>Lay first, cover with fire</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px">
+    <div class="card"><span class="tag gray">General</span><p class="body" style="font-size:25px;margin-top:14px">Neither side can conduct MCM under fire with confidence. The balance favors whoever lays first and covers the field with fire.</p></div>
+    <div class="card prcb" data-b="1"><span class="tag prc">Blockade</span><p class="body" style="font-size:25px;margin-top:14px">China has a massive advantage. Each week Taiwan's ports stay mined is a week without resupply of ammunition, fuel, and food.</p></div>
+    <div class="card rocb" data-b="2"><span class="tag roc">Invasion</span><p class="body" style="font-size:25px;margin-top:14px">Cost and geography favor Taiwan; optimality favors it only if it lays on warning. Each day of PLA clearance invites attrition and intervention.</p></div>
+  </div>
+  <div class="callout" data-b="3" style="margin-top:34px;font-size:28px">Taiwan has invested in the contest it is strongest in (invasion) and neglected the one it is weakest in (blockade). If its ports were mined early, it could not reopen them on relevant timescales. Taiwan and its partners should give MCM urgent attention.</div>
+  <div class="foot"><span class="src">Further research: expected MCM attrition in a Strait clearance (Haiphong 1972–73 and Hormuz 2026 as cases); how easily Taiwan could expand its stockpile.</span><span class="pg"></span></div>
+  <aside class="notes-src" hidden>To close. The general finding: neither side can conduct mine countermeasures under fire with confidence, so the mine balance favors whoever lays first and covers the field with fire. In a blockade, China has a massive advantage; a few dozen mines helped scare commercial shipping away from Hormuz, and every week Taiwan's ports are closed it can't resupply. In an invasion, cost and geography favor Taiwan, and optimality does too, but only if Taiwan's leaders authorize laying on warning. Every day the PLA spends clearing gives Taiwan time and raises the odds of intervention. For deterrence, Taiwan should keep investing in offensive mining. But it has neglected mine clearance, and if China mined its ports early, Taiwan could not reopen them in time. With U.S. and Japanese MCM also in decline, that is something Taiwan and its partners need to address urgently. Thank you.</aside>
+</section>
+
+</div></div>
+<div id="ui"><div class="prog" id="prog"></div></div>
+
+<script>
+(()=>{'use strict';
+const NS='http://www.w3.org/2000/svg';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={ink:'#0E2233',muted:'#55687A',rule:'#C9D6DF',prc:'#B3261E',prcS:'#F6DEDA',roc:'#1D5BA6',rocS:'#DCE7F5',haz:'#A0197E',land:'#ECE4CC',landE:'#B9AB86',sea2:'#E5EEF3',gold:'#B7791F',sheet:'#FBFCFC'};
+function el(tag,attrs={},parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function tx(p,x,y,t,o={}){return el('text',Object.assign({x,y,fill:C.ink,'font-family':'Archivo,Arial,sans-serif','font-size':22},o),p,t)}
+function mono(p,x,y,t,o={}){return tx(p,x,y,t,Object.assign({'font-family':'DM Mono,Menlo,monospace','font-size':18,fill:C.muted},o))}
+/* mine chart symbol: circle with spikes */
+function mineSym(p,x,y,r,col){const g=el('g',{},p);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':Math.max(1.5,r/5)},g);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;el('line',{x1:x+Math.cos(a)*r,y1:y+Math.sin(a)*r,x2:x+Math.cos(a)*r*1.45,y2:y+Math.sin(a)*r*1.45,stroke:col,'stroke-width':Math.max(1.2,r/6),'stroke-linecap':'round'},g)}return g}
+
+/* ---------- auto-motion manager ---------- */
+const AUTO={stops:[]};
+function stopAuto(){AUTO.stops.forEach(f=>f());AUTO.stops=[]}
+function every(ms,fn){const id=setInterval(fn,ms);AUTO.stops.push(()=>clearInterval(id))}
+function later(ms,fn){const id=setTimeout(fn,ms);AUTO.stops.push(()=>clearTimeout(id));return id}
+
+/* ---------- title soundings ---------- */
+(()=>{const g=$('#title-soundings');let s=7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  for(let cx=0;cx<6;cx++)for(let cy=0;cy<11;cy++){const x=1290+cx*105+r()*50,y=60+cy*92+r()*40,d=Math.round(20+(cx/5)*120+r()*60);mono(g,x,y,String(d),{'font-size':20,fill:'#8FA3B3',opacity:.8})}
+  [[1460,300,1820,260],[1300,640,1880,560],[1380,900,1900,860]].forEach(([a,b,c,d],i)=>el('path',{d:`M${a},${b} C${a+120},${b-60} ${c-120},${d+60} ${c},${d}`,fill:'none',stroke:'#9BB4C6','stroke-width':2,'stroke-dasharray':i==1?'10 8':'none'},g));
+  mineSym(g,1640,440,22,C.haz);mono(g,1676,446,'Fl(2) haz',{'font-size':16,fill:C.haz});
+})();
+
+/* ---------- cost chart (log scale) ---------- */
+(()=>{const g=$('#costchart');const L=110,R=930,T=40,B=500;const lo=Math.log10(1e3),hi=Math.log10(1e8);
+  const X=v=>L+(Math.log10(v)-lo)/(hi-lo)*(R-L);
+  [1e3,1e4,1e5,1e6,1e7,1e8].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:T,y2:B,stroke:C.rule},g);mono(g,X(v),B+30,v>=1e6?'$'+(v/1e6)+'M':'$'+(v/1e3)+'k',{'text-anchor':'middle'})});
+  mono(g,(L+R)/2,B+64,'US dollars, log scale',{'text-anchor':'middle'});
+  const b1=el('g',{'data-b':'1'},g);
+  el('rect',{x:X(3000),y:120,width:X(25000)-X(3000),height:56,fill:C.haz,opacity:.85},b1);
+  tx(b1,X(3000),104,'Mines that hit Princeton: ~$3,000–$25,000 each',{'font-size':22,'font-weight':600});
+  const b2=el('g',{'data-b':'2'},g);
+  el('rect',{x:X(21.6e6)-7,y:200,width:14,height:120,fill:C.ink},b2);
+  tx(b2,X(21.6e6)-14,262,'Repairs, Princeton + Tripoli',{'font-size':22,'font-weight':600,'text-anchor':'end'});
+  tx(b2,X(21.6e6)-14,292,'~$21.6 million',{'font-size':22,'text-anchor':'end'});
+  mono(b2,X(21.6e6)-14,322,'≈ 290× to 2,400×',{'text-anchor':'end',fill:C.ink});mono(b2,X(21.6e6)-14,346,'repairs (2 ships) ÷ cost of 3 mines, computed',{'text-anchor':'end','font-size':15});
+  const b3=el('g',{'data-b':'3'},g);
+  el('rect',{x:X(2000),y:380,width:X(5e5)-X(2000),height:44,fill:'none',stroke:C.haz,'stroke-width':3,'stroke-dasharray':'8 6'},b3);
+  tx(b3,X(2000),370,'Modern mines generally: $2,000–$500,000 each (Savitz)',{'font-size':21});
+})();
+
+/* ---------- Hormuz timeline ---------- */
+(()=>{const g=$('#hormuz');const L=60,R=1680,Y=300;const months=['Mar','Apr','May','Jun','Jul','Aug','Sep'];const X=i=>L+i*(R-L)/6;
+  el('line',{x1:L,x2:R,y1:Y,y2:Y,stroke:C.ink,'stroke-width':3},g);
+  months.forEach((m,i)=>{el('line',{x1:X(i),x2:X(i),y1:Y-10,y2:Y+10,stroke:C.ink,'stroke-width':2},g);mono(g,X(i),Y+40,m+' 2026',{'text-anchor':'middle'})});
+  const ev=[[0.3,'Mining begins','A few dozen in the first tranche,','delivered by small craft (press)',-1,0],
+            [1.75,'IMO: “no safe” transit','Secretary-General cautions members,','late April',1,1],
+            [3.4,'War-risk cover ~4%','of ship value for a seven-day','transit, reported in June',-1,2],
+            [5.8,'Main lanes cleared','U.S. Central Command, late August:','five months after mining began',1,3]];
+  ev.forEach(([m,h,a,b,dir,beat])=>{const gg=el('g',beat?{'data-b':String(beat)}:{},g);const x=L+m*(R-L)/6;const y=dir<0?Y-150:Y+120;
+    el('line',{x1:x,x2:x,y1:Y,y2:dir<0?y+40:y-34,stroke:beat==3?'#2F6B4F':C.haz,'stroke-width':2},gg);
+    el('circle',{cx:x,cy:Y,r:10,fill:beat==3?'#2F6B4F':C.haz},gg);
+    tx(gg,x,dir<0?y-36:y,h,{'font-size':28,'font-weight':600,'text-anchor':x>1300?'end':'start'});
+    tx(gg,x,(dir<0?y-36:y)+32,a,{'font-size':21,fill:C.muted,'text-anchor':x>1300?'end':'start'});
+    tx(gg,x,(dir<0?y-36:y)+58,b,{'font-size':21,fill:C.muted,'text-anchor':x>1300?'end':'start'})});
+  const sp=el('g',{'data-b':'4'},g);el('rect',{x:L+0.3*(R-L)/6,y:Y-6,width:(5.5)*(R-L)/6,height:12,fill:C.haz,opacity:.25},sp);
+})();
+
+/* ---------- schematic map ---------- */
+(()=>{const g=$('#map');const W=1000,H=760;const X=lon=>(lon-117.4)/5.6*W, Y=lat=>(26.7-lat)/5.3*H;
+  const P=pts=>pts.map(([a,b],i)=>(i?'L':'M')+X(a).toFixed(1)+','+Y(b).toFixed(1)).join('')+'Z';
+  el('rect',{x:0,y:0,width:W,height:H,fill:'#EEF4F7'},g);
+  // deep water east
+  el('path',{d:P([[121.95,26.7],[123,26.7],[123,21.4],[121.35,21.4],[121.25,22.4],[121.7,23.4],[122.05,24.5],[122.1,25.4]]),fill:'#D2E1EA'},g);
+  const china=[[117.4,26.7],[120.4,26.7],[119.9,26.2],[119.7,25.7],[119.4,25.3],[118.9,24.95],[118.6,24.6],[118.1,24.45],[117.8,23.9],[117.4,23.6]];
+  el('path',{d:P(china),fill:C.land,stroke:C.landE,'stroke-width':2},g);
+  const tw=[[121.0,25.3],[121.55,25.3],[121.92,25.0],[121.85,24.6],[121.6,24.0],[121.48,23.4],[121.2,22.8],[120.88,22.0],[120.72,21.95],[120.62,22.45],[120.27,22.6],[120.12,23.0],[120.16,23.6],[120.32,24.2],[120.62,24.62],[120.86,25.02]];
+  el('path',{d:P(tw),fill:C.land,stroke:C.landE,'stroke-width':2},g);
+  el('circle',{cx:X(119.58),cy:Y(23.57),r:9,fill:C.land,stroke:C.landE,'stroke-width':2},g);tx(g,X(119.58),Y(23.57)-16,'Penghu',{'font-size':18,'text-anchor':'middle',fill:'#7C6F4E','font-weight':600});
+  tx(g,X(117.7),Y(25.9),'FUJIAN',{'font-size':22,'letter-spacing':'0.12em',fill:'#7C6F4E','font-weight':600});
+  tx(g,X(120.55),Y(23.75),'TAIWAN',{'font-size':22,'letter-spacing':'0.12em',fill:'#7C6F4E','font-weight':600});
+  mono(g,X(119.1),Y(24.55),'~60 m avg',{fill:C.roc});mono(g,X(118.7),Y(24.25),'~180 km wide',{fill:C.muted});
+  // layer 0: width line
+  el('line',{x1:X(119.5),y1:Y(25.45),x2:X(121.0),y2:Y(24.9),stroke:C.muted,'stroke-width':1.5,'stroke-dasharray':'5 5'},g);
+  // layer 1 ports
+  const L1=el('g',{'data-b':'1'},g);
+  [['Keelung',121.74,25.13,1],['Suao',121.87,24.6,1],['Hualien',121.62,23.98,1],['Taichung',120.51,24.27,1],['Kaohsiung',120.28,22.61,-1]].forEach(([n,lo,la,s])=>{
+    el('rect',{x:X(lo)-8,y:Y(la)-8,width:16,height:16,fill:C.roc},L1);
+    tx(L1,X(lo)+(s>0?16:-16),Y(la)+7,n,{'font-size':21,'font-weight':600,'text-anchor':s>0?'start':'end',fill:C.roc});
+    mineSym(L1,X(lo)+(lo>121?30:-34), Y(la)+(lo>121?-22:18), 7, C.haz)});
+  mono(L1,X(117.55),Y(21.75),'■ ports reached only via confined channels   ✳ mineable approach',{'font-size':15,fill:C.ink});
+  // layer 2 Penghu channel + Taiwan Banks
+  const L2=el('g',{'data-b':'2'},g);
+  el('path',{d:`M${X(119.75)},${Y(23.85)} C${X(119.95)},${Y(23.3)} ${X(119.9)},${Y(22.9)} ${X(119.95)},${Y(22.4)} L${X(120.25)},${Y(22.4)} C${X(120.2)},${Y(22.9)} ${X(120.15)},${Y(23.4)} ${X(120.05)},${Y(23.85)}Z`,fill:C.roc,opacity:.22,stroke:C.roc,'stroke-dasharray':'6 4'},L2);
+  tx(L2,X(119.95),Y(22.25),'Penghu Channel 80–200 m',{'font-size':19,fill:C.roc,'font-weight':600,'text-anchor':'middle'});
+  el('ellipse',{cx:X(119.1),cy:Y(22.85),rx:95,ry:38,fill:'#B9D3B0',opacity:.55,stroke:'#6E9466','stroke-dasharray':'4 4'},L2);
+  tx(L2,X(119.1),Y(22.85)+6,'Taiwan Banks 20–40 m',{'font-size':18,'text-anchor':'middle',fill:'#3E5E38','font-weight':600});
+  // layer 3 east coast deep + Kuroshio
+  const L3=el('g',{'data-b':'3'},g);
+  mono(L3,X(121.55),Y(22.95),'>2,000 m',{'font-size':22,fill:C.ink});
+  el('path',{d:`M${X(122.1)},${Y(21.5)} C${X(122.4)},${Y(22.6)} ${X(122.7)},${Y(23.6)} ${X(122.8)},${Y(25.9)}`,fill:'none',stroke:'#3A6F95','stroke-width':4,'marker-end':'url(#arr)'},L3);
+  const defs=el('defs',{},g);const mk=el('marker',{id:'arr',viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0L10,5L0,10z',fill:'#3A6F95'},mk);
+  tx(L3,X(122.62),Y(22.2),'Kuroshio',{'font-size':20,fill:'#3A6F95','font-style':'italic','text-anchor':'end'});
+  // layer 4 beaches
+  const L4=el('g',{'data-b':'4'},g);
+  [[120.4,24.6],[120.22,24.05],[120.08,23.6],[120.02,23.2]].forEach(([lo,la])=>el('line',{x1:X(lo)-14,y1:Y(la)-26,x2:X(lo)-14,y2:Y(la)+26,stroke:C.gold,'stroke-width':8,'stroke-linecap':'round'},L4));
+  tx(L4,X(119.45),Y(24.05),'12–14 landing beaches',{'font-size':20,fill:C.gold,'font-weight':600,'text-anchor':'end'});
+  mono(g,W-14,H-14,'SCHEMATIC · NOT TO SCALE',{'text-anchor':'end','font-size':14});
+})();
+
+/* ---------- mine type cards ---------- */
+(()=>{const box=$('#minecards');
+  const cards=[
+    [0,'Moored',"China's <i>Mao</i>-4 (锚-4): moored, but non-contact acoustic fuze; in service 1974.","Taiwan's Mk 6 Mod 14: moored contact, 635 kg, 136 kg TNT; design from 1917.",'moored'],
+    [1,'Bottom influence',"Fire on magnetic, acoustic, or pressure signatures. China's <i>Chen</i> series, laid by submarines in harbor approaches.","Taiwan's Wan Hsiang Type 2 Bottom mine: acoustic, magnetic, pressure.",'bottom'],
+    [2,'Rising',"EM-52 / <i>Te</i>-1 (特-1): sits in up to 200 m, launches a rocket-propelled warhead with a 140 kg charge upward; also the <i>Mao</i>-5.","PMK-2: encapsulated torpedo mine, anchored in up to 2,000 m.",'rising'],
+    [3,'Mobile, remote, smart',"<i>Te</i>-5 (designation unconfirmed) mobile mine for port channels; EM-53 / <i>Te</i>-2 switched on and off by coded acoustic signal.","“Smart mines” (智能水雷) with anti-sweep logic beyond time delays or ship counts.",'smart']];
+  cards.forEach(([b,h,a,c,kind])=>{const d=document.createElement('div');d.className='mine';if(b)d.setAttribute('data-b',String(b));
+    d.innerHTML=`<svg viewBox="0 0 300 120"></svg><h3>${h}</h3><p>${a}</p><p class="who">${c}</p>`;box.appendChild(d);
+    const s=d.querySelector('svg');el('line',{x1:0,y1:18,x2:300,y2:18,stroke:'#7FA3BD','stroke-width':2},s);mono(s,4,12,'surface',{'font-size':12});
+    el('rect',{x:0,y:104,width:300,height:16,fill:'#D8CBA6'},s);
+    if(kind==='moored'){el('line',{x1:150,y1:60,x2:150,y2:104,stroke:C.ink,'stroke-width':2},s);mineSym(s,150,50,13,C.haz)}
+    if(kind==='bottom'){el('ellipse',{cx:150,cy:98,rx:30,ry:9,fill:C.haz},s);[22,36,50].forEach(r=>el('path',{d:`M${150-r},${98-r*0.2} A${r} ${r} 0 0 1 ${150+r},${98-r*0.2}`,fill:'none',stroke:C.haz,'stroke-width':1.5,opacity:.5},s))}
+    if(kind==='rising'){el('rect',{x:138,y:84,width:24,height:20,fill:C.haz},s);el('line',{x1:150,y1:80,x2:150,y2:34,stroke:C.haz,'stroke-width':2,'stroke-dasharray':'5 4'},s);el('path',{d:'M144,40 L150,26 L156,40Z',fill:C.haz},s)}
+    if(kind==='smart'){el('rect',{x:110,y:56,width:70,height:16,rx:8,fill:C.haz},s);el('path',{d:'M180,64 L200,58 L200,70Z',fill:C.haz},s);el('path',{d:'M100,64 h-40',stroke:C.haz,'stroke-width':2,'stroke-dasharray':'3 4'},s)}
+  });
+})();
+
+/* ---------- stockpile bar ---------- */
+(()=>{const g=$('#stockbar');const L=20,R=740,X=v=>L+v/100000*(R-L)*0.95;
+  el('line',{x1:L,x2:R,y1:90,y2:90,stroke:C.rule,'stroke-width':2},g);
+  [0,25000,50000,75000,100000].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:84,y2:96,stroke:C.muted},g);mono(g,X(v),122,v?(v/1000)+'k':'0',{'text-anchor':'middle'})});
+  el('rect',{x:X(50000),y:60,width:X(100000)-X(50000),height:30,fill:C.prc,opacity:.85},g);
+  tx(g,X(75000),46,'50,000–100,000 (estimate range)',{'text-anchor':'middle','font-size':21,'font-weight':600,fill:C.prc});
+})();
+
+/* ---------- submarine counter (steady steps) ---------- */
+const subs=(()=>{const g=$('#subs');const cells=[];
+  for(let i=0;i<12;i++){const col=i%4,row=Math.floor(i/4);const x=20+col*170,y=20+row*92;const gg=el('g',{opacity:.15},g);
+    el('path',{d:`M${x},${y+28} q0,-16 30,-16 h90 q22,0 30,16 q-8,16 -30,16 h-90 q-30,0 -30,-16z`,fill:C.prc},gg);
+    el('rect',{x:x+52,y:y+2,width:22,height:12,fill:C.prc},gg);
+    mono(gg,x+75,y+72,'24–30',{'text-anchor':'middle','font-size':16,fill:C.prc});cells.push(gg)}
+  const lab=tx(g,20,330,'',{'font-size':30,'font-weight':600});const lab2=mono(g,20,372,'',{'font-size':22,fill:C.ink});
+  const set=n=>{cells.forEach((c,i)=>c.setAttribute('opacity',i<n?1:.15));lab.textContent=`${n} boat${n>1?'s':''}`;lab2.textContent=`${24*n}–${30*n} mines`};
+  set(1);return set})();
+function runSubs(){let n=1;subs(n);const step=()=>{if(n<12){n++;subs(n);later(1300,step)}else later(3000,()=>{n=1;subs(n);later(1300,step)})};later(1300,step)}
+
+/* ---------- Min Jiang load cycle ---------- */
+const mj=(()=>{const g=$('#mjload');const loads=[[64,'Mk 6 or Wan Hsiang Type 1 Conical'],[40,'Wan Hsiang Type 2 Moored'],[32,'Wan Hsiang Type 2 Bottom']];
+  const hull=el('g',{},g);el('path',{d:'M30,150 L640,150 L600,200 L70,200Z',fill:C.roc},hull);el('rect',{x:420,y:110,width:120,height:40,fill:C.roc},hull);
+  const dots=el('g',{},g);const big=tx(g,30,290,'',{'font-size':64,'font-weight':700,'font-family':'Archivo Narrow,Arial Narrow,sans-serif',fill:C.roc});
+  const nm=tx(g,30,330,'',{'font-size':24,'font-weight':600});const fl=mono(g,30,380,'',{'font-size':21,fill:C.ink});const fl2=mono(g,30,410,'Ten ships once delivered · paper: 320–640 per sortie',{'font-size':17});
+  const tabs=loads.map((l,i)=>{const t=tx(g,30+i*215,40,['64','40','32'][i]+' · '+['Type 1/Mk 6','T2 Moored','T2 Bottom'][i],{'font-size':19,fill:C.muted});return t});
+  const set=i=>{const [n,name]=loads[i];dots.innerHTML='';const per=Math.ceil(n/2);for(let k=0;k<n;k++){const row=k<per?0:1,col=k%per;const span=560/per;el('circle',{cx:60+col*span+span/2-4,cy:118+row*16-40,r:Math.min(6,span/2.6),fill:C.haz},dots)}
+    big.textContent=n+' mines';nm.textContent=name;fl.textContent=`× 10 ships = ${n*10} mines per sortie`;
+    tabs.forEach((t,j)=>{t.setAttribute('fill',j===i?C.roc:C.muted);t.setAttribute('font-weight',j===i?700:400)})};
+  set(0);return set})();
+function runMJ(){let i=0;mj(0);every(4200,()=>{i=(i+1)%3;mj(i)})}
+
+/* ---------- hull counts ---------- */
+(()=>{const g=$('#hulls');tx(g,0,30,'China ~60',{'font-size':26,'font-weight':700,fill:C.prc});
+  for(let i=0;i<60;i++){const c=i%20,r=Math.floor(i/20);el('rect',{x:150+c*32,y:8+r*26,width:24,height:14,rx:3,fill:C.prc},g)}
+  tx(g,0,150,'Taiwan 6',{'font-size':26,'font-weight':700,fill:C.roc});
+  for(let i=0;i<6;i++)el('rect',{x:150+i*32,y:130,width:24,height:14,rx:3,fill:C.roc},g);
+  const yy=el('g',{'data-b':'1'},g);el('rect',{x:150+6*32,y:130,width:24,height:14,rx:3,fill:'none',stroke:C.roc,'stroke-dasharray':'3 3'},yy);
+  mono(yy,150+7*32+6,143,'Yung Yang retired, 1 July 2025',{'font-size':16,fill:C.roc});
+  mono(g,0,200,'Dedicated MCM ships and craft (each mark = one hull)',{'font-size':16});
+})();
+
+/* ---------- clearance clock ---------- */
+const clock=(()=>{const g=$('#clock');const L=230,R=970,T=40;const X=m=>L+m/16*(R-L);
+  for(let m=0;m<=16;m+=2){el('line',{x1:X(m),x2:X(m),y1:T,y2:470,stroke:C.rule},g);mono(g,X(m),500,m+(m?' mo':''),{'text-anchor':'middle'})}
+  mono(g,(L+R)/2,540,'months from start of clearance effort',{'text-anchor':'middle'});
+  const rows=[
+    ['Desert Storm 1991','~200 sq mi, uncontested: 51 days',51/30.4,null,C.ink,110],
+    ['Hormuz 2026','lanes declared clear ~5 months after mining began',5.0,null,C.haz,240],
+    ['Haiphong 1972–73','PLAN deployment 13–15 months; 46 mines',13,15,C.prc,370]];
+  const bars=rows.map(([n,sub,len,len2,col,y])=>{tx(g,10,y+8,n,{'font-size':23,'font-weight':600});
+    el('rect',{x:L,y:y-16,width:X(16)-L,height:34,fill:'#EEF2F5'},g);
+    const fill=el('rect',{x:L,y:y-16,width:0,height:34,fill:col},g);
+    let hatch=null;if(len2){hatch=el('rect',{x:X(len),y:y-16,width:0,height:34,fill:'none',stroke:col,'stroke-width':2,'stroke-dasharray':'5 4'},g)}
+    const s=mono(g,L,y+50,sub,{'font-size':19,fill:C.ink});return {fill,hatch,len,len2}});
+  // Haiphong markers
+  const mk=el('g',{},g);
+  const cur=el('line',{x1:L,x2:L,y1:T-10,y2:470,stroke:C.haz,'stroke-width':3},g);const cl=mono(g,L+6,T,'',{fill:C.haz,'font-size':17});
+  const set=m=>{cur.setAttribute('x1',X(m));cur.setAttribute('x2',X(m));cl.setAttribute('x',X(m)+6);cl.textContent=m.toFixed(0)+' mo';
+    bars.forEach(b=>{b.fill.setAttribute('width',Math.max(0,X(Math.min(m,b.len))-L));if(b.hatch)b.hatch.setAttribute('width',Math.max(0,X(Math.min(m,b.len2))-X(b.len)))})};
+  set(0);return set})();
+function runClock(){let m=0;clock(0);const step=()=>{if(m<16){m+=1;clock(m);later(900,step)}else later(3000,()=>{m=0;clock(0);later(900,step)})};later(900,step)}
+
+/* ---------- denial zones schematic ---------- */
+(()=>{const g=$('#zones');el('rect',{x:0,y:0,width:1000,height:560,fill:'#EEF4F7'},g);
+  el('path',{d:'M0,0 L170,0 C200,140 150,300 190,560 L0,560Z',fill:C.land,stroke:C.landE,'stroke-width':2},g);
+  el('path',{d:'M1000,0 L820,0 C790,160 840,330 800,560 L1000,560Z',fill:C.land,stroke:C.landE,'stroke-width':2},g);
+  tx(g,40,40,'MAINLAND',{'font-size':20,'font-weight':600,fill:'#7C6F4E','letter-spacing':'0.1em'});tx(g,960,40,'TAIWAN',{'font-size':20,'font-weight':600,fill:'#7C6F4E','letter-spacing':'0.1em','text-anchor':'end'});
+  const b1=el('g',{'data-b':'1'},g);
+  el('path',{d:'M820,90 A330 330 0 0 0 820,500',fill:C.roc,opacity:.12,stroke:C.roc,'stroke-dasharray':'6 5'},b1);
+  tx(b1,600,150,"Taiwan's shore-fire zone",{'font-size':21,'font-weight':600,fill:C.roc});
+  for(let i=0;i<7;i++)mineSym(b1,690+ (i%2)*40,200+i*34,8,C.roc);
+  tx(b1,560,470,'PLA MCM must clear here',{'font-size':20,fill:C.prc,'font-weight':600});
+  el('path',{d:'M380,450 L560,330',stroke:C.prc,'stroke-width':3,'marker-end':'url(#arr2)'},b1);
+  const defs=el('defs',{},g);const mk=el('marker',{id:'arr2',viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},defs);el('path',{d:'M0,0L10,5L0,10z',fill:C.prc},mk);
+  const b2=el('g',{'data-b':'2'},g);
+  el('path',{d:'M180,20 A620 620 0 0 1 180,540',fill:C.prc,opacity:.09,stroke:C.prc,'stroke-dasharray':'6 5'},b2);
+  tx(b2,250,90,'Chinese air and missile reach',{'font-size':21,'font-weight':600,fill:C.prc});
+  [[760,70],[750,505]].forEach(([x,y])=>{for(let i=0;i<4;i++)mineSym(b2,x-60+i*22,y,7,C.prc)});
+  tx(b2,770,106,'port approaches mined',{'font-size':18,fill:C.prc,'text-anchor':'end'});
+  tx(b2,770,540,'from outside Taiwan’s reach',{'font-size':18,fill:C.prc,'text-anchor':'end'});
+  mono(g,12,548,'SCHEMATIC',{'font-size':14});
+})();
+
+/* ---------- deck engine ---------- */
+const slides=$$('.slide'),N=slides.length;const stage=$('#stage');
+const HOOK={'s-prclay':()=>runSubs(),'s-roclay':()=>runMJ(),'s-clock':()=>runClock()};
+let idx=0,beat=0;
+function maxB(s){return +(s.dataset.beats||0)}
+function render(){stopAuto();slides.forEach((s,i)=>s.classList.toggle('active',i===idx));const s=slides[idx];
+  $$('[data-b]',s).forEach(e=>e.classList.toggle('on',+e.dataset.b<=beat));
+  $$('.pg',s).forEach(p=>p.textContent=String(idx+1).padStart(2,'0')+' / '+N);
+  $('#prog').style.width=((idx+ (maxB(s)?beat/(maxB(s)+1):0))/(N-1)*100)+'%';
+  (HOOK[s.id]||(()=>{}))(beat);
+  try{history.replaceState(null,'','#slide-'+(idx+1))}catch(e){}
+  if(notes)fillNotes();}
+function next(){const s=slides[idx];if(beat<maxB(s)){beat++;render()}else if(idx<N-1){idx++;beat=0;render()}}
+function prev(){if(beat>0){beat--;render()}else if(idx>0){idx--;beat=maxB(slides[idx]);render()}}
+function jump(i){idx=Math.max(0,Math.min(N-1,i));beat=0;render()}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+/* ui */
+const ui=$('#ui');let notes=null,over=null,help=null,black=null;
+function mk(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;ui.appendChild(d);return d}
+function fillNotes(){const s=slides[idx];const t=(s.querySelector('.notes-src')||{}).textContent||'';const nx=slides[idx+1];
+  notes.innerHTML='<p></p><div class="meta"></div>';notes.querySelector('p').textContent=t.trim();
+  notes.querySelector('.meta').textContent=`Slide ${idx+1}/${N} · step ${beat}/${maxB(s)}`+(nx?`\nNext: ${nx.dataset.title}`:'');notes.querySelector('.meta').style.whiteSpace='pre-line'}
+function tNotes(){if(notes){notes.remove();notes=null}else{notes=mk('notes','');fillNotes()}}
+function tOver(){if(over){over.remove();over=null;return}over=mk('over','');slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
+  b.innerHTML=`<span>${String(i+1).padStart(2,'0')} · ${maxB(s)} steps</span><b></b>`;b.querySelector('b').textContent=s.dataset.title;b.setAttribute('aria-current',String(i===idx));
+  b.onclick=()=>{tOver();jump(i)};over.appendChild(b)});const c=over.querySelector('[aria-current=true]');c&&c.focus()}
+function tHelp(){if(help){help.remove();help=null;return}help=mk('help',[['Next','→ ↓ PgDn space click'],['Back','← ↑ PgUp Backspace'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','. or B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''))}
+function tBlack(){if(black){black.remove();black=null}else black=mk('black','')}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!e.repeat)next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)prev()}
+  else if(k==='Home')jump(0);else if(k==='End'){idx=N-1;beat=maxB(slides[idx]);render()}
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen&&document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')tBlack();else if(k==='Escape'){over&&tOver();help&&tHelp();black&&tBlack()}});
+$('#viewport').addEventListener('click',e=>{if(black){tBlack();return}next()});
+$('#viewport').addEventListener('contextmenu',e=>{e.preventDefault();prev()});
+let sx=0;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)(dx<0?next:prev)()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else render()});
+const m=/#slide-(\d+)/.exec(location.hash);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+addEventListener('hashchange',()=>{const m=/#slide-(\d+)/.exec(location.hash);if(m&&+m[1]-1!==idx)jump(+m[1]-1)});
+render();
+})();
+</script>
+
+</body>
+</html>

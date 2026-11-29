@@ -29,7 +29,7 @@
 html,body{height:100%}
 body{margin:0;background:#1B2A36;color:var(--ink);font-family:var(--f-body);overflow:hidden}
 #viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
-#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;background:var(--sea);overflow:hidden;flex:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center center;background:var(--sea);overflow:hidden;flex:none}
 #stage::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:120px 120px;opacity:.55}
@@ -726,7 +726,7 @@ function render(){stopAuto();slides.forEach((s,i)=>s.classList.toggle('active',i
 function next(){const s=slides[idx];if(beat<maxB(s)){beat++;render()}else if(idx<N-1){idx++;beat=0;render()}}
 function prev(){if(beat>0){beat--;render()}else if(idx>0){idx--;beat=maxB(slides[idx]);render()}}
 function jump(i){idx=Math.max(0,Math.min(N-1,i));beat=0;render()}
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
 addEventListener('resize',fit);fit();
 /* ui */
 const ui=$('#ui');let notes=null,over=null,help=null,black=null;

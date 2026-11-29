@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Calibrated Coercion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 1920x1080 chart-table stage scaled to the window; every slide is a plotting sheet with bearing ticks on the frame. Light only, for bright rooms. */
+:root{
+  --paper:#E9EFF1; --sheet:#F7F9FA; --ink:#13263A; --ink2:#3B5064; --dim:#6B7D8C; --rule:#BCC9D1; --contour:#D3E0E6;
+  --us:#1F5FAD; --al:#C9741A; --pla:#B2322A; --ok:#2E6B4F;
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif; --f-narrow:"Archivo Narrow","Arial Narrow","Helvetica Neue",Arial,sans-serif; --f-mono:"Spline Sans Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#0F1C28;color:var(--ink);font-family:var(--f-head)}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--sheet);overflow:hidden}
+.slide{position:absolute;inset:0;padding:72px 96px 88px;box-sizing:border-box;display:none;flex-direction:column;gap:22px}
+.slide.active{display:flex}
+/* chart-table frame: hairline border with bearing ticks */
+#frame{position:absolute;inset:22px;border:1.5px solid var(--rule);pointer-events:none;z-index:5}
+#frame svg{position:absolute;inset:0;width:100%;height:100%}
+.kick{font:600 22px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:flex;gap:18px;align-items:center}
+.kick b{color:var(--pla);font-weight:600}
+h1{font:800 104px/1 var(--f-head);letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font:700 62px/1.05 var(--f-head);letter-spacing:-.02em;margin:0;text-wrap:balance;max-width:1600px}
+h3{font:600 30px/1.2 var(--f-head);margin:0}
+p,li{font:400 32px/1.38 var(--f-head);margin:0;color:var(--ink)}
+.small{font-size:26px;line-height:1.4;color:var(--ink2)}
+.mono{font-family:var(--f-mono)}
+.narrow{font-family:var(--f-narrow)}
+.row{display:flex;gap:40px;min-height:0;flex:1}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:#fff;border:1.5px solid var(--rule);padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-family:var(--f-narrow);font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:26px;color:var(--ink2)}
+.sparse .card p{font-size:36px;line-height:1.4}
+.sparse .card{padding:34px 36px}
+.take{margin-top:auto;border-top:2px solid var(--ink);padding-top:16px;font:600 32px/1.3 var(--f-head)}
+.take span{font:600 20px/1 var(--f-mono);letter-spacing:.1em;color:var(--pla);margin-right:14px;vertical-align:4px}
+.foot{position:absolute;left:96px;right:96px;bottom:38px;display:flex;justify-content:space-between;font:500 18px/1 var(--f-mono);color:var(--dim);letter-spacing:.06em;z-index:6}
+.us{color:var(--us)} .al{color:var(--al)} .pla{color:var(--pla)}
+.chip{display:inline-block;font:600 20px/1 var(--f-mono);padding:7px 11px;border:1.5px solid currentColor;letter-spacing:.04em}
+[data-b]{transition:opacity .45s ease, transform .45s ease}
+[data-b]:not(.on){opacity:0;transform:translateY(10px)}
+.dimmed{opacity:.28!important}
+svg text{font-family:var(--f-mono)}
+.big{font:800 150px/1 var(--f-head);letter-spacing:-.03em}
+.stat{display:flex;flex-direction:column;gap:6px}
+.stat .n{font:700 74px/1 var(--f-head);letter-spacing:-.02em}
+.stat .l{font:500 22px/1.3 var(--f-mono);color:var(--ink2)}
+table.t{border-collapse:collapse;font:500 26px/1.2 var(--f-mono);width:100%}
+table.t th{font:600 20px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);text-align:right;padding:10px 14px;border-bottom:2px solid var(--ink)}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:12px 14px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:26px;font:600 22px/1 var(--f-mono);align-items:center}
+.legend i{display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;z-index:20}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(15,28,40,.96);color:#E8EEF2;border-top:1px solid #2C4256;
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{color:#E8EEF2;font:400 17px/1.55 var(--f-head);max-width:80ch;white-space:pre-line;flex:1 1 320px;min-width:0}
+.notes .meta{font:500 13px/1.5 var(--f-mono);color:#9FB2C2;white-space:nowrap;text-align:right}
+.over{position:absolute;inset:0;background:rgba(15,28,40,.97);overflow:auto;box-sizing:border-box;
+  padding-block:calc(28px + env(safe-area-inset-top,0px)) 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:6px;padding:16px;border:1px solid #2C4256;color:#E8EEF2;min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--al)}
+.over b{font:600 19px/1.25 var(--f-head)} .over span{font:500 12px/1.4 var(--f-mono);color:#9FB2C2}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(15,28,40,.96);color:#E8EEF2;border:1px solid #2C4256;padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font:15px/1.4 var(--f-head);max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:#9FB2C2;font-size:13px}
+#black{position:fixed;inset:0;background:#000;z-index:30}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--pla);z-index:7;transition:width .3s}
+@media (prefers-reduced-motion:reduce){[data-b],#prog{transition:none} [data-b]:not(.on){transform:none}}
+</style>
+
+<div id="wrap"><div id="stage" aria-live="polite">
+<div id="frame"><svg id="ticks" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-id="title" data-title="Calibrated Coercion" data-beats="0">
+  <svg id="titlemap" style="position:absolute;right:40px;top:40px;width:900px;height:1000px" viewBox="0 0 900 1000" aria-hidden="true"></svg>
+  <div class="kick"><b>Taiwan Security Monitor</b><span>Working paper</span></div>
+  <div style="margin-top:110px;display:flex;flex-direction:column;gap:28px;max-width:1050px;position:relative">
+    <h1>Calibrated Coercion</h1>
+    <p style="font:500 44px/1.2 var(--f-head);color:var(--ink2)">How the PLA responds to US and allied Taiwan Strait transits</p>
+  </div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;max-width:1050px;position:relative">
+    <p style="font:700 34px/1.3 var(--f-head)">Ethan Connell, Jonathan Walberg, and Michael Hunzeker</p>
+    <p class="small">Taiwan Security Monitor, Schar School of Policy and Government, George Mason University · Walberg also Department of Politics, University of Virginia</p>
+  </div>
+  <aside class="sn" hidden>This paper asks a simple question with daily data: when a foreign warship passes through the Taiwan Strait, does PLA activity around Taiwan change, and does it change differently for American and allied ships?
+It draws on three Taiwan Security Monitor datasets: the PLA Activity Center, the Transit Tracker, and the China Coast Guard Incident Tracker. It is a working paper; the numbers here come from the frozen 989-day panel the current draft is built on.</aside>
+</section>
+
+<!-- 2 HOOK -->
+<section class="slide" data-id="gap" data-title="A 105-day gap" data-beats="3">
+  <div class="kick"><b>01</b><span>The hook</span></div>
+  <h2>For 105 days in 2026, no US or allied warship passed through the Strait</h2>
+  <div class="row" style="flex-direction:column;gap:26px">
+    <svg id="gapsvg" viewBox="0 0 1720 330" style="width:100%;height:330px" role="img" aria-label="Timeline from June 5 to September 18, 2026"></svg>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+      <div class="card" data-b="2"><h3>Meanwhile, the coast guard</h3><p>The gap coincided with intense China Coast Guard activity: the first-ever CCG incursion into Penghu's restricted waters, and a new pattern of patrols east of Taiwan near Orchid Island and Green Island.</p></div>
+      <div class="card" data-b="3"><h3>The question it raises</h3><p>Does PLA activity change when foreign warships pass through the Taiwan Strait? Years of qualitative reporting have not settled it.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>On September 18, 2026, the New Zealand frigate Te Mana and the replenishment oiler Aotearoa transited the Taiwan Strait. It was the first allied transit in over three months.
+Between the Dutch frigate De Ruyter's passage on June 5 and the New Zealand formation, no US or allied warship passed through. That 105-day gap was the longest of the year.
+It coincided with intense coast guard activity, including the first CCG incursion into Penghu's restricted waters and patrols east of Taiwan near Orchid and Green Islands.
+That raises the question the paper answers.</aside>
+</section>
+
+<!-- 3 QUESTION + LIT -->
+<section class="slide sparse" data-id="question" data-title="What is missing" data-beats="3">
+  <div class="kick"><b>02</b><span>Why it matters</span></div>
+  <h2>Everyone describes the response. Nobody has measured it.</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:start;margin-block:auto">
+    <div class="card" data-b="1"><h3>Two readings of a transit</h3><p>Washington, Tokyo, Canberra and Ottawa treat transits as routine demonstrations of commitment to international waterways. Beijing treats them as provocations.</p></div>
+    <div class="card" data-b="2"><h3>What the literature has</h3><p>Legal and strategic work on freedom of navigation; gray-zone frameworks; detailed accounts of PLA responses to individual transits: scrambles, tracking ships, Foreign Ministry tone.</p></div>
+    <div class="card" data-b="3"><h3>What it lacks</h3><p>A systematic test across many transits and many days: how many extra aircraft, for how long, and whether the response depends on who transits. The escalation debate runs without that evidence.</p></div>
+  </div>
+  <div class="take" data-b="3"><span>THIS PAPER</span>An event-study test on daily data, holding weekly and seasonal rhythms fixed.</div>
+  <aside class="sn" hidden>Freedom-of-navigation transits sit inside a large legal and strategic literature, and since 2018 allies have joined what used to be an American practice.
+Analysts have documented responses to individual transits in detail: fighter scrambles, tracking vessels, shifts in Foreign Ministry tone. What has been missing is an estimate across many transits: how many additional aircraft a transit typically generates, whether the effect lasts beyond the transit day, and whether it varies by who transits.
+Some argue transits provoke escalation and should be curtailed; others argue abandoning them concedes Beijing's position. That debate proceeds largely without quantitative evidence. The method borrows the event-study approach from the conflict literature.</aside>
+</section>
+
+<!-- 4 EXPECTATIONS -->
+<section class="slide sparse" data-id="expect" data-title="What we test" data-beats="3">
+  <div class="kick"><b>03</b><span>Expectations</span></div>
+  <h2>Three things to test</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:start;margin-block:auto">
+    <div class="card" data-b="1"><span class="chip pla" style="align-self:flex-start">1 · RESPONSE</span><p>Does PLA activity rise on the day a warship transits, relative to a similar day in the same month and year?</p></div>
+    <div class="card" data-b="2"><span class="chip" style="align-self:flex-start;color:var(--ink)">2 · WHO TRANSITS</span><p>Does the PLA treat <b class="us">US</b> warships differently from <b class="al">allied</b> ones? One reading: US ships are the force that could intervene in a Taiwan contingency; allied ships signal political solidarity.</p></div>
+    <div class="card" data-b="3"><span class="chip" style="align-self:flex-start;color:var(--ink2)">3 · TIMING</span><p>Does activity rise before a transit (anticipation), and how long does it last after?</p></div>
+  </div>
+  <aside class="sn" hidden>The paper tests three things. First, whether PLA activity rises on transit days once day-of-week, month and year effects are held fixed.
+Second, whether the PLA distinguishes American from allied warships. The motivating idea is threat ranking: an Aegis destroyer is the kind of ship that could matter in a Taiwan contingency and is an electronic-intelligence priority, while an allied frigate mostly signals political solidarity.
+Third, timing: whether activity rises before transits, which would suggest anticipation, and how quickly it fades afterward.</aside>
+</section>
+
+<!-- 5 DATA -->
+<section class="slide" data-id="data" data-title="Data" data-beats="2">
+  <div class="kick"><b>04</b><span>Data</span></div>
+  <h2>989 days, four domains, 24 transit days</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px">
+    <div class="card stat"><span class="n">989</span><span class="l">daily observations<br>1 Jan 2024 – 15 Sep 2026</span></div>
+    <div class="card stat"><span class="n">4</span><span class="l">PLA measures: aircraft, ADIZ headline count, PLAN vessels, official ships</span></div>
+    <div class="card stat"><span class="n">24</span><span class="l">transit days: <b class="us">9 US</b> (incl. 2 mixed) · <b class="al">15 allied-only</b></span></div>
+    <div class="card stat"><span class="n">113</span><span class="l">CCG incidents in restricted waters, Oct 2024 – Sep 2026</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;margin-block:auto">
+    <div class="card" data-b="1"><h3>Sources</h3><p class="small">Taiwan Security Monitor: PLA Activity Center (from Taiwan MND daily releases), Transit Tracker (navy releases, state media, TSM AIS monitoring), CCG Incident Tracker. Ships transiting together on one date count as one event.</p></div>
+    <div class="card" data-b="2"><h3>Measurement notes</h3><p class="small">Aircraft = detections, not confirmed sorties. "ADIZ" is MND's headline count of aircraft that crossed the median line and/or entered the ADIZ; the wording changed across 2024–26, so it is not a pure median-line count. PLAN and official ships are observed from 13 Aug 2024. A transit's date is its passage date; that rule matters (slide 13).</p></div>
+  </div>
+  <aside class="sn" hidden>The panel runs from January 1, 2024 to September 15, 2026: 989 days. It was rebuilt from the MND-verified TSM series and frozen for this paper.
+There are 24 transit days: nine with a US ship, including two days when US and allied ships passed together, and fifteen allied-only.
+Some measurement notes. Aircraft are detections by Taiwan's surveillance, not confirmed sorties. The ADIZ column is MND's single headline count of aircraft that crossed the median line and/or entered the ADIZ, and MND's wording changed, so it is not a clean median-line count. Naval and official-ship counts start in August 2024. The CCG tracker begins October 2024 and has 113 incidents (from the draft; not re-checked against data).</aside>
+</section>
+
+<!-- 6 MAP -->
+<section class="slide" data-id="map" data-title="The transits" data-beats="0">
+  <div class="kick"><b>05</b><span>The transits, Jan 2024 – Jun 2026</span></div>
+  <div class="row" style="gap:50px">
+    <svg id="mapsvg" viewBox="0 0 900 860" style="width:860px;height:822px;flex:none" role="img" aria-label="Schematic map of the Taiwan Strait with transits appearing in date order"></svg>
+    <div class="col" style="flex:1;padding-top:10px">
+      <h2 style="font-size:54px">Who passed through, and when</h2>
+      <div class="legend"><span><i style="background:var(--us)"></i>US ship present</span><span><i style="background:var(--al)"></i>Allied only</span></div>
+      <div id="mapdate" class="mono" style="font:600 64px/1 var(--f-mono);margin-top:10px">—</div>
+      <div id="mapwho" style="font:600 34px/1.25 var(--f-head);min-height:90px"></div>
+      <div style="display:flex;gap:40px">
+        <div class="stat"><span class="n us" id="mapus">0</span><span class="l">US days</span></div>
+        <div class="stat"><span class="n al" id="mapal">0</span><span class="l">allied-only days</span></div>
+      </div>
+      <div id="maplog" class="mono" style="font:500 19px/1.5 var(--f-mono);color:var(--ink2);columns:2;column-gap:30px"></div>
+      <p class="small" style="margin-top:auto">Schematic chart, not to scale; lanes are drawn for display and do not show actual tracks or direction. Navies: United States, Canada, Japan, Australia, United Kingdom, France, Netherlands, Germany, New Zealand.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>This plays through the 24 transit days in order. Blue days had a US ship; amber days were allied-only.
+The United States is the most frequent transiter in the window, with nine days. Canada, Japan, Australia, the United Kingdom, France, the Netherlands, Germany and New Zealand account for the rest. Two days, October 2024 and September 2025, had US and allied ships together; the paper counts those as US days.
+The chart is schematic: the lanes are spread out for legibility and do not show real tracks or direction of travel.</aside>
+</section>
+
+<!-- 7 TIMELINE -->
+<section class="slide" data-id="timeline" data-title="Daily PLA aircraft" data-beats="2">
+  <div class="kick"><b>06</b><span>The outcome series</span></div>
+  <h2>PLA aircraft around Taiwan, every day for 989 days</h2>
+  <svg id="tlsvg" viewBox="0 0 1720 560" style="width:100%;height:560px" role="img" aria-label="Daily PLA aircraft detections with transit days marked"></svg>
+  <div style="display:flex;gap:50px;align-items:flex-end">
+    <div class="legend"><span><i style="background:#9AAEBC"></i>Daily aircraft</span><span><i style="background:var(--us)"></i>US transit day</span><span><i style="background:var(--al)"></i>Allied-only day</span></div>
+    <div id="tlread" class="mono" style="font:600 26px/1.2 var(--f-mono);margin-left:auto;min-height:32px"></div>
+  </div>
+  <aside class="sn" hidden>This is the raw aircraft series: Taiwan MND's daily count of PLA aircraft detected around Taiwan. Most of the variation has nothing to do with transits: exercises like the Joint Sword and Strait Thunder series, weather, and operational tempo.
+On the second click the transit days are marked, and the readout steps through each one with that day's count.
+Raw transit-day averages are higher than other days, but the regressions are what hold the weekly, monthly and yearly rhythms fixed.</aside>
+</section>
+
+<!-- 8 DESIGN -->
+<section class="slide" data-id="design" data-title="Design" data-beats="3">
+  <div class="kick"><b>07</b><span>Design</span></div>
+  <h2>Compare a transit day with a similar day in the same month and year</h2>
+  <svg id="winsvg" viewBox="0 0 1720 210" style="width:100%;height:210px" role="img" aria-label="Event windows around a transit"></svg>
+  <div class="card" data-b="1" style="gap:16px">
+    <p class="mono" style="font:500 30px/1.4 var(--f-mono)">Y<sub>d</sub> = α + β<sub>1</sub>Transit<sub>d</sub> + β<sub>2</sub>Post7<sub>d</sub> + β<sub>3</sub>Pre3<sub>d</sub> + day-of-week + month + year + ε<sub>d</sub></p>
+    <p class="small">Split model: Transit<sub>US</sub> and Transit<sub>Allied</sub> replace Transit, with a Wald test of equality. Lag model: separate indicators for leads 1–3 and lags 1–7.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px" data-b="2">
+    <div class="card"><h3>HC1</h3><p class="small">Heteroskedasticity-robust errors (main)</p></div>
+    <div class="card"><h3>Newey-West</h3><p class="small">7-day bandwidth, for serial correlation</p></div>
+    <div class="card"><h3>Randomization</h3><p class="small">2,000 random draws of 24 transit dates</p></div>
+    <div class="card"><h3>Label permutation</h3><p class="small">Shuffle US/allied labels across the 24 real dates</p></div>
+  </div>
+  <p class="small" data-b="3">Coast guard incidents (rare counts, about 0.16 a day) get a Poisson model with the same controls.</p>
+  <aside class="sn" hidden>The design is an event study. Each transit day is compared with other days, holding fixed day-of-week effects (PLA activity is lower at weekends), month effects (typhoon season, exercise periods, political calendars) and year effects (the secular growth in PLA tempo).
+The window terms separate the transit day itself, the seven days after, and the three days before, which is the anticipation test.
+Inference: robust errors; Newey-West errors with a seven-day bandwidth; randomization inference that redraws 24 fake transit dates 2,000 times; and a permutation of the US and allied labels across the real dates. Coast guard incidents get a Poisson model.</aside>
+</section>
+
+<!-- 9 DESCRIPTIVES -->
+<section class="slide" data-id="desc" data-title="Raw averages" data-beats="4">
+  <div class="kick"><b>08</b><span>Raw averages by window</span></div>
+  <h2>On transit days, PLA aircraft counts jump</h2>
+  <div class="row">
+    <svg id="descsvg" viewBox="0 0 1180 640" style="width:1180px;height:640px;flex:none" role="img" aria-label="Mean PLA activity by window"></svg>
+    <div class="col" style="flex:1;justify-content:center">
+      <div id="descread" style="font:600 34px/1.35 var(--f-head)"></div>
+      <p class="small">Means from the frozen 989-day panel. Windows: transit day (24; 19 for PLAN and official ships, which start 13 Aug 2024), three days before (57), seven days after (159), all other days (749). Raw means, no controls.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>Before any controls: on the 24 transit days, Taiwan detected about 21.6 PLA aircraft on average, against about 12.1 on ordinary days. The ADIZ headline count rises from about 7.8 to 13.5. Naval and official-ship counts barely move.
+The three days before a transit look like ordinary days, which is the first sign of no anticipation.
+These are raw means computed from the frozen panel. The draft's Table 1 still shows figures from the earlier panel (20.4 and 12.0); the pattern is the same.</aside>
+</section>
+
+<!-- 10 MAIN RESULT -->
+<section class="slide" data-id="pooled" data-title="Main result" data-beats="4">
+  <div class="kick"><b>09</b><span>Main result · pooled transit-day effect</span></div>
+  <h2>About eight more PLA aircraft on the day a warship transits</h2>
+  <div class="row">
+    <svg id="poolsvg" viewBox="0 0 1100 620" style="width:1100px;height:620px;flex:none" role="img" aria-label="Pooled transit-day coefficients with 95 percent intervals"></svg>
+    <div class="col" style="flex:1;justify-content:center;gap:24px">
+      <div class="card" data-b="1"><h3>Aircraft</h3><p class="mono" style="font:600 40px/1.2 var(--f-mono)">+8.21 <span class="small">(SE 2.24)</span></p><p class="small">HC1 p &lt; .001 · Newey-West p &lt; .001 · randomization p = .007</p></div>
+      <div class="card" data-b="2"><h3>ADIZ headline count</h3><p class="mono" style="font:600 40px/1.2 var(--f-mono)">+4.46 <span class="small">(SE 1.88)</span></p><p class="small">HC1 p = .018 · NW p = .022 · RI p = .030</p></div>
+      <p class="small" data-b="3">PLAN +0.89 (p = .091; RI p = .127). Official ships −0.26 (p = .342).</p>
+    </div>
+  </div>
+  <div class="take" data-b="4"><span>READ</span>A sharp, same-day air surge: about two-thirds above an ordinary day's twelve aircraft.</div>
+  <aside class="sn" hidden>Pooling all 24 transit days: on a transit day, about 8.2 more PLA aircraft are detected around Taiwan than on a comparable day in the same month and year. That holds with robust errors, with Newey-West errors, and under randomization inference: in 2,000 draws of 24 random dates, only 0.7 percent produced an effect that large.
+The ADIZ headline count rises by about 4.5. Naval vessels move a little, about 0.9, which is marginal and does not survive randomization inference. Official ships show nothing.
+These are the Table 3 Panel B numbers from the rebuilt panel.</aside>
+</section>
+
+<!-- 11 US VS ALLIED -->
+<section class="slide" data-id="split" data-title="US vs allied" data-beats="5">
+  <div class="kick"><b>10</b><span>Who transits</span></div>
+  <h2>US and allied transits both draw the surge. We cannot tell them apart.</h2>
+  <div class="row">
+    <svg id="splitsvg" viewBox="0 0 1150 640" style="width:1150px;height:640px;flex:none" role="img" aria-label="US and allied transit-day coefficients by domain with 95 percent intervals"></svg>
+    <div class="col" style="flex:1;gap:18px">
+      <div class="legend"><span><i style="background:var(--us)"></i>US ship present (9)</span><span><i style="background:var(--al)"></i>Allied only (15)</span></div>
+      <table class="t" id="splittab"><thead><tr><th>Domain</th><th>US</th><th>Allied</th><th>p (US = Allied)</th></tr></thead><tbody></tbody></table>
+      <p class="small" data-b="5">Label permutation, aircraft: p = .435. The US point estimate is larger (10.5 vs 6.8), but the difference is well within noise with 9 and 15 events.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>Splitting US and allied days. US transit days come with about 10.5 more aircraft; allied-only days with about 6.8. Both are clearly above zero. But the difference between them is not statistically distinguishable: the Wald test gives p = .381, and shuffling the US and allied labels across the 24 dates gives p = .435.
+The ADIZ effects are essentially identical, about 4.4 and 4.5. The US naval-vessel estimate is larger, 2.1 against 0.3, but that difference is not significant either (p = .134).
+So the evidence supports a response to transits in general. It does not yet support a different response to American and allied ships. With nine and fifteen events, the test has little power to find a difference.</aside>
+</section>
+
+<!-- 12 SAME DAY VS WEEK -->
+<section class="slide" data-id="sameday" data-title="Same day vs the week after" data-beats="3">
+  <div class="kick"><b>11</b><span>Same day vs. the next days</span></div>
+  <h2>The air surge is a one-day event; the ADIZ count stays a little higher</h2>
+  <div class="row">
+    <svg id="samesvg" viewBox="0 0 1200 600" style="width:1200px;height:600px;flex:none" role="img" aria-label="Transit-day versus post-transit-week coefficients"></svg>
+    <div class="col" style="flex:1;justify-content:center;gap:22px">
+      <div class="card" data-b="1"><h3>Aircraft</h3><p class="small">Transit day +8.21 · each of the next 7 days +1.72 (p = .084)</p></div>
+      <div class="card" data-b="2"><h3>ADIZ headline count</h3><p class="small">Transit day +4.46 · next 7 days +1.87 (p = .024)</p></div>
+      <div class="card" data-b="3"><h3>Three days before</h3><p class="small">Aircraft +0.48 (p = .737) · ADIZ −0.13 (p = .901)</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>Comparing the transit day with the week after and the three days before.
+For aircraft, the transit day carries almost all of the effect. The average day in the following week is only about 1.7 aircraft higher, and that is marginal.
+For the ADIZ headline count, the week after stays about 1.9 higher, which is significant at the five percent level.
+Before transits, nothing: the pre-transit window is indistinguishable from ordinary days for every measure.</aside>
+</section>
+
+<!-- 13 LAGS -->
+<section class="slide" data-id="lags" data-title="Day by day" data-beats="2">
+  <div class="kick"><b>12</b><span>Day by day · leads and lags</span></div>
+  <h2>No build-up before a transit; no significant lags after the transit day</h2>
+  <div class="row">
+    <svg id="lagsvg" viewBox="0 0 1300 620" style="width:1300px;height:620px;flex:none" role="img" aria-label="Lead and lag coefficients around transit day"></svg>
+    <div class="col" style="flex:1;justify-content:center;gap:20px">
+      <div id="lagname" style="font:700 40px/1.1 var(--f-head)">Aircraft</div>
+      <p class="small" id="lagnote"></p>
+      <p class="small" style="margin-top:auto">Re-estimated on the frozen 989-day panel (leads 1–3, lags 1–7, same fixed effects, HC1), with lead/lag dummies set to 0 on transit days. Bars are 95% intervals.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>Each day around the transit gets its own coefficient. For aircraft, the transit day stands alone at about plus 8; every lead and every lag is statistically indistinguishable from zero. The PLA does not build up before a transit, and no lag after the transit day is significant for aircraft.
+The ADIZ count: a transit-day jump of about 4.5, then positive values afterward, including around day six.
+The day-six result depends on coding. With lag dummies that exclude transit days, lag 6 is p = .11. With plain overlapping dummies, as the draft describes the model, it is +4.91 with p of about .04 (robust and Newey-West). The draft's table, from the earlier panel, also reported a naval dip at day five, which is p = .074 here. Treat the "slow burn" reading as a hypothesis, not a finding.</aside>
+</section>
+
+<!-- 14 SENSITIVITY -->
+<section class="slide" data-id="shift" data-title="The dating rule" data-beats="4">
+  <div class="kick"><b>13</b><span>Robustness · the dating rule</span></div>
+  <h2>The result depends on getting the transit date exactly right</h2>
+  <div class="row">
+    <svg id="shiftsvg" viewBox="0 0 1150 600" style="width:1150px;height:600px;flex:none" role="img" aria-label="Pooled aircraft effect under shifted transit dates and without 2024"></svg>
+    <div class="col" style="flex:1;justify-content:center;gap:20px">
+      <div class="card"><h3>The rule</h3><p class="small">MND's daily row D covers 06:00 D to 06:00 D+1. A transit is assigned to the row with its passage date. No further shift.</p></div>
+      <div class="card" data-b="4"><h3>Why it matters</h3><p class="small">A transit's public date can lag the passage by up to a day. Shift every date one day earlier and the effect vanishes; one day later and it halves. Dropping 2024 (14 events left) does not change it.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>This is the most important caveat. The aircraft effect is tied to the exact day.
+As dated, the pooled aircraft effect is about 8.2. Move every transit one day earlier and it falls to about zero, minus 0.17. Move every transit one day later and it roughly halves to 4.4, with p = .100. Dropping all of 2024, which leaves 14 events, gives 8.9 and stays significant.
+That pattern fits a same-day response, but it also means dating errors matter a great deal. The panel's rule is that MND row D covers 6 a.m. on D to 6 a.m. the next day, and each transit goes on its passage date.</aside>
+</section>
+
+<!-- 15 CCG -->
+<section class="slide" data-id="ccg" data-title="Coast guard" data-beats="2">
+  <div class="kick"><b>14</b><span>Coast guard incidents</span></div>
+  <h2>Coast guard incursions: pointing up, but too few to tell</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:60px">
+    <div class="card stat"><span class="n">1.42</span><span class="l">incident-rate ratio, transit day (p = .508)</span></div>
+    <div class="card stat"><span class="n">1.30</span><span class="l">incident-rate ratio, following week (p = .340)</span></div>
+    <div class="card stat" data-b="1"><span class="n">12 of 16</span><span class="l">transits with more CCG incidents in the 14 days after than in the 7 days before</span></div>
+  </div>
+  <div class="take" data-b="2"><span>READ</span>113 incidents over 715 days is not enough power. The direction is consistent with more coast guard pressure after transits.</div>
+  <aside class="sn" hidden>The coast guard results are suggestive and nothing more. A Poisson model puts transit-day incident rates 42 percent higher and the following week 30 percent higher, but neither is close to significant.
+Event by event, 12 of the 16 transits in the coast guard tracking period had more incidents in the two weeks after than in the week before. With 113 incidents over 715 days, the analysis is underpowered.
+These coast guard figures (113 incidents, the incident-rate ratios, 12 of 16, 715 days) are from the draft; they were not re-checked against data for this deck.</aside>
+</section>
+
+<!-- 16 INTERPRETATION -->
+<section class="slide sparse" data-id="interp" data-title="Reading the results" data-beats="2">
+  <div class="kick"><b>15</b><span>Interpretation</span></div>
+  <h2>The PLA reacts; it does not anticipate</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;margin-block:auto">
+    <div class="card" data-b="1"><h3>Reading 1 · an intelligence gap</h3><p>Transits are announced after a ship enters the Strait, and allied navies do not publish schedules. If PLA surveillance cannot see a destroyer coming, the absence of anticipation is a gap.</p></div>
+    <div class="card" data-b="2"><h3>Reading 2 · waiting for the public fact</h3><p>The PLA may have warning but hold its response until the transit is confirmed and visible, so as not to reveal what it can see. Then the public fact of a transit, not the passage, is the trigger. Harder to test with these data.</p></div>
+  </div>
+  <aside class="sn" hidden>Across every specification, no pre-transit coefficient is significant. Two readings fit that.
+One is an intelligence gap: transits are announced after the ship enters the Strait, and allied navies do not publish schedules, so the PLA may simply not know in time.
+The other is that the PLA does know but waits until the transit is confirmed and public, because responding earlier would reveal intelligence capabilities. On that reading the trigger is the public fact of the transit. The data cannot separate the two.</aside>
+</section>
+
+<!-- 17 POLICY -->
+<section class="slide sparse" data-id="policy" data-title="Policy" data-beats="2">
+  <div class="kick"><b>16</b><span>Implications</span></div>
+  <h2>What this means for planning a transit</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:30px;align-items:start;margin-block:auto">
+    <div class="card" data-b="1"><h3>Timing of the response</h3><p>No detectable build-up before transits; aircraft surge mostly same-day.</p></div>
+    <div class="card" data-b="2"><h3>Allies are not a free pass</h3><p>Allied-only transits draw an air surge too (+6.8 aircraft). Whether it is smaller than the US response, the data cannot yet say.</p></div>
+  </div>
+  <aside class="sn" hidden>For navies planning passages: there is no detectable build-up before transits, and the aircraft surge is mostly a same-day event.
+Allied transits are not a way to avoid a PLA reaction: allied-only days show a clear air surge as well. The point estimate is smaller than for US days, but the difference is not statistically distinguishable, so the data cannot yet support substituting allied transits for American ones to lower the response. Multinational formations, like the September 2024 Japan–Australia–New Zealand transit, are too few to test.</aside>
+</section>
+
+<!-- 18 LIMITS -->
+<section class="slide" data-id="limits" data-title="Limits and next steps" data-beats="2">
+  <div class="kick"><b>17</b><span>Limits and next steps</span></div>
+  <h2>What this design cannot do yet</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-block:auto">
+    <div class="col" data-b="1">
+      <h3 class="pla">Limits</h3>
+      <ul style="margin:0;padding-left:30px;display:flex;flex-direction:column;gap:12px">
+        <li>24 transit days limit power, above all for US vs. allied.</li>
+        <li>Transit timing is not random; navies may time passages strategically.</li>
+        <li>Political events (arms sales, meetings, summits) are not controlled for.</li>
+        <li>The effect is sensitive to the transit dating rule.</li>
+        <li>Observational: associations, not proof of cause.</li>
+      </ul>
+    </div>
+    <div class="col" data-b="2">
+      <h3 class="us">Next steps</h3>
+      <ul style="margin:0;padding-left:30px;display:flex;flex-direction:column;gap:12px">
+        <li>Extend the panel as transits accumulate.</li>
+        <li>Add political-event controls.</li>
+        <li>Use vessel-level AIS to separate shadowing the transit from wider posturing.</li>
+        <li>Test multinational formations: combined response, or the most threatening participant's?</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="sn" hidden>The limits are real. Twenty-four events is a small sample, and splitting nine and fifteen makes the US-versus-allied comparison weak. Transit dates are not randomly assigned; navies may time passages strategically, and there is no instrument for timing. Political events such as arms-sale announcements and high-level meetings are not controlled for. And the effect depends on the dating rule.
+Next steps: extend the panel, add political-event controls, use vessel-level AIS data to tell shadowing apart from broader posturing, and, with more events, test whether multinational formations draw a combined response or the response tied to the most threatening participant.</aside>
+</section>
+
+<!-- 19 CONCLUSION -->
+<section class="slide" data-id="end" data-title="Conclusion" data-beats="2">
+  <div class="kick"><b>18</b><span>Conclusion</span></div>
+  <h2 style="font-size:76px;max-width:1500px;margin-top:40px">Transits are not routine to the PLA. The response is real, same-day, and short.</h2>
+  <p data-b="1" style="font-size:40px;max-width:1450px;color:var(--ink2)">Whether Beijing ranks US and allied ships differently is still an open question: the point estimates differ, the tests cannot tell them apart.</p>
+  <div data-b="2" style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">
+    <p class="small">Ethan Connell · Jonathan Walberg · Michael Hunzeker<br>Taiwan Security Monitor · Working paper</p>
+    <p class="mono" style="font:600 26px/1.3 var(--f-mono);color:var(--ink2)">Questions and comments welcome</p>
+  </div>
+  <aside class="sn" hidden>To close: Taiwan Strait transits are treated in policy circles as routine assertions of navigational rights. The PLA does not treat them as routine. Transits come with a sharp same-day aircraft surge that fades within about two days, and there is no sign of anticipation.
+What the data cannot yet say is whether Beijing ranks American and allied ships differently. That is the question the title points to, and answering it needs more events and better controls. Thank you.</aside>
+</section>
+
+<div class="foot"><span id="footl">CALIBRATED COERCION · CONNELL, WALBERG &amp; HUNZEKER · WORKING PAPER</span><span id="footr"></span></div>
+<div id="prog"></div>
+</div></div>
+<div id="ui"></div>
+<div id="black" hidden></div>
+
+<script>
+const DATA={"start":"2024-01-01","air":[4,9,6,8,13,8,9,10,8,15,10,8,0,6,15,9,24,12,10,3,4,7,7,18,10,33,9,7,9,7,33,8,10,7,2,25,9,0,7,5,6,2,2,4,21,8,7,7,7,24,10,11,11,9,4,11,10,15,19,10,9,21,16,12,14,8,9,9,7,8,2,10,26,11,10,4,9,9,15,32,36,13,6,5,13,9,20,4,8,4,0,6,30,3,0,1,0,0,7,10,14,14,16,6,18,11,10,18,6,8,21,10,2,2,10,0,1,22,0,7,0,4,26,9,7,3,10,16,23,6,15,11,2,10,45,27,8,18,7,6,0,0,1,49,62,7,21,3,13,38,13,9,2,0,19,26,1,6,13,9,9,11,13,23,8,12,6,2,20,18,11,36,41,15,23,17,18,35,18,23,5,6,13,22,30,36,30,15,14,15,35,66,18,30,16,10,18,20,20,17,22,22,12,18,22,0,0,0,0,18,14,25,29,17,18,36,9,12,36,27,18,28,8,9,15,27,6,13,13,7,8,5,11,8,41,38,12,12,15,30,13,25,30,10,18,19,13,14,19,9,7,21,17,21,29,22,21,7,6,8,9,20,28,7,6,0,0,2,43,41,15,8,9,8,0,0,0,13,4,27,12,12,27,20,24,11,25,153,22,20,19,10,6,14,17,15,12,4,22,8,22,6,10,8,0,5,27,44,20,12,13,11,12,9,7,10,24,15,8,3,0,6,9,14,11,20,25,8,12,5,17,13,33,18,9,15,16,15,9,16,15,7,10,47,53,34,12,17,4,5,10,15,10,12,9,11,2,8,3,0,5,7,5,23,5,2,3,24,5,5,7,15,25,11,4,8,8,6,10,24,10,13,17,9,4,9,14,35,10,28,6,4,6,6,6,7,1,8,21,11,12,27,9,11,14,5,32,30,6,5,19,4,41,8,36,36,28,8,11,5,12,11,45,8,17,11,10,19,5,0,5,2,9,11,13,11,20,12,3,1,13,59,13,27,18,47,13,9,21,27,20,30,1,1,0,0,76,59,16,12,7,4,16,25,11,2,34,0,6,10,17,34,11,14,1,7,11,29,19,9,1,5,29,27,20,34,5,7,8,6,16,9,5,14,7,5,36,31,35,29,21,12,16,21,6,15,23,20,8,1,4,34,31,0,16,12,5,6,3,2,24,38,34,11,7,14,43,10,15,0,0,0,17,7,25,50,40,12,5,12,37,33,29,4,8,6,7,53,41,41,18,0,0,0,31,12,1,14,11,17,26,18,58,11,18,2,1,8,4,48,26,17,4,4,3,11,37,20,11,5,5,12,16,15,57,54,8,12,14,14,8,7,21,6,6,10,21,22,22,22,4,9,6,23,41,19,15,5,8,10,9,6,17,28,21,27,3,13,14,22,31,27,26,24,31,7,13,5,2,3,15,1,1,11,19,6,8,33,12,11,6,10,9,10,3,26,9,8,7,16,13,12,16,23,18,27,2,3,2,2,3,11,9,8,4,10,25,5,5,5,6,6,2,2,12,38,18,10,6,8,0,0,21,20,30,8,13,9,16,29,18,8,8,11,20,17,4,26,27,9,9,10,8,14,29,2,4,8,7,27,33,9,2,3,13,23,40,7,6,7,4,6,5,6,2,13,3,2,130,77,3,0,4,0,3,8,11,9,23,3,4,0,10,20,9,34,26,9,2,2,4,2,11,26,4,5,2,4,5,26,3,1,0,2,13,12,8,6,0,0,4,9,17,42,1,11,3,0,0,0,14,8,2,0,0,0,30,8,0,0,0,0,0,0,0,2,0,0,0,0,5,3,3,26,2,2,36,12,6,2,0,0,3,16,4,6,13,19,1,1,11,25,2,2,0,3,1,2,6,7,17,2,0,9,5,3,5,5,2,5,24,6,15,2,8,28,7,22,10,2,4,29,1,2,1,0,22,12,8,12,7,9,2,3,0,0,5,7,13,24,7,6,16,4,9,29,10,9,10,16,1,0,7,18,32,7,22,4,2,1,0,11,14,6,1,0,0,0,0,4,5,2,23,6,11,14,2,1,0,0,2,13,5,30,8,0,5,4,9,28,2,0,0,0,3,6,5,9,0,10,2,4,12,21,8,29,4,3,1,8,12,27,5,5,1,6,21,14,10,14,4,1,2,6,18,9,4,11,1,5,20,7,0,3,0,2,0,0,0,0,0,3,4,2,1,0,0,2,21,2,8,6,18,11,7,5,4,8,15],"adiz":[1,2,1,2,1,null,1,2,1,2,null,1,0,1,2,2,11,1,2,0,0,1,0,4,2,13,2,1,0,0,14,3,0,1,0,13,0,0,3,2,1,0,1,1,14,1,0,1,1,11,6,5,2,0,0,2,0,3,12,3,4,10,10,2,0,1,1,4,2,0,0,4,18,4,6,1,3,2,6,20,13,4,1,1,3,4,14,0,1,0,0,2,20,0,0,1,0,0,4,6,6,9,12,4,11,8,4,12,5,3,17,8,0,0,7,0,1,12,0,5,0,4,17,0,1,2,4,8,8,4,9,8,2,10,26,19,1,12,0,null,0,0,1,35,47,0,10,3,3,28,11,8,2,0,17,19,null,2,6,5,5,7,9,19,3,7,4,2,12,12,8,34,32,8,19,10,5,33,17,20,5,2,10,20,19,35,23,14,13,14,26,56,14,20,14,8,8,13,10,12,17,15,5,6,12,0,0,0,0,13,7,20,13,14,11,31,6,6,31,17,12,22,3,3,11,19,6,11,12,3,4,1,7,3,32,32,7,6,9,27,10,17,20,6,15,16,null,13,15,1,2,16,12,13,20,18,17,2,0,4,6,15,26,null,3,0,0,2,34,32,10,6,8,4,0,0,0,8,2,19,8,9,15,13,22,9,16,111,13,20,15,0,2,7,11,11,5,2,16,6,17,4,5,4,0,5,14,37,16,9,8,7,9,6,2,8,15,9,4,0,0,2,3,7,9,18,13,4,8,4,10,9,21,7,3,11,10,4,6,7,11,6,6,16,23,22,6,13,2,1,4,2,4,5,6,8,0,6,1,0,5,1,3,16,3,1,3,18,3,4,6,14,19,null,null,null,null,null,null,null,null,11,13,4,3,5,null,null,9,null,null,null,null,null,null,null,null,null,null,4,8,23,9,9,9,3,22,23,4,1,15,2,28,4,33,29,25,3,11,3,10,9,34,6,15,5,9,11,2,0,4,0,7,9,8,5,11,9,3,1,7,43,6,20,13,41,11,7,20,25,12,20,1,1,0,0,37,31,15,9,5,2,15,18,9,2,19,0,2,6,11,14,7,13,1,1,9,25,14,9,1,1,16,27,18,27,1,7,6,4,12,3,1,12,4,0,17,30,25,18,21,10,13,16,6,15,null,18,6,1,0,34,22,0,7,10,4,0,1,2,18,35,25,6,5,14,25,8,9,0,0,0,9,4,19,46,27,8,3,10,34,24,17,3,0,3,1,37,30,27,12,0,0,0,24,10,1,9,9,7,21,6,45,7,15,0,1,0,2,36,24,8,4,4,1,10,26,16,4,0,4,8,8,14,38,47,6,8,8,6,8,null,13,2,3,2,17,15,9,18,0,5,1,16,24,16,11,2,2,1,1,2,9,24,12,14,2,13,14,15,25,26,23,15,26,3,8,3,0,0,11,0,1,9,15,5,6,23,7,8,1,5,2,7,0,18,6,4,3,13,8,8,14,21,18,19,0,1,0,2,1,9,9,5,2,8,23,1,3,3,3,1,2,0,12,31,10,4,2,1,0,0,18,17,17,2,7,7,13,17,12,6,6,3,14,10,0,23,25,3,1,4,2,8,19,0,2,2,2,null,23,4,0,1,9,null,26,0,0,5,0,2,1,2,0,12,3,0,90,35,1,0,1,0,3,2,9,9,19,1,1,0,3,17,9,18,7,3,2,1,4,0,9,18,2,5,0,0,3,19,0,1,0,2,11,11,6,5,0,0,4,6,14,32,0,9,0,0,0,0,10,8,1,0,0,0,22,6,0,0,0,0,0,0,0,2,0,0,0,0,3,2,3,16,0,2,24,5,4,1,0,0,3,13,4,4,9,13,1,1,11,16,2,2,0,3,1,2,5,7,15,1,0,8,4,3,3,3,2,4,11,4,14,0,0,18,6,20,9,2,4,15,1,2,1,0,18,10,8,9,5,5,1,3,0,0,4,7,10,13,6,6,13,3,8,24,9,9,10,16,0,0,7,14,25,5,2,0,2,1,0,9,13,4,0,0,0,0,0,4,1,0,20,3,3,10,2,0,0,0,0,9,2,26,6,0,3,3,4,20,0,0,0,0,3,1,3,6,0,8,2,4,11,20,6,17,0,1,1,6,10,22,5,3,1,6,17,6,6,11,2,1,2,4,15,6,3,7,1,3,15,5,0,3,0,0,0,0,0,0,0,3,3,2,1,0,0,2,13,2,4,2,13,10,5,3,2,7,12],"flag":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"events":[["2024-01-24",1,"USA",1],["2024-03-05",1,"USA",1],["2024-05-08",1,"USA",1],["2024-05-31",0,"Netherlands",1],["2024-07-31",0,"Canada",1],["2024-08-22",1,"USA",1],["2024-09-13",0,"Germany",2],["2024-09-25",0,"Australia;Japan;New Zealand",3],["2024-10-20",1,"Canada;USA",2],["2024-10-28",0,"France",1],["2025-02-05",0,"Japan",1],["2025-02-10",1,"USA",2],["2025-02-16",0,"Canada",1],["2025-04-23",1,"USA",1],["2025-06-12",0,"Japan",1],["2025-06-18",0,"UK",1],["2025-09-06",0,"Australia;Canada",2],["2025-09-12",1,"UK;USA",2],["2025-11-05",0,"New Zealand",1],["2026-01-16",1,"USA",2],["2026-02-20",0,"Australia",1],["2026-04-17",0,"Japan",1],["2026-05-22",0,"Canada",1],["2026-06-05",0,"Netherlands",1]],"ships":[["2024-01-24","USS John Finn","USA"],["2024-03-05","USS John Finn","USA"],["2024-05-08","USS Halsey","USA"],["2024-05-31","HNLMS Tromp","Netherlands"],["2024-07-31","HMCS Montreal","Canada"],["2024-08-22","USS Ralph Johnson","USA"],["2024-09-13","FGS Baden-W\u00fcrttemberg","Germany"],["2024-09-13","FGS Frankfurt am Main","Germany"],["2024-09-25","HMAS Sydney","Australia"],["2024-09-25","JS Sazanami","Japan"],["2024-09-25","HMNZS Aotearoa","New Zealand"],["2024-10-20","HMCS Vancouver","Canada"],["2024-10-20","USS Higgins","USA"],["2024-10-28","FS Prairial","France"],["2025-02-05","JS Akizuki","Japan"],["2025-02-10","USNS Bowditch","USA"],["2025-02-10","USS Ralph Johnson","USA"],["2025-02-16","HMCS Ottawa","Canada"],["2025-04-23","USS William P. Lawrence","USA"],["2025-06-12","JS Takanami","Japan"],["2025-06-18","HMS Spey","UK"],["2025-09-06","HMAS Brisbane","Australia"],["2025-09-06","HMCS Ville de Quebec","Canada"],["2025-09-12","HMS Richmond","UK"],["2025-09-12","USS Higgins","USA"],["2025-11-05","HMNZS Aotearoa","New Zealand"],["2026-01-16","USNS Mary Sears","USA"],["2026-01-16","USS John Finn","USA"],["2026-02-20","HMAS Toowoomba","Australia"],["2026-04-17","JS Ikazuchi","Japan"],["2026-05-22","HMCS Charlottetown","Canada"],["2026-06-05","HNLMS De Ruyter","Netherlands"]],"desc":[{"win":"base","aircraft":12.06,"adiz":7.83,"plan":7.16,"official":1.39,"n":749},{"win":"post7","aircraft":13.66,"adiz":9.68,"plan":6.83,"official":1.02,"n":159},{"win":"pre3","aircraft":13.21,"adiz":8.3,"plan":7.07,"official":1.1,"n":57},{"win":"transit","aircraft":21.58,"adiz":13.5,"plan":8.0,"official":0.79,"n":24}],"lags":{"aircraft":[["lead3",-0.66,1.84,0.719],["lead2",0.98,2.19,0.654],["lead1",-0.21,2.1,0.921],["transit",8.22,2.25,0.0],["lag1",3.79,2.56,0.139],["lag2",0.84,2.18,0.701],["lag3",1.84,2.22,0.408],["lag4",-0.8,1.7,0.638],["lag5",0.4,2.1,0.85],["lag6",3.15,3.02,0.298],["lag7",3.24,2.58,0.209]],"adiz":[["lead3",-0.99,1.47,0.499],["lead2",0.22,1.6,0.89],["lead1",-0.26,1.62,0.873],["transit",4.47,1.89,0.018],["lag1",3.43,2.21,0.12],["lag2",0.62,1.73,0.72],["lag3",1.59,1.85,0.389],["lag4",0.34,1.31,0.796],["lag5",1.13,1.83,0.536],["lag6",4.11,2.59,0.112],["lag7",3.04,2.2,0.168]],"plan":[["lead3",-0.36,0.42,0.399],["lead2",-0.13,0.45,0.774],["lead1",0.19,0.5,0.697],["transit",0.91,0.53,0.087],["lag1",0.81,0.54,0.13],["lag2",-0.29,0.5,0.561],["lag3",-0.25,0.64,0.697],["lag4",-0.3,0.65,0.65],["lag5",-0.85,0.47,0.074],["lag6",-0.64,0.55,0.242],["lag7",-0.16,0.6,0.796]]},"tday":[["2024-01-24",18],["2024-03-05",14],["2024-05-08",23],["2024-05-31",9],["2024-07-31",29],["2024-08-22",41],["2024-09-13",21],["2024-09-25",43],["2024-10-20",14],["2024-10-28",6],["2025-02-05",27],["2025-02-10",32],["2025-02-16",41],["2025-04-23",19],["2025-06-12",15],["2025-06-18",25],["2025-09-06",21],["2025-09-12",31],["2025-11-05",12],["2026-01-16",26],["2026-02-20",8],["2026-04-17",5],["2026-05-22",16],["2026-06-05",22]]};
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={us:'#1F5FAD',al:'#C9741A',pla:'#B2322A',ink:'#13263A',ink2:'#3B5064',dim:'#6B7D8C',rule:'#BCC9D1',contour:'#D3E0E6',grey:'#9AAEBC',ok:'#2E6B4F'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,t,a={}){const e=s('text',Object.assign({x,y,fill:C.ink,'font-size':20},a),parent);e.textContent=t;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+
+/* ---------- frame bearing ticks ---------- */
+(()=>{const g=$('#ticks');g.setAttribute('viewBox','0 0 1876 1036');
+  for(let x=0;x<=1876;x+=23.45){const big=Math.round(x/23.45)%10===0;s('line',{x1:x,y1:0,x2:x,y2:big?14:7,stroke:C.rule,'stroke-width':1},g);s('line',{x1:x,y1:1036,x2:x,y2:1036-(big?14:7),stroke:C.rule,'stroke-width':1},g)}
+  for(let y=0;y<=1036;y+=23.45){const big=Math.round(y/23.45)%10===0;s('line',{x1:0,y1:y,x2:big?14:7,y2:y,stroke:C.rule,'stroke-width':1},g);s('line',{x1:1876,y1:y,x2:1876-(big?14:7),y2:y,stroke:C.rule,'stroke-width':1},g)}})();
+
+/* ---------- schematic strait geometry (approximate, not to scale) ---------- */
+const CHINA='M0,0 L470,0 L455,40 L430,70 L440,105 L405,140 L392,185 L360,215 L352,262 L318,300 L300,352 L262,392 L248,440 L210,478 L188,530 L150,572 L120,630 L80,680 L40,740 L0,780 Z';
+const TAIWAN='M690,170 C720,180 742,215 748,262 C756,330 752,410 738,480 C722,560 700,640 668,705 C650,742 628,770 612,772 C598,760 592,730 590,690 C585,620 584,550 594,480 C606,400 626,320 650,250 C662,212 674,178 690,170 Z';
+function drawChart(svg,opts={}){
+  // depth contours (decorative), coast, islands, median line
+  for(let i=0;i<7;i++){s('path',{d:`M${560+i*28},0 C${520+i*30},260 ${440+i*34},560 ${330+i*40},860`,fill:'none',stroke:C.contour,'stroke-width':1.4,'stroke-dasharray':i%2?'2 7':'none'},svg)}
+  s('path',{d:CHINA,fill:'#DCE4E8',stroke:C.ink2,'stroke-width':1.6},svg);
+  s('path',{d:TAIWAN,fill:'#DCE4E8',stroke:C.ink2,'stroke-width':1.6},svg);
+  [[505,520,9],[518,540,6],[497,548,5],[512,505,4]].forEach(([x,y,r])=>s('circle',{cx:x,cy:y,r,fill:'#DCE4E8',stroke:C.ink2,'stroke-width':1.3},svg)); // Penghu
+  s('circle',{cx:282,cy:470,r:6,fill:'#DCE4E8',stroke:C.ink2,'stroke-width':1.3},svg); // Kinmen
+  s('circle',{cx:458,cy:118,r:6,fill:'#DCE4E8',stroke:C.ink2,'stroke-width':1.3},svg); // Matsu
+  s('path',{d:'M600,0 L520,300 L470,520 L410,860',fill:'none',stroke:C.pla,'stroke-width':1.6,'stroke-dasharray':'10 8',opacity:.7},svg);
+  if(opts.labels!==false){
+    txt(svg,120,250,'FUJIAN',{'font-size':22,fill:C.ink2,'letter-spacing':'.2em'});
+    txt(svg,770,470,'TAIWAN',{'font-size':22,fill:C.ink2,'letter-spacing':'.2em'});
+    txt(svg,532,560,'Penghu',{'font-size':16,fill:C.ink2});
+    txt(svg,212,500,'Kinmen',{'font-size':16,fill:C.ink2});
+    txt(svg,472,112,'Matsu',{'font-size':16,fill:C.ink2});
+    txt(svg,612,36,'median line',{'font-size':15,fill:C.pla});
+    // compass rose
+    const g=s('g',{transform:'translate(810,90)'},svg);s('circle',{r:34,fill:'none',stroke:C.ink2,'stroke-width':1.2},g);
+    for(let a=0;a<360;a+=30){const r1=a%90?28:22;s('line',{x1:0,y1:-34,x2:0,y2:-r1,stroke:C.ink2,'stroke-width':1.2,transform:`rotate(${a})`},g)}
+    s('path',{d:'M0,-30 L6,0 L0,6 L-6,0 Z',fill:C.ink},g);txt(g,-6,-42,'N',{'font-size':16,'font-weight':600});
+  }
+}
+drawChart($('#titlemap'),{labels:false});
+(()=>{const g=$('#titlemap');[[-34,C.us],[-10,C.al],[14,C.us],[38,C.al]].forEach(([o,c])=>s('path',{d:`M${560+o},0 C${520+o},260 ${470+o},560 ${400+o},1000`,fill:'none',stroke:c,'stroke-width':3,opacity:.75},g))})();
+
+/* ---------- slide 2: gap timeline ---------- */
+(()=>{const g=$('#gapsvg');const d0=new Date('2026-06-01'),d1=new Date('2026-09-25');const x=lin(+d0,+d1,40,1680);
+  s('line',{x1:40,y1:200,x2:1680,y2:200,stroke:C.ink,'stroke-width':2},g);
+  ['2026-06-01','2026-07-01','2026-08-01','2026-09-01'].forEach(dt=>{const X=x(+new Date(dt));s('line',{x1:X,y1:192,x2:X,y2:208,stroke:C.ink,'stroke-width':2},g);txt(g,X,240,new Date(dt).toLocaleString('en-US',{month:'short',timeZone:'UTC'}).toUpperCase(),{'text-anchor':'middle','font-size':20,fill:C.ink2})});
+  const xa=x(+new Date('2026-06-05')),xb=x(+new Date('2026-09-18'));
+  const band=s('g',{'data-b':'1'},g);
+  s('rect',{x:xa,y:150,width:xb-xa,height:50,fill:'#EAD9C6',opacity:.6},band);
+  txt(band,(xa+xb)/2,140,'105 days · no US or allied warship transits',{'text-anchor':'middle','font-size':30,'font-weight':600,fill:C.ink});
+  [[xa,'5 JUN · HNLMS De Ruyter (Netherlands)'],[xb,'18 SEP · HMNZS Te Mana + Aotearoa (New Zealand)']].forEach(([X,l],i)=>{s('circle',{cx:X,cy:200,r:14,fill:C.al},g);txt(g,X+(i?-18:18),290,l,{'text-anchor':i?'end':'start','font-size':22,'font-weight':600,fill:C.al})});
+})();
+
+/* ---------- slide 6: map + auto-play ---------- */
+const EV=DATA.events; // [date, us, countries, nships]
+const SH=DATA.ships;
+function mapInit(){const g=$('#mapsvg');g.innerHTML='';drawChart(g);const lanes=s('g',{id:'lanes'},g);return lanes}
+let mapLanes=mapInit();
+function laneFor(i,us){const o=-70+(i%12)*12+(i>=12?6:0);return `M${600+o},0 C${560+o},250 ${505+o},520 ${430+o},860`}
+function mapShow(k){ // show first k events
+  mapLanes.innerHTML='';let nu=0,na=0;const log=[];
+  for(let i=0;i<k;i++){const e=EV[i];const us=e[1]===1;us?nu++:na++;
+    s('path',{d:laneFor(i,us),fill:'none',stroke:us?C.us:C.al,'stroke-width':i===k-1?6:2.4,opacity:i===k-1?1:.55},mapLanes);
+    log.push(`<span style="color:${us?C.us:C.al}">${e[0]}</span> ${e[2].replace(/;/g,' + ').replace('USA','US')}`)}
+  $('#mapus').textContent=nu;$('#mapal').textContent=na;
+  const e=EV[k-1];$('#mapdate').textContent=e?e[0]:'—';
+  $('#mapwho').innerHTML=e?SH.filter(r=>r[0]===e[0]).map(r=>`<span style="color:${e[1]?C.us:C.al}">${r[1]}</span> <span class="small">${r[2]}</span>`).join('<br>'):'';
+  $('#maplog').innerHTML=log.slice(-12).join('<br>');
+}
+
+/* ---------- slide 7: daily timeline ---------- */
+const start=new Date(DATA.start+'T00:00:00Z');
+const dayDate=i=>{const d=new Date(+start+i*864e5);return d.toISOString().slice(0,10)};
+const TL={};
+(()=>{const g=$('#tlsvg'),W=1720,H=560,L=70,R=1700,T=20,B=500;const n=DATA.air.length;const x=lin(0,n-1,L,R),y=lin(0,160,B,T);
+  [0,40,80,120,160].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:C.contour,'stroke-width':1},g);txt(g,L-12,y(v)+7,v,{'text-anchor':'end','font-size':18,fill:C.dim})});
+  ['2024-01-01','2024-07-01','2025-01-01','2025-07-01','2026-01-01','2026-07-01'].forEach(dt=>{const i=Math.round((new Date(dt+'T00:00:00Z')-start)/864e5);txt(g,x(i),B+34,dt.slice(0,7),{'text-anchor':'middle','font-size':18,fill:C.dim})});
+  let d='';DATA.air.forEach((v,i)=>{if(v==null)return;d+=`M${x(i).toFixed(1)},${B}V${y(v).toFixed(1)}`});
+  s('path',{d,stroke:C.grey,'stroke-width':1.6,fill:'none'},g);
+  const mk=s('g',{'data-b':'1'},g);TL.marks=[];
+  DATA.flag.forEach((f,i)=>{if(!f)return;const col=f===2?C.us:C.al;const v=DATA.air[i];
+    s('line',{x1:x(i),y1:T,x2:x(i),y2:B,stroke:col,'stroke-width':1.5,opacity:.35},mk);
+    const c=s('circle',{cx:x(i),cy:y(v),r:7,fill:col,stroke:'#fff','stroke-width':1.5},mk);TL.marks.push([i,c,col])});
+  TL.ring=s('circle',{r:16,fill:'none',stroke:C.ink,'stroke-width':3,opacity:0},g);TL.x=x;TL.y=y;
+  txt(g,L,T+4,'aircraft / day',{'font-size':18,fill:C.dim});
+})();
+
+/* ---------- slide 8: windows ---------- */
+(()=>{const g=$('#winsvg');const x=lin(-6,10,40,1680);
+  s('line',{x1:40,y1:110,x2:1680,y2:110,stroke:C.ink,'stroke-width':2},g);
+  const box=(a,b,col,label,op)=>{s('rect',{x:x(a),y:70,width:x(b)-x(a),height:80,fill:col,opacity:op},g);txt(g,(x(a)+x(b))/2,190,label,{'text-anchor':'middle','font-size':22,'font-weight':600,fill:C.ink})};
+  box(-3.5,-0.5,'#C6D3DC','Pre3 · days −3 to −1',.9);box(-0.5,0.5,C.pla,'Transit day',.85);box(0.5,7.5,'#E7D4C0','Post7 · days +1 to +7',.9);
+  for(let k=-6;k<=10;k++){s('line',{x1:x(k),y1:102,x2:x(k),y2:118,stroke:C.ink,'stroke-width':1.5},g);txt(g,x(k),56,(k>0?'+':'')+k,{'text-anchor':'middle','font-size':18,fill:C.dim})}
+  txt(g,x(-5.5),190,'baseline',{'text-anchor':'middle','font-size':20,fill:C.dim});txt(g,x(9),190,'baseline',{'text-anchor':'middle','font-size':20,fill:C.dim});
+})();
+
+/* ---------- slide 9: descriptives ---------- */
+const DESC={};DATA.desc.forEach(r=>DESC[r.win]=r);
+const WIN=[['pre3','3 days before'],['transit','Transit day'],['post7','7 days after'],['base','Other days']];
+const DOMS=[['aircraft','Aircraft'],['adiz','ADIZ count'],['plan','PLAN vessels'],['official','Official ships']];
+(()=>{const g=$('#descsvg'),L=80,R=1160,T=30,B=540;const y=lin(0,24,B,T);
+  [0,6,12,18,24].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:C.contour},g);txt(g,L-12,y(v)+7,v,{'text-anchor':'end','font-size':18,fill:C.dim})});
+  const gw=(R-L)/4;DESC.groups=[];
+  DOMS.forEach(([k,lab],j)=>{const gg=s('g',{class:'dg'},g);DESC.groups.push(gg);const x0=L+j*gw+30;
+    WIN.forEach(([w,wl],i)=>{const v=DESC[w][k];const bx=x0+i*((gw-60)/4);const bw=(gw-60)/4-10;
+      s('rect',{x:bx,y:y(v),width:bw,height:B-y(v),fill:w==='transit'?C.pla:(w==='base'?'#B8C6D0':'#D5DEE4')},gg);
+      txt(gg,bx+bw/2,y(v)-10,v.toFixed(1),{'text-anchor':'middle','font-size':17,fill:C.ink,'font-weight':w==='transit'?600:400})});
+    txt(gg,L+j*gw+gw/2,B+40,lab,{'text-anchor':'middle','font-size':22,'font-weight':600})});
+  const lg=s('g',{transform:`translate(${L},${B+80})`},g);WIN.forEach(([w,wl],i)=>{s('rect',{x:i*265,y:-14,width:18,height:18,fill:w==='transit'?C.pla:(w==='base'?'#B8C6D0':'#D5DEE4')},lg);txt(lg,i*265+28,2,wl,{'font-size':18,fill:C.ink2})});
+})();
+
+/* ---------- coefficient plot helper ---------- */
+function coefPlot(g,rows,opt){ // rows: {label,b,se,col,y,group}
+  const L=opt.L||280,R=opt.R||1080,T=opt.T||30,B=opt.B||560;const x=lin(opt.min,opt.max,L,R);
+  for(let v=opt.min;v<=opt.max;v+=opt.step){s('line',{x1:x(v),y1:T,x2:x(v),y2:B,stroke:v===0?C.ink:C.contour,'stroke-width':v===0?2:1},g);txt(g,x(v),B+30,(v>0?'+':'')+v,{'text-anchor':'middle','font-size':18,fill:C.dim})}
+  txt(g,(L+R)/2,B+62,opt.xlab||'change vs. comparable day (95% interval)',{'text-anchor':'middle','font-size':18,fill:C.dim});
+  return rows.map(r=>{const gg=s('g',{},g);const lo=r.b-1.96*r.se,hi=r.b+1.96*r.se;
+    s('line',{x1:x(Math.max(lo,opt.min)),y1:r.y,x2:x(Math.min(hi,opt.max)),y2:r.y,stroke:r.col,'stroke-width':5},gg);
+    s('circle',{cx:x(r.b),cy:r.y,r:13,fill:r.col,stroke:'#fff','stroke-width':2},gg);
+    if(r.label)txt(gg,L-20,r.y+7,r.label,{'text-anchor':'end','font-size':22,'font-weight':600,fill:C.ink,'font-family':'Archivo, sans-serif'});
+    txt(gg,x(Math.min(hi,opt.max))+12,r.y+7,(r.b>0?'+':'')+r.b.toFixed(2),{'font-size':19,fill:r.col,'font-weight':600});
+    return gg})}
+
+/* slide 10 pooled (Table 3 Panel B) */
+const POOL=[['Aircraft',8.2117,2.2385],['ADIZ count',4.4570,1.8810],['PLAN vessels',0.8909,0.5276],['Official ships',-0.2618,0.2754]];
+const poolG=coefPlot($('#poolsvg'),POOL.map((r,i)=>({label:r[0],b:r[1],se:r[2],col:i<2?C.pla:C.ink2,y:80+i*120})),{min:-4,max:14,step:2,L:240,R:1060,T:20,B:540});
+
+/* slide 11 split (Table 3 Panel A) */
+const SPLIT=[['Aircraft',10.4750,3.0555,6.8300,2.9511,'.381'],['ADIZ count',4.4134,3.1273,4.4835,2.2907,'.985'],['PLAN vessels',2.1297,1.1470,0.3073,0.4621,'.134'],['Official ships',0.2855,0.5026,-0.5197,0.2879,'.150']];
+const splitG=[];(()=>{const g=$('#splitsvg');const rows=[];SPLIT.forEach((r,i)=>{rows.push({label:r[0],b:r[1],se:r[2],col:C.us,y:60+i*130});rows.push({label:'',b:r[3],se:r[4],col:C.al,y:100+i*130})});
+  const gs=coefPlot(g,rows,{min:-4,max:18,step:2,L:240,R:1110,T:20,B:560});for(let i=0;i<4;i++)splitG.push([gs[2*i],gs[2*i+1]]);
+  const tb=$('#splittab tbody');SPLIT.forEach((r,i)=>{const tr=document.createElement('tr');tr.dataset.b=String(i+1);tr.innerHTML=`<td>${r[0]}</td><td class="us">${r[1]>0?'+':''}${r[1].toFixed(2)}</td><td class="al">${r[3]>0?'+':''}${r[3].toFixed(2)}</td><td>${r[5]}</td>`;tb.appendChild(tr)})})();
+
+/* slide 12 same day vs next week (Table 3 Panel B, Model A) */
+const SAME=[['Aircraft',[['3 days before',0.4762,null],['Transit day',8.2117,null],['Each day, next 7',1.7236,null]]],['ADIZ count',[['3 days before',-0.1340,null],['Transit day',4.4570,null],['Each day, next 7',1.8688,null]]]];
+const sameG=[];(()=>{const g=$('#samesvg'),L=90,R=1180,T=30,B=500;const y=lin(-1,9,B,T);
+  [0,2,4,6,8].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:v===0?C.ink:C.contour,'stroke-width':v===0?2:1},g);txt(g,L-12,y(v)+7,v,{'text-anchor':'end','font-size':18,fill:C.dim})});
+  const gw=(R-L)/2;SAME.forEach(([lab,bars],j)=>{const gg=s('g',{},g);sameG.push(gg);
+    bars.forEach(([bl,v],i)=>{const bx=L+j*gw+40+i*((gw-80)/3),bw=(gw-80)/3-24;const top=Math.min(y(v),y(0)),h=Math.abs(y(v)-y(0));
+      s('rect',{x:bx,y:top,width:bw,height:Math.max(h,2),fill:i===1?C.pla:(i===0?'#C6D3DC':'#E7D4C0')},gg);
+      txt(gg,bx+bw/2,(v>=0?y(v)-10:y(v)+26),(v>0?'+':'')+v.toFixed(2),{'text-anchor':'middle','font-size':19,'font-weight':600});
+      txt(gg,bx+bw/2,B+32,bl,{'text-anchor':'middle','font-size':16,fill:C.ink2})});
+    txt(gg,L+j*gw+gw/2,B+68,lab,{'text-anchor':'middle','font-size':24,'font-weight':600,'font-family':'Archivo, sans-serif'})});
+  txt(g,L,T-6,'coefficient (Model A, comparable-day baseline)',{'font-size':17,fill:C.dim})})();
+
+/* slide 13 lags (computed on frozen panel) */
+const LAGORDER=['lead3','lead2','lead1','transit','lag1','lag2','lag3','lag4','lag5','lag6','lag7'];
+const LAGLAB=['−3','−2','−1','0','+1','+2','+3','+4','+5','+6','+7'];
+const LAGNOTE={aircraft:'Transit day +8.22 (p < .001). Every lead and lag: p > .12.',adiz:'Transit day +4.47 (p = .018). Leads all p > .49. Lag 6: with lag dummies excluding transit days, p = .11; with overlapping dummies it is p ≈ .04. A hypothesis, not a finding.',plan:'Transit day +0.91 (p = .087). Lag 5 −0.85 (p = .074). Nothing else close.'};
+function drawLags(key){const g=$('#lagsvg');g.innerHTML='';const L=90,R=1280,T=30,B=520;const rows=DATA.lags[key];const vals=rows.map(r=>[r[1]-1.96*r[2],r[1]+1.96*r[2]]).flat();
+  const mx=Math.ceil(Math.max(...vals)/2)*2,mn=Math.floor(Math.min(...vals)/2)*2;const y=lin(mn,mx,B,T);const x=lin(0,10,L+40,R-30);
+  s('rect',{x:x(0)-40,y:T,width:x(2)-x(0)+80,height:B-T,fill:'#E3EBF0'},g);txt(g,(x(0)+x(2))/2,T+26,'before transit',{'text-anchor':'middle','font-size':18,fill:C.ink2});
+  const st=mx-mn>12?4:2;for(let v=mn;v<=mx;v+=st){s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:v===0?C.ink:C.contour,'stroke-width':v===0?2:1},g);txt(g,L-12,y(v)+7,v,{'text-anchor':'end','font-size':18,fill:C.dim})}
+  rows.forEach((r,i)=>{const lo=r[1]-1.96*r[2],hi=r[1]+1.96*r[2];const col=r[0]==='transit'?C.pla:(r[3]<.05?C.ink:C.ink2);
+    s('line',{x1:x(i),y1:y(lo),x2:x(i),y2:y(hi),stroke:col,'stroke-width':4,opacity:r[0]==='transit'?1:.7},g);
+    s('circle',{cx:x(i),cy:y(r[1]),r:r[0]==='transit'?13:9,fill:r[0]==='transit'?C.pla:'#fff',stroke:col,'stroke-width':3},g);
+    txt(g,x(i),B+32,LAGLAB[i],{'text-anchor':'middle','font-size':19,fill:C.ink2})});
+  txt(g,(L+R)/2,B+66,'days relative to transit',{'text-anchor':'middle','font-size':18,fill:C.dim});
+  $('#lagname').textContent={aircraft:'Aircraft',adiz:'ADIZ headline count',plan:'PLAN vessels'}[key];$('#lagnote').textContent=LAGNOTE[key]}
+
+/* slide 14 sensitivity (Table 3 Panel C) */
+const SHIFT=[['As dated',8.21,'p < .001',C.pla],['Shift −1 day',-0.17,'p = .936',C.ink2],['Shift +1 day',4.37,'p = .100',C.ink2],['Drop 2024 (14 events)',8.87,'p = .002',C.ink]];
+const shiftG=[];(()=>{const g=$('#shiftsvg'),L=90,R=1130,T=40,B=480;const y=lin(-2,10,B,T);
+  [-2,0,2,4,6,8,10].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:v===0?C.ink:C.contour,'stroke-width':v===0?2:1},g);txt(g,L-12,y(v)+7,v,{'text-anchor':'end','font-size':18,fill:C.dim})});
+  const bw=(R-L)/4;SHIFT.forEach(([lab,v,p,col],i)=>{const gg=s('g',{},g);shiftG.push(gg);const bx=L+i*bw+36,w=bw-72;const top=Math.min(y(v),y(0)),h=Math.abs(y(v)-y(0));
+    s('rect',{x:bx,y:top,width:w,height:Math.max(h,3),fill:col},gg);
+    txt(gg,bx+w/2,v>=0?y(v)-14:y(0)-14,(v>0?'+':'')+v.toFixed(2),{'text-anchor':'middle','font-size':26,'font-weight':600});
+    txt(gg,bx+w/2,B+36,lab,{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.ink});txt(gg,bx+w/2,B+64,p,{'text-anchor':'middle','font-size':18,fill:C.ink2})});
+  txt(g,L,T-12,'pooled transit-day effect on aircraft',{'font-size':17,fill:C.dim})})();
+
+/* ---------- deck engine ---------- */
+const slides=$$('.slide');const N=slides.length;let idx=0,beat=0,lastIdx=-1;
+const AUTO={stops:[],paused:false};const stopAuto=()=>{AUTO.stops.forEach(f=>f());AUTO.stops=[]};
+function every(ms,fn){if(AUTO.paused)return;const id=setInterval(fn,RM?Math.max(ms,3000):ms);AUTO.stops.push(()=>clearInterval(id))}
+const maxB=sl=>+(sl.dataset.beats||0);
+const HOOK={
+  map(b,first){let k=1;mapShow(k);every(1400,()=>{k=k>=EV.length?1:k+1;mapShow(k)})},
+  timeline(b){if(b<2){$('#tlread').textContent='';TL.ring.setAttribute('opacity',0);return}
+    let j=0;const show=()=>{const [i,c,col]=TL.marks[j];TL.ring.setAttribute('cx',TL.x(i));TL.ring.setAttribute('cy',TL.y(DATA.air[i]));TL.ring.setAttribute('opacity',1);TL.ring.setAttribute('stroke',col);
+      $('#tlread').innerHTML=`<span style="color:${col}">${dayDate(i)}</span> · ${DATA.air[i]} aircraft · ordinary-day mean 12.1`;j=(j+1)%TL.marks.length};show();every(1400,show)},
+  desc(b){DESC.groups.forEach((g,i)=>g.classList.toggle('dimmed',b>0&&i!==b-1));
+    const k=DOMS[Math.max(0,b-1)][0];const t=DESC.transit[k],ba=DESC.base[k];
+    $('#descread').innerHTML=b===0?'Mean daily count in each window, four measures.':`${DOMS[b-1][1]}: <span class="pla">${t.toFixed(1)}</span> on transit days vs. ${ba.toFixed(1)} on other days.`},
+  pooled(b){poolG.forEach((g,i)=>g.classList.toggle('dimmed',b<4&&!((i<2&&b===i+1)||(i>=2&&b===3)||b===0)))},
+  split(b){splitG.forEach((p,i)=>p.forEach(g=>g.classList.toggle('dimmed',b>=1&&b<=4&&i!==b-1)))},
+  sameday(b){sameG.forEach((g,i)=>g.classList.toggle('dimmed',(b===1&&i!==0)||(b===2&&i!==1)))},
+  lags(b){drawLags(['aircraft','adiz','plan'][Math.min(b,2)])},
+  shift(b){shiftG.forEach((g,i)=>g.classList.toggle('dimmed',i>b))},
+};
+function render(){const sl=slides[idx];if(lastIdx!==idx)AUTO.paused=false;stopAuto();
+  slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('[data-b]',sl).forEach(e=>e.classList.toggle('on',+e.dataset.b<=beat));
+  const h=HOOK[sl.dataset.id];if(h)h(beat,lastIdx!==idx);
+  $('#footr').textContent=String(idx+1).padStart(2,'0')+' / '+N;$('#prog').style.width=((idx+(maxB(sl)?beat/(maxB(sl)+1):0))/(N-1)*100)+'%';
+  if(location.hash!=='#slide-'+(idx+1))history.replaceState(null,'','#slide-'+(idx+1));
+  lastIdx=idx;updNotes();updOver()}
+const next=()=>{if(beat<maxB(slides[idx]))beat++;else if(idx<N-1){idx++;beat=0}render()};
+const back=()=>{if(beat>0)beat--;else if(idx>0){idx--;beat=maxB(slides[idx])}render()};
+const jump=i=>{idx=Math.max(0,Math.min(N-1,i));beat=0;render()};
+/* scale */
+const stage=$('#stage');const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`};addEventListener('resize',fit);fit();
+/* ui */
+const ui=$('#ui');let notes=null,over=null,help=null;
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+function updNotes(){if(!notes)return;const sl=slides[idx];const nx=slides[idx+1];notes.querySelector('p').textContent=$('.sn',sl)?.textContent.trim()||'';
+  notes.querySelector('.meta').innerHTML=`${idx+1} / ${N} · step ${beat}/${maxB(sl)}<br>next: ${nx?nx.dataset.title:'end'}`}
+const tNotes=()=>{if(notes){notes.remove();notes=null;return}notes=el('notes','<p></p><div class="meta"></div>');ui.append(notes);updNotes()};
+function updOver(){if(!over)return;$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+const tOver=()=>{if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b>${sl.dataset.title}</b>`;b.onclick=()=>{tOver();jump(i)};over.append(b)});ui.append(over);updOver();over.querySelector('[aria-current=true]')?.focus()};
+const tHelp=()=>{if(help){help.remove();help=null;return}help=el('help',[['Next','→  Space  PageDown  click'],['Back','←  PageUp'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','.  or  B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)};
+const black=$('#black');
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!black.hidden){black.hidden=true;return}if(!e.repeat)next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(N-1);
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')black.hidden=!black.hidden;else if(k==='Escape'){over&&tOver();help&&tHelp()}});
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;next()});
+black.addEventListener('click',()=>{black.hidden=true});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():back()}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else render()});
+const m=/^#slide-(\d+)$/.exec(location.hash);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+addEventListener('hashchange',()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==idx)jump(+m[1]-1)});
+render();
+})();
+</script>
+
+</body>
+</html>

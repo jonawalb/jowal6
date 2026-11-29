@@ -27,7 +27,7 @@
 html,body{height:100%}
 body{margin:0;overflow:hidden;background:#C9CED3;color:var(--ink);font-family:var(--f-sans)}
 #wrap{position:fixed;inset:0;display:grid;place-items:center}
-#stage{position:relative;width:1920px;height:1080px;transform-origin:center center;background:var(--paper);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--paper);overflow:hidden}
 .slide{position:absolute;inset:0;padding:72px 110px 96px;box-sizing:border-box;display:none;flex-direction:column}
 .slide.active{display:flex}
 .kicker{font:500 22px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
@@ -663,7 +663,7 @@ function jump(i,b=0){idx=Math.max(0,Math.min(N-1,i));beat=b;render()}
 // keep beats on re-render without restarting auto-motion
 window.__deck={get idx(){return idx},get beat(){return beat}};
 /* scale */
-function fit(){const sc=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${sc})`}
+function fit(){const sc=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${sc})`}
 addEventListener('resize',fit);fit();
 /* UI */
 const ui=$('#ui');let notes=null,over=null,help=null;

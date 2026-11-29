@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Tied Hands, Turned Around</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a 1920x1080 stage scaled to the window over a night-rink canvas; scoreboard HUD on top; slides grouped into periods. Single dark look by choice. */
+:root{
+  --ice:#0a121c; --ice-2:#101c2a; --panel:rgba(12,20,31,.95); --board:#24364b; --text:#e8f0f7; --dim:#8fa3b7;
+  --red:#e2483c; --blue:#4a8fe0; --gold:#f0b440; --mod:#7fb7f0;
+  --f-disp:"Saira Extra Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--ice);color:var(--text);font:16px/1.45 var(--f-body)}
+#rink{position:fixed;inset:0;width:100%;height:100%;display:block}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:150px 120px 90px;box-sizing:border-box;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+[data-b]{transition:opacity .4s ease,transform .4s ease}
+.hide-b{opacity:0!important;transform:translateY(14px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.slide,[data-b]{transition:none!important}.hide-b{transform:none}}
+
+/* HUD: scoreboard strip */
+#hud{position:absolute;left:0;right:0;top:0;height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 120px;box-sizing:border-box;
+  font:500 22px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+#hud .per{display:flex;gap:14px;align-items:center;color:var(--text)}
+#hud .per i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+#hud .clock{font-variant-numeric:tabular-nums;color:var(--text);border:1px solid var(--board);padding:8px 14px;background:rgba(10,18,28,.6)}
+#bar{position:absolute;left:120px;right:120px;top:86px;height:2px;background:var(--board)}
+#bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));width:0;transition:width .4s}
+
+/* type */
+h1,h2{font-family:var(--f-disp);font-weight:700;text-transform:uppercase;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1{font-size:150px;line-height:.9}
+h2{font-size:78px;line-height:.95;margin-bottom:26px}
+.kick{font:500 22px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+.lede{font-size:32px;line-height:1.4;color:var(--text);max-width:1300px;margin:0}
+p,li{font-size:28px;line-height:1.45}
+.dim{color:var(--dim)}
+.mono{font-family:var(--f-mono)}
+.take{position:absolute;left:120px;right:120px;bottom:58px;font-size:27px;line-height:1.4;color:var(--text);border-top:1px solid var(--board);padding-top:18px}
+.take b{font:600 20px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-right:14px}
+.quote{font-size:30px;line-height:1.4;font-style:italic;border-left:4px solid var(--red);padding:4px 0 4px 26px;margin:0;color:var(--text)}
+.quote cite{display:block;font:500 19px/1.3 var(--f-mono);font-style:normal;letter-spacing:.06em;color:var(--dim);margin-top:12px;text-transform:uppercase}
+.row{display:flex;gap:48px;align-items:flex-start}
+.col{flex:1 1 0;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:8px;font:500 18px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--board);color:var(--dim)}
+.sw{width:14px;height:14px;display:inline-block}
+.full{color:var(--red)} .modc{color:var(--mod)} .gold{color:var(--gold)}
+
+/* controls inside slides */
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:600 19px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);background:rgba(10,18,28,.7);border:1px solid var(--board);padding:12px 16px;cursor:pointer}
+.btn:hover{color:var(--text);border-color:var(--dim)}
+.btn[aria-pressed=true]{color:var(--ice);background:var(--text);border-color:var(--text)}
+.btn:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.slider{display:grid;grid-template-columns:200px 1fr 80px;gap:16px;align-items:center;font:500 20px/1 var(--f-mono);color:var(--dim)}
+.slider output{color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--red);height:30px}
+svg text{font-family:var(--f-mono)}
+.axis text{fill:var(--dim);font-size:18px}
+.axis line,.axis path{stroke:var(--board)}
+.grid line{stroke:#1a293a}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--board);padding:10px 14px;font:500 18px/1.35 var(--f-mono);color:var(--text);white-space:nowrap;display:none;z-index:5}
+
+/* title */
+.title-wrap{position:absolute;left:120px;bottom:150px;right:120px}
+.title-wrap h1 .t2{display:block;color:var(--red)}
+.title-wrap .sub{font-size:40px;line-height:1.25;margin:28px 0 0;max-width:1300px;color:var(--text);font-weight:500}
+.title-wrap .by{font:500 24px/1.5 var(--f-mono);letter-spacing:.06em;color:var(--dim);margin-top:40px;text-transform:uppercase}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tile{border-top:3px solid var(--blue);padding:16px 4px 0}
+.tile b{display:block;font:700 76px/1 var(--f-disp);color:var(--text);font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:22px;line-height:1.35;color:var(--dim);margin-top:8px}
+
+/* case cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--board);background:rgba(12,20,31,.72);padding:22px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.card:hover,.card[aria-pressed=true]{border-color:var(--red)}
+.card h3{font:700 40px/1 var(--f-disp);text-transform:uppercase;margin:0 0 6px}
+.card .lab{font:500 17px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.card p{font-size:22px;line-height:1.4;margin:12px 0 0;color:var(--dim)}
+.detail{margin-top:24px;min-height:150px;font-size:27px;line-height:1.45;border-left:4px solid var(--red);padding-left:24px}
+
+/* overlays */
+#ui{position:fixed;inset:0;pointer-events:none}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--board);
+  padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{margin:0;font-size:18px;line-height:1.55;max-width:90ch;flex:1 1 320px;min-width:0}
+.notes .meta{font:13px/1.5 var(--f-mono);color:var(--dim);white-space:nowrap}
+.over{position:absolute;inset:0;background:rgba(6,11,17,.97);overflow:auto;box-sizing:border-box;
+  padding-block:calc(28px + env(safe-area-inset-top,0px)) 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:6px;padding:16px;border:1px solid var(--board);min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--red)}
+.over b{font:700 26px/1.05 var(--f-disp);text-transform:uppercase}
+.over span{font:12px/1.4 var(--f-mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--panel);border:1px solid var(--board);
+  padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;max-width:calc(100vw - 32px);box-sizing:border-box}
+.help b{font-weight:600}.help span{font:13px var(--f-mono);color:var(--dim)}
+#black{position:fixed;inset:0;background:#000;display:none;z-index:20}
+.hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:13px var(--f-mono);color:var(--dim);background:var(--panel);
+  border:1px solid var(--board);padding:8px 14px;transition:opacity .6s;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center}
+</style>
+
+<canvas id="rink" aria-hidden="true"></canvas>
+<div id="viewport">
+<div id="stage" role="region" aria-roledescription="presentation" aria-label="Tied Hands, Turned Around">
+<div id="hud"><div class="per"><i></i><span id="perLab">Opening</span></div><span>Tied Hands, Turned Around</span><span class="clock" id="clock">01 / 20</span></div>
+<div id="bar"><i id="barI"></i></div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-title="Title" data-per="Opening" data-beats="0" data-notes="Title. The paper asks what happens when a player who holds a no-trade or no-movement clause asks to leave. In that case the clause gives the player the power to choose which buyers are eligible to purchase the player. I model the departure as a sale, so the cost of the clause depends on how many teams the player approves and why.">
+  <div class="title-wrap">
+    <p class="kick">Working paper · under review</p>
+    <h1>Tied Hands,<span class="t2">Turned Around</span></h1>
+    <p class="sub">Trade Protection, Trade Requests and Credible Commitment in NHL Contracts</p>
+    <p class="by">Jonathan Walberg · University of Virginia</p>
+  </div>
+</section>
+
+<!-- 2 CASES 2026 -->
+<section class="slide" data-title="Ten months of exits" data-per="Opening" data-beats="1" data-notes="Between December 2025 and October 2026, several established stars left or tried to leave. Hughes signalled an extension was highly unlikely and was traded to Minnesota in December 2025. Tkachuk was traded to Florida on 21 June 2026 after asking for a trade. Larkin's request was reported on 4 June; on 29 October Detroit suspended him without pay. Hellebuyck requested a trade in April, went public in August, sat out camp and was traded to New Jersey on 23 October. Nurse obtained a requested trade out of Edmonton to San Jose in no more than three weeks. On 1 October Bettman said the league had gotten past the way no-trade clauses were originally intended; the NHLPA called that an attack on players' CBA-negotiated rights.">
+  <p class="kick">December 2025 – October 2026</p>
+  <h2>Ten months of stars leaving or trying to leave</h2>
+  <svg id="tl" width="1680" height="470" viewBox="0 0 1680 470" role="img" aria-label="Timeline of 2025–26 trade requests and trades"></svg>
+  <div class="take" data-b="1"><b>Then</b>1 Oct 2026, Bettman: the league had “gotten past the way no-trade clauses were originally intended.” The players’ association: “an attack on players’ CBA-negotiated rights.”</div>
+</section>
+
+<!-- 3 PUZZLE -->
+<section class="slide" data-title="The reversal" data-per="Opening" data-beats="2" data-notes="A no-trade or no-movement clause is a protection for the player against the employer, and it normally comes with a long contract both sides regard as a mutual commitment. When a protected player asks to leave, the clause turns against the team that granted it. It gives the player a veto over destinations, it signals to every buyer that the seller must sell, and if the request is public it weakens the seller's threat to keep the player. Ottawa's general manager: the clause changes how the transaction works because Tkachuk was not available to every team in the league.">
+  <p class="kick">The puzzle</p>
+  <h2>A protection that turns against the team</h2>
+  <div class="row" style="margin-top:20px">
+    <div class="col">
+      <svg id="veto" width="820" height="560" viewBox="0 0 820 560" role="img" aria-label="31 potential buyers; the player's veto removes most of them"></svg>
+      <div class="ctrl" style="margin-top:6px"><button class="btn" id="vetoBtn" type="button" aria-pressed="false">Player asks out</button></div>
+    </div>
+    <div class="col" style="padding-top:20px">
+      <ol style="margin:0;padding-left:34px;display:grid;gap:22px">
+        <li data-b="1">It gives the player a <b>veto over destinations</b>.</li>
+        <li data-b="1">It <b>signals to every buyer</b> that the seller must sell.</li>
+        <li data-b="1">If the request is public, it <b>weakens the seller’s threat</b> to keep the player.</li>
+      </ol>
+      <blockquote class="quote" data-b="2" style="margin-top:40px">The clause “changes how the transaction works” because Tkachuk was not “available to every team in the league.”<cite>Ottawa general manager, 2026</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 4 RULES -->
+<section class="slide" data-title="The rules" data-per="Opening" data-beats="2" data-notes="Article 11.8 of the CBA lets the contract of a Group 3 unrestricted free agent contain a no-trade or no-move clause. A player becomes Group 3 at 27 (as of 30 June) or after seven accrued seasons, whichever comes first. A clause can be agreed earlier but only comes into effect when the player reaches that status, on an activation date fixed at signing. So the same player on the same contract is observed first without and then with the clause; Section 5 exploits this. An NMC is broader than an NTC: it blocks trade, loan or waiver claim, but not a buyout. Partial clauses are invented by the parties: a no-trade list or a trade list, often changing over the contract. A typical modern star contract starts with an NMC, converts to a modified NTC on a fixed date, and the list widens. The median modified list blocks 10 teams. Term limits: 8 and 7 years since 2013, falling to 7 and 6 from 16 September 2026. The cap was flat at 81.5 million from 2019–20 to 2021–22 and has risen to 104 million in 2026–27.">
+  <p class="kick">Article 11.8 of the CBA</p>
+  <h2>How a clause switches on</h2>
+  <p class="lede" style="max-width:1500px">A clause can be signed early but only <b>activates</b> when the player reaches Group 3 status: age 27 or seven accrued seasons. The date is fixed at signing, so the same player on the same contract is seen <b>without</b> and then <b>with</b> the clause.</p>
+  <svg id="contract" width="1680" height="300" viewBox="0 0 1680 300" style="margin-top:34px" role="img" aria-label="Illustrative layered star contract"></svg>
+  <div class="row" data-b="2" style="margin-top:8px;gap:60px">
+    <p class="dim" style="margin:0;font-size:24px"><span class="gold mono">NMC</span> blocks trade, loan or waiver claim; not a buyout.</p>
+    <p class="dim" style="margin:0;font-size:24px">Median modified list blocks <span class="gold mono">10</span> teams.</p>
+    <p class="dim" style="margin:0;font-size:24px">Cap: <span class="gold mono">$81.5M</span> flat 2019–22 → <span class="gold mono">$104M</span> in 2026–27.</p>
+  </div>
+</section>
+
+<!-- 5 SALE -->
+<section class="slide" data-title="A sale where the player picks the buyers" data-per="1st · Theory" data-beats="2" data-notes="The model. An incumbent team holds the contract of a protected player. There are 31 potential acquirers, each with a valuation drawn independently. After a request the player approves a set of m acquirers. If the team keeps the player it gets the retention value R, a mix of the value of a recommitted and a disaffected player. The team negotiates with the highest approved bidder; its outside option is the larger of the runner-up's valuation and R. It keeps the player if the top valuation is below R; otherwise the two split the surplus above the outside option, with the team getting share beta. With beta = 0 this is an ascending auction with reserve R; with m = 1 it is bilateral Nash bargaining. One formula covers every list size. On screen: one random draw of 31 valuations, uniform on 0 to 1, with beta 0.5 and R 0.2.">
+  <p class="kick">The model · §3.1</p>
+  <h2>A sale where the player picks the buyers</h2>
+  <div class="row">
+    <div class="col" style="flex:1.45">
+      <svg id="sale" width="1040" height="560" viewBox="0 0 1040 560" role="img" aria-label="31 buyer valuations with the approved set highlighted"></svg>
+    </div>
+    <div class="col" style="display:grid;gap:22px;padding-top:6px">
+      <div class="slider"><label for="saleM">Approved m</label><input type="range" id="saleM" min="1" max="31" value="4"><output id="saleMo">4</output></div>
+      <div class="ctrl"><button class="btn" type="button" id="saleRand" aria-pressed="true">Random list</button><button class="btn" type="button" id="saleAlign" aria-pressed="false">Top bidders</button><button class="btn" type="button" id="saleNew">New draw</button></div>
+      <div id="saleOut" class="mono" style="font-size:24px;line-height:1.7"></div>
+      <p class="dim" data-b="1" style="margin:0;font-size:23px">ϕ = R + β(v<sub>(1)</sub> − R)<sup>+</sup> + (1 − β)(v<sub>(2)</sub> − R)<sup>+</sup>. With β = 0 an auction with reserve R; with m = 1 bilateral bargaining.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 VETO SCOPE -->
+<section class="slide" data-title="The veto transfers surplus" data-per="1st · Theory" data-beats="3" data-notes="Proposition 1: the seller's expected return is strictly increasing in the number of approved teams, and each added team is worth less, falling to zero geometrically. In the uniform example with beta 0.5 and R 0.2, a random ten-team no-trade list (m = 21) leaves the seller 98 per cent of the open-market return, a three-team trade list 66 per cent, and a single destination 38 per cent. These numbers are illustrations, not calibrations. Proposition 3: the player chooses the list. With probability theta the list is aligned with the market (the m teams that value the player most, say contenders); otherwise it is random. The seller's loss falls in proportion to alignment and vanishes at theta = 1, but alignment cannot rescue a single destination. Move the sliders: beta, a private versus public request, and alignment.">
+  <p class="kick">Propositions 1 and 3 · illustrative, F = U[0,1], N = 31</p>
+  <h2>Most of the value is in the first few names</h2>
+  <div class="row">
+    <div class="col" style="flex:1.5"><svg id="calc" width="1060" height="600" viewBox="0 0 1060 600" role="img" aria-label="Seller's expected return by number of approved teams"></svg></div>
+    <div class="col" style="display:grid;gap:20px;padding-top:10px">
+      <div class="slider"><label for="cM">Approved m</label><input type="range" id="cM" min="1" max="31" value="3"><output id="cMo">3</output></div>
+      <div class="slider"><label for="cB">Seller share β</label><input type="range" id="cB" min="0" max="0.95" step="0.05" value="0.5"><output id="cBo">0.50</output></div>
+      <div class="slider"><label for="cT">Alignment θ</label><input type="range" id="cT" min="0" max="1" step="0.05" value="0"><output id="cTo">0.00</output></div>
+      <div class="ctrl"><button class="btn" type="button" id="cPriv" aria-pressed="true">Private · R = 0.20</button><button class="btn" type="button" id="cPub" aria-pressed="false">Public · R = 0.05</button></div>
+      <div id="cOut" class="mono" style="font-size:24px;line-height:1.7"></div>
+    </div>
+  </div>
+  <div class="take" data-b="1"><b>Read</b>Ten blocked teams (m = 21) leave 98% of the open-market return; three approved teams 66%; one destination 38%. Illustrations, not calibrations.</div>
+</section>
+
+<!-- 7 PUBLICITY + INCIDENCE -->
+<section class="slide" data-title="Publicity and incidence" data-per="1st · Theory" data-beats="1" data-notes="Proposition 4: anything that lowers the retention value lowers the seller's return, and the damage from publicity rises with the scope of the veto. The retention value only matters when it is the binding alternative, which is when competition is weak. In Table 1, a fall in R from 0.20 to 0.05 costs the seller 0.084 when m = 1, 0.019 when m = 2, and less than 0.001 once m is 5 or more. Proposition 2, the same structure for how often a sale happens: with a random list the probability an opportunity ends in a sale is one minus F(R) to the m. A list that blocks 10 of 31 teams can reduce it by at most 0.14, whereas a list of one or two approved teams can reduce it by up to 0.86 or 0.77. So when teams that want to sell usually find a buyer, the bite is in short lists of approved teams.">
+  <p class="kick">Propositions 2 and 4</p>
+  <h2>Short lists are where it bites</h2>
+  <div class="row">
+    <div class="col"><p class="dim mono" style="font-size:20px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em">Loss from publicity (Table 1)</p><svg id="pubLoss" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="Loss from publicity by number of approved teams"></svg></div>
+    <div class="col" data-b="1"><p class="dim mono" style="font-size:20px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em">Largest possible fall in P(sale), any F and R</p><svg id="incid" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="Maximum reduction in sale probability by list length"></svg></div>
+  </div>
+</section>
+
+<!-- 8 PREDICTIONS -->
+<section class="slide" data-title="Five predictions" data-per="1st · Theory" data-beats="5" data-notes="The model yields five predictions for the data. P1: a clause in force lowers the probability a player is traded; for partial clauses, little for long no-trade lists, concentrated in short lists of approved teams. For full clauses it also follows from consent alone. P2: protected players sell for less, by less the more aligned the lists, and not at all only if fully aligned with at least two approved teams; aligned lists send players to the teams that value them most. P3: public requests cost the seller most when lists are short, and if publicity separates resolve, public requests should end in a trade more often than private ones. P4: standoffs last longer when more of the contract remains. P5: if teams anticipate requests and wages can adjust, protection carries a wage discount.">
+  <p class="kick">§3.6</p>
+  <h2>Five predictions to take to the data</h2>
+  <div id="preds" style="display:grid;gap:16px;margin-top:10px"></div>
+</section>
+
+<!-- 9 DATA -->
+<section class="slide" data-title="The data" data-per="2nd · Evidence" data-beats="1" data-notes="The NHL does not publish contract terms and CapFriendly shut down in 2024, so I rebuilt the full contract history from CapWages: all 7,965 player pages in the index on 30 October 2026, giving 12,800 contracts for 4,256 players, every contract-season from 2005–06 to 2026–27, plus committed seasons through 2034–35. Trades come from the Wikipedia season transaction pages through the API: 1,636 trades with 4,689 assets, including 1,899 picks; 99.6 per cent of CapWages trades appear within a day. Validation: at least 94 per cent of rostered players have a contract on file from 2014–15 (91 per cent in 2013–14); deadline-day counts correlate 0.96 with the NHL's official counts over 17 seasons; the 306 protected contracts for 2026–27 compare with 312 counted independently; and a stratified audit of 100 contract-seasons matched protection status in all 99 resolvable cases and the cap hit in all 100. Requests: a census of 91 request spells from a fixed search protocol, which recovers 17 of 20 well-known star requests but undercounts, mostly before 2012 and among depth players.">
+  <p class="kick">§4 · rebuilt from public records</p>
+  <h2>Two decades of contracts and trades</h2>
+  <div class="tiles" style="margin-top:20px">
+    <div class="tile"><b>12,800</b><span>contracts for 4,256 players, 2005–06 to 2026–27</span></div>
+    <div class="tile"><b>1,636</b><span>trades since 2013–14, with 4,689 assets incl. 1,899 picks</span></div>
+    <div class="tile"><b>306</b><span>protected contracts in 2026–27 (312 counted independently)</span></div>
+    <div class="tile" style="border-color:var(--red)"><b>91</b><span>trade-request spells in a census, 2005–06 to 2026–27</span></div>
+  </div>
+  <div data-b="1" style="margin-top:56px">
+    <p class="mono dim" style="font-size:20px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px">Validation</p>
+    <div class="row" style="gap:40px">
+      <p class="col" style="margin:0"><span class="gold mono">≥ 94%</span> of rostered players have a contract on file from 2014–15</p>
+      <p class="col" style="margin:0"><span class="gold mono">r = 0.96</span> with official deadline-day counts, 17 seasons</p>
+      <p class="col" style="margin:0">Audit of 100 contract-seasons: status <span class="gold mono">99 / 99</span>, cap hit <span class="gold mono">100 / 100</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 SPREAD -->
+<section class="slide" data-title="Protection has spread" data-per="2nd · Evidence" data-beats="2" data-notes="Figure 1. In 2013–14, 158 contracts carried trade protection, about five per team. By 2026–27 there were 306, almost ten per team. The share of cap dollars held by protected contracts rose from 31 to 49 per cent, and the protected share of star contracts (cap hit at least 7.5 per cent of the upper limit) from 62 to 77 per cent. The rise was not steady: flat in the late 2010s and while the cap was flat, then sharp from 2022–23 as the cap rose again. The overhang view: each 30 October from 2013 to 2020, 31 to 38 per cent of the next season's league-wide cap was already committed to protected players; 39 per cent in 2021; every October since 2022, 45 to 48 per cent. Under contracts signed by 30 October 2026, protected players hold 1.65 billion dollars in 2027–28 cap hits, 45 per cent of the projected 113.5 million cap. The step change came in 2022–23, not in 2026. Shaded seasons have incomplete coverage.">
+  <p class="kick">§5.1 · Figure 1 · CapWages</p>
+  <h2>Protection has spread</h2>
+  <div class="ctrl" style="margin-bottom:14px"><button class="btn" type="button" data-v="count" aria-pressed="true">Contracts</button><button class="btn" type="button" data-v="share" aria-pressed="false">Shares</button><button class="btn" type="button" data-v="over" aria-pressed="false">Next season’s cap, each 30 Oct</button></div>
+  <div style="position:relative"><svg id="spread" width="1680" height="600" viewBox="0 0 1680 600" role="img" aria-label="Trade protection over time"></svg><div class="tip" id="spreadTip"></div></div>
+</section>
+
+<!-- 11 RATES -->
+<section class="slide" data-title="Who gets traded" data-per="2nd · Evidence" data-beats="1" data-notes="A simple comparison is confounded, because teams give clauses to players they intend to keep and players with leverage obtain them. Pooled, 10.7 per cent of protected player-seasons end in a trade against 19.5 per cent of unprotected ones; with controls for cap share, age, years remaining, prior scoring and season, a full clause goes with a trade probability 7 to 8 points lower. Figure 3 shows the season-by-season shares for established players (26 or older, cap hit at least 3 per cent). Full-clause players have been traded at 3 to 8 per cent a season since 2015–16. Since 2021–22, modified-clause players run 15 to 20 per cent, closer to unprotected players (19 to 28) than to full-clause players (5 to 8).">
+  <p class="kick">§5.2 · Figure 3 · established players</p>
+  <h2>Share traded during the season</h2>
+  <div style="position:relative"><svg id="rates" width="1680" height="560" viewBox="0 0 1680 560" role="img" aria-label="Share traded by clause group and season"></svg><div class="tip" id="ratesTip"></div></div>
+  <div class="take" data-b="1"><b>But</b>Clauses go to players teams intend to keep. Raw gaps are confounded by selection, not clean effects. The paper turns to changes within a contract.</div>
+</section>
+
+<!-- 12 EVENT STUDY -->
+<section class="slide" data-title="Event study" data-per="2nd · Evidence" data-beats="1" data-notes="Within contracts: 1,525 multi-season contracts of regular players, 293 of which change clause status during their life. With contract and season fixed effects and years-left indicators, a full clause coming into force goes with a change of minus 5.3 points in the annual probability of a trade, against a mean of 13.5 per cent; standard error 2.6, wild-cluster bootstrap p = 0.041. The design is not very powerful: the minimum detectable effect at 80 per cent power is 7.4 points, and at such low power a significant coefficient tends to overstate the true effect. Figure 2: relative to two seasons before, season minus 1 is minus 2.6 and insignificant, so no rush to trade just before protection begins. After activation, minus 6.3 in the first season and minus 9.2 from the third season on, each borderline on its own. Around conversions from full to modified, trade rates rise by 5.3 and 9.0 points in the season of conversion and the next, but not afterwards, all imprecisely. Bars are 95 per cent intervals.">
+  <p class="kick">§5.2 · Figure 2 · within contracts</p>
+  <h2>Around the season a clause changes</h2>
+  <div class="ctrl" style="margin-bottom:10px"><button class="btn" type="button" data-e="on" aria-pressed="true">Clause comes into force · 175 contracts</button><button class="btn" type="button" data-e="off" aria-pressed="false">Full converts to modified · 108</button></div>
+  <svg id="event" width="1680" height="560" viewBox="0 0 1680 560" role="img" aria-label="Event study coefficients with 95 per cent intervals"></svg>
+</section>
+
+<!-- 13 FOREST -->
+<section class="slide" data-title="Against matched contracts" data-per="2nd · Evidence" data-beats="4" data-notes="The baseline does not hold up when contracts are compared with similar ones. Contracts on which a clause activates are more valuable than those that never carry one (median cap share 6.9 versus 3.7 per cent). The cleanest design stacks each full-clause activation with contracts that are never or not yet protected, within three seasons either side, with stack-specific fixed effects. With all controls: minus 5.5 (s.e. 2.0), which reproduces the baseline. Same cap tier: minus 2.5 (3.2). Also matching age at signing: minus 1.3 (3.7). Also matching term: plus 0.7 (4.7), an interval that still contains the baseline. Only with the last set of controls are there no differences before the clause comes into force. So the data cannot establish that a full clause coming into force reduces the probability of trade: estimates range from about zero to minus 10 points, with the most comparable controls giving the smallest.">
+  <p class="kick">§5.2 · stacked design · 95% intervals</p>
+  <h2>The estimate falls to about zero</h2>
+  <svg id="forest" width="1680" height="640" viewBox="0 0 1680 640" role="img" aria-label="Estimates of the effect of a full clause on the annual probability of a trade"></svg>
+  <div class="take" data-b="4"><b>So</b>The data cannot establish that clauses keep players in place. The most comparable controls give the smallest estimate.</div>
+</section>
+
+<!-- 14 LIST LENGTH -->
+<section class="slide" data-title="Does list length matter?" data-per="2nd · Evidence" data-beats="1" data-notes="P1 says what matters is how many teams the player leaves open, and nonlinearly. Parsing the clause text season by season gives the number of approved teams for 78 per cent of modified-clause seasons. Lists leaving 11 to 15 teams open reduce the annual probability of a trade by 13.1 points (s.e. 5.0, 45 players); lists leaving 16 to 21 open, including the common 10-team no-trade list, have no detectable effect (0.1, s.e. 3.4); the difference is significant, p = 0.014. Five or fewer approved teams shows a large effect, but from only 11 players and 2 trades. The short-list effect is negative at every cutoff between 5 and 18, significant at 5 and from 15 up but not at 10 to 14, and the jump at 15 comes from the 91 seasons with exactly 15 approved teams. Consistent with a veto whose bite is concentrated in short lists, but thin, and it cannot establish the curvature the model implies.">
+  <p class="kick">§5.3 · Table 3 · within contracts</p>
+  <h2>Short lists may bite; the evidence is thin</h2>
+  <div style="position:relative"><svg id="lists" width="1680" height="600" viewBox="0 0 1680 600" role="img" aria-label="Within-contract effect by number of approved teams"></svg><div class="tip" id="listsTip"></div></div>
+  <div class="take" data-b="1"><b>Read</b>The common ten-team no-trade list has no detectable effect. The short-list estimates rest on few players and fewer trades.</div>
+</section>
+
+<!-- 15 RETURNS -->
+<section class="slide" data-title="Terms of trade" data-per="2nd · Evidence" data-beats="2" data-notes="P2: teams selling protected stars should receive less. 96 two-team trades of a star from 2013–14 to 2025–26, 92 with all controls. Raw differences mostly point the predicted way: players received for full-clause stars played 65 fewer games over three seasons (s.e. 37) against a mean of 196. Sellers retained salary in 39 per cent of full-clause star trades versus 18 per cent (Fisher p = 0.04). But protected stars who get traded are older, more expensive and closer to the end of their contracts; with controls every difference except gross pick capital shrinks or reverses and none is significant. Salary retention drops to 0.10 (s.e. 0.16). The test has little power: the minimum detectable effect is 58 to 135 per cent of the unprotected mean, and under 20 per cent power to detect a discount of one-fifth. The 95 per cent intervals exclude only large discounts. Acquirers of full-clause stars sit at the 52nd percentile of the league versus 44th, p = 0.22; the data cannot distinguish aligned from random lists.">
+  <p class="kick">§5.5 · Table 4 · 92 star trades</p>
+  <h2>No detectable discount, and little power</h2>
+  <div class="ctrl" style="margin-bottom:8px"><button class="btn" type="button" data-r="ctl" aria-pressed="true">With controls</button><button class="btn" type="button" data-r="raw" aria-pressed="false">No controls</button></div>
+  <svg id="returns" width="1680" height="560" viewBox="0 0 1680 560" role="img" aria-label="Full-clause star trade returns relative to unprotected mean"></svg>
+  <div class="take" data-b="1"><b>Read</b>The intervals exclude only large discounts. Raw: sellers retained salary in 39% of full-clause star trades vs 18% (Fisher p = 0.04).</div>
+</section>
+
+<!-- 16 OTHER CHECKS -->
+<section class="slide" data-title="Reversal and price" data-per="2nd · Evidence" data-beats="1" data-notes="Is there a reversal? If 2026 signalled a general turn of protected players against their teams, they should have been traded more often than before. They were not: a difference-in-differences estimate comparing protected and unprotected players before and after 2022–23 gives minus 2.7 points (s.e. 2.8), which should be regarded as uninformative. Between 1 July and 30 October 2026 two full-clause stars, Nurse and Hellebuyck, were traded, as many as in the same window in 2015, 2021 and 2022, though the counts are too small for any test. Is protection priced? Protected contracts carry cap shares about 9 per cent higher, biased up because clauses go to players with bargaining power. Within the same player, 6 per cent (s.e. 3). Among players already UFA-eligible (28 or older), a full clause for the whole term goes with 0.16 log points higher cap share (s.e. 0.03). The price of protection is not identified; there is only no sign of a raw discount, unlike the baseball evidence.">
+  <p class="kick">§5.4 and §5.7</p>
+  <h2>No reversal, and no raw discount in wages</h2>
+  <div class="row" style="margin-top:10px">
+    <div class="col"><p class="dim mono" style="font-size:20px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em">Protected vs unprotected, after 2022–23 (pts)</p><svg id="did" width="800" height="440" viewBox="0 0 800 440" role="img" aria-label="Difference-in-differences estimate"></svg>
+      <p class="dim" style="font-size:23px;margin:6px 0 0">1 Jul–30 Oct 2026: two full-clause stars traded (Nurse, Hellebuyck), as many as in 2015, 2021 and 2022.</p></div>
+    <div class="col" data-b="1"><p class="dim mono" style="font-size:20px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em">Cap-share premium of protected contracts</p><svg id="wage" width="800" height="440" viewBox="0 0 800 440" role="img" aria-label="Wage premium estimates"></svg>
+      <p class="dim" style="font-size:23px;margin:6px 0 0">Clauses go to players with bargaining power, so the price of protection is not identified.</p></div>
+  </div>
+</section>
+
+<!-- 17 CENSUS -->
+<section class="slide" data-title="Census of requests" data-per="2nd · Evidence" data-beats="3" data-notes="The census has 91 request spells by signed players from 2005–06 to 2026–27, 25 by players with a clause in force; it undercounts, especially before 2012 and for depth players. First, protected requesters are almost always traded: 22 of 25 traded and only 1 stays, while 24 of 66 unprotected requesters, 36 per cent, stay; Fisher p = 0.001. With controls for cap hit and years remaining the gap in staying halves to 18 points (s.e. 12), and it is 12 points (s.e. 11) among requesters at 4 million or more. Consistent with tying hands, but protected players are also stars many teams want, so it is not causal. Second, public starts ended in a trade faster (median 38 days) than private starts (166), but the Cox hazard ratio of 1.90 has an interval of 0.86 to 4.16. Third, standoffs lasted longer with three or more years left (median 143 days vs 37), the direction OA2 predicts, hazard ratio 0.46 (0.15 to 1.42). One prediction fails: public requests should almost never end with the player staying, yet 29 per cent of public and 23 per cent of private requests did (Fisher p = 0.79).">
+  <p class="kick">§5.6 · Table 5 · each dot is one request</p>
+  <h2>22 of 25 protected requesters were traded</h2>
+  <div class="ctrl" style="margin-bottom:10px"><button class="btn" type="button" data-c="clause" aria-pressed="true">By clause</button><button class="btn" type="button" data-c="pub" aria-pressed="false">Public vs private start</button><button class="btn" type="button" data-c="yrs" aria-pressed="false">Years left</button>
+    <span class="chip"><i class="sw" style="background:var(--red)"></i>Traded</span><span class="chip"><i class="sw" style="background:var(--text)"></i>Stayed</span><span class="chip"><i class="sw" style="border:2px solid var(--dim);box-sizing:border-box"></i>Other / unresolved</span></div>
+  <svg id="census" width="1680" height="470" viewBox="0 0 1680 470" role="img" aria-label="Census of trade requests by outcome"></svg>
+  <div class="take" data-b="3"><b>Not causal</b>Protected requesters are also stars many teams want. And one prediction fails: public requests did not end in a trade more often than private ones.</div>
+</section>
+
+<!-- 18 CASES -->
+<section class="slide" data-title="The 2026 cases through the model" data-per="3rd · Cases" data-beats="3" data-notes="These cases illustrate the model; they do not test it, because they were read after the fact. Hughes had no clause, 18 months left at 7.85 million; his value to an acquirer included the ability to extend, which only mattered to teams he would re-sign with: informal protection, Proposition OA4. Vancouver got three young NHL players and a first. Tkachuk held a full NMC with two seasons left; the reported list had four teams and the process was clearly pointed at one team at the end, yet Ottawa received the ninth and 25th picks of 2026, a top-ten-protected 2029 first and a 2027 second, the richest pick package among the cases. One effective buyer can return this much only if that buyer's valuation is high or the seller's share is large; the request was private until after the trade. Larkin: five seasons left at 8.7 million, a three-team list widened in steps to ten by 20 October, the player conceding by raising m; suspended without pay on 29 October; unresolved after 148 days as of 30 October. Hellebuyck: NMC with five seasons left, private request in April, public on 27 August, suspended after not reporting, traded 23 October; reportedly open to many destinations, which is when publicity costs the seller least.">
+  <p class="kick">§6 · illustrations, not tests</p>
+  <h2>Four exits, four mechanisms</h2>
+  <div class="cards" id="caseCards">
+    <button class="card" type="button" data-k="hughes" aria-pressed="true"><span class="lab">No clause</span><h3>Hughes</h3><p>Informal protection</p></button>
+    <button class="card" type="button" data-k="tkachuk" aria-pressed="false"><span class="lab">Full NMC · list of 4</span><h3>Tkachuk</h3><p>A narrow list, a high-value buyer</p></button>
+    <button class="card" type="button" data-k="larkin" aria-pressed="false"><span class="lab">List 3 → 10</span><h3>Larkin</h3><p>A standoff</p></button>
+    <button class="card" type="button" data-k="hellebuyck" aria-pressed="false"><span class="lab">NMC · went public</span><h3>Hellebuyck</h3><p>Publicity</p></button>
+  </div>
+  <div class="detail" id="caseDetail"></div>
+  <svg id="mscale" width="1680" height="190" viewBox="0 0 1680 190" style="margin-top:26px" role="img" aria-label="Reported approved-team lists on the model scale"></svg>
+</section>
+
+<!-- 19 DESIGN -->
+<section class="slide" data-title="Implications for contract design" data-per="3rd · Design" data-beats="3" data-notes="Three design principles. They are implications, not findings, and none rests on a welfare analysis. First, regulate the minimum list, not the clause: the common ten-team no-trade list has no detectable effect on trades but short lists appear to restrict them, so a minimum number of approved destinations once a player requests a trade would leave the player a real choice while keeping several buyers in the market. Second, schedule clauses to decay: converting an NMC to a modified NTC on a fixed date and widening lists over time raises m in later years. This is already common practice. Third, manage publicity: because a public request costs the seller most when the list is short, a negotiated private window before either side comments in public would protect the seller without limiting the player's right.">
+  <p class="kick">§7 · implications, not findings</p>
+  <h2>Three design principles</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:30px">
+    <div data-b="1" style="border-top:4px solid var(--red);padding-top:20px"><h3 style="font:700 46px/1 var(--f-disp);text-transform:uppercase;margin:0 0 14px">Regulate the minimum list</h3><p class="dim" style="margin:0">Set a minimum number of approved destinations once a player requests a trade: a real choice for the player, several buyers for the seller.</p></div>
+    <div data-b="2" style="border-top:4px solid var(--blue);padding-top:20px"><h3 style="font:700 46px/1 var(--f-disp);text-transform:uppercase;margin:0 0 14px">Schedule clauses to decay</h3><p class="dim" style="margin:0">Convert an NMC to a modified NTC on a fixed date and widen lists over time. Already common practice.</p></div>
+    <div data-b="3" style="border-top:4px solid var(--gold);padding-top:20px"><h3 style="font:700 46px/1 var(--f-disp);text-transform:uppercase;margin:0 0 14px">Manage publicity</h3><p class="dim" style="margin:0">A negotiated private window before either side comments in public protects the seller without limiting the player’s right.</p></div>
+  </div>
+</section>
+
+<!-- 20 SCORECARD -->
+<section class="slide" data-title="What the data show" data-per="Overtime" data-beats="1" data-notes="Conclusion. A no-trade clause is a promise by a team to a player; a long contract is a promise by a player to a team; only the first is enforceable. The NHL entered the region where this matters with a step change in 2022: nearly 50 per cent of cap dollars and more than 75 per cent of star contracts carry a veto. Within contracts a full clause goes with about 5 points lower annual trade probability, but close to zero against closely matched contracts, so whether clauses keep players in place remains open. No detectable discount on protected-star trades, though the test detects only large ones. No raw wage discount and no rise in trades of protected players since 2022. Partial protection seems to matter only when the list is short, from few players. To strengthen the test: link the parsed lists to contender status at each request to measure alignment; expand and double-code the request census from primary sources with trained human coders; and use player-level valuation data to measure returns in value rather than counts. The data and code are released with the paper.">
+  <p class="kick">§8</p>
+  <h2>Scorecard</h2>
+  <div id="score" style="display:grid;gap:12px"></div>
+  <div class="take" data-b="1"><b>Next</b>Link lists to contender status · double-code the census with trained human coders · measure returns in value, not counts.</div>
+</section>
+
+</div>
+</div>
+<div id="ui"></div>
+<div id="black" aria-hidden="true"></div>
+
+<script>
+(()=>{'use strict';
+const NS='http://www.w3.org/2000/svg';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+const C={red:'#e2483c',blue:'#4a8fe0',mod:'#7fb7f0',gold:'#f0b440',text:'#e8f0f7',dim:'#8fa3b7',board:'#24364b',grid:'#1a293a',ice:'#0a121c'};
+const fmt=(v,d=2)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
+function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild)}
+function tipAt(tip,svg,x,y,html){const r=svg.getBoundingClientRect(),s=r.width/svg.viewBox.baseVal.width;tip.innerHTML=html;tip.style.display='block';
+  tip.style.left=(x*s/scale+14)+'px';tip.style.top=(y*s/scale-10)+'px'}
+
+/* ---------------- data (manuscript + repo CSVs) ---------------- */
+// data/clause_prevalence_by_season.csv
+const PREV=[['2005-06',1,3,0,0.0448,0.1],['2006-07',5,9,1,0.1082,0.2083],['2007-08',16,16,2,0.1616,0.3415],['2008-09',23,25,7,0.1836,0.4048],['2009-10',34,31,11,0.2286,0.4889],
+['2010-11',39,32,19,0.2376,0.5213],['2011-12',45,20,31,0.2253,0.4699],['2012-13',54,25,46,0.279,0.5915],['2013-14',68,28,62,0.3143,0.6168],['2014-15',75,30,68,0.3387,0.6667],
+['2015-16',76,30,67,0.3495,0.69],['2016-17',85,23,59,0.3358,0.661],['2017-18',78,28,70,0.3413,0.6729],['2018-19',71,27,79,0.3298,0.6211],['2019-20',68,29,85,0.3396,0.6222],
+['2020-21',72,23,90,0.3511,0.6471],['2021-22',72,25,96,0.352,0.6408],['2022-23',82,26,112,0.3903,0.6339],['2023-24',85,35,125,0.4285,0.6316],['2024-25',100,39,133,0.4676,0.7311],
+['2025-26',107,43,141,0.4895,0.7739],['2026-27',119,51,136,0.4881,0.7727]]; // [season, NMC, full NTC, modified (M-NTC + M-NMC), share cap $, share star]
+// analysis/output/overhang_history.csv: as of 30 Oct, share of next season's league-wide cap held by protected players
+const OVER=[[2013,0.3091],[2014,0.3676],[2015,0.3529],[2016,0.3535],[2017,0.3445],[2018,0.3396],[2019,0.3768],[2020,0.3472],[2021,0.3941],[2022,0.448],[2023,0.4818],[2024,0.474],[2025,0.4797],[2026,0.4533]];
+// analysis/output/tab_rate_by_season.csv
+const RATES=[['2013-14',.1573,.0536,.2283],['2014-15',.1078,.1746,.1849],['2015-16',.0577,.1429,.2364],['2016-17',.068,.1379,.124],['2017-18',.0294,.125,.1371],['2018-19',.0532,.16,.2121],
+['2019-20',.0549,.0886,.1439],['2020-21',.0581,.0976,.1716],['2021-22',.0581,.1889,.1953],['2022-23',.0505,.2,.28],['2023-24',.0556,.1545,.1927],['2024-25',.0746,.1913,.2625],['2025-26',.0699,.2017,.1974]];
+// analysis/output/event_on.csv, event_off.csv
+const EV={on:[[-3,-.0169,.0315],[-2,0,0],[-1,-.0255,.0303],[0,-.0633,.0331],[1,-.0242,.048],[2,-.0922,.0505]],off:[[-3,.009,.0203],[-2,0,0],[-1,.0111,.0308],[0,.0525,.0447],[1,.0903,.055],[2,-.0479,.0623]]};
+
+/* ---------------- model (Eq. 2 under F = U[0,1]) ---------------- */
+function Am(m,R){return (1-R)-(1-Math.pow(R,m+1))/(m+1)}             // E[(v(1)-R)+]
+function Bm(m,R){if(m<2)return 0;return (1-R)-(1-Math.pow(R,m+1))/(m+1)-(1-Math.pow(R,m))+m*(1-Math.pow(R,m+1))/(m+1)} // E[(v(2)-R)+]
+function Pi(m,R,b){return R+b*Am(m,R)+(1-b)*Bm(m,R)}
+function PiT(m,R,b,t){const N=31;if(m>=2)return t*Pi(N,R,b)+(1-t)*Pi(m,R,b);return t*(R+b*Am(N,R))+(1-t)*Pi(1,R,b)}
+
+/* ---------------- stage scaling ---------------- */
+const stage=$('#stage');let scale=1;
+function fit(){scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${scale})`}
+addEventListener('resize',fit);fit();
+
+/* ---------------- rink background ---------------- */
+const cv=$('#rink'),cx=cv.getContext('2d');let camX=0,camTarget=0,camT=0;
+function rng(s){let a=s>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const scr=(()=>{const r=rng(7),a=[];for(let i=0;i<220;i++)a.push([r()*2-.5,r(),r()*0.25+.02,r()*Math.PI*2,r()*.5+.1]);return a})();
+function drawRink(){
+  const w=cv.width=innerWidth*devicePixelRatio,h=cv.height=innerHeight*devicePixelRatio;
+  const g=cx.createRadialGradient(w*.5,h*.35,0,w*.5,h*.5,Math.max(w,h)*.8);g.addColorStop(0,'#13233a');g.addColorStop(1,'#070d15');cx.fillStyle=g;cx.fillRect(0,0,w,h);
+  // rink is 200 ft x 85 ft; scale so height fits ~1.25x viewport, pan horizontally with camX in [0,1]
+  const H=h*1.18,S=H/85,W=200*S,ox=-camX*(W-w),oy=(h-H)/2;
+  const X=f=>ox+f*S,Y=f=>oy+f*S;
+  cx.save();cx.globalAlpha=.24;
+  // scratches
+  cx.strokeStyle='rgba(200,220,240,.05)';cx.lineWidth=1*devicePixelRatio;
+  for(const [u,v,len,ang,cur] of scr){const x=ox+u*W,y=oy+v*H;cx.beginPath();cx.ellipse(x,y,len*W*.25,len*H*.12,ang,0,cur*Math.PI);cx.stroke()}
+  // boards
+  cx.strokeStyle='rgba(180,200,225,.22)';cx.lineWidth=3*devicePixelRatio;const r=28*S;
+  cx.beginPath();cx.roundRect(X(0),Y(0),200*S,85*S,r);cx.stroke();
+  const vline=(f,col,wd)=>{cx.strokeStyle=col;cx.lineWidth=wd*S;cx.beginPath();cx.moveTo(X(f),Y(0));cx.lineTo(X(f),Y(85));cx.stroke()};
+  vline(11,'rgba(226,72,60,.30)',.17);vline(189,'rgba(226,72,60,.30)',.17);
+  vline(75,'rgba(74,143,224,.5)',.5);vline(125,'rgba(74,143,224,.5)',.5);vline(100,'rgba(226,72,60,.5)',.5);
+  const circ=(fx,fy,rad,col,wd)=>{cx.strokeStyle=col;cx.lineWidth=wd*devicePixelRatio;cx.beginPath();cx.arc(X(fx),Y(fy),rad*S,0,Math.PI*2);cx.stroke()};
+  circ(100,42.5,15,'rgba(74,143,224,.32)',2);
+  for(const fx of [31,169])for(const fy of [20.5,64.5]){circ(fx,fy,15,'rgba(226,72,60,.26)',2);cx.fillStyle='rgba(226,72,60,.4)';cx.beginPath();cx.arc(X(fx),Y(fy),1*S,0,7);cx.fill()}
+  for(const fx of [80,120])for(const fy of [20.5,64.5]){cx.fillStyle='rgba(226,72,60,.35)';cx.beginPath();cx.arc(X(fx),Y(fy),1*S,0,7);cx.fill()}
+  // creases
+  cx.fillStyle='rgba(74,143,224,.10)';for(const [fx,dir] of [[11,1],[189,-1]]){cx.beginPath();cx.arc(X(fx),Y(42.5),6*S,dir>0?-Math.PI/2:Math.PI/2,dir>0?Math.PI/2:Math.PI*1.5);cx.fill()}
+  cx.restore();
+  // vignette
+  const v=cx.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.max(w,h)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=v;cx.fillRect(0,0,w,h);
+}
+let raf=0;function camLoop(){const d=camTarget-camX;if(Math.abs(d)<.0005||reduce){camX=camTarget;drawRink();raf=0;return}camX+=d*.07;drawRink();raf=requestAnimationFrame(camLoop)}
+function setCam(t){camTarget=t;if(!raf)raf=requestAnimationFrame(camLoop)}
+addEventListener('resize',drawRink);
+
+/* ---------------- deck engine ---------------- */
+const slides=$$('.slide');let cur=0,beat=0;const hooks={};
+const beatsOf=s=>+s.dataset.beats||0;
+function applyBeats(){const s=slides[cur];$$('[data-b]',s).forEach(e=>e.classList.toggle('hide-b',+e.dataset.b>beat));hooks[cur]?.beat?.(beat)}
+function show(i,b=0){i=Math.max(0,Math.min(slides.length-1,i));const changed=i!==cur||!slides[i].classList.contains('on');if(changed&&i!==cur)hooks[cur]?.leave?.();
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));cur=i;beat=Math.max(0,Math.min(beatsOf(slides[i]),b));
+  if(changed)hooks[cur]?.enter?.();applyBeats();
+  $('#clock').textContent=String(i+1).padStart(2,'0')+' / '+slides.length;$('#perLab').textContent=slides[i].dataset.per;
+  $('#barI').style.width=((i)/(slides.length-1)*100)+'%';setCam(i/(slides.length-1));
+  try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+  if(notesEl)fillNotes()}
+function next(){if(beat<beatsOf(slides[cur])){beat++;applyBeats();if(notesEl)fillNotes()}else if(cur<slides.length-1)show(cur+1,0)}
+function prev(){if(beat>0){beat--;applyBeats();if(notesEl)fillNotes()}else if(cur>0)show(cur-1,beatsOf(slides[cur-1]))}
+const ui=$('#ui');let notesEl=null,overEl=null,helpEl=null;
+function fillNotes(){const s=slides[cur];notesEl.innerHTML='';const p=document.createElement('p');p.textContent=s.dataset.notes||'';const m=document.createElement('span');m.className='meta';
+  m.textContent=`${String(cur+1).padStart(2,'0')} · ${s.dataset.title} · step ${beat}/${beatsOf(s)}`;notesEl.append(p,m)}
+function tNotes(){if(notesEl){notesEl.remove();notesEl=null;return}notesEl=document.createElement('div');notesEl.className='notes';ui.append(notesEl);fillNotes()}
+function tOver(){if(overEl){overEl.remove();overEl=null;return}overEl=document.createElement('div');overEl.className='over';overEl.setAttribute('role','dialog');overEl.setAttribute('aria-label','All slides');
+  slides.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')} · ${s.dataset.per}</span><b></b>`;b.querySelector('b').textContent=s.dataset.title;
+    b.setAttribute('aria-current',String(i===cur));b.onclick=()=>{tOver();show(i,0)};overEl.append(b)});ui.append(overEl);overEl.querySelector('[aria-current=true]')?.focus()}
+function tHelp(){if(helpEl){helpEl.remove();helpEl=null;return}helpEl=document.createElement('div');helpEl.className='help';
+  helpEl.innerHTML=[['Next','→  PageDown  space  click'],['Back','←  PageUp'],['First / last','Home  End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','B  .'],['This help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('');ui.append(helpEl)}
+function tBlack(){const b=$('#black');b.style.display=b.style.display==='block'?'none':'block'}
+let mouseCtl=null;document.addEventListener('pointerdown',e=>{mouseCtl=e.target.closest&&e.target.closest('input,select')||null},true);
+document.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('button');if(bt&&!bt.closest('.over'))setTimeout(()=>bt.blur(),0)});
+const NEXT=['ArrowRight','ArrowDown','PageDown',' ','Enter'],BACK=['ArrowLeft','ArrowUp','PageUp','Backspace'];
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key,t=e.target;
+  const owns=mouseCtl&&t===mouseCtl&&document.activeElement===mouseCtl&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(k)&&k.startsWith('Arrow');
+  if(overEl&&!['Escape','o','O'].includes(k))return;
+  if(NEXT.includes(k)){if(owns)return;e.preventDefault();if(!e.repeat)next()}
+  else if(BACK.includes(k)){if(owns)return;e.preventDefault();if(!e.repeat)prev()}
+  else if(k==='Home'){if(!owns)show(0)}else if(k==='End'){if(!owns)show(slides.length-1)}
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='b'||k==='B'||k==='.')tBlack();else if(k==='Escape'){overEl&&tOver();helpEl&&tHelp();$('#black').style.display='none'}});
+$('#viewport').addEventListener('click',e=>{if(e.target.closest('button,input,label,a,select,.card,svg [data-hit]'))return;if(getSelection().toString())return;next()});
+$('#black').addEventListener('click',tBlack);
+// swipe
+let sx=0;$('#viewport').addEventListener('pointerdown',e=>{sx=e.clientX});$('#viewport').addEventListener('pointerup',e=>{const d=e.clientX-sx;if(Math.abs(d)>80&&e.pointerType==='touch'){d<0?next():prev()}});
+function seg(btns,attr,fn){btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(b.dataset[attr])}))}
+function press(btns,on){btns.forEach(x=>x.setAttribute('aria-pressed',String(x===on)))}
+// Auto-sweep a range input: eased, ~12 s per direction, 1.5 s hold at each end; reduced motion = discrete steps every 3 s.
+function sweeper(input,apply,o={}){const dur=o.dur||12000,hold=1500,steps=o.steps||6;let raf=0,timer=0,t0=0,on=false,k=0;const lo=+input.min,hi=+input.max,st=+input.step||1;
+  const setV=v=>{const q=Math.round((v-lo)/st)*st+lo,sv=String(+q.toFixed(4));if(input.value!==sv){input.value=sv;apply()}};const ease=x=>.5-.5*Math.cos(Math.PI*x);
+  function frame(now){if(!on)return;const cyc=2*(dur+hold),p=(now-t0)%cyc;let u;if(p<hold)u=0;else if(p<hold+dur)u=ease((p-hold)/dur);else if(p<2*hold+dur)u=1;else u=1-ease((p-2*hold-dur)/dur);setV(lo+(hi-lo)*u);raf=requestAnimationFrame(frame)}
+  const api={running:false,start(){api.stop();on=true;api.running=true;if(reduce){k=0;const tick=()=>{if(!on)return;const n=steps-1,c=k%(2*n),j=c<=n?c:2*n-c;setV(lo+(hi-lo)*j/n);k++;timer=setTimeout(tick,3000)};tick()}else{t0=performance.now();raf=requestAnimationFrame(frame)}},
+    stop(){on=false;api.running=false;cancelAnimationFrame(raf);clearTimeout(timer)}};return api}
+// Manual interaction with a slide's controls pauses its auto-motion until the slide is left.
+function manualGuard(slideEl,onManual){slideEl.addEventListener('pointerdown',e=>{if(e.target.closest('input,button,.card'))onManual()})}
+const idx=t=>slides.findIndex(s=>s.dataset.title===t);
+
+/* ---------------- slide 2: timeline (swimlanes) ---------------- */
+(()=>{const svg=$('#tl');const L=230,Rr=40;const x=lin(Date.UTC(2025,10,20),Date.UTC(2026,10,8),L,1680-Rr);
+  const lanes=[['Hughes','no clause'],['Hellebuyck','NMC'],['Larkin','list of 3 → 10'],['Nurse',''],['Tkachuk','full NMC']];const ly=i=>40+i*68;
+  for(let m=11;m<=22;m++){const y=2025+Math.floor(m/12),mo=m%12,xx=x(Date.UTC(y,mo,1));el('line',{x1:xx,x2:xx,y1:16,y2:ly(4)+26,stroke:C.grid},svg);
+    el('text',{x:xx+6,y:ly(4)+56,fill:C.dim,'font-size':17},svg,['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][mo]+(mo===0?' ’'+String(y).slice(2):''))}
+  lanes.forEach(([n,c],i)=>{el('text',{x:0,y:ly(i)+8,fill:C.text,'font-size':24,'font-weight':500},svg,n);if(c)el('text',{x:0,y:ly(i)+30,fill:C.dim,'font-size':15},svg,c)});
+  const col={trade:C.red,req:C.mod,pub:C.gold,sus:C.text};
+  // [lane, from, to, open]
+  [[1,Date.UTC(2026,3,15),Date.UTC(2026,9,23)],[2,Date.UTC(2026,5,4),Date.UTC(2026,9,30),1],[3,Date.UTC(2026,5,11),Date.UTC(2026,6,1)]].forEach(([i,f,t,open])=>{
+    el('line',{x1:x(f),x2:x(t),y1:ly(i),y2:ly(i),stroke:open?C.text:C.mod,'stroke-width':4,opacity:.35,'stroke-dasharray':open?'8 6':''},svg)});
+  const ev=[[0,Date.UTC(2025,11,12),'trade','traded to MIN','a'],[1,Date.UTC(2026,3,15),'req','request (Apr)','a'],[1,Date.UTC(2026,7,27),'pub','public, 27 Aug','a'],[1,Date.UTC(2026,9,23),'trade','traded to NJD','b'],
+    [2,Date.UTC(2026,5,4),'req','reported 4 Jun','a'],[2,Date.UTC(2026,9,29),'sus','suspended 29 Oct','b'],[3,Date.UTC(2026,5,11),'req','asks out','a'],[3,Date.UTC(2026,6,1),'trade','traded to SJS','b'],[4,Date.UTC(2026,5,21),'trade','traded to FLA, 21 Jun','b']];
+  ev.forEach(([i,d,k,t,pos])=>{const xx=x(d),yy=ly(i);el('circle',{cx:xx,cy:yy,r:9,fill:col[k]},svg);
+    const end=xx>1450;el('text',{x:xx+(end?-14:14)*(pos==='a'?1:1),y:pos==='a'?yy-14:yy+30,'text-anchor':end?'end':'start',fill:C.dim,'font-size':17},svg,t)});
+  const bx=x(Date.UTC(2026,9,1));el('line',{x1:bx,x2:bx,y1:4,y2:ly(4)+26,stroke:C.gold,'stroke-width':2,'stroke-dasharray':'4 5'},svg);
+  const lg=el('g',{transform:`translate(${L},${ly(4)+100})`},svg);[['Request',C.mod],['Made public',C.gold],['Trade',C.red],['Suspension',C.text],['Bettman remark, 1 Oct',C.gold]].forEach(([l,c],i)=>{
+    if(i===4)el('line',{x1:i*230,x2:i*230+16,y1:-6,y2:-6,stroke:c,'stroke-width':2,'stroke-dasharray':'4 5'},lg);else el('circle',{cx:i*230+8,cy:-6,r:7,fill:c},lg);el('text',{x:i*230+26,y:0,fill:C.dim,'font-size':18},lg,l)});
+  el('text',{x:x(Date.UTC(2026,9,30))+14,y:ly(2)+8,fill:C.text,'font-size':17},svg,'');
+})();
+
+/* ---------------- slide 3: veto ---------------- */
+(()=>{const svg=$('#veto');const r=rng(11);const nodes=[];const cxm=410,cym=290;
+  el('circle',{cx:cxm,cy:cym,r:56,fill:'rgba(226,72,60,.15)',stroke:C.red,'stroke-width':2},svg);el('text',{x:cxm,y:cym-4,'text-anchor':'middle',fill:C.text,'font-size':20},svg,'SELLER');
+  el('text',{x:cxm,y:cym+20,'text-anchor':'middle',fill:C.dim,'font-size':16},svg,'+ player');
+  for(let i=0;i<31;i++){const a=i/31*Math.PI*2-Math.PI/2,rad=220+(i%2)*28;const x=cxm+Math.cos(a)*rad*1.55*.62,y=cym+Math.sin(a)*rad*.98;
+    const ln=el('line',{x1:cxm,y1:cym,x2:x,y2:y,stroke:C.blue,'stroke-width':1.2,opacity:.45},svg);const c=el('circle',{cx:x,cy:y,r:13,fill:'#14263b',stroke:C.blue,'stroke-width':2},svg);nodes.push([ln,c])}
+  const keep=new Set([3,9,17,24]);const btn=$('#vetoBtn');let on=false;
+  function set(v){on=v;btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Open market':'Player asks out';
+    nodes.forEach(([ln,c],i)=>{const k=!on||keep.has(i);ln.setAttribute('opacity',k?(on?.9:.45):.06);ln.setAttribute('stroke',on&&k?C.red:C.blue);c.setAttribute('stroke',on&&k?C.red:(k?C.blue:C.board));c.setAttribute('fill',k?'#14263b':'#0d1724')})}
+  btn.addEventListener('click',()=>set(!on));hooks[idx('The reversal')]={beat:b=>set(b>=1)};
+})();
+
+/* ---------------- slide 4: layered contract (illustration) ---------------- */
+(()=>{const svg=$('#contract');const yrs=8,x0=40,w=1600,bw=w/yrs;
+  el('text',{x:x0,y:22,fill:C.dim,'font-size':18},svg,'ILLUSTRATION: A TYPICAL MODERN STAR CONTRACT (NOT A REAL PLAYER)');
+  const ph=[[0,1,'No clause yet','#1a2a3d',C.dim],[1,4,'NMC in force',C.red,C.text],[4,6,'Modified NTC · blocks 10',C.blue,C.text],[6,8,'Modified NTC · list widens',C.mod,C.ice]];
+  ph.forEach(([a,b,l,f,tc],i)=>{const g=el('g',{'data-b':i===0?0:(i===1?1:2)},svg);el('rect',{x:x0+a*bw+2,y:50,width:(b-a)*bw-4,height:110,fill:f,opacity:i===0?1:.85},g);
+    el('text',{x:x0+a*bw+18,y:115,fill:tc,'font-size':24,'font-weight':500},g,l)});
+  for(let i=0;i<=yrs;i++){el('line',{x1:x0+i*bw,x2:x0+i*bw,y1:165,y2:178,stroke:C.dim},svg);if(i<yrs)el('text',{x:x0+i*bw+bw/2,y:200,'text-anchor':'middle',fill:C.dim,'font-size':18},svg,'Year '+(i+1))}
+  const ga=el('g',{'data-b':1},svg);el('line',{x1:x0+bw,x2:x0+bw,y1:40,y2:240,stroke:C.gold,'stroke-width':3,'stroke-dasharray':'6 6'},ga);
+  el('text',{x:x0+bw+12,y:262,fill:C.gold,'font-size':21},ga,'Activation date: Group 3 status (age 27 or 7 seasons), fixed at signing');
+})();
+
+/* ---------------- slide 5: sale demo ---------------- */
+(()=>{const svg=$('#sale');const W=1040,H=560,L=70,R0=20,T=20,B=70;let seed=5,vals=[],mode='rand',perm=[];
+  const xs=lin(0,1,H-B,T);
+  function draw(){const r=rng(seed);vals=Array.from({length:31},()=>r());perm=[...vals.keys()].sort(()=>r()-.5);render()}
+  function render(){clear(svg);const m=+$('#saleM').value;$('#saleMo').textContent=m;const R=.2,b=.5;
+    const order=[...vals.keys()].sort((a,c)=>vals[c]-vals[a]);const approved=new Set(mode==='rand'?perm.slice(0,m):order.slice(0,m));
+    const bw=(W-L-R0)/31;
+    const ax=el('g',{class:'axis'},svg);[0,.25,.5,.75,1].forEach(v=>{el('line',{x1:L,x2:W-R0,y1:xs(v),y2:xs(v),stroke:C.grid},ax);el('text',{x:L-12,y:xs(v)+6,'text-anchor':'end'},ax,v.toFixed(2))});
+    el('text',{x:L,y:H-20,fill:C.dim,'font-size':18},svg,'31 POTENTIAL ACQUIRERS · VALUATION ~ U[0,1]');
+    order.forEach((i,k)=>{const x=L+k*bw+3,on=approved.has(i);el('rect',{x,y:xs(vals[i]),width:bw-6,height:xs(0)-xs(vals[i]),fill:on?C.red:'#1b2b3f',stroke:on?C.red:C.board},svg)});
+    el('line',{x1:L,x2:W-R0,y1:xs(R),y2:xs(R),stroke:C.gold,'stroke-width':2,'stroke-dasharray':'8 6'},svg);el('text',{x:W-R0,y:xs(R)-10,'text-anchor':'end',fill:C.gold,'font-size':18},svg,'Retention value R = 0.20');
+    const av=[...approved].map(i=>vals[i]).sort((a,c)=>c-a);const v1=av[0]||0,v2=av[1]||0;const O=Math.max(v2,R);const phi=v1<=R?R:O+b*(v1-O);const open=(()=>{const s=[...vals].sort((a,c)=>c-a);const o=Math.max(s[1],R);return s[0]<=R?R:o+b*(s[0]-o)})();
+    $('#saleOut').innerHTML=`v<sub>(1)</sub> = ${v1.toFixed(3)}<br>v<sub>(2)</sub> = ${v2.toFixed(3)}<br>Outside option O = ${O.toFixed(3)}<br><span class="gold">Seller gets ϕ = ${phi.toFixed(3)}</span><br><span class="dim">Open market (m = 31): ${open.toFixed(3)}</span><br><span class="dim" style="font-size:19px">β = 0.5 · one random draw</span>`}
+  $('#saleM').addEventListener('input',render);
+  seg([$('#saleRand'),$('#saleAlign')],'x',()=>{});$('#saleRand').addEventListener('click',()=>{mode='rand';render()});$('#saleAlign').addEventListener('click',()=>{mode='top';render()});
+  const sw=sweeper($('#saleM'),render);let manual=false;const sl=slides[idx('A sale where the player picks the buyers')];manualGuard(sl,()=>{manual=true;sw.stop()});
+  hooks[idx('A sale where the player picks the buyers')]={enter:()=>{manual=false;sw.start()},leave:()=>sw.stop(),
+    beat:b=>{mode=b>=2?'top':'rand';press([$('#saleRand'),$('#saleAlign')],b>=2?$('#saleAlign'):$('#saleRand'));render()}};
+  $('#saleNew').addEventListener('click',()=>{seed++;draw()});draw();
+})();
+
+/* ---------------- slide 6: calculator ---------------- */
+(()=>{const svg=$('#calc');const W=1060,H=600,L=80,Rr=30,T=30,B=70;let R=.2;
+  const xs=lin(1,31,L,W-Rr),ys=lin(0,1,H-B,T);
+  function render(){clear(svg);const m=+$('#cM').value,b=+$('#cB').value,t=+$('#cT').value;$('#cMo').textContent=m;$('#cBo').textContent=b.toFixed(2);$('#cTo').textContent=t.toFixed(2);
+    const ax=el('g',{class:'axis'},svg);[0,.2,.4,.6,.8,1].forEach(v=>{el('line',{x1:L,x2:W-Rr,y1:ys(v),y2:ys(v),stroke:C.grid},ax);el('text',{x:L-12,y:ys(v)+6,'text-anchor':'end'},ax,v.toFixed(1))});
+    [1,5,10,15,21,25,31].forEach(v=>el('text',{x:xs(v),y:H-B+30,'text-anchor':'middle'},ax,v));
+    el('text',{x:L,y:H-12,fill:C.dim,'font-size':18},svg,'APPROVED TEAMS m  →  (m = 21 is a ten-team no-trade list)');
+    el('text',{x:L,y:T-8,fill:C.dim,'font-size':18},svg,'SELLER’S EXPECTED RETURN, SHARE OF MAX VALUATION');
+    const path=(f,col,wd,dash)=>{let d='';for(let k=1;k<=31;k++)d+=(k===1?'M':'L')+xs(k)+' '+ys(f(k));el('path',{d,fill:'none',stroke:col,'stroke-width':wd,'stroke-dasharray':dash||''},svg)};
+    path(k=>Pi(k,R,b),C.board,3,'6 6');
+    path(k=>PiT(k,R,b,t),C.red,4);
+    for(let k=1;k<=31;k++)el('circle',{cx:xs(k),cy:ys(PiT(k,R,b,t)),r:k===m?11:4,fill:k===m?C.gold:C.red},svg);
+    const v=PiT(m,R,b,t),open=Pi(31,R,b);
+    el('line',{x1:L,x2:W-Rr,y1:ys(open),y2:ys(open),stroke:C.text,'stroke-width':1,opacity:.35},svg);el('text',{x:W-Rr,y:ys(open)-10,'text-anchor':'end',fill:C.dim,'font-size':17},svg,'open market');
+    const tau=t*(1-Math.pow(R,31))+(1-t)*(1-Math.pow(R,m)); // Prop. 3(iv)
+    $('#cOut').innerHTML=`Return Π = ${v.toFixed(3)}<br><span class="gold">${Math.round(v/open*100)}% of open market</span><br>P(sale) τ = ${tau.toFixed(3)}<br><span class="dim" style="font-size:19px">${m===1&&t>0?'Alignment cannot rescue a single destination.':'Dashed: random list (θ = 0).'}</span>`}
+  ['cM','cB','cT'].forEach(i=>$('#'+i).addEventListener('input',render));
+  seg([$('#cPriv'),$('#cPub')],'x',()=>{});$('#cPriv').addEventListener('click',()=>{R=.2;render()});$('#cPub').addEventListener('click',()=>{R=.05;render()});
+  const swM=sweeper($('#cM'),render),swT=sweeper($('#cT'),render,{steps:5});let manual=false;manualGuard(slides[idx('The veto transfers surplus')],()=>{manual=true;swM.stop();swT.stop()});
+  hooks[idx('The veto transfers surplus')]={enter:()=>{manual=false},leave:()=>{swM.stop();swT.stop()},
+    beat:b=>{$('#cB').value='0.5';if(b<=2){R=b===2?.05:.2;press([$('#cPriv'),$('#cPub')],b===2?$('#cPub'):$('#cPriv'));swT.stop();$('#cT').value='0';render();if(!manual&&!swM.running)swM.start()}
+      else{R=.2;press([$('#cPriv'),$('#cPub')],$('#cPriv'));swM.stop();$('#cM').value='3';$('#cT').value='0';render();if(!manual)swT.start()}}};render();
+})();
+
+/* ---------------- slide 7: publicity + incidence ---------------- */
+(()=>{const T1=[[1,.084],[2,.019],[3,.004],[5,0],[10,0],[16,0],[21,0],[31,0]];
+  {const svg=$('#pubLoss'),L=80,W=800,H=520,B=60,T=20;const ys=lin(0,.1,H-B,T),bw=(W-L-20)/T1.length;
+   const ax=el('g',{class:'axis'},svg);[0,.02,.04,.06,.08,.1].forEach(v=>{el('line',{x1:L,x2:W-20,y1:ys(v),y2:ys(v),stroke:C.grid},ax);el('text',{x:L-10,y:ys(v)+6,'text-anchor':'end'},ax,v.toFixed(2))});
+   T1.forEach(([m,v],i)=>{const x=L+i*bw+bw*.18;el('rect',{x,y:ys(v),width:bw*.64,height:Math.max(1.5,ys(0)-ys(v)),fill:v>0?C.gold:C.board},svg);el('text',{x:x+bw*.32,y:H-B+28,'text-anchor':'middle',fill:C.dim,'font-size':18},svg,'m='+m);
+     el('text',{x:x+bw*.32,y:ys(v)-10,'text-anchor':'middle',fill:C.text,'font-size':18},svg,v>0?v.toFixed(3):(m>=5?'<.001':'0'))});
+   el('text',{x:L,y:H-6,fill:C.dim,'font-size':16},svg,'R falls from 0.20 (private) to 0.05 (public); β = 0.5')}
+  {const svg=$('#incid'),L=80,W=800,H=520,B=60,T=20,N=31;const ys=lin(0,1,H-B,T);
+   // max over a of a^(N-k)(1-a^k) with m = N-k approved
+   const best=m=>{let mx=0;for(let a=.0005;a<1;a+=.0005){const v=Math.pow(a,m)*(1-Math.pow(a,N-m));if(v>mx)mx=v}return mx};
+   const ms=[1,2,3,5,10,16,21,31],bw=(W-L-20)/ms.length;
+   const ax=el('g',{class:'axis'},svg);[0,.2,.4,.6,.8,1].forEach(v=>{el('line',{x1:L,x2:W-20,y1:ys(v),y2:ys(v),stroke:C.grid},ax);el('text',{x:L-10,y:ys(v)+6,'text-anchor':'end'},ax,v.toFixed(1))});
+   ms.forEach((m,i)=>{const v=m===31?0:best(m),x=L+i*bw+bw*.18;el('rect',{x,y:ys(v),width:bw*.64,height:Math.max(1.5,ys(0)-ys(v)),fill:m<=2?C.red:(m===21?C.blue:'#2c4560')},svg);
+     el('text',{x:x+bw*.32,y:H-B+28,'text-anchor':'middle',fill:C.dim,'font-size':18},svg,'m='+m);el('text',{x:x+bw*.32,y:ys(v)-10,'text-anchor':'middle',fill:C.text,'font-size':18},svg,v.toFixed(2))});
+   el('text',{x:L,y:H-6,fill:C.dim,'font-size':16},svg,'Bound from Proposition 2(ii), N = 31; m = 21 blocks 10 teams')}
+})();
+
+/* ---------------- slide 8: predictions ---------------- */
+const PRED=[['P1','A clause in force lowers the probability of a trade; for partial clauses the reduction is small for long no-trade lists and concentrated in short lists of approved teams.','Prop. 2'],
+ ['P2','Protected players sell for less, by less the more aligned the lists; aligned lists send them to the teams that value them most.','Props. 1, 3'],
+ ['P3','Public requests cost the seller most when lists are short; if publicity separates resolve, public requests end in a trade more often.','Prop. 4, OA1'],
+ ['P4','Standoffs last longer when more of the contract remains.','OA2'],
+ ['P5','If teams anticipate requests and wages adjust, protection carries a wage discount.','OA3']];
+(()=>{const box=$('#preds');PRED.forEach(([k,t,s],i)=>{const d=document.createElement('div');d.dataset.b=i+1;d.style.cssText='display:grid;grid-template-columns:110px minmax(0,1fr) 170px;gap:24px;align-items:baseline;border-top:1px solid var(--board);padding-top:14px';
+  d.innerHTML=`<b style="font:700 54px/1 var(--f-disp);color:var(--red)">${k}</b><p style="margin:0;font-size:27px"></p><span class="mono dim" style="font-size:19px;text-align:right">${s}</span>`;d.querySelector('p').textContent=t;box.append(d)})})();
+
+/* ---------------- slide 10: spread ---------------- */
+(()=>{const svg=$('#spread'),tip=$('#spreadTip');const W=1680,H=600,L=90,Rr=30,T=30,B=70;let view='count';
+  function render(){clear(svg);tip.style.display='none';
+    if(view==='over'){const xs=lin(2012.5,2026.5,L,W-Rr),ys=lin(0,.6,H-B,T),bw=(W-L-Rr)/14*.62;
+      const ax=el('g',{class:'axis'},svg);[0,.1,.2,.3,.4,.5,.6].forEach(v=>{el('line',{x1:L,x2:W-Rr,y1:ys(v),y2:ys(v),stroke:C.grid},ax);el('text',{x:L-12,y:ys(v)+6,'text-anchor':'end'},ax,Math.round(v*100)+'%')});
+      OVER.forEach(([y,v])=>{const x=xs(y)-bw/2,c=y>=2022?C.red:'#2c4560';const r=el('rect',{x,y:ys(v),width:bw,height:ys(0)-ys(v),fill:c,'data-hit':1},svg);el('text',{x:xs(y),y:H-B+30,'text-anchor':'middle',fill:C.dim,'font-size':18},svg,"’"+String(y).slice(2));
+        el('text',{x:xs(y),y:ys(v)-10,'text-anchor':'middle',fill:C.text,'font-size':18},svg,Math.round(v*100)+'%')});
+      el('text',{x:L,y:H-14,fill:C.dim,'font-size':18},svg,'SHARE OF NEXT SEASON’S LEAGUE-WIDE CAP HELD BY PROTECTED PLAYERS, AS OF 30 OCTOBER · 2026: $1.65B OF A PROJECTED $113.5M × 32');
+      el('text',{x:xs(2024),y:T+10,'text-anchor':'middle',fill:C.red,'font-size':22},svg,'Step change in 2022, not 2026');return}
+    const xs=lin(0,21,L+20,W-Rr-20);
+    el('rect',{x:L,y:T,width:xs(7.5)-L,height:H-B-T,fill:'rgba(143,163,183,.07)'},svg);el('text',{x:L+12,y:T+26,fill:C.dim,'font-size':17},svg,'INCOMPLETE COVERAGE');
+    PREV.forEach((p,i)=>{if(i%3===0||i===21)el('text',{x:xs(i),y:H-B+30,'text-anchor':'middle',fill:C.dim,'font-size':18},svg,p[0])});
+    if(view==='count'){const ys=lin(0,320,H-B,T);const ax=el('g',{class:'axis'},svg);[0,50,100,150,200,250,300].forEach(v=>{el('line',{x1:L,x2:W-Rr,y1:ys(v),y2:ys(v),stroke:C.grid},ax);el('text',{x:L-12,y:ys(v)+6,'text-anchor':'end'},ax,v)});
+      const bw=(W-L-Rr)/22*.7;
+      PREV.forEach((p,i)=>{let y0=0;[[p[1],C.red],[p[2],'#f08a7f'],[p[3],C.mod]].forEach(([v,c])=>{el('rect',{x:xs(i)-bw/2,y:ys(y0+v),width:bw,height:ys(y0)-ys(y0+v),fill:c},svg);y0+=v});
+        const hit=el('rect',{x:xs(i)-bw/2,y:T,width:bw,height:H-B-T,fill:'transparent','data-hit':1},svg);
+        hit.addEventListener('pointerenter',()=>tipAt(tip,svg,xs(i),ys(y0),`${p[0]}<br>NMC ${p[1]} · full NTC ${p[2]} · modified ${p[3]}<br>total ${p[1]+p[2]+p[3]}`));hit.addEventListener('pointerleave',()=>tip.style.display='none')});
+      const lg=el('g',{transform:`translate(${L+20},${T+60})`},svg);[['NMC',C.red],['Full NTC','#f08a7f'],['Modified NTC/NMC',C.mod]].forEach(([l,c],i)=>{el('rect',{x:0,y:i*30-14,width:18,height:18,fill:c},lg);el('text',{x:28,y:i*30,fill:C.text,'font-size':19},lg,l)});
+      el('text',{x:xs(8),y:ys(158)-14,'text-anchor':'middle',fill:C.text,'font-size':20},svg,'158');el('text',{x:xs(21),y:ys(306)-14,'text-anchor':'middle',fill:C.text,'font-size':20},svg,'306')}
+    else{const ys=lin(0,1,H-B,T);const ax=el('g',{class:'axis'},svg);[0,.2,.4,.6,.8,1].forEach(v=>{el('line',{x1:L,x2:W-Rr,y1:ys(v),y2:ys(v),stroke:C.grid},ax);el('text',{x:L-12,y:ys(v)+6,'text-anchor':'end'},ax,Math.round(v*100)+'%')});
+      const line=(k,c)=>{let d='';PREV.forEach((p,i)=>d+=(i?'L':'M')+xs(i)+' '+ys(p[k]));el('path',{d,fill:'none',stroke:c,'stroke-width':4},svg);PREV.forEach((p,i)=>{const h=el('circle',{cx:xs(i),cy:ys(p[k]),r:6,fill:c,'data-hit':1},svg);
+        h.addEventListener('pointerenter',()=>tipAt(tip,svg,xs(i),ys(p[k]),`${p[0]}<br>${k===4?'Share of cap dollars':'Share of star contracts'}: ${Math.round(p[k]*100)}%`));h.addEventListener('pointerleave',()=>tip.style.display='none')})};
+      line(5,C.red);line(4,C.mod);
+      el('text',{x:xs(21)-10,y:ys(.7727)-18,'text-anchor':'end',fill:C.red,'font-size':21},svg,'Star contracts (≥ 7.5% of cap): 62% → 77%');
+      el('text',{x:xs(21)-10,y:ys(.4881)+36,'text-anchor':'end',fill:C.mod,'font-size':21},svg,'Cap dollars: 31% → 49%');
+      el('text',{x:xs(8),y:ys(.3143)+34,'text-anchor':'middle',fill:C.dim,'font-size':17},svg,'2013–14')}}
+  seg($$('[data-v]'),'v',v=>{view=v;render()});render();
+  hooks[idx('Protection has spread')]={beat:b=>{const v=['count','share','over'][b];view=v;press($$('[data-v]'),$(`[data-v=${v}]`));render()}};
+})();
+
+/* ---------------- slide 11: rates ---------------- */
+(()=>{const svg=$('#rates'),tip=$('#ratesTip');const W=1680,H=560,L=90,Rr=40,T=30,B=60;const xs=lin(0,12,L+20,W-Rr-260),ys=lin(0,.3,H-B,T);
+  const ax=el('g',{class:'axis'},svg);[0,.05,.1,.15,.2,.25,.3].forEach(v=>{el('line',{x1:L,x2:W-Rr-240,y1:ys(v),y2:ys(v),stroke:C.grid},ax);el('text',{x:L-12,y:ys(v)+6,'text-anchor':'end'},ax,Math.round(v*100)+'%')});
+  RATES.forEach((r,i)=>{if(i%2===0)el('text',{x:xs(i),y:H-B+30,'text-anchor':'middle',fill:C.dim,'font-size':18},svg,r[0])});
+  [[3,C.text,'No clause'],[2,C.mod,'Modified NTC'],[1,C.red,'Full NTC / NMC']].forEach(([k,c,l])=>{let d='';RATES.forEach((r,i)=>d+=(i?'L':'M')+xs(i)+' '+ys(r[k]));el('path',{d,fill:'none',stroke:c,'stroke-width':4},svg);
+    RATES.forEach((r,i)=>{const h=el('circle',{cx:xs(i),cy:ys(r[k]),r:6,fill:c,'data-hit':1},svg);h.addEventListener('pointerenter',()=>tipAt(tip,svg,xs(i),ys(r[k]),`${r[0]} · ${l}<br>${(r[k]*100).toFixed(1)}% traded`));h.addEventListener('pointerleave',()=>tip.style.display='none')});
+    el('text',{x:xs(12)+18,y:ys(RATES[12][k])+7,fill:c,'font-size':22},svg,l)});
+  const g=el('g',{transform:`translate(${W-Rr-210},${T+30})`},svg);
+  [['Pooled',''],['protected','10.7%'],['unprotected','19.5%'],['',''],['Full clause,',''],['with controls','−7 to −8 pts']].forEach(([a,b],i)=>{el('text',{x:0,y:i*34,fill:C.dim,'font-size':19},g,a);el('text',{x:210,y:i*34,'text-anchor':'end',fill:C.gold,'font-size':21},g,b)});
+})();
+
+/* ---------------- slide 12: event study ---------------- */
+(()=>{const svg=$('#event');const W=1680,H=560,L=110,Rr=40,T=30,B=70;const xs=lin(-3.5,2.5,L,W-Rr),ys=lin(-.22,.22,H-B,T);
+  function render(k){clear(svg);const ax=el('g',{class:'axis'},svg);[-.2,-.1,0,.1,.2].forEach(v=>{el('line',{x1:L,x2:W-Rr,y1:ys(v),y2:ys(v),stroke:v===0?C.dim:C.grid},ax);el('text',{x:L-12,y:ys(v)+6,'text-anchor':'end'},ax,(v>0?'+':'')+Math.round(v*100)+' pts')});
+    el('line',{x1:xs(-.5),x2:xs(-.5),y1:T,y2:H-B,stroke:C.gold,'stroke-dasharray':'6 6'},svg);el('text',{x:xs(-.5)+10,y:T+20,fill:C.gold,'font-size':19},svg,k==='on'?'clause comes into force':'full → modified');
+    EV[k].forEach(([t,b,se],i)=>{const x=xs(t),c=k==='on'?C.red:C.mod;el('text',{x,y:H-B+32,'text-anchor':'middle',fill:C.dim,'font-size':19},svg,t===2?'+2 or later':(t>0?'+'+t:String(t)).replace('-','−'));
+      if(t===-2){el('rect',{x:x-8,y:ys(0)-8,width:16,height:16,fill:'none',stroke:C.dim,'stroke-width':2},svg);el('text',{x,y:ys(0)+38,'text-anchor':'middle',fill:C.dim,'font-size':17},svg,'reference');return}
+      const g=el('g',{},svg);el('line',{x1:x,x2:x,y1:ys(b-1.96*se),y2:ys(b+1.96*se),stroke:c,'stroke-width':5,opacity:.55},g);el('circle',{cx:x,cy:ys(b),r:11,fill:c},g);
+      el('text',{x:x+20,y:ys(b)+7,fill:C.text,'font-size':20},g,fmt(b*100,1))});
+    el('text',{x:L,y:H-12,fill:C.dim,'font-size':17},svg,'SEASONS RELATIVE TO CHANGE · CHANGE IN P(TRADED) VS SEASON −2 · BARS = 95% INTERVALS · CONTRACT + SEASON FE')}
+  seg($$('[data-e]'),'e',render);render('on');
+  hooks[idx('Event study')]={beat:b=>{const k=b?'off':'on';press($$('[data-e]'),$(`[data-e=${k}]`));render(k)}};
+})();
+
+/* ---------------- slide 13: forest ---------------- */
+(()=>{const svg=$('#forest');const W=1680,H=640,L=600,Rr=380,T=40;const xs=lin(-.2,.12,L,W-Rr);
+  const rows=[ // [label, est, se, beat, note]
+    ['Within contract (baseline)',-.053,.026,0,'mean 13.5%'],
+    ['Stacked, all controls',-.055,.020,1,''],
+    ['Stacked, same cap tier',-.025,.032,2,''],
+    ['… + age at signing',-.013,.037,3,''],
+    ['… + term (cleanest)',.007,.047,4,'no pre-trends'],
+    ['Pooled OLS, no contract FE',-.084,null,1,'no SE reported'],
+    ['Sun & Abraham, 73 activations',-.087,.033,1,''],
+    ['Hazard of first trade (between)',-.066,.013,1,'between contracts']];
+  const ax=el('g',{class:'axis'},svg);[-.2,-.15,-.1,-.05,0,.05,.1].forEach(v=>{el('line',{x1:xs(v),x2:xs(v),y1:T,y2:H-40,stroke:v===0?C.dim:C.grid},ax);el('text',{x:xs(v),y:H-10,'text-anchor':'middle'},ax,(v>0?'+':'')+Math.round(v*100))});
+  el('text',{x:40,y:T-12,fill:C.dim,'font-size':18},svg,'PERCENTAGE-POINT CHANGE IN ANNUAL P(TRADE) WHEN A FULL CLAUSE COMES INTO FORCE');
+  const rh=(H-T-60)/rows.length;
+  rows.forEach(([l,b,se,bt,n],i)=>{const y=T+20+i*rh+rh/2,g=el('g',{'data-b':bt},svg);const main=i<5;const c=i===4?C.gold:(main?C.red:C.dim);
+    if(i===5)el('line',{x1:40,x2:W-Rr,y1:y-rh/2,y2:y-rh/2,stroke:C.board},g);
+    el('text',{x:40,y:y+8,fill:main?C.text:C.dim,'font-size':25},g,l);
+    if(se!=null)el('line',{x1:xs(b-1.96*se),x2:xs(b+1.96*se),y1:y,y2:y,stroke:c,'stroke-width':6,opacity:.6},g);
+    el('circle',{cx:xs(b),cy:y,r:11,fill:c},g);
+    el('text',{x:W-Rr+40,y:y+8,fill:C.text,'font-size':21},g,`${b>0?'+':''}${fmt(b*100,1)}${se!=null?' ('+(se*100).toFixed(1)+')':''}${n?' · '+n:''}`)});
+})();
+
+/* ---------------- slide 14: list length ---------------- */
+(()=>{const svg=$('#lists'),tip=$('#listsTip');const W=1680,H=600,L=420,Rr=330,T=40;const xs=lin(-.5,.25,L,W-Rr);
+  const rows=[['Full NTC or NMC',-.058,.026,323,86],['Modified, m = 1–5',-.260,.102,11,2],['Modified, m = 6–10',.006,.095,19,4],['Modified, m = 11–15',-.131,.050,45,8],
+    ['Modified, m = 16–21',.001,.034,164,91],['Modified, m ≥ 22',-.013,.063,72,31],['Modified, list not parsed',.024,.047,92,34]];
+  const ax=el('g',{class:'axis'},svg);[-.5,-.4,-.3,-.2,-.1,0,.1,.2].forEach(v=>{el('line',{x1:xs(v),x2:xs(v),y1:T,y2:H-40,stroke:v===0?C.dim:C.grid},ax);el('text',{x:xs(v),y:H-10,'text-anchor':'middle'},ax,(v>0?'+':'')+Math.round(v*100))});
+  el('text',{x:W-Rr+40,y:T-10,fill:C.dim,'font-size':18},svg,'PLAYERS · TRADES');
+  const rh=(H-T-60)/rows.length;
+  rows.forEach(([l,b,se,p,t],i)=>{const y=T+10+i*rh+rh/2;const c=i===0?C.red:(i===4?C.blue:C.mod);
+    el('text',{x:20,y:y+8,fill:i===4?C.text:C.text,'font-size':24},svg,l+(i===4?'  (10-team no-trade)':''));
+    el('line',{x1:xs(b-1.96*se),x2:xs(b+1.96*se),y1:y,y2:y,stroke:c,'stroke-width':6,opacity:.55},svg);
+    const r=Math.max(7,Math.sqrt(t)*2.6);const h=el('circle',{cx:xs(b),cy:y,r,fill:c,'fill-opacity':.85,'data-hit':1},svg);
+    h.addEventListener('pointerenter',()=>tipAt(tip,svg,xs(b),y,`${l}<br>${fmt(b*100,1)} pts (SE ${(se*100).toFixed(1)})<br>${p} players · ${t} trades`));h.addEventListener('pointerleave',()=>tip.style.display='none');
+    el('text',{x:xs(b),y:y-r-8,'text-anchor':'middle',fill:C.text,'font-size':17},svg,`${fmt(b*100,1)} (${(se*100).toFixed(1)})`);
+    el('text',{x:W-Rr+40,y:y+8,fill:t<10?C.gold:C.dim,'font-size':22},svg,`${p} · ${t}`)});
+  el('text',{x:L,y:T-12,fill:C.dim,'font-size':18},svg,'PTS CHANGE IN ANNUAL P(TRADE) · 95% INTERVALS · DOT AREA ∝ TRADES');
+})();
+
+/* ---------------- slide 15: returns ---------------- */
+(()=>{const svg=$('#returns');const W=1680,H=560,L=470,Rr=60,T=50;
+  // [label, raw b, raw se, ctl b, ctl se, mean, mde, lo, hi]  (Table 4)
+  const R=[['Net pick capital',-.02,.16,.21,.27,.57,.76,-.32,.75],['Gross pick capital',.05,.15,.30,.25,.64,.69,-.18,.78],['First-round picks',-.03,.14,.27,.21,.45,.60,-.15,.69],
+    ['Skaters’ pts/82',-9.54,7.14,5.53,8.15,35.79,22.83,-10.45,21.51],['Players’ GP, 3 seasons',-64.56,37.40,31.29,40.82,195.63,114.30,-48.72,111.30],['Salary retained (0/1)',.22,.10,.10,.16,.17,.44,-.21,.41]];
+  const xs=lin(-1.6,1.6,L,W-Rr);
+  function render(k){clear(svg);const ax=el('g',{class:'axis'},svg);[-1.5,-1,-.5,0,.5,1,1.5].forEach(v=>{el('line',{x1:xs(v),x2:xs(v),y1:T,y2:H-40,stroke:v===0?C.dim:C.grid},ax);el('text',{x:xs(v),y:H-10,'text-anchor':'middle'},ax,(v>0?'+':'')+Math.round(v*100)+'%')});
+    el('text',{x:L,y:T-18,fill:C.dim,'font-size':18},svg,'FULL-CLAUSE STAR vs UNPROTECTED STAR, AS % OF THE UNPROTECTED MEAN · 95% INTERVALS · SHADE = MDE AT 80% POWER');
+    const rh=(H-T-60)/R.length;
+    R.forEach(([l,rb,rse,cb,cse,mean,mde],i)=>{const y=T+10+i*rh+rh/2,b=k==='ctl'?cb:rb,se=k==='ctl'?cse:rse;const n=v=>v/mean;
+      el('rect',{x:xs(-n(mde)),y:y-rh*.32,width:xs(n(mde))-xs(-n(mde)),height:rh*.64,fill:'rgba(74,143,224,.10)'},svg);
+      el('text',{x:20,y:y+8,fill:C.text,'font-size':24},svg,l);
+      const lo=Math.max(-1.6,n(b-1.96*se)),hi=Math.min(1.6,n(b+1.96*se));
+      el('line',{x1:xs(lo),x2:xs(hi),y1:y,y2:y,stroke:i===5?C.gold:C.red,'stroke-width':6,opacity:.6},svg);el('circle',{cx:xs(n(b)),cy:y,r:11,fill:i===5?C.gold:C.red},svg);
+      el('text',{x:20,y:y+36,fill:C.dim,'font-size':18},svg,`${b>0?'+':''}${b} (${se}) · mean ${mean}`);
+      if(n(b+1.96*se)>1.6)el('path',{d:`M${xs(1.6)} ${y-10} L${xs(1.6)+16} ${y} L${xs(1.6)} ${y+10}Z`,fill:i===5?C.gold:C.red},svg);if(n(b-1.96*se)<-1.6)el('path',{d:`M${xs(-1.6)} ${y-10} L${xs(-1.6)-16} ${y} L${xs(-1.6)} ${y+10}Z`,fill:i===5?C.gold:C.red},svg)});
+    el('text',{x:xs(-1.55),y:H-48,fill:C.dim,'font-size':17},svg,'← discount')}
+  seg($$('[data-r]'),'r',render);render('ctl');
+  hooks[idx('Terms of trade')]={beat:b=>{const k=b>=2?'raw':'ctl';press($$('[data-r]'),$(`[data-r=${k}]`));render(k)}};
+})();
+
+/* ---------------- slide 16: did + wage ---------------- */
+(()=>{const dot=(svg,rows,dom,unit,W=800,H=440)=>{const L=320,Rr=30,T=30;const xs=lin(dom[0],dom[1],L,W-Rr);const ax=el('g',{class:'axis'},svg);
+   dom[2].forEach(v=>{el('line',{x1:xs(v),x2:xs(v),y1:T,y2:H-40,stroke:v===0?C.dim:C.grid},ax);el('text',{x:xs(v),y:H-10,'text-anchor':'middle'},ax,(v>0?'+':'')+v+unit)});
+   const rh=(H-T-60)/rows.length;rows.forEach(([l,b,se,c],i)=>{const y=T+10+i*rh+rh/2;el('text',{x:10,y:y+8,fill:C.text,'font-size':22},svg,l);
+     if(se!=null)el('line',{x1:xs(b-1.96*se),x2:xs(b+1.96*se),y1:y,y2:y,stroke:c,'stroke-width':6,opacity:.6},svg);el('circle',{cx:xs(b),cy:y,r:11,fill:c},svg);
+     el('text',{x:xs(b),y:y-20,'text-anchor':'middle',fill:C.text,'font-size':19},svg,(b>0?'+':'')+b+(se!=null?' ('+se+')':''))})};
+  dot($('#did'),[['Diff-in-diff, after 2022–23',-2.7,2.8,C.mod]],[-10,6,[-10,-5,0,5]],'');
+  dot($('#wage'),[['All new contracts',9,null,C.dim],['Same player',6,3,C.mod],['Age 28+, full clause',17,3,C.red]],[-5,25,[0,10,20]],'%');
+  el('text',{x:10,y:432,fill:C.dim,'font-size':16},$('#wage'),'Age 28+: 0.16 log points (SE 0.03); “all new contracts” about 9%, no SE given');
+})();
+
+/* ---------------- slide 17: census waffle ---------------- */
+(()=>{const svg=$('#census');const G={clause:[['Clause in force',25,22,1],['No clause',66,39,24]],pub:[['Public at start',35,24,10],['Private at start',35,23,8]],yrs:[['3+ years left',16,13,1],['0–2 years left',73,46,24]]};
+  const extra={clause:'Fisher p = 0.001 for staying · not causal',pub:'Stayed: 29% public vs 23% private (Fisher p = 0.79) · median days to trade 38 vs 166',yrs:'Median days to trade: 143 vs 37 · hazard ratio 0.46 [0.15, 1.42]'};
+  function render(k){clear(svg);const groups=G[k];let y=20;
+    groups.forEach(([l,n,tr,st])=>{el('text',{x:0,y:y+30,fill:C.text,'font-size':28,'font-family':'Saira Extra Condensed','font-weight':700},svg,l.toUpperCase());
+      el('text',{x:0,y:y+62,fill:C.dim,'font-size':19},svg,`n = ${n} · traded ${Math.round(tr/n*100)}% · stayed ${Math.round(st/n*100)}%`);
+      for(let i=0;i<n;i++){const col=i%34,row=Math.floor(i/34);const x=540+col*33.5,yy=y+14+row*34;const c=i<tr?C.red:(i<tr+st?C.text:'none');
+        const d=el('circle',{cx:x,cy:yy,r:12,fill:c,stroke:c==='none'?C.dim:c,'stroke-width':2},svg);if(!reduce){d.style.opacity=0;d.style.transition=`opacity .25s ${i*12}ms`;requestAnimationFrame(()=>requestAnimationFrame(()=>d.style.opacity=1))}}
+      y+=Math.max(100,Math.ceil(n/34)*34+60)});
+    el('text',{x:0,y:y+20,fill:C.gold,'font-size':21},svg,extra[k])}
+  let curG='';const go=k=>{if(k!==curG){curG=k;render(k)}};seg($$('[data-c]'),'c',k=>{curG=k;render(k)});
+  hooks[idx('Census of requests')]={enter:()=>{curG=''},beat:b=>{const k=['clause','pub','yrs'][Math.min(b,2)];press($$('[data-c]'),$(`[data-c=${k}]`));go(k)}};render('clause');
+})();
+
+/* ---------------- slide 18: cases ---------------- */
+(()=>{const D={hughes:'<b>Quinn Hughes · informal protection.</b> No clause; under contract through 2026–27 at $7.85M. His agent told Vancouver an extension was highly unlikely. With 18 months left, much of his value to an acquirer was the right to extend, which mattered only to teams he would re-sign with (Proposition OA4). Vancouver received three young NHL players and a first-round pick.',
+  tkachuk:'<b>Brady Tkachuk · a narrow list and a high-value buyer.</b> Full NMC, two seasons left at $8.2M. The reported list had four teams; the process was “clearly pointed at one team at the end.” Ottawa still received the 9th and 25th picks of 2026, a top-ten-protected 2029 first and a 2027 second, the richest pick package among the cases. One effective buyer returns this much only if that buyer’s valuation is high or the seller’s share is large. The request stayed private until after the trade.',
+  larkin:'<b>Dylan Larkin · a standoff.</b> Request reported 4 June 2026, five seasons left at $8.7M. The list named three teams, then widened in steps to ten by 20 October: in the model, the player conceding by raising m. Suspended without pay on 29 October. Unresolved after 148 days as of 30 October 2026.',
+  hellebuyck:'<b>Connor Hellebuyck · publicity.</b> NMC, five seasons left at $8.5M. Private request in April; made public by his agent on 27 August; suspended after not reporting to camp; traded to New Jersey on 23 October. Reportedly open to many destinations, which by Proposition 4 is when going public costs the seller least.'};
+  {const svg=$('#mscale'),xs=lin(1,31,60,1620),y=96;el('text',{x:60,y:24,fill:C.dim,'font-size':18},svg,'APPROVED TEAMS m, AS REPORTED · IN THE UNIFORM EXAMPLE, THE FIRST FEW NAMES CARRY MOST OF THE VALUE');
+    el('line',{x1:xs(1),x2:xs(31),y1:y,y2:y,stroke:C.board,'stroke-width':4},svg);[1,5,10,15,21,31].forEach(v=>{el('line',{x1:xs(v),x2:xs(v),y1:y-8,y2:y+8,stroke:C.dim},svg);el('text',{x:xs(v),y:y+34,'text-anchor':'middle',fill:C.dim,'font-size':17},svg,v)});
+    el('circle',{cx:xs(4),cy:y,r:12,fill:C.red},svg);el('text',{x:xs(4),y:y-22,'text-anchor':'middle',fill:C.text,'font-size':19},svg,'Tkachuk: 4');
+    el('path',{d:'M'+xs(3)+' '+y+' L'+(xs(10)-14)+' '+y,stroke:C.gold,'stroke-width':5},svg);el('path',{d:'M'+(xs(10)-16)+' '+(y-9)+' L'+xs(10)+' '+y+' L'+(xs(10)-16)+' '+(y+9)+'Z',fill:C.gold},svg);el('circle',{cx:xs(3),cy:y,r:8,fill:C.gold},svg);
+    el('text',{x:xs(6.5),y:y+66,'text-anchor':'middle',fill:C.gold,'font-size':19},svg,'Larkin: 3 → 10 by 20 Oct');
+    el('text',{x:xs(21),y:y-22,'text-anchor':'middle',fill:C.dim,'font-size':17},svg,'10-team no-trade list');el('text',{x:xs(31),y:y-22,'text-anchor':'end',fill:C.dim,'font-size':17},svg,'open market');}
+  const cards=$$('#caseCards .card'),det=$('#caseDetail');const set=k=>{cards.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===k)));det.innerHTML=D[k]};
+  cards.forEach(c=>c.addEventListener('click',()=>set(c.dataset.k)));set('hughes');
+  hooks[idx('The 2026 cases through the model')]={beat:b=>set(['hughes','tkachuk','larkin','hellebuyck'][b])};
+})();
+
+/* ---------------- slide 20: scorecard ---------------- */
+(()=>{const S=[['P1','Clauses lower trade probability','Within contract −5.3 pts; ≈ 0 against matched contracts. Not established.',C.dim],
+  ['P1','Bite concentrated in short lists','Consistent, but from few players and trades.',C.mod],
+  ['P2','Protected stars sell at a discount','No detectable discount; only large discounts ruled out.',C.dim],
+  ['P3','Public requests end in trades more often','Not supported: 69% vs 66% traded.',C.red],
+  ['P4','Longer standoffs with more term left','Direction as predicted; descriptive only.',C.mod],
+  ['P5','Protection carries a wage discount','No raw discount; price not identified.',C.dim]];
+  const box=$('#score');S.forEach(([k,a,b,c])=>{const d=document.createElement('div');d.style.cssText='display:grid;grid-template-columns:80px minmax(0,560px) minmax(0,1fr);gap:24px;align-items:baseline;border-top:1px solid var(--board);padding-top:12px';
+    d.innerHTML=`<b style="font:700 40px/1 var(--f-disp);color:${c}">${k}</b><span style="font-size:26px"></span><span class="dim" style="font-size:24px"></span>`;d.children[1].textContent=a;d.children[2].textContent=b;box.append(d)})})();
+
+/* ---------------- boot ---------------- */
+drawRink();
+const h=/^#slide-(\d+)$/.exec(location.hash);show(h?(+h[1]-1):0,0);
+addEventListener('hashchange',()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)show(+m[1]-1,0)});
+const hint=document.createElement('div');hint.className='hint';hint.textContent='→ or click to advance · N notes · O all slides · ? help';document.body.append(hint);setTimeout(()=>hint.style.opacity=0,4500);setTimeout(()=>hint.remove(),5500);
+})();
+</script>
+
+</body>
+</html>

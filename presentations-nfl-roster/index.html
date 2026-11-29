@@ -194,7 +194,7 @@ H4, efficiency: if construction is public and predictive, betting markets should
   <div class="cols" style="grid-template-columns:1.25fr 1fr;margin-top:36px">
     <div>
       <svg id="cursechart" class="ix" viewBox="0 0 980 560" width="980" height="560"></svg>
-      <div class="ctl ix" style="margin-top:8px"><label for="bidders">Bidders for the free agent</label><input type="range" id="bidders" min="1" max="10" step="1" value="5"><span class="mono" id="bidval" style="font-size:28px">J = 5</span></div>
+      <div class="ctl ix" style="margin-top:8px"><label for="bidders">Bidders for the free agent</label><input type="range" id="bidders" min="1" max="10" step="1" value="1" disabled tabindex="-1" aria-readonly="true" style="pointer-events:none;opacity:1"><span class="mono" id="bidval" style="font-size:28px">J = 5</span></div>
     </div>
     <div>
       <p style="margin-top:0">Each bidder reads the player's quality with noise: <span class="mono">x = θ + ε</span>. If every team bids its own signal, the winner's expected overestimate is <span class="mono">σ·e<sub>J</sub></span>, the expected maximum of J standard-normal draws.</p>
@@ -567,7 +567,7 @@ const eJ=(()=>{const n=4000,a=-8,b=8,h=(b-a)/n,phi=x=>Math.exp(-x*x/2)/Math.sqrt
   [[2,'e₂ ≈ 0.56'],[5,'e₅ ≈ 1.16']].forEach(([J,l])=>txt(g,xs(J)+12,ys(eJ(J))+34,l,{'font-size':24,fill:C.chalk}));
   const dot=s('circle',{r:15,fill:C.pylon},g);
   const set=J=>{dot.setAttribute('cx',xs(J));dot.setAttribute('cy',ys(eJ(J)));$('#curseval').innerHTML=eJ(J).toFixed(2)+'<small>σ</small>';$('#bidval').textContent='J = '+J};
-  $('#bidders').addEventListener('input',e=>{pauseAuto();set(+e.target.value)});set(5);window.__curse=set})();
+  set(1);window.__curse=set})();
 
 /* ---------- 5: 416 grid ---------- */
 const hgColor=v=>{const t=Math.max(0,Math.min(1,(v-0.40)/(0.85-0.40)));const a=[226,96,75],m=[242,169,59],b=[147,211,108];
@@ -800,7 +800,10 @@ const TYPES=[null,'G','S','M','C',null];
 const HOOK={
   's-title':b=>{t0=performance.now();requestAnimationFrame(drawPlay)},
   's-hyp':b=>window.__hypAll(b>=2),
-  's-curse':b=>sweep(1,10,v=>{const J=Math.round(v);$('#bidders').value=J;window.__curse(J)}),
+  's-curse':b=>{/* steady count 1..10, one step every 1.4 s, hold 3 s at 10, restart; runs regardless of clicks */
+    let J=1,stop=false;const show=()=>{$('#bidders').value=J;window.__curse(J)};show();
+    const tick=()=>{if(stop)return;if(J<10){J++;show();tid=setTimeout(tick,1400)}else{tid=setTimeout(()=>{if(stop)return;J=1;show();tid=setTimeout(tick,1400)},3000)}};
+    let tid=setTimeout(tick,1400);AUTO.running.push(()=>{stop=true;clearTimeout(tid)})},
   's-deciles':b=>decSet(b>=1?0:1),
   's-franchise':b=>cycle(['LA','GB','SEA','MIA','NYJ','KC'],t=>window.__pickTeam(t)),
   's-typology':b=>window.__selType(TYPES[b]),

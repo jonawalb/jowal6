@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Saving It for the Next War</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 1920×1080 stage scaled to the window; field-blue site look (cool gray paper, navy brand, one signal red). Single light look by choice. */
+:root{
+  --paper:#ECEEF0; --surface:#F8F9FA; --ink:#16191C; --muted:#4A5158; --rule:#A9B0B7;
+  --navy:#1F3A5F; --red:#B3261E; --olive:#4B5320; --navy-l:#DDE3EA; --red-l:#F3DEDC; --olive-l:#E3E6D6;
+  --f-sans:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#C9CED3;color:var(--ink);font-family:var(--f-sans)}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1920px;height:1080px;transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:72px 110px 96px;box-sizing:border-box;display:none;flex-direction:column}
+.slide.active{display:flex}
+.kicker{font:500 22px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+h1,h2{font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+h2{font-size:58px;line-height:1.08;margin-bottom:34px}
+p,li{font-size:30px;line-height:1.45;color:var(--ink)}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:110px;right:110px;bottom:34px;display:flex;justify-content:space-between;font:400 18px/1 var(--f-mono);color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+.m{font-style:italic;white-space:nowrap}
+.m .ss{display:inline-block;vertical-align:-.32em;line-height:.95;font-size:.62em;margin-left:.04em;text-align:left}
+.m .ss sup,.m .ss sub{display:block;position:static;vertical-align:baseline;font-size:1em;line-height:.95}
+.m sub,.m sup{font-size:.62em}
+.m .up{font-style:normal}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:26px 30px}
+.card h3{margin:0 0 10px;font-size:30px;font-weight:600}
+.card p{margin:0;font-size:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tag{display:inline-block;font:600 18px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:2px}
+.t-show{background:var(--navy);color:#fff}.t-hide{background:var(--red);color:#fff}.t-save{background:var(--olive);color:#fff}
+.beat{transition:opacity .45s}
+.beat.off{opacity:0;pointer-events:none}
+.eq{font-size:38px;font-style:italic;text-align:center;margin:18px 0;color:var(--navy)}
+.box-eq{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--navy);padding:18px 26px;font-size:32px;font-style:italic;margin:14px 0}
+.read{font:500 24px/1.4 var(--f-mono);color:var(--muted)}
+.big{font:600 92px/1 var(--f-mono);color:var(--navy)}
+svg text{font-family:var(--f-sans)}
+.ax{stroke:var(--ink);stroke-width:2}
+.grid-l{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 6}
+.lbl{font-size:22px;fill:var(--muted)}
+.prop{border-left:4px solid var(--red);padding:6px 0 6px 26px;margin:10px 0 22px}
+.prop b{font:600 22px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px}
+.prop p{margin:0;font-size:30px}
+table.num{border-collapse:collapse;font-size:27px;width:100%}
+table.num td,table.num th{border-bottom:1px solid var(--rule);padding:12px 16px;text-align:left}
+table.num th{font:600 20px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+table.num td.v{font-family:var(--f-mono);text-align:right;color:var(--navy);font-weight:600}
+.meter{height:14px;background:var(--navy-l);position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--navy)}
+.pill-on{outline:3px solid var(--red);outline-offset:4px}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;font-family:var(--f-sans)}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(248,249,250,.97);border-top:2px solid var(--navy);
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{margin:0;max-width:80ch;font-size:17px;line-height:1.5;flex:1 1 320px;white-space:pre-line}
+.notes .meta{font:13px/1.5 var(--f-mono);color:var(--muted);white-space:nowrap}
+.over{position:absolute;inset:0;background:rgba(236,238,240,.98);overflow:auto;box-sizing:border-box;
+  padding-block:calc(24px + env(safe-area-inset-top,0px)) 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:4px;padding:14px;border:1px solid var(--rule);background:var(--surface);min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--red)}
+.over b{font:600 17px/1.25 var(--f-sans)}.over span{font:12px var(--f-mono);color:var(--muted)}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--rule);
+  padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font-size:15px;max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:var(--muted)}
+#black{position:fixed;inset:0;background:#000;display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--red);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.beat{transition:none}}
+</style>
+
+<div id="wrap"><div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" id="s-title" data-beats="0" data-title="Title">
+  <div style="margin-top:150px;max-width:1500px">
+    <p class="kicker">Secret Weapons, Chapter 8 · Work in progress</p>
+    <h1 style="font-size:104px;line-height:1.02">Saving It for the Next War</h1>
+    <p style="font-size:40px;color:var(--navy);margin:26px 0 0">Multiple audiences and the timing of disclosure</p>
+  </div>
+  <svg width="1700" height="190" viewBox="0 0 1700 190" style="margin-top:70px" aria-hidden="true">
+    <line x1="0" y1="95" x2="1700" y2="95" class="ax"/>
+    <g id="title-tl"></g>
+  </svg>
+  <p style="margin-top:auto;font-size:28px">Jonathan Walberg · University of Virginia</p>
+  <aside class="sn" hidden>One chapter of the book, the one that takes the model past a single rival. A weapon's secret is a single stock, and the state draws on it against every rival it faces. I will set up the two-receiver game, give the main result and the numbers, and then turn to timing.</aside>
+</section>
+
+<!-- 2 F-117 -->
+<section class="slide" id="s-f117" data-beats="3" data-title="One secret, many rivals">
+  <p class="kicker">Motivation</p>
+  <h2>A weapon's secret is a single stock, spent against every rival</h2>
+  <svg width="1700" height="330" viewBox="0 0 1700 330" aria-label="F-117 timeline">
+    <line x1="60" y1="170" x2="1640" y2="170" class="ax"/>
+    <g class="beat" data-b="0"><circle cx="240" cy="170" r="16" fill="var(--navy)"/><text x="240" y="120" text-anchor="middle" font-size="28" font-weight="600" fill="var(--navy)">Built for one rival</text><text x="240" y="230" text-anchor="middle" class="lbl">to penetrate Soviet air defenses</text></g>
+    <g class="beat" data-b="1"><circle cx="820" cy="170" r="16" fill="var(--red)"/><text x="820" y="120" text-anchor="middle" font-size="28" font-weight="600" fill="var(--red)">First combat use: Panama, 1989</text><text x="820" y="230" text-anchor="middle" class="lbl">a lesser opponent</text></g>
+    <g class="beat" data-b="1"><circle cx="1260" cy="170" r="16" fill="var(--red)"/><text x="1260" y="120" text-anchor="middle" font-size="28" font-weight="600" fill="var(--red)">Iraq, 1991</text><text x="1260" y="230" text-anchor="middle" class="lbl">another lesser opponent</text></g>
+    <g class="beat" data-b="2"><path d="M820 200 C 900 300, 1150 300, 1240 260" fill="none" stroke="var(--olive)" stroke-width="3" stroke-dasharray="8 8"/><path d="M820 200 C 600 320, 330 320, 250 210" fill="none" stroke="var(--olive)" stroke-width="3" stroke-dasharray="8 8"/><text x="530" y="315" text-anchor="middle" font-size="24" fill="var(--olive)">every use teaches the main rival</text></g>
+  </svg>
+  <p class="beat" data-b="3" style="max-width:1500px">Showing a capability to win a bargain with one rival, or using it in a fight with one rival, conveys information to every other potential rival.</p>
+  <aside class="sn" hidden>The F-117 was built to penetrate Soviet air defenses, but its first combat use was against Panama in 1989 and then Iraq in 1991. A state rarely uses a weapon against only one rival. Every use against a lesser opponent taught the main opponent something about how the aircraft worked. So revealing a capability to win a deal with one adversary, or using it in a fight with one adversary, conveys information to other potential adversaries.</aside>
+</section>
+
+<!-- 3 WHY ONE RECEIVER ISN'T ENOUGH -->
+<section class="slide" id="s-why" data-beats="1" data-title="Why one receiver is not enough">
+  <p class="kicker">The gap</p>
+  <h2>A one-receiver model ignores what the capability is still worth afterwards</h2>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card"><h3>One receiver</h3><p>The sender shows or hides, then bargains once. The game ends, so the capability's residual value after this bargain is irrelevant.</p></div>
+    <div class="card beat" data-b="1" style="border-color:var(--red)"><h3>Two receivers, in sequence</h3><p>Whatever the first receiver learns, by seeing the capability shown or used in war, the second learns too. The sender decides how much of the value to spend now and how much to hold.</p></div>
+  </div>
+  <div class="beat" data-b="1" style="margin-top:44px">
+    <p style="margin:0 0 10px;font-weight:600">Three questions</p>
+    <ol style="margin:0;padding-left:34px">
+      <li>When does a future rival make a state more secretive with its current rival?</li>
+      <li>When will it forgo all leverage the capability gives it now, to keep the surprise for the future rival?</li>
+      <li>What does that do to the risk of war?</li>
+    </ol>
+  </div>
+  <aside class="sn" hidden>In a one-receiver model the state shows or hides before one bargain, and the game ends, so what the capability is worth afterwards does not matter. Here the sender faces two receivers in sequence, and whatever the first learns the second learns too. The chapter asks three questions: when the prospect of a future rival makes a state more secretive with its current rival, when the state gives up all the leverage the capability would give it now to keep the surprise for the future rival, and what this does to the risk of war.</aside>
+</section>
+
+<!-- 4 GAME: PLAYERS + NATURE -->
+<section class="slide" id="s-players" data-beats="2" data-title="Players and Nature's draws">
+  <p class="kicker">The model · players</p>
+  <h2>One sender, two receivers, met in sequence</h2>
+  <div class="grid3">
+    <div class="card"><h3>Players</h3><p><span class="m">S</span> bargains with <span class="m">R_{1}</span>, then with <span class="m">R_{2}</span>. Each stage <span class="m">t</span> is a dispute over a good worth 1.</p></div>
+    <div class="card beat" data-b="1"><h3>Nature, draw 1</h3><p><span class="m">S</span> is armed with probability <span class="m">ϕ</span> ∈ (0,1), unarmed with <span class="m">1 − ϕ</span>. The type is the same in both stages; only <span class="m">S</span> sees it.</p></div>
+    <div class="card beat" data-b="2"><h3>Nature, draw 2</h3><p>The bark against <span class="m">R_{1}</span>, <span class="m">Δ_{s}^{1}</span>, from <span class="m">F</span> on [0, <span class="m">Δ_{h}^{1}</span>]. <span class="m">S</span> and <span class="m">R_{1}</span> see it; <span class="m">R_{2}</span> does not.</p></div>
+  </div>
+  <p class="muted" style="margin-top:40px">All other parameters, and <span class="m">F</span>, are common knowledge.</p>
+  <aside class="sn" hidden>The sender interacts with two receivers in sequence. Nature makes two independent draws. First, whether the sender holds a new capability: armed with probability phi, unarmed otherwise. The type is the same across the two stages and only the sender observes it. Second, the capability's bark against the first receiver, drawn from a distribution F on zero to the bite. The sender and the first receiver observe this draw but the second receiver does not. Everything else is common knowledge.</aside>
+</section>
+
+<!-- 5 GAME TREE -->
+<section class="slide" id="s-tree" data-beats="4" data-title="Four moves per stage">
+  <p class="kicker">The model · moves in each stage</p>
+  <h2>Disclose, demand, respond, then use or withhold</h2>
+  <div style="display:grid;grid-template-columns:1080px 1fr;gap:40px;align-items:start">
+    <svg width="1080" height="640" viewBox="0 0 1080 640" aria-label="Stage game tree">
+      <g class="beat" data-b="0"><circle cx="80" cy="320" r="34" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="80" y="329" text-anchor="middle" font-size="26" font-style="italic">S</text><text x="80" y="390" text-anchor="middle" class="lbl">armed</text></g>
+      <g class="beat" data-b="1"><line x1="112" y1="306" x2="300" y2="150" class="ax"/><line x1="112" y1="334" x2="300" y2="490" class="ax"/>
+        <text x="190" y="210" font-size="24" fill="var(--navy)" font-weight="600">show</text><text x="180" y="455" font-size="24" fill="var(--red)" font-weight="600">conceal</text>
+        <circle cx="330" cy="150" r="30" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="330" y="159" text-anchor="middle" font-size="24" font-style="italic">S</text>
+        <circle cx="330" cy="490" r="30" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="330" y="499" text-anchor="middle" font-size="24" font-style="italic">S</text></g>
+      <g class="beat" data-b="2"><line x1="360" y1="150" x2="560" y2="150" class="ax"/><text x="460" y="138" text-anchor="middle" font-size="22">offer X</text>
+        <line x1="360" y1="490" x2="560" y2="490" class="ax"/><text x="460" y="478" text-anchor="middle" font-size="22">offer X</text>
+        <circle cx="590" cy="150" r="30" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="590" y="159" text-anchor="middle" font-size="22" font-style="italic">R₁</text>
+        <circle cx="590" cy="490" r="30" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="590" y="499" text-anchor="middle" font-size="22" font-style="italic">R₁</text></g>
+      <g class="beat" data-b="3"><line x1="620" y1="140" x2="790" y2="80" class="ax"/><line x1="620" y1="160" x2="790" y2="220" class="ax"/>
+        <text x="800" y="86" font-size="24">accept</text><text x="800" y="230" font-size="24" fill="var(--red)">war</text>
+        <line x1="620" y1="480" x2="790" y2="410" class="ax"/><line x1="620" y1="500" x2="760" y2="560" class="ax"/>
+        <text x="800" y="416" font-size="24">accept</text><text x="690" y="580" font-size="24" fill="var(--red)">war</text></g>
+      <g class="beat" data-b="4"><circle cx="790" cy="572" r="26" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="790" y="580" text-anchor="middle" font-size="22" font-style="italic">S</text>
+        <line x1="816" y1="562" x2="960" y2="510" class="ax"/><line x1="816" y1="582" x2="960" y2="620" class="ax"/>
+        <text x="968" y="516" font-size="24" fill="var(--red)" font-weight="600">use</text><text x="968" y="626" font-size="24" fill="var(--olive)" font-weight="600">withhold</text></g>
+    </svg>
+    <ol style="margin:0;padding-left:30px">
+      <li class="beat" data-b="1"><b>Disclosure.</b> If armed, <i>show</i> or <i>conceal</i>. Showing reveals existence and functionality. Unarmed conceals by default.</li>
+      <li class="beat" data-b="2"><b>Demand.</b> Take-it-or-leave-it: <span class="m">R_{t}</span> gets <span class="m">X</span> ∈ [0,1], <span class="m">S</span> keeps <span class="m">1 − X</span>.</li>
+      <li class="beat" data-b="3"><b>Response.</b> <span class="m">R_{t}</span> accepts, or goes to war.</li>
+      <li class="beat" data-b="4"><b>Use.</b> In a war after concealment, <i>use</i> (reveals how it works) or <i>withhold</i> (keeps the secret, fights without it).</li>
+    </ol>
+  </div>
+  <aside class="sn" hidden>Each stage has four moves. Disclosure: an armed sender can show or conceal; showing reveals both existence and functionality; an unarmed sender has nothing to show and conceals by default. Demand: the sender makes a take-it-or-leave-it offer giving the receiver X and keeping one minus X. Response: the receiver accepts or goes to war. Use: if war breaks out after concealment, the armed sender chooses to use the capability, which reveals how it works, or withhold it, which keeps it secret but means fighting without it.</aside>
+</section>
+
+<!-- 6 PAYOFFS -->
+<section class="slide" id="s-pay" data-beats="3" data-title="Payoffs: bite, bark, cost">
+  <p class="kicker">The model · payoffs</p>
+  <h2>Bite if the rival has not seen it, bark if it has</h2>
+  <svg width="1700" height="300" viewBox="0 0 1700 300" aria-label="Probability of winning">
+    <line x1="60" y1="210" x2="1640" y2="210" class="ax"/>
+    <text x="60" y="250" class="lbl">0</text><text x="1640" y="250" class="lbl" text-anchor="end">1</text>
+    <rect x="60" y="120" width="632" height="80" fill="var(--navy-l)"/><text x="376" y="170" text-anchor="middle" font-size="28" font-style="italic">σ<tspan font-size="18" dy="8">t</tspan></text>
+    <g class="beat" data-b="1"><rect x="692" y="120" width="95" height="80" fill="var(--navy)"/><text x="740" y="100" text-anchor="middle" font-size="26" fill="var(--navy)">+ bark Δ<tspan font-size="17" dy="8">s</tspan></text></g>
+    <g class="beat" data-b="2"><rect x="692" y="30" width="190" height="80" fill="var(--red)"/><text x="900" y="80" font-size="26" fill="var(--red)">+ bite Δ<tspan font-size="17" dy="8">h</tspan><tspan dy="-8"> (unseen capability)</tspan></text></g>
+  </svg>
+  <div class="grid3 beat" data-b="3" style="margin-top:6px">
+    <div class="card"><h3>Peace</h3><p><span class="m">S</span> gets <span class="m">1 − X</span>, <span class="m">R_{t}</span> gets <span class="m">X</span>.</p></div>
+    <div class="card"><h3>War</h3><p>Each side gets its chance of winning minus its cost, <span class="m">k_{S}</span> or <span class="m">k_{R_t}</span>; total <span class="m">k_{t} ≡ k_{S} + k_{R_t}</span>.</p></div>
+    <div class="card"><h3>Two stages</h3><p><span class="m">S</span> maximizes stage 1 + <span class="m">δ</span> × stage 2, with <span class="m">δ</span> &gt; 0 (may exceed 1). Each receiver cares only about its own stage.</p></div>
+  </div>
+  <aside class="sn" hidden>In stage t the sender wins a war without the capability with probability sigma t. If the receiver has not seen the capability, the probability rises by the bite, delta h. If the receiver has seen it and countered it, it rises only by the bark, delta s, between zero and the bite. War costs k S and k R, shares of the good, and k t is the total. The sender maximizes its stage 1 payoff plus delta times its stage 2 payoff; delta can exceed one because the second contest may be bigger. Each receiver cares only about its own stage.</aside>
+</section>
+
+<!-- 7 INFORMATION + ASSUMPTIONS (exposure timeline) -->
+<section class="slide" id="s-assume" data-beats="3" data-title="What the second rival sees">
+  <p class="kicker">The model · information</p>
+  <h2>Exposure carries over; nothing else does</h2>
+  <svg width="1700" height="420" viewBox="0 0 1700 420" aria-label="Two-stage exposure timeline">
+    <rect x="60" y="40" width="660" height="340" fill="var(--surface)" stroke="var(--rule)"/><text x="90" y="80" font-size="26" font-weight="600">Stage 1 · against <tspan font-style="italic">R</tspan>₁</text>
+    <rect x="980" y="40" width="660" height="340" fill="var(--surface)" stroke="var(--rule)"/><text x="1010" y="80" font-size="26" font-weight="600">Stage 2 · against <tspan font-style="italic">R</tspan>₂</text>
+    <g id="asm-rows"></g>
+  </svg>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card"><h3>Assumption 1 · Exposure is public</h3><p>If the capability is shown to or used against <span class="m">R_{1}</span>, how it works becomes known to <span class="m">R_{2}</span>.</p></div>
+    <div class="card"><h3>Assumption 2 · Limited observation</h3><p><span class="m">R_{2}</span> sees only whether the capability was exposed: not the bargaining, the outcome, whether war occurred, or <span class="m">Δ_{s}^{1}</span>; and <span class="m">F</span> puts positive weight on [0, <span class="m">h_{1}</span>).</p></div>
+  </div>
+  <aside class="sn" hidden>Assumption 1, exposure is public: if the capability is shown to the first receiver or used in war against it, how it works becomes known to the second. Assumption 2, limited observation: the second receiver sees only whether the capability was exposed in stage 1, not the bargaining, the outcome, whether war occurred, or the bark. Lemma 2 shows that a fully Bayesian second receiver then holds a belief strictly between zero and one after any unexposed history, which is all the results need. The extensions drop this assumption.</aside>
+</section>
+
+<!-- 8 STAGE 2 BENCHMARK -->
+<section class="slide" id="s-lemma1" data-beats="3" data-title="Stage 2: the one-receiver benchmark">
+  <p class="kicker">Solving stage 2 · Lemma 1</p>
+  <h2>Against a lone rival: show if the bark beats the net gain from hiding</h2>
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:start">
+    <div>
+      <p class="beat" data-b="0">If the armed sender conceals, it wants the full-bite demand; the unarmed sender wants to copy it. So the receiver must sometimes refuse the large demand.</p>
+      <div class="box-eq beat" data-b="1"><span class="m">q_{t} ≡ Δ_{h}^{t} / (Δ_{h}^{t} + k_{t})</span> <span class="muted" style="font-style:normal;font-size:24px">refusal probability</span><br><span class="m">h_{t} ≡ (Δ_{h}^{t})<sup>2</sup> / (Δ_{h}^{t} + k_{t}) = Δ_{h}^{t} − q_{t}k_{t}</span> <span class="muted" style="font-style:normal;font-size:24px">net gain from concealing</span></div>
+      <div class="prop beat" data-b="2"><b>Lemma 1</b><p>If <span class="m">Δ_{s}^{t} &gt; h_{t}</span>, the armed sender shows and the receiver accepts. If <span class="m">Δ_{s}^{t} ≤ h_{t}</span>, it conceals and demands <span class="m">X_{H}^{t}</span>; the unarmed sender offers <span class="m">X_{L}^{t}</span>; the receiver refuses <span class="m">X_{H}^{t}</span> with probability <span class="m">q_{t}</span>. War occurs with probability <span class="m">ϕq_{t}</span>.</p></div>
+      <p class="beat" data-b="3" style="font-weight:600;color:var(--navy)">Neither <span class="m">q_{t}</span> nor <span class="m">h_{t}</span> contains <span class="m">ϕ</span>: the equilibrium is the same for every interior prior.</p>
+    </div>
+    <svg width="760" height="520" viewBox="0 0 760 520" aria-label="Offers on the share line">
+      <text x="20" y="40" font-size="24" font-weight="600">Share offered to <tspan font-style="italic">R</tspan><tspan font-size="16" dy="6">t</tspan></text>
+      <line x1="40" y1="300" x2="720" y2="300" class="ax"/>
+      <text x="40" y="340" class="lbl">0</text><text x="720" y="340" class="lbl" text-anchor="end">1</text>
+      <g><line x1="168" y1="250" x2="168" y2="300" stroke="var(--red)" stroke-width="4"/><text x="168" y="236" text-anchor="middle" font-size="24" fill="var(--red)" font-style="italic">X<tspan font-size="16" dy="6">H</tspan></text><text x="168" y="390" text-anchor="middle" class="lbl">1 − σ − Δ<tspan font-size="14" dy="5">h</tspan><tspan dy="-5"> − k</tspan><tspan font-size="14" dy="5">R</tspan></text></g>
+      <g><line x1="210" y1="160" x2="210" y2="300" stroke="var(--navy)" stroke-width="4"/><text x="210" y="146" text-anchor="middle" font-size="24" fill="var(--navy)">if shown</text><text x="210" y="430" text-anchor="middle" class="lbl">1 − σ − Δ<tspan font-size="14" dy="5">s</tspan><tspan dy="-5"> − k</tspan><tspan font-size="14" dy="5">R</tspan></text></g>
+      <g><line x1="250" y1="250" x2="250" y2="300" stroke="var(--olive)" stroke-width="4"/><text x="268" y="236" font-size="24" fill="var(--olive)" font-style="italic">X<tspan font-size="16" dy="6">L</tspan></text><text x="300" y="470" class="lbl">1 − σ − k<tspan font-size="14" dy="5">R</tspan><tspan dy="-5"> (unarmed sender's offer)</tspan></text></g>
+      <text x="40" y="508" class="lbl">Schematic positions; values from the example would sit close together.</text>
+    </svg>
+  </div>
+  <aside class="sn" hidden>Stage 2 has no future to protect, so it is the one-receiver game. If the armed sender shows, it is full information: the sender offers the receiver exactly its war payoff and the receiver accepts. If it conceals, the armed sender wants X H, which extracts the full bite; the unarmed sender can only get X L, but it wants to make the armed sender's demand. So the receiver must refuse the large demand with probability q, set so that bluffing does not pay. h is the armed sender's gain from concealing net of the war risk it brings: the full bite minus q times the total cost of war. The sender shows if the bark exceeds h and conceals otherwise. Neither q nor h contains phi, so the prior does not matter.</aside>
+</section>
+
+<!-- 9 WHY R1 FIGHTS -->
+<section class="slide" id="s-fight" data-beats="3" data-title="Why the receiver fights a known armed sender">
+  <p class="kicker">Stage 1 · a strange feature</p>
+  <h2>The receiver fights a sender it knows is armed</h2>
+  <p>Only the armed sender makes the large demand <span class="m">X_{H}^{1}</span>. Yet <span class="m">R_{1}</span> refuses it with probability <span class="m">q_{1}</span>.</p>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card beat" data-b="1"><h3>1 · Not doubt, deterrence</h3><p>A receiver that always gave in would invite every unarmed sender to bluff. At <span class="m">X_{H}^{1}</span> it is indifferent, so refusing costs it nothing in expectation.</p></div>
+    <div class="card beat" data-b="2"><h3>2 · Existence, not workings</h3><p>The demand advertises the bite without giving it away. Knowing the capability exists does not let the receiver counter it.</p></div>
+    <div class="card beat" data-b="3"><h3>3 · Purification</h3><p>With small private variation in the receiver's cost of war, <span class="m">q_{1}</span> is roughly the share of receiver types that refuse (Harsanyi 1973).</p></div>
+  </div>
+  <div class="prop beat" data-b="3" style="margin-top:30px"><b>Corollary 1 · Wars over known but unseen capabilities</b><p>In the hiding equilibrium, every war with <span class="m">R_{1}</span> is fought against a sender <span class="m">R_{1}</span> knows to be armed, with a capability it cannot yet counter.</p></div>
+  <aside class="sn" hidden>Only the armed sender makes the large demand, so when the first receiver gets it, it knows the sender is armed, and it still fights with probability q1. First, it does not fight because it doubts the capability exists. It fights because a receiver that always gave in would invite every unarmed sender to bluff; at X H it is indifferent, so refusal costs it nothing in expectation. Second, the demand shows only that the capability exists, not how it works, so the receiver still cannot counter it. Third, the mixed strategy need not be read literally: with small private variation in the cost of war, q1 is about the share of receiver types that refuse. Hence Corollary 1: wars over secret capabilities begin after the rival knows the capability exists, but before it can counter it.</aside>
+</section>
+
+<!-- 10 OMEGA + STAGE 2 VALUES -->
+<section class="slide" id="s-omega" data-beats="2" data-title="The value of secrecy, Ω">
+  <p class="kicker">Stage 2 values · Lemmas 2 and 3</p>
+  <h2>Ω: what the secret is still worth against the next rival</h2>
+  <div class="box-eq"><span class="m">W^{e} = σ_{2} + k_{R_2} + Δ_{s}^{2}</span>    <span class="m">W^{c} = W^{e} + Ω</span>    <span class="m">W^{u} = σ_{2} + k_{R_2}</span></div>
+  <div class="eq beat" data-b="1"><span class="m">Ω ≡ max{0, h_{2} − Δ_{s}^{2}}</span></div>
+  <div class="grid2 beat" data-b="2">
+    <div class="card"><h3>Ω &gt; 0</h3><p>The sender would conceal from <span class="m">R_{2}</span> if the capability were still secret. The later rival can shape the first bargain.</p></div>
+    <div class="card"><h3>Ω = 0</h3><p>The sender would show to <span class="m">R_{2}</span> anyway, as with a nuclear test, whose value lies in being observed. Stage 1 is the one-receiver game (Proposition B1).</p></div>
+  </div>
+  <aside class="sn" hidden>Lemma 2: under Assumption 2 the second receiver's belief after any unexposed history is strictly between zero and one, and Lemma 1 holds for any interior belief, so the second receiver plays the same way after every unexposed history. Lemma 3 then gives the stage 2 values: W e after exposure, which is the bark; W c if the capability is still concealed, which adds Omega; and W u for the unarmed sender. Omega is the maximum of zero and h2 minus the bark against R2. It is positive exactly when the sender would want to conceal from the second rival if it still could, and zero if it would show anyway. When it is zero, the later rival changes nothing about the first bargain: Proposition B1.</aside>
+</section>
+
+<!-- 11 THREE COURSES + LEMMA 4 -->
+<section class="slide" id="s-three" data-beats="3" data-title="Show, hide, or save">
+  <p class="kicker">Stage 1 · three ways to play an armed hand</p>
+  <h2>Show, hide, or save</h2>
+  <p class="muted" style="margin:0 0 20px">Common part: <span class="m">C ≡ σ_{1} + k_{R_1} + δ(σ_{2} + k_{R_2} + Δ_{s}^{2})</span></p>
+  <div class="grid3">
+    <div class="card beat" data-b="1"><span class="tag t-show">Show</span><div class="eq" style="font-size:34px"><span class="m">U_{show} = C + Δ_{s}^{1}</span></div><p>Earns the bark now and exposes the capability for stage 2.</p></div>
+    <div class="card beat" data-b="2"><span class="tag t-hide">Hide</span><div class="eq" style="font-size:34px"><span class="m">U_{hide} = C + h_{1} + δ(1 − q_{1})Ω</span></div><p>Demands <span class="m">X_{H}^{1}</span> and uses the capability if war comes. The secret survives only if <span class="m">R_{1}</span> accepts.</p></div>
+    <div class="card beat" data-b="3"><span class="tag t-save">Save</span><div class="eq" style="font-size:34px"><span class="m">U_{save} = C + δΩ</span></div><p>Makes the unarmed sender's demand <span class="m">X_{L}^{1}</span>. Nothing extra now; the secret is kept for certain.</p></div>
+  </div>
+  <div class="prop beat" data-b="3" style="margin-top:30px"><b>Lemma 4 · Use or withhold</b><p>In a war after concealment, the armed sender uses the capability if and only if <span class="m">Δ_{h}^{1} ≥ δΩ</span>. Hiding is a real option only then.</p></div>
+  <aside class="sn" hidden>An armed sender has three courses. Show: earn the bark now and expose the capability for stage 2. Hide: conceal, demand X H, and use the capability if war breaks out; it earns h1 now, as in the one-receiver game, and keeps the secret only if the first receiver accepts, which happens with probability one minus q1. Save: conceal and make the unarmed sender's demand, leaving the capability out of the bargain; it earns nothing extra now but keeps the secret for certain. Lemma 4: in a war after concealment the sender uses the capability if and only if its bite against the current rival is at least delta times Omega. If it would withhold, the first receiver faces the same war as against an unarmed sender and refuses any demand above X L, so hiding collapses into saving.</aside>
+</section>
+
+<!-- 12 PROPOSITION 1 REGION MAP (auto) -->
+<section class="slide" id="s-prop1" data-beats="1" data-title="Proposition 1: the threshold T">
+  <p class="kicker">The main result · Proposition 1</p>
+  <h2>A second rival widens the range of concealment</h2>
+  <div style="display:grid;grid-template-columns:980px 1fr;gap:46px;align-items:start">
+    <svg id="p1svg" width="980" height="640" viewBox="0 0 980 640" aria-label="Choice regions by weighted value of secrecy and bark"></svg>
+    <div>
+      <div class="box-eq" style="font-size:30px"><span class="m">T ≡ max{h_{1} + δ(1 − q_{1})Ω, δΩ}</span></div>
+      <p style="font-size:27px">Show if <span class="m">Δ_{s}^{1} &gt; T</span>. Otherwise hide if <span class="m">Δ_{h}^{1} &gt; δΩ</span>, save if <span class="m">Δ_{h}^{1} &lt; δΩ</span>.</p>
+      <div class="card" style="margin-top:16px"><p class="read" id="p1read">δΩ = 0.000</p><p style="font-size:34px;margin-top:10px" id="p1choice"></p></div>
+      <p class="beat muted" data-b="1" style="font-size:24px;margin-top:20px">War with <span class="m">R_{1}</span> occurs with probability <span class="m">ϕq_{1}</span> only under hiding; none under showing or saving.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>This is the chapter's Figure 8.2, with the bite against the first rival at 0.12 and k1 at 0.16. The horizontal axis is the weighted value of secrecy against the second rival, delta times Omega; the vertical axis is the bark against the first rival. The solid line is the threshold T; the dashed line is where delta Omega equals the bite. With a single receiver the sender shows if its bark exceeds h1. A second receiver raises the value of concealing: by delta times one minus q1 times Omega if it hides, the value of secrecy times the chance the secret survives stage 1, or by delta Omega in full if it saves, at the cost of its leverage now. The marker moves along the example's bark of 0.06 and the readout says which course the sender takes.</aside>
+</section>
+
+<!-- 13 PROPOSITION 2 (auto δ) -->
+<section class="slide" id="s-prop2" data-beats="1" data-title="Proposition 2: war risk rises, then falls">
+  <p class="kicker">Proposition 2 · the numerical example</p>
+  <h2>As the next contest matters more, war risk rises, then falls</h2>
+  <div style="display:grid;grid-template-columns:760px 1fr;gap:50px;align-items:start">
+    <div>
+      <div class="card"><p class="read">weight on the later contest</p><p class="big" id="p2d">δ = 0.00</p></div>
+      <svg id="p2bars" width="760" height="330" viewBox="0 0 760 330" style="margin-top:18px" aria-label="Armed sender's payoff above C by course"></svg>
+    </div>
+    <div>
+      <svg id="p2war" width="880" height="560" viewBox="0 0 880 560" aria-label="Probability of war by weight on later contest"></svg>
+      <p class="beat" data-b="1" style="font-size:27px;margin-top:6px">Hiding is the most dangerous course across both stages: war risk in stage 1 and, if the secret survives, again in stage 2.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>Proposition 2: fix stage 1 with h1 below the bark below the bite, and Omega positive. As delta rises from zero, the armed sender moves from showing to hiding to saving. War with the first rival is zero, then phi q1, then zero. War in either stage is zero, then phi times q1 plus one minus q1 times q2, then phi q2. In the chapter's example, with sigma 0.4, all costs 0.08, bite 0.12 and bark 0.06 against R1, bite 0.267 and no bark against R2, and phi 0.5: the sender shows below delta of about 0.09, hides between 0.09 and 0.72, and saves above. War with R1 is about 0.21 under hiding; war in either stage is about 0.39 under hiding and 0.31 under saving. The most dangerous configuration is the middle one.</aside>
+</section>
+
+<!-- 14 NUMBERS -->
+<section class="slide" id="s-example" data-beats="2" data-title="The numerical example">
+  <p class="kicker">A numerical example</p>
+  <h2>A capability whose value against the later rival is all surprise</h2>
+  <div class="grid2" style="align-items:start">
+    <table class="num">
+      <tr><th>Parameter</th><th style="text-align:right">Value</th></tr>
+      <tr><td><span class="m">σ_{1} = σ_{2}</span></td><td class="v">0.4</td></tr>
+      <tr><td><span class="m">k_{S} = k_{R_1} = k_{R_2}</span> (so <span class="m">k_{1} = k_{2}</span>)</td><td class="v">0.08 (0.16)</td></tr>
+      <tr><td>Bite / bark against <span class="m">R_{1}</span></td><td class="v">0.12 / 0.06</td></tr>
+      <tr><td>Bite / bark against <span class="m">R_{2}</span></td><td class="v">0.267 / 0</td></tr>
+      <tr><td><span class="m">ϕ</span></td><td class="v">0.5</td></tr>
+    </table>
+    <table class="num beat" data-b="1">
+      <tr><th>Result</th><th style="text-align:right">Value</th></tr>
+      <tr><td><span class="m">h_{1}</span> (below the bark: a lone rival would see it)</td><td class="v">≈ 0.051</td></tr>
+      <tr><td><span class="m">h_{2} = Ω</span></td><td class="v">≈ 0.167</td></tr>
+      <tr><td><span class="m">q_{1}</span> / <span class="m">q_{2}</span></td><td class="v">≈ 0.43 / 0.63</td></tr>
+      <tr class="beat" data-b="2"><td>Show → hide → save at <span class="m">δ</span></td><td class="v">≈ 0.09 / 0.72</td></tr>
+      <tr class="beat" data-b="2"><td>War with <span class="m">R_{1}</span> under hiding</td><td class="v">≈ 0.21</td></tr>
+      <tr class="beat" data-b="2"><td>War in either stage: hide / save</td><td class="v">≈ 0.39 / 0.31</td></tr>
+    </table>
+  </div>
+  <aside class="sn" hidden>The example: sigma 0.4 in both stages, which turns out not to matter for stage 2; all costs 0.08, so total costs 0.16. Against R1 the bite is 0.12 and the bark 0.06. Against R2 the bite is 0.267 and there is no bark, so all of its value against the later rival depends on surprise. Phi is 0.5. Against R1 alone h1 is 0.0144 over 0.28, about 0.051, below the bark, so a lone-rival sender would show. Against R2, h2 and Omega are about 0.167. The refusal probabilities are about 0.43 and 0.63. The sender shows below delta of about 0.09, hides up to about 0.72, and saves above. With a modest weight of about 0.1 on the later contest, war in the present dispute jumps from 0 to about 0.21.</aside>
+</section>
+
+<!-- 15 IMPLICATIONS -->
+<section class="slide" id="s-impl" data-beats="4" data-title="Implications B1–B4">
+  <p class="kicker">Implications</p>
+  <h2>Four things the second rival does</h2>
+  <div class="grid2">
+    <div class="card beat" data-b="1"><h3>Matters only if it would be kept in the dark · B1</h3><p>If <span class="m">Δ_{s}^{2} ≥ h_{2}</span>, then <span class="m">Ω = 0</span> and the choice against <span class="m">R_{1}</span> is the one-receiver choice.</p></div>
+    <div class="card beat" data-b="2"><h3>More secrecy toward the first rival · B2</h3><p><span class="m">T</span> exceeds <span class="m">h_{1}</span> and is nondecreasing in <span class="m">δ</span> and <span class="m">Ω</span>. The price is a positive chance of war whenever the sender hides rather than shows.</p></div>
+    <div class="card beat" data-b="3"><h3>Saving is peaceful · B3</h3><p>The sender saves if and only if <span class="m">δΩ &gt; Δ_{h}^{1}</span>: no war with <span class="m">R_{1}</span>, which never learns how it works and is better off than under hiding or showing.</p></div>
+    <div class="card beat" data-b="4"><h3>The prior drops out · B4</h3><p><span class="m">ϕ</span> appears in none of <span class="m">T</span>, <span class="m">q_{1}</span>, <span class="m">q_{2}</span>: suspicion changes how often war occurs, not which course the armed sender takes.</p></div>
+  </div>
+  <aside class="sn" hidden>First, a later rival shapes the first bargain only if the sender would conceal from it; if its bark against R2 is at least h2, Omega is zero and nothing changes. Second, when it matters, T exceeds h1 and rises with delta and Omega, so the sender conceals more from the first rival, at the price of a chance of war whenever it hides. Third, the sender saves exactly when delta Omega exceeds the bite against R1; then no war with R1 occurs, R1 never learns how the capability works, and R1 is better off than if the sender had hidden or shown it. And in the selected equilibrium the armed sender never fights R1 while withholding: it saves by not making demands that need the capability. Fourth, the prior phi affects how often war occurs, not which course the sender takes.</aside>
+</section>
+
+<!-- 16 SAME RIVAL LATER + FORWARD-LOOKING -->
+<section class="slide" id="s-same" data-beats="2" data-title="The same rival, later">
+  <p class="kicker">Timing · one rival, two moments</p>
+  <h2>Read stage 2 as the same rival, years later</h2>
+  <div class="grid2">
+    <div class="card"><h3>A useful heuristic</h3><p><span class="m">δ</span> bundles how likely, how important and how far away the later contest is. A reveal today starts the rival's clock on its counter. If the surprise value will erode anyway, <span class="m">Ω</span> falls, <span class="m">T</span> falls, and the sender is more willing to show or use it now (B5).</p></div>
+    <div class="card beat" data-b="1"><h3>But not the same game</h3><p>A single rival watches the stage 1 bargaining, so Assumption 2 fails and Proposition 1's thresholds do not carry over.</p></div>
+  </div>
+  <div class="prop beat" data-b="2" style="margin-top:30px"><b>Proposition B6 · A rival that looks ahead</b><p>If the rival weights stage 2 by <span class="m">δ_{R}</span> &gt; 0 (given <span class="m">Ω &gt; 0</span> and <span class="m">Δ_{h}^{1} ≥ δΩ</span>), at <span class="m">X_{H}^{1}</span> it strictly prefers war, because war exposes the capability and raises its stage 2 payoff by <span class="m">Δ_{h}^{2} − Δ_{s}^{2}</span>. Hiding is more dangerous than the two-rival model says. The full equilibrium is left to future work.</p></div>
+  <aside class="sn" hidden>The model can also be read as one rival at two moments: a crisis today and a likely contest in ten years. Delta then combines how likely, how important and how far away that contest is, and a reveal today starts the rival's counter clock. If the surprise value will fade anyway, Omega is lower and the sender is more willing to show or use the capability now: Axelrod's wasting asset, now spendable at the bargaining table as well. But a single rival observes the stage 1 bargaining, so the thresholds of Proposition 1 do not carry over. And a rival that cares about stage 2 is no longer indifferent at the large demand: it strictly prefers war, because war exposes the capability. That makes hiding more dangerous. How the sender adjusts its demand is left to future work.</aside>
+</section>
+
+<!-- 17 COUNTER-CLOCK MODEL (auto H) -->
+<section class="slide" id="s-clock" data-beats="0" data-title="The counter-clock model">
+  <p class="kicker">A counter-clock model · Proposition 3</p>
+  <h2>Reveal at once, or hold until the crisis, never in between</h2>
+  <div style="display:grid;grid-template-columns:1000px 1fr;gap:46px;align-items:start">
+    <svg id="clksvg" width="1000" height="640" viewBox="0 0 1000 640" aria-label="Value of revealing with lead L"></svg>
+    <div>
+      <div class="box-eq" style="font-size:28px"><span class="m">Δ_{s}(L) = Δ_{∞} + Ge^{−λL}</span><br><span class="m">f(L) = βL + Δ_{∞} + Ge^{−λL}</span></div>
+      <p style="font-size:26px">Under Assumption 3 (the rival does not see acquisition; the holding equilibrium is selected): <span class="m">f</span> is convex, so the best lead is an endpoint. Reveal early iff <span class="m">f(H) ≥ max{Δ_{0}, h}</span>.</p>
+      <div class="card"><p class="read" id="clkread">H = 1</p><p id="clkchoice" style="font-size:32px;margin-top:8px"></p></div>
+      <p class="muted" style="font-size:20px;margin-top:14px">Figure 8.4 values: <span class="m">β</span> = 0.01, <span class="m">Δ_{∞}</span> = 0.02, <span class="m">G</span> = 0.06, <span class="m">h</span> = 0.10. <span class="m">λ</span> = 0.25 chosen here for illustration.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>Now time directly. The sender acquires a capability H units of time before a crisis whose date is known. If it reveals with lead time L, the rival starts countering, and the capability's value at the crisis is delta infinity plus G e to the minus lambda L. G is the slow part of operational vulnerability and lambda the speed of the rival's counter clock. Beta is a flow of peacetime benefits while the capability is shown. The value of revealing with lead L is f of L; holding until the crisis is worth the larger of delta zero and h. Because f is convex, the best lead is an endpoint: reveal as soon as acquired, or hold. Revealing early lets the state reap the display benefit for longest, but the rival's counters erode the capability fastest just after revelation. The result depends on these functional forms, and on Assumption 3: the rival does not observe acquisition, and where both a holding and an early-revealing equilibrium exist, the holding one is selected. The chapter's equilibrium-selection remark notes that if the rival expected armed senders to reveal early, silence would mark a sender as unarmed, and both equilibria can exist for intermediate values when h exceeds delta zero, so expectations of transparency can be self-fulfilling.</aside>
+</section>
+
+<!-- 18 PROPOSITION 4 / COROLLARY 2 (auto λ) -->
+<section class="slide" id="s-hstar" data-beats="1" data-title="Proposition 4 and Corollary 2">
+  <p class="kicker">Proposition 4 · Corollary 2</p>
+  <h2>The faster the rival counters, the longer the lead needed to reveal early</h2>
+  <div style="display:grid;grid-template-columns:1000px 1fr;gap:46px;align-items:start">
+    <svg id="hsvg" width="1000" height="620" viewBox="0 0 1000 620" aria-label="Required lead time by counter rate"></svg>
+    <div>
+      <div class="card"><p class="read" id="hread">λ = 0.05</p><p class="big" id="hval" style="font-size:72px;margin-top:8px">H* = 2.8</p></div>
+      <p class="muted" style="font-size:20px;margin:14px 0 0">H*(λ) computed from Figure 8.4 parameters; λ values illustrative.</p>
+      <p style="font-size:26px;margin-top:16px">Early reveal is likelier the further off the crisis, the bigger the display benefit <span class="m">β</span>, and the slower the counter (<span class="m">λ</span>, <span class="m">G</span>).</p>
+      <div class="prop beat" data-b="1"><b>Corollary 2</b><p style="font-size:26px">With <span class="m">h &gt; Δ_{0}</span>, a faster counter clock can switch the sender from revealing early (no war) to hiding at the crisis (war with probability <span class="m">ϕq</span>), never the reverse.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>This is Figure 8.4's logic. With beta 0.01, delta infinity 0.02, G 0.06, so delta zero is 0.08, and h 0.10, a sender that holds would hide at the crisis. The early-reveal margin is f of H minus the hold value. It rises with the display benefit and falls with the counter rate and the slowly strippable part. With beta positive there is a unique cutoff lead H star: reveal early if and only if H is at least H star. As lambda grows, the required lead rises toward h minus delta infinity over beta, which is 8. Corollary 2: when holding means hiding, a faster counter clock can move the sender from revealing early, where there is no war, to hiding at the crisis, where war occurs with probability q given an armed sender, and never the other way. As on the previous slide, this is under Assumption 3, with the holding equilibrium selected where both exist. The H star curve is computed from the Figure 8.4 parameters; the lambda values stepped through are illustrative.</aside>
+</section>
+
+<!-- 19 B8 PARTIAL EXPOSURE (auto ε) -->
+<section class="slide" id="s-b8" data-beats="1" data-title="Extension: partial exposure (B8)">
+  <p class="kicker">Extensions · Proposition B8</p>
+  <h2>Wars that expose only part of a capability make hiding cheaper</h2>
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:start">
+    <div>
+      <p>Let a war in which the capability is used expose it to <span class="m">R_{2}</span> with probability <span class="m">ε</span> ∈ (0,1].</p>
+      <div class="box-eq" style="font-size:29px">save iff <span class="m">δεΩ &gt; Δ_{h}^{1}</span><br>show iff <span class="m">Δ_{s}^{1} &gt; max{h_{1} + δ(1 − εq_{1})Ω, δΩ}</span></div>
+      <p class="beat" data-b="1">As <span class="m">ε</span> falls, saving shrinks, hiding grows, and war with <span class="m">R_{1}</span> weakly rises. A war far from the later rival's collection is a cheap war for the later contest.</p>
+    </div>
+    <div>
+      <div class="card"><p class="read">illustrative: chapter's example parameters, <span class="m">δ</span> = 1 chosen here</p><p class="big" id="b8e">ε = 1.0</p></div>
+      <svg id="b8svg" width="760" height="300" viewBox="0 0 760 300" style="margin-top:16px" aria-label="Course and war risk by exposure probability"></svg>
+    </div>
+  </div>
+  <aside class="sn" hidden>Assumption 1, that use against the first rival exposes the capability completely to the second, may not hold: a strong rival may observe a war with a weak one imperfectly, or the capability may work differently against its defenses. Let using it expose it with probability epsilon. Then the sender saves if and only if delta epsilon Omega exceeds the bite against R1, and the threshold for showing becomes the max of h1 plus delta times one minus epsilon q1 times Omega, and delta Omega. As epsilon falls, saving shrinks, hiding grows, and war with R1 weakly increases. For illustration, with the chapter's example parameters and delta set to one here (the chapter does not give this case), the sender saves while epsilon is above about 0.72 and hides below; that cutoff is computed for this illustration, not taken from the chapter.</aside>
+</section>
+
+<!-- 20 B9 + B10 -->
+<section class="slide" id="s-b9b10" data-beats="3" data-title="Extensions: demonstration and watching (B9, B10)">
+  <p class="kicker">Extensions · Propositions B9 and B10</p>
+  <h2>When the real audience is someone else</h2>
+  <div class="grid2">
+    <div class="card"><h3>Demonstration to a third party · B9</h3><p>If <span class="m">R_{2}</span> credits only what it sees used or shown against someone else, and the capability is worth more shown than hidden against <span class="m">R_{2}</span> (<span class="m">Δ_{s}^{2} &gt; h_{2}</span>, so <span class="m">Ω_{D} &lt; 0</span>), a state never saves it and shows it to <span class="m">R_{1}</span> to impress <span class="m">R_{2}</span>. If <span class="m">δ|Ω_{D}| &gt; k_{1}</span> and <span class="m">Δ_{h}^{1} − k_{1} &gt; Δ_{s}^{1}</span>, it fights <span class="m">R_{1}</span> to use the capability where <span class="m">R_{2}</span> can see. D1 support is verified numerically.</p></div>
+    <div class="card beat" data-b="1"><h3>The later rival watches · B10</h3><p>A successful bluff now pays twice, so <span class="m">R_{1}</span> must refuse more often:</p>
+      <div class="eq" style="font-size:30px"><span class="m">q̃_{1} = (Δ_{h}^{1} + δΔ_{h}^{2}) / (Δ_{h}^{1} + δΔ_{h}^{2} + k_{1}) &gt; q_{1}</span></div>
+      <svg id="b10svg" width="700" height="150" viewBox="0 0 700 150" class="beat" data-b="2" aria-label="Refusal probability with and without observation"></svg>
+    </div>
+  </div>
+  <p class="beat" data-b="3" style="margin-top:24px;font-size:28px">In the example with <span class="m">δ</span> = 0.5, observation moves war earlier rather than making it more frequent; it raises war overall only if <span class="m">δ &gt; (Δ_{h}^{1} + k_{1}) / k_{2}</span>. Under one specification of beliefs, transparency can become a self-fulfilling convention.</p>
+  <aside class="sn" hidden>B9: suppose the sender cannot show the capability to the second rival directly, because a rival discounts staged tests and credits only use in a real crisis or war. Then a state shows the capability to a rival it would otherwise keep in the dark, because the real audience is someone else. If demonstration is worth more than the cost of a war with the first rival, and the bite minus the cost of war exceeds the bark against it, the sender fights the first rival in order to use the capability where the second can see. B10: if the later rival watches everything in stage 1, a successful bluff pays twice, so the first rival must refuse more often. In the example with delta 0.5, the refusal probability rises from about 0.43 to about 0.61 and war with R1 from about 0.21 to about 0.31, but war in either stage after hiding falls from about 0.39 to about 0.31. Observation raises war overall only if delta exceeds bite plus cost over k2. And under one belief specification, showing and concealing equilibria coexist; those results are provisional.</aside>
+</section>
+
+<!-- 21 PREDICTIONS -->
+<section class="slide" id="s-pred" data-beats="2" data-title="Nine predictions">
+  <p class="kicker">Empirical implications</p>
+  <h2>Nine predictions for the case studies and the data</h2>
+  <div class="grid3" style="gap:18px">
+    <div class="card"><h3 style="font-size:24px">P1 · Saving for the next war</h3><p style="font-size:22px">Concealment is likelier when a later rival's value of the capability depends on surprise.</p></div>
+    <div class="card"><h3 style="font-size:24px">P2 · Peaceful saving</h3><p style="font-size:22px">When the later contest dominates, capabilities stay out of current disputes, which settle.</p></div>
+    <div class="card"><h3 style="font-size:24px">P3 · Intermediate danger</h3><p style="font-size:22px">War over a concealed capability peaks in the middle range.</p></div>
+    <div class="card beat" data-b="1"><h3 style="font-size:24px">P4 · Use it or lose it</h3><p style="font-size:22px">If surprise will erode anyway, show or use it now.</p></div>
+    <div class="card beat" data-b="1"><h3 style="font-size:24px">P5 · Rival suspicion</h3><p style="font-size:22px">The prior predicts how often war occurs, not disclosure.</p></div>
+    <div class="card beat" data-b="1"><h3 style="font-size:24px">P6 · Now or on the eve</h3><p style="font-size:22px">Full revelations cluster after acquisition and right before crises (given the functional forms).</p></div>
+    <div class="card beat" data-b="2"><h3 style="font-size:24px">P7 · Known but not yet counterable</h3><p style="font-size:22px">Wars begin after the rival knows the capability exists, before it can counter it.</p></div>
+    <div class="card beat" data-b="2"><h3 style="font-size:24px">P8 · Demonstration</h3><p style="font-size:22px">States show, or even fight, one rival to be seen by another.</p></div>
+    <div class="card beat" data-b="2"><h3 style="font-size:24px">P9 · Watched disputes</h3><p style="font-size:22px">Hiding while a later rival watches makes the current dispute more dangerous.</p></div>
+  </div>
+  <aside class="sn" hidden>Nine predictions, each about disclosure to a current rival holding bite and bark constant. P1, concealment is more likely when a later rival's value of the capability depends on surprise. P2, when the later contest dominates, disputes settle without war. P3, war is most likely in the middle range. P4, if surprise will erode anyway, show or use it now. P5, the rival's prior predicts the frequency of war, not disclosure. P6, revelations cluster right after acquisition and on the eve of crises. P7, wars begin after the rival knows a capability exists but before it can counter it. P8, states show or even fight one rival to impress another. P9, hiding while a later rival watches makes the current dispute more dangerous. Saving is the hardest to detect, because a state that saves looks exactly like a state with nothing; the chapter proposes ex post records, the order of first use, internal deliberations, and a selection caveat.</aside>
+</section>
+
+<!-- 22 LIMITS -->
+<section class="slide" id="s-limits" data-beats="1" data-title="Scope and limitations">
+  <p class="kicker">Scope and limitations</p>
+  <h2>What later work should relax</h2>
+  <ol style="margin:0;padding-left:34px;columns:2;column-gap:60px">
+    <li>Assumption 2: when the later rival watches, D1 has not yet resolved the multiple equilibria.</li>
+    <li>The counter-clock model takes the crisis date as known and exogenous, with one rival; the endpoint result rests on the functional forms.</li>
+    <li>No partial disclosure: no ladder of hints, partial reveals, and full revelation.</li>
+    <li class="beat" data-b="1">Receivers are adversaries; allies are a different audience (partly in <span class="m">β</span>).</li>
+    <li class="beat" data-b="1">Payoffs are linear; bite and bark are fixed numbers.</li>
+    <li class="beat" data-b="1">The forward-looking rival (B6) is solved only in part.</li>
+  </ol>
+  <aside class="sn" hidden>The base model rests on Assumption 2; when the later rival watches, showing and concealing equilibria coexist under one system of off-path beliefs, and whether D1 resolves that is open. The counter-clock model assumes the crisis date is known and exogenous, one rival, and functional forms that put the optimal lead at an endpoint; if the rival could choose the timing, or a reveal changed the chance of crisis, there would be strategy the model ignores. There is no partial disclosure. Receivers are adversaries, and allies are different; beta captures part of that. Payoffs are linear and bite and bark fixed. For Propositions B7 to B9, a richer second contest changes magnitudes, not the structure of the stage 1 decision, provided the unarmed sender's stage 2 payoff does not depend on stage 1. And the forward-looking rival is only partly solved.</aside>
+</section>
+
+<!-- 23 CONCLUSION -->
+<section class="slide" id="s-end" data-beats="2" data-title="Conclusion">
+  <p class="kicker">Conclusion</p>
+  <h2>A secret is spent wherever it is exposed, to everyone watching</h2>
+  <div class="grid3">
+    <div class="card"><h3>Allocation</h3><p>A later rival matters only if the sender would conceal from it; then the sender conceals more now, and saves the capability when the later contest dominates.</p></div>
+    <div class="card beat" data-b="1"><h3>War</h3><p>For a capability it would show a lone rival, the later rival's effect on war with the current one is hump-shaped.</p></div>
+    <div class="card beat" data-b="2"><h3>Timing</h3><p>Reveal as soon as you have it or on the eve of the crisis (under the chapter's functional form assumptions); the faster the rival counters, the more often states wait, and when waiting means hiding, war becomes likelier.</p></div>
+  </div>
+  <p class="muted" style="margin-top:auto">Jonathan Walberg · University of Virginia · Comments welcome</p>
+  <aside class="sn" hidden>A weapon's secret is spent wherever it is exposed, and it is exposed to everyone watching. A later rival matters only if the sender would conceal from it; then it makes the sender conceal more from the current rival and, when the later contest dominates, keeps the capability out of the current dispute altogether. For a capability the sender would show a lone rival, the effect on war with the current rival rises and then falls. Modeling the counter explicitly, states reveal as soon as they have a capability or on the eve of the crisis it was built for, and the faster their rivals counter, the more often they wait; when waiting means hiding, war becomes likelier. And when third parties watch, reputation makes concealment more dangerous in the first dispute.</aside>
+</section>
+
+</div></div>
+<div id="ui"></div><div id="black"></div><div id="prog"></div>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={navy:'#1F3A5F',red:'#B3261E',olive:'#4B5320',ink:'#16191C',muted:'#4A5158',rule:'#A9B0B7',navyL:'#DDE3EA',redL:'#F3DEDC',oliveL:'#E3E6D6',surface:'#F8F9FA'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function t(parent,x,y,str,attrs={}){const e=s('text',Object.assign({x,y,'font-size':22,fill:C.muted},attrs),parent);e.textContent=str;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+
+/* ---- math markup: A_{b}^{c}, A^{c}_{b}, A_{b}, A^{c} inside .m ---- */
+function mathify(el){
+  let h=el.innerHTML;
+  h=h.replace(/_\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\^\{([^{}]*)\}/g,(m,a,b)=>`<span class="ss"><sup>${b}</sup><sub>${a.replace(/_(\w)/g,'<sub>$1</sub>')}</sub></span>`);
+  h=h.replace(/\^\{([^{}]*)\}_\{([^{}]*)\}/g,(m,b,a)=>`<span class="ss"><sup>${b}</sup><sub>${a}</sub></span>`);
+  h=h.replace(/_\{([^{}]*)\}/g,(m,a)=>`<sub>${a.replace(/_(\w)/g,'<sub>$1</sub>')}</sub>`);
+  h=h.replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>');
+  el.innerHTML=h;
+}
+$$('.m').forEach(mathify);
+
+/* ---- model (chapter's formulas) ---- */
+const P={s:0.4,kS:0.08,kR1:0.08,kR2:0.08,Dh1:0.12,Ds1:0.06,Dh2:0.267,Ds2:0,phi:0.5};
+const k1=P.kS+P.kR1,k2=P.kS+P.kR2;
+const q=(Dh,k)=>Dh/(Dh+k), hh=(Dh,k)=>Dh*Dh/(Dh+k);
+const q1=q(P.Dh1,k1),h1=hh(P.Dh1,k1),q2=q(P.Dh2,k2),h2=hh(P.Dh2,k2);
+const Om=Math.max(0,h2-P.Ds2);
+// Proposition 1 rule for given bark and x = δΩ
+function choice(Ds1,x){const T=Math.max(h1+(1-q1)*x,x);if(Ds1>T)return'show';return P.Dh1>=x?'hide':'save'}
+window.__ch8={q1,h1,q2,h2,Om,choice};
+
+/* ---- auto-motion (clicker rules): steady discrete steps, hold, restart ---- */
+const AUTO={stops:[]};
+function stopAuto(){AUTO.stops.forEach(f=>f());AUTO.stops=[]}
+function stepper(vals,fn,ms=1300,hold=3000){let i=0,stop=false,tid;const show=()=>fn(vals[i],i);show();
+  const tick=()=>{if(stop)return;if(i<vals.length-1){i++;show();tid=setTimeout(tick,RM?3000:ms)}else{tid=setTimeout(()=>{if(stop)return;i=0;show();tid=setTimeout(tick,RM?3000:ms)},hold)}};
+  tid=setTimeout(tick,RM?3000:ms);AUTO.stops.push(()=>{stop=true;clearTimeout(tid)})}
+const range=(a,b,st)=>{const o=[];for(let v=a;v<=b+1e-9;v+=st)o.push(+v.toFixed(4));return o};
+
+/* ---- title timeline decoration ---- */
+(()=>{const g=$('#title-tl');[['Acquire',200,C.navy],['Stage 1 · R₁',700,C.red],['Stage 2 · R₂',1200,C.olive],['Crisis',1560,C.ink]].forEach(([l,x,c])=>{s('circle',{cx:x,cy:95,r:13,fill:c},g);t(g,x,60,l,{'text-anchor':'middle','font-size':24,fill:c,'font-weight':600})})})();
+
+/* ---- slide 7: exposure rows ---- */
+const asmRows=[
+  ['show','Shown to R₁','exposed → R₂ can counter',C.navy],
+  ['hide','Hidden, war, used','exposed → R₂ can counter',C.red],
+  ['save','Hidden & accepted, or saved','unexposed → R₂ belief 0 < μ < 1',C.olive]];
+(()=>{const g=$('#asm-rows');asmRows.forEach(([k,a,b,c],i)=>{const y=150+i*85,gg=s('g',{'class':'beat','data-b':String(i+1)},g);
+  s('rect',{x:90,y:y-34,width:600,height:58,fill:i===2?C.oliveL:C.navyL},gg);t(gg,110,y+4,a,{'font-size':25,fill:C.ink});
+  s('line',{x1:690,y1:y-5,x2:1000,y2:y-5,stroke:c,'stroke-width':3,'stroke-dasharray':i===2?'8 8':'none'},gg);
+  s('path',{d:`M1000 ${y-15} L1018 ${y-5} L1000 ${y+5}Z`,fill:c},gg);
+  s('rect',{x:1010,y:y-34,width:600,height:58,fill:i===2?C.oliveL:C.redL},gg);t(gg,1030,y+4,b,{'font-size':25,fill:C.ink})})})();
+
+/* ---- slide 12: Prop 1 region map ---- */
+const P1=(()=>{const g=$('#p1svg'),X=lin(0,0.2,90,940),Y=lin(0,0.12,580,40);
+  const nx=110,ny=66;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=(i+.5)/nx*0.2,y=(j+.5)/ny*0.12,c=choice(y,x);
+    s('rect',{x:X(i/nx*0.2),y:Y((j+1)/ny*0.12),width:(850/nx)+.6,height:(540/ny)+.6,fill:c==='show'?C.navyL:c==='hide'?C.redL:C.oliveL},g)}
+  // T curve
+  let d='';for(let i=0;i<=200;i++){const x=i/200*0.2,T=Math.max(h1+(1-q1)*x,x);if(T>0.12)break;d+=(i?'L':'M')+X(x)+' '+Y(T)}
+  s('path',{d,fill:'none',stroke:C.ink,'stroke-width':3},g);
+  s('line',{x1:X(P.Dh1),y1:Y(0),x2:X(P.Dh1),y2:Y(0.12),stroke:C.ink,'stroke-width':2,'stroke-dasharray':'8 7'},g);
+  s('line',{x1:90,y1:580,x2:940,y2:580,class:'ax'},g);s('line',{x1:90,y1:40,x2:90,y2:580,class:'ax'},g);
+  [0,0.05,0.1,0.15,0.2].forEach(v=>t(g,X(v),612,v.toFixed(2),{'text-anchor':'middle'}));
+  [0,0.03,0.06,0.09,0.12].forEach(v=>t(g,78,Y(v)+7,v.toFixed(2),{'text-anchor':'end'}));
+  t(g,515,640,'δΩ, weighted value of secrecy against R₂',{'text-anchor':'middle','font-size':22,fill:C.ink});
+  t(g,0,0,'Bark against R₁',{'font-size':22,fill:C.ink,'text-anchor':'middle',transform:`translate(26,310) rotate(-90)`});
+  t(g,X(0.02),Y(0.105),'SHOW',{'font-size':30,'font-weight':700,fill:C.navy});
+  t(g,X(0.045),Y(0.02),'HIDE',{'font-size':30,'font-weight':700,fill:C.red});
+  t(g,X(0.155),Y(0.02),'SAVE',{'font-size':30,'font-weight':700,fill:C.olive});
+  t(g,X(P.Dh1)+8,Y(0.115),'δΩ = Δh¹',{'font-size':20,fill:C.ink});
+  s('line',{x1:90,y1:Y(P.Ds1),x2:940,y2:Y(P.Ds1),stroke:C.muted,'stroke-width':1,'stroke-dasharray':'2 5'},g);
+  const dot=s('circle',{r:15,fill:C.ink,stroke:'#fff','stroke-width':3,cy:Y(P.Ds1)},g);
+  return x=>{dot.setAttribute('cx',X(x));const c=choice(P.Ds1,x),T=Math.max(h1+(1-q1)*x,x);
+    $('#p1read').textContent=`δΩ = ${x.toFixed(3)}   T = ${T.toFixed(3)}   bark = ${P.Ds1.toFixed(2)}`;
+    $('#p1choice').innerHTML=`<span class="tag t-${c}">${c}</span> &nbsp;${c==='show'?'bark exceeds T':c==='hide'?'conceal, and Δh¹ > δΩ':'conceal, and δΩ > Δh¹'}`}})();
+
+/* ---- slide 13: Prop 2 (δ stepping) ---- */
+const P2=(()=>{const gb=$('#p2bars'),gw=$('#p2war');
+  // war chart over δ ∈ [0,1.2]
+  const X=lin(0,1.2,90,850),Y=lin(0,0.45,480,30);
+  s('line',{x1:90,y1:480,x2:850,y2:480,class:'ax'},gw);s('line',{x1:90,y1:30,x2:90,y2:480,class:'ax'},gw);
+  [0,0.1,0.2,0.3,0.4].forEach(v=>{t(gw,78,Y(v)+7,v.toFixed(1),{'text-anchor':'end'});s('line',{x1:90,y1:Y(v),x2:850,y2:Y(v),class:'grid-l'},gw)});
+  [0,0.2,0.4,0.6,0.8,1,1.2].forEach(v=>t(gw,X(v),512,v.toFixed(1),{'text-anchor':'middle'}));
+  t(gw,470,548,'δ, weight on the later contest',{'text-anchor':'middle',fill:C.ink});
+  const war=d=>{const c=choice(P.Ds1,d*Om);return{c,r1:c==='hide'?P.phi*q1:0,all:c==='hide'?P.phi*(q1+(1-q1)*q2):c==='save'?P.phi*q2:0}};
+  let dA='',dB='';for(let i=0;i<=480;i++){const d=i/480*1.2,w=war(d);dA+=(i?'L':'M')+X(d)+' '+Y(w.r1);dB+=(i?'L':'M')+X(d)+' '+Y(w.all)}
+  s('path',{d:dB,fill:'none',stroke:C.ink,'stroke-width':3,'stroke-dasharray':'9 7'},gw);
+  s('path',{d:dA,fill:'none',stroke:C.red,'stroke-width':5},gw);
+  t(gw,600,Y(0.335),'war in either stage',{fill:C.ink,'font-size':22});t(gw,330,Y(0.235),'war with R₁',{fill:C.red,'font-size':22,'font-weight':600});
+  const mk=s('line',{y1:30,y2:480,stroke:C.navy,'stroke-width':2},gw);
+  // bars of payoff above C
+  const bx=lin(0,0.2,180,720);const rows=[['show',C.navy],['hide',C.red],['save',C.olive]];
+  const bars=rows.map(([k,c],i)=>{const y=40+i*95;t(gb,0,y+38,k.toUpperCase(),{'font-size':26,'font-weight':700,fill:c});
+    s('rect',{x:180,y,width:540,height:56,fill:'#fff',stroke:C.rule},gb);
+    const r=s('rect',{x:180,y,height:56,fill:c},gb);const v=t(gb,728,y+38,'',{'font-size':22,fill:C.ink,'text-anchor':'end'});return{r,v,k}});
+  t(gb,180,320,'armed sender’s payoff above C',{'font-size':20});
+  return d=>{const x=d*Om,w=war(d);$('#p2d').textContent='δ = '+d.toFixed(2);mk.setAttribute('x1',X(d));mk.setAttribute('x2',X(d));
+    const U={show:P.Ds1,hide:h1+(1-q1)*x,save:x};const hideOK=P.Dh1>=x;
+    bars.forEach(b=>{const val=U[b.k];b.r.setAttribute('width',Math.max(0,bx(Math.min(val,0.2))-180));
+      b.r.setAttribute('opacity',b.k===w.c?1:.28);b.r.setAttribute('fill-opacity',b.k==='hide'&&!hideOK?.0:1);
+      b.r.setAttribute('stroke',b.k==='hide'&&!hideOK?C.red:'none');b.r.setAttribute('stroke-dasharray','6 5');
+      b.v.textContent=(b.k==='hide'&&!hideOK?'unavailable · ':'')+val.toFixed(3)+(b.k===w.c?'  ◀ chosen':'')});
+    }})();
+
+/* ---- slide 17: counter clock f(L) with H stepping ---- */
+const CLK=(()=>{const g=$('#clksvg'),b=0.01,Dinf=0.02,G=0.06,lam=0.25,hold=Math.max(Dinf+G,0.10);
+  const X=lin(0,12,90,960),Y=lin(0,0.16,560,30);const f=L=>b*L+Dinf+G*Math.exp(-lam*L);
+  s('line',{x1:90,y1:560,x2:960,y2:560,class:'ax'},g);s('line',{x1:90,y1:30,x2:90,y2:560,class:'ax'},g);
+  [0,0.04,0.08,0.12,0.16].forEach(v=>{t(g,78,Y(v)+7,v.toFixed(2),{'text-anchor':'end'});s('line',{x1:90,y1:Y(v),x2:960,y2:Y(v),class:'grid-l'},g)});
+  [0,2,4,6,8,10,12].forEach(v=>t(g,X(v),592,v,{'text-anchor':'middle'}));
+  t(g,525,628,'lead time L before the crisis',{'text-anchor':'middle',fill:C.ink});
+  s('line',{x1:90,y1:Y(hold),x2:960,y2:Y(hold),stroke:C.olive,'stroke-width':3,'stroke-dasharray':'10 7'},g);
+  t(g,950,Y(hold)-12,'hold until the crisis: max{Δ₀, h} = 0.10',{'text-anchor':'end',fill:C.olive,'font-size':21,'font-weight':600});
+  const full=s('path',{fill:'none',stroke:C.rule,'stroke-width':2},g);
+  const cur=s('path',{fill:'none',stroke:C.navy,'stroke-width':5},g);
+  const eH=s('circle',{r:13,fill:C.red,stroke:'#fff','stroke-width':3},g);const e0=s('circle',{r:10,fill:C.navy},g);
+  const hl=s('line',{y1:30,y2:560,stroke:C.red,'stroke-width':2,'stroke-dasharray':'4 6'},g);const hlab=t(g,0,50,'',{fill:C.red,'font-size':22,'font-weight':600});
+  let d='';for(let i=0;i<=240;i++){const L=i/240*12;d+=(i?'L':'M')+X(L)+' '+Y(f(L))}full.setAttribute('d',d);
+  e0.setAttribute('cx',X(0));e0.setAttribute('cy',Y(f(0)));
+  return H=>{let p='';for(let i=0;i<=120;i++){const L=i/120*H;p+=(i?'L':'M')+X(L)+' '+Y(f(L))}cur.setAttribute('d',p);
+    eH.setAttribute('cx',X(H));eH.setAttribute('cy',Y(f(H)));hl.setAttribute('x1',X(H));hl.setAttribute('x2',X(H));
+    hlab.setAttribute('x',X(H)+(H>9?-10:10));hlab.setAttribute('text-anchor',H>9?'end':'start');hlab.textContent='H = '+H;
+    const early=f(H)>=hold;$('#clkread').textContent=`H = ${H}   f(H) = ${f(H).toFixed(3)}`;
+    $('#clkchoice').innerHTML=early?'<span class="tag t-show">reveal at once</span>&nbsp; f(H) ≥ 0.10':'<span class="tag t-hide">hold, hide at the crisis</span>&nbsp; f(H) &lt; 0.10'}})();
+
+/* ---- slide 18: H*(λ) ---- */
+const HS=(()=>{const g=$('#hsvg'),b=0.01,Dinf=0.02,G=0.06,h=0.10;
+  const Hstar=lam=>{let lo=0,hi=100;for(let k=0;k<80;k++){const m=(lo+hi)/2;if(b*m+Dinf+G*Math.exp(-lam*m)>=h)hi=m;else lo=m}return hi};
+  const X=lin(0,3,90,960),Y=lin(0,10,540,30);
+  s('line',{x1:90,y1:540,x2:960,y2:540,class:'ax'},g);s('line',{x1:90,y1:30,x2:90,y2:540,class:'ax'},g);
+  [0,2,4,6,8,10].forEach(v=>{t(g,78,Y(v)+7,v,{'text-anchor':'end'});s('line',{x1:90,y1:Y(v),x2:960,y2:Y(v),class:'grid-l'},g)});
+  [0,0.5,1,1.5,2,2.5,3].forEach(v=>t(g,X(v),572,v,{'text-anchor':'middle'}));
+  t(g,525,608,'λ, the rival’s counter rate',{'text-anchor':'middle',fill:C.ink});
+  t(g,0,0,'required lead H*',{'font-size':22,fill:C.ink,'text-anchor':'middle',transform:'translate(30,285) rotate(-90)'});
+  s('rect',{x:90,y:30,width:870,height:Y(8)-30,fill:C.redL,opacity:.0},g);
+  s('line',{x1:90,y1:Y(8),x2:960,y2:Y(8),stroke:C.red,'stroke-width':2,'stroke-dasharray':'9 7'},g);
+  t(g,950,Y(8)-12,'limit (h − Δ∞)/β = 8',{'text-anchor':'end',fill:C.red,'font-size':21});
+  let d='';for(let i=1;i<=300;i++){const l=i/300*3;d+=(i>1?'L':'M')+X(l)+' '+Y(Hstar(l))}s('path',{d,fill:'none',stroke:C.navy,'stroke-width':5},g);
+  t(g,X(1.2),Y(4.5),'reveal early above the curve',{fill:C.navy,'font-size':22});t(g,X(1.2),Y(2.5),'hold, and hide at the crisis, below',{fill:C.red,'font-size':22});
+  const dot=s('circle',{r:14,fill:C.red,stroke:'#fff','stroke-width':3},g);
+  return lam=>{const H=Hstar(lam);dot.setAttribute('cx',X(lam));dot.setAttribute('cy',Y(H));$('#hread').textContent='λ = '+lam.toFixed(2);$('#hval').textContent='H* = '+H.toFixed(1)}})();
+
+/* ---- slide 19: B8 ε stepping, δ = 1 ---- */
+const B8=(()=>{const g=$('#b8svg'),d=1;
+  const res=e=>{const save=d*e*Om>P.Dh1,T=Math.max(h1+d*(1-e*q1)*Om,d*Om);const c=P.Ds1>T?'show':save?'save':'hide';return{c,T,war:c==='hide'?P.phi*q1:0}};
+  const rows=[['Course',''],['War with R₁',''],['Show threshold',''],['δεΩ vs bite 0.12','']];
+  const cells=rows.map((r,i)=>{const y=50+i*66;t(g,0,y,r[0],{'font-size':26,fill:C.ink});s('line',{x1:0,y1:y+22,x2:760,y2:y+22,stroke:C.rule},g);return t(g,760,y,'',{'font-size':28,'text-anchor':'end',fill:C.navy,'font-family':'IBM Plex Mono, monospace','font-weight':600})});
+  return e=>{const r=res(e);$('#b8e').textContent='ε = '+e.toFixed(1);cells[0].textContent=r.c.toUpperCase();cells[0].setAttribute('fill',r.c==='hide'?C.red:r.c==='save'?C.olive:C.navy);
+    cells[1].textContent=r.war.toFixed(2);cells[2].textContent='T = '+r.T.toFixed(3);cells[3].textContent=(d*e*Om).toFixed(3)+(d*e*Om>P.Dh1?' > ':' ≤ ')+'0.12'}})();
+
+/* ---- slide 20: B10 bars ---- */
+(()=>{const g=$('#b10svg'),d=0.5,qt=(P.Dh1+d*P.Dh2)/(P.Dh1+d*P.Dh2+k1);const X=lin(0,1,230,680);
+  [['base model q₁',q1,C.navy],['watched, δ = 0.5',qt,C.red]].forEach(([l,v,c],i)=>{const y=20+i*62;t(g,0,y+32,l,{'font-size':22,fill:C.ink});
+    s('rect',{x:230,y,width:450,height:44,fill:'#fff',stroke:C.rule},g);s('rect',{x:230,y,width:X(v)-230,height:44,fill:c},g);t(g,X(v)+8,y+32,v.toFixed(2),{'font-size':22,fill:C.ink,'font-weight':600})})})();
+window.__ch8.qt=(P.Dh1+0.5*P.Dh2)/(P.Dh1+0.5*P.Dh2+k1);
+
+/* ---- deck engine ---- */
+const slides=$$('.slide'),N=slides.length;let idx=0,beat=0,lastIdx=-1;
+const maxB=sl=>+(sl.dataset.beats||0);
+const HOOK={
+  's-prop1':()=>stepper(range(0,0.2,0.01),P1),
+  's-prop2':()=>stepper(range(0,1.2,0.05),P2),
+  's-clock':()=>stepper(range(1,12,1),CLK),
+  's-hstar':()=>stepper([0.05,0.1,0.15,0.25,0.35,0.5,0.75,1,1.5,2,3],HS,1400),
+  's-b8':()=>stepper(range(0.1,1,0.1).reverse(),B8,1400),
+};
+function render(){const sl=slides[idx];stopAuto();slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('.beat',sl).forEach(e=>e.classList.toggle('off',+e.dataset.b>beat));
+  if(lastIdx!==idx&&HOOK[sl.id])HOOK[sl.id]();lastIdx=idx;
+  if(location.hash!=='#slide-'+(idx+1))history.replaceState(null,'','#slide-'+(idx+1));
+  $('#prog').style.width=((idx+1)/N*100)+'%';if(notes)fillNotes();if(over)markOver()}
+function advance(){if(beat<maxB(slides[idx])){beat++;render()}else if(idx<N-1){idx++;beat=0;render()}}
+function back(){if(beat>0){beat--;render()}else if(idx>0){idx--;beat=maxB(slides[idx]);render()}}
+function jump(i,b=0){idx=Math.max(0,Math.min(N-1,i));beat=b;render()}
+// keep beats on re-render without restarting auto-motion
+window.__deck={get idx(){return idx},get beat(){return beat}};
+/* scale */
+function fit(){const sc=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${sc})`}
+addEventListener('resize',fit);fit();
+/* UI */
+const ui=$('#ui');let notes=null,over=null,help=null;
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+function fillNotes(){const sl=slides[idx],sn=$('.sn',sl);const nxt=slides[idx+1];notes.innerHTML='';const p=document.createElement('p');p.textContent=sn?sn.textContent.trim():'';
+  const m=document.createElement('div');m.className='meta';m.textContent=`${idx+1} / ${N} · step ${beat+1} of ${maxB(sl)+1}${nxt?' · next: '+nxt.dataset.title:''}`;notes.append(p,m)}
+function tNotes(){if(notes){notes.remove();notes=null;return}notes=el('notes','');ui.append(notes);fillNotes()}
+function markOver(){$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+function tOver(){if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.type='button';
+  b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b></b>`;b.querySelector('b').textContent=sl.dataset.title;b.onclick=e=>{e.stopPropagation();tOver();jump(i)};over.append(b)});ui.append(over);markOver();const c=$('[aria-current=true]',over);c&&c.focus()}
+function tHelp(){if(help){help.remove();help=null;return}help=el('help',[['Next','→ ↓ PageDown space click'],['Back','← ↑ PageUp Backspace'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','. or B'],['This help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)}
+function tBlack(){const b=$('#black');b.style.display=b.style.display==='block'?'none':'block'}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!e.repeat)advance()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(N-1,maxB(slides[N-1]));
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')tBlack();else if(k==='Escape'){over&&tOver();help&&tHelp()}});
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('a,button'))return;advance()});
+$('#wrap').addEventListener('contextmenu',e=>{e.preventDefault();back()});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?advance():back()}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else{lastIdx=-1;render()}});
+const m=location.hash.match(/^#slide-(\d+)$/);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+render();
+})();
+</script>
+
+</body>
+</html>

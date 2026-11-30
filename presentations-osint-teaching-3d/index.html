@@ -638,7 +638,7 @@ function tNotes(){if(notes){notes.remove();notes=null;return}notes=el('notes',''
 function markOver(){$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
 function tOver(){if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.type='button';
   b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b></b>`;b.querySelector('b').textContent=sl.dataset.title;b.onclick=e=>{e.stopPropagation();tOver();jump(i)};over.append(b)});ui.append(over);markOver();const c=$('[aria-current=true]',over);c&&c.focus()}
-function tHelp(){if(help){help.remove();help=null;return}help=el('help',[['Next','→ ↓ PageDown space click'],['Back','← ↑ PageUp Backspace'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','. or B'],['This help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)}
+function tHelp(){if(help){help.remove();help=null;return}help=el('help',[['Next','→ ↓ PageDown space click'],['Back','← ↑ PageUp Backspace'],['First / last','Home / End'],['Full screen','F'],['All slides','O'],['Black screen','. or B'],['This help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)}
 function tBlack(){const b=$('#black');b.style.display=b.style.display==='block'?'none':'block'}
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
   if(over&&!['Escape','o','O'].includes(k))return;
@@ -646,7 +646,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
   else if(k==='Home')jump(0);else if(k==='End')jump(N-1,maxB(slides[N-1]));
   else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}}
-  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
   else if(k==='.'||k==='b'||k==='B')tBlack();else if(k==='Escape'){over&&tOver();help&&tHelp()}});
 $('#wrap').addEventListener('click',e=>{if(e.target.closest('a,button'))return;advance()});
 $('#wrap').addEventListener('contextmenu',e=>{e.preventDefault();back()});

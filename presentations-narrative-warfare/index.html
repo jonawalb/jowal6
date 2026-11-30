@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Emotional Priors and Narrative Warfare</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one 1920x1080 stage scaled to the window. Identity: a lab-notebook page for a model of belief updating; bell curves as the recurring motif. Fear = amber, anger = crimson, neutral Bayes = teal. */
+:root{
+  --paper:#F4F2ED; --sheet:#FAF8F4; --ink:#16202A; --ink2:#3E4A57; --dim:#7B8591; --rule:#D3CEC4; --grid:#E7E3DA;
+  --navy:#1E3550; --navyL:#DCE4EE; --fear:#C97A1E; --fearL:#F5E3C9; --anger:#B02E26; --angerL:#F3D6D2; --teal:#23756F; --tealL:#D3E8E5; --trust:#3C66A8;
+  --f-head:"Source Serif 4",Georgia,serif; --f-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#11171E;color:var(--ink);font-family:var(--f-body)}
+#wrap{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--sheet);overflow:hidden}
+#marg{position:absolute;left:62px;top:0;bottom:0;width:2px;background:var(--angerL);pointer-events:none;z-index:4}
+.slide{position:absolute;inset:0;padding:80px 100px 100px;box-sizing:border-box;display:none;flex-direction:column;gap:24px}
+.slide.active{display:flex}
+.kick{font:600 21px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:flex;gap:18px;align-items:center}
+.kick b{color:var(--anger);font-weight:700}
+h1{font:700 104px/1.0 var(--f-head);letter-spacing:-.015em;margin:0}
+h2{font:600 58px/1.08 var(--f-head);letter-spacing:-.01em;margin:0;text-wrap:balance;max-width:1720px}
+h3{font:700 22px/1.2 var(--f-mono);margin:0;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+p,li{font:400 30px/1.4 var(--f-body);margin:0;color:var(--ink)}
+ul{margin:0;padding-left:30px;display:flex;flex-direction:column;gap:12px}
+.small{font-size:23px;line-height:1.4;color:var(--ink2)}
+.mono{font-family:var(--f-mono)}
+.row{display:flex;gap:44px;min-height:0;flex:1}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:#fff;border:1.5px solid var(--rule);border-radius:4px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.card.a{box-shadow:inset 6px 0 0 var(--anger);border-color:var(--anger)}
+.card.f{box-shadow:inset 6px 0 0 var(--fear);border-color:var(--fear)}
+.card.t{box-shadow:inset 6px 0 0 var(--teal);border-color:var(--teal)}
+.card.n{box-shadow:inset 6px 0 0 var(--navy);border-color:var(--navy)}
+.card p{font-size:26px}
+.take{margin-top:auto;border-top:2px solid var(--ink);padding-top:16px;font:600 30px/1.3 var(--f-body)}
+.take span{font:700 18px/1 var(--f-mono);letter-spacing:.12em;color:var(--anger);margin-right:14px;vertical-align:4px}
+.foot{position:absolute;left:100px;right:100px;bottom:36px;display:flex;justify-content:space-between;align-items:center;font:500 16px/1 var(--f-mono);color:var(--dim);letter-spacing:.08em;z-index:6}
+.chip{display:inline-block;font:600 17px/1.2 var(--f-mono);padding:8px 12px;border:1.5px solid currentColor;border-radius:3px;letter-spacing:.04em;white-space:nowrap}
+.stamp{display:inline-block;white-space:nowrap;font:700 19px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--anger);border:3px solid var(--anger);padding:9px 14px;border-radius:3px}
+.fear{color:var(--fear)} .anger{color:var(--anger)} .teal{color:var(--teal)} .navy{color:var(--navy)} .trust{color:var(--trust)}
+[data-b]{transition:opacity .45s ease, transform .45s ease}
+[data-b]:not(.on){opacity:0;transform:translateY(10px)}
+svg [data-b]:not(.on){transform:none}
+.dimmed{opacity:.28!important}
+svg text{font-family:var(--f-mono)}
+.eq{font:500 40px/1.35 var(--f-head);white-space:nowrap}
+.eq i{font-style:italic}
+.eq sub{font-size:.62em}.eq sup{font-size:.62em}
+.hl{background:var(--fearL);border-radius:5px;padding:0 6px}
+.hla{background:var(--angerL);border-radius:5px;padding:0 6px}
+.big{font:700 64px/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.lbl{font:600 17px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.read{font:700 30px/1 var(--f-mono);font-variant-numeric:tabular-nums}
+table.t{border-collapse:collapse;font:500 24px/1.3 var(--f-body);width:100%}
+table.t th{font:700 16px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:10px 14px;border-bottom:2px solid var(--ink)}
+table.t td{padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+.ok{color:var(--teal);font-weight:700}.no{color:var(--anger);font-weight:700}
+.step{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start;padding:16px 0;border-bottom:1px solid var(--rule)}
+.step .who{font:700 22px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.step p{font-size:26px}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;z-index:20}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(18,24,31,.96);color:#EEF1F4;border-top:1px solid #3A4654;
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{color:#EEF1F4;font:400 17px/1.55 var(--f-body);max-width:80ch;white-space:pre-line;flex:1 1 320px;min-width:0}
+.notes .meta{font:500 13px/1.5 var(--f-mono);color:#A3ADB8;white-space:nowrap;text-align:right}
+.over{position:absolute;inset:0;background:rgba(18,24,31,.97);overflow:auto;box-sizing:border-box;
+  padding-block:calc(28px + env(safe-area-inset-top,0px)) 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:6px;padding:16px;border:1px solid #3A4654;color:#EEF1F4;min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--fear)}
+.over b{font:600 19px/1.25 var(--f-body)} .over span{font:500 12px/1.4 var(--f-mono);color:#A3ADB8}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(18,24,31,.96);color:#EEF1F4;border:1px solid #3A4654;padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font:15px/1.4 var(--f-body);max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:#A3ADB8;font-size:13px}
+#black{position:fixed;inset:0;background:#000;z-index:30}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--fear);z-index:7;transition:width .3s}
+@media (prefers-reduced-motion:reduce){[data-b],#prog{transition:none} [data-b]:not(.on){transform:none}}
+</style>
+
+<div id="wrap"><div id="stage" aria-live="polite">
+<div id="marg"></div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-id="title" data-title="Emotional Priors and Narrative Warfare" data-beats="0">
+  <svg id="titlesvg" style="position:absolute;right:80px;top:170px;width:800px;height:640px" viewBox="0 0 800 640" aria-hidden="true"></svg>
+  <div style="margin-top:150px;display:flex;flex-direction:column;gap:34px;max-width:900px;position:relative">
+    <h1>Emotional Priors and Narrative Warfare</h1>
+    <p style="font:500 44px/1.2 var(--f-head);color:var(--ink2)">A Bayesian Game of Cognitive Manipulation</p>
+  </div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;max-width:900px;position:relative">
+    <p style="font:700 34px/1.3 var(--f-body)">Jonathan Walberg</p>
+    <p class="small">University of Virginia</p>
+  </div>
+  
+</section>
+
+<!-- 2 LEVER -->
+<section class="slide" data-id="lever" data-title="The usual lever is the signal" data-beats="3">
+  <div class="kick"><b>01</b><span>Positioning</span></div>
+  <h2>Formal models let the sender move the signal or the channel. This one lets it move the gain.</h2>
+  <div class="row" style="gap:28px;flex:0 0 auto">
+    <div class="card n col" style="flex:1"><h3>Bayesian persuasion</h3><p>Sender commits to an information structure; the receiver updates correctly on whatever realizes.</p><p class="small mono">Kamenica &amp; Gentzkow 2011</p></div>
+    <div class="card n col" style="flex:1" data-b="1"><h3>Media control</h3><p>The regime manages beliefs by controlling the supply of signals: censoring bad news, manufacturing competence.</p><p class="small mono">Gehlbach &amp; Sonin 2014; Guriev &amp; Treisman 2019</p></div>
+    <div class="card n col" style="flex:1" data-b="2"><h3>Propaganda and credulity</h3><p>Some receivers fail to fully discount a biased sender. Credulity is a fixed primitive the sender exploits, not a parameter it chooses.</p><p class="small mono">Little 2017</p></div>
+  </div>
+  <div class="card f" data-b="3" style="flex-direction:row;align-items:center;gap:40px">
+    <p style="font:600 32px/1.3 var(--f-body);flex:1">Here the signal's true informativeness is fixed by nature. The sender changes how much weight the receiver places on it.</p>
+    <p class="small" style="flex:0 0 640px">Persuasion moves the likelihood; the weighting attack moves the gain that the likelihood receives in the update. The two are not nested.</p>
+  </div>
+  
+</section>
+
+<!-- 3 PHENOMENON -->
+<section class="slide" data-id="phen" data-title="Affect before payload" data-beats="2">
+  <div class="kick"><b>02</b><span>The phenomenon the model formalizes</span></div>
+  <h2>Accounts of cognitive warfare share one structure: the adversary invests in affect before the payload</h2>
+  <div class="row" style="gap:28px;flex:0 0 auto">
+    <div class="card a col" style="flex:1"><h3>PRC messaging toward Taiwan</h3><p>Inevitability themes, "war is inevitable" and "the United States will abandon you," whose function is less to convince than to make reassuring news weightless.</p><p class="small mono">Iasiello 2016; Gershaneck 2020</p></div>
+    <div class="card a col" style="flex:1" data-b="1"><h3>Russia before the 2022 invasion</h3><p>A sustained narrative effort to shape how audiences would interpret events that had not yet happened.</p><p class="small mono">Briggs 2025</p></div>
+    <div class="card a col" style="flex:1" data-b="1"><h3>European influence operations</h3><p>Campaigns engineered to make citizens more certain of cleavage-consistent interpretations rather than more informed.</p><p class="small mono">Karlsen 2019</p></div>
+  </div>
+  <div class="take" data-b="2"><span>THE GAP</span>The point of the affect is to change how the payload will be weighed. No existing formal model generates that structure.</div>
+  
+</section>
+
+<!-- 4 TIMING -->
+<section class="slide" data-id="timing" data-title="Players and moves" data-beats="4">
+  <div class="kick"><b>03</b><span>The model · players, moves, solution concept</span></div>
+  <h2>A Gaussian learning game with a sender, a citizen and a government</h2>
+  <div style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <div class="step"><div class="who" style="color:var(--dim)">Nature</div><p>Draws the latent state θ, the true level of external threat. The citizen's prior is θ ~ N(μ<sub>0</sub>, 1/ρ<sub>0</sub>). Each period <i>t</i> = 1 … <i>T</i> brings a signal s<sub>t</sub> = θ + ε<sub>t</sub>, ε<sub>t</sub> ~ N(0, 1/ρ<sub>s</sub>).</p></div>
+    <div class="step" data-b="1"><div class="who anger">Sender</div><p>At the outset, picks an instrument. <b class="fear">Emotional campaign:</b> shifts the gain to a target λ (or triggers anger, κ) at convex cost c(m); its effect decays at rate ρ<sub>e</sub>. <b class="navy">Fabrication:</b> biases the evidence stream by a fixed displacement b; persists at zero marginal cost once produced.</p></div>
+    <div class="step" data-b="2"><div class="who teal">Citizen</div><p>Observes the realized emotional state and the signals, updates, and acts. The behavioral readout is the tail probability Pr(θ &gt; c | posterior), the propensity to act on perceived threat.</p></div>
+    <div class="step" data-b="3"><div class="who navy">Government</div><p>Chooses r ∈ {reassure, disclose, silent} under a budget. Reassurance pushes a captured gain back toward 1; disclosure injects more truthful signals of precision ρ<sub>s</sub>.</p></div>
+    <div class="step" data-b="4" style="border-bottom:none"><div class="who" style="color:var(--ink)">Payoffs</div><p>Sender gains from distorting the citizen's action relative to a neutral citizen's; the government loses from that distortion net of its outlay; the citizen bears the loss of acting on a distorted posterior. <b>Perfect Bayesian Equilibrium</b>, which reduces to the sender's instrument-and-intensity choice and the government's response.</p></div>
+  </div>
+  
+</section>
+
+<!-- 5 LAMBDA -->
+<section class="slide" data-id="lam" data-title="The λ channel" data-beats="1">
+  <div class="kick"><b>04</b><span>The λ channel · Gaussian precision weighting</span></div>
+  <h2>Emotion multiplies the perceived precision of the signal. The signal itself is untouched.</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="flex:0 0 700px;gap:16px">
+      <div class="card t"><div class="lbl">Neutral citizen (exact Kalman rule)</div>
+        <div class="eq">ρ<sup>post</sup> = ρ<sub>0</sub> + ρ<sub>s</sub></div>
+        <div class="eq">μ<sup>post</sup> = (ρ<sub>0</sub>μ<sub>0</sub> + ρ<sub>s</sub>s) / (ρ<sub>0</sub> + ρ<sub>s</sub>)</div></div>
+      <div class="card f"><div class="lbl">Emotional citizen: acts as if precision were λ<sub>e</sub>ρ<sub>s</sub></div>
+        <div class="eq">ρ<sup>post</sup> = ρ<sub>0</sub> + <span class="hl">λ<sub>e</sub></span>ρ<sub>s</sub></div>
+        <div class="eq">μ<sup>post</sup> = (ρ<sub>0</sub>μ<sub>0</sub> + <span class="hl">λ<sub>e</sub></span>ρ<sub>s</sub>s) / (ρ<sub>0</sub> + <span class="hl">λ<sub>e</sub></span>ρ<sub>s</sub>)</div></div>
+      <p data-b="1" style="font-size:27px"><b class="fear">Fear</b>: λ &gt; 1, over-revises. <b class="trust">Misplaced trust</b>: λ &lt; 1, under-revises, so evidence is under-weighted (weightless as λ → 0).</p>
+    </div>
+    <div class="col" style="flex:1;gap:10px">
+      <svg id="lamsvg" viewBox="0 0 1000 560" style="width:100%;height:560px" role="img" aria-label="Prior, signal and posterior densities as lambda sweeps; illustrative values"></svg>
+      <div style="display:flex;gap:16px;align-items:center;justify-content:space-between">
+        <span class="chip" style="color:var(--dim)">SCHEMATIC · illustrative μ₀=0, ρ₀=ρₛ=1, s=1.5, c=1</span>
+        <span class="read" id="lamread">λ = 1.00</span>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 6 LINEARIZATION -->
+<section class="slide" data-id="lin" data-title="Prior + λ·δ as a linearization" data-beats="1">
+  <div class="kick"><b>05</b><span>The model · what "posterior = prior + λ·δ" means</span></div>
+  <h2>The additive rule is the small-gain linearization of the precision form</h2>
+  <div class="row" style="gap:44px">
+    <div class="col" style="flex:0 0 780px;gap:22px">
+      <div class="card n"><div class="lbl">Error form, δ = s − μ<sub>0</sub></div>
+        <div class="eq">μ<sup>post</sup> = μ<sub>0</sub> + K(λ<sub>e</sub>)·δ</div>
+        <div class="eq">K(λ<sub>e</sub>) = λ<sub>e</sub>ρ<sub>s</sub> / (ρ<sub>0</sub> + λ<sub>e</sub>ρ<sub>s</sub>)</div>
+        <p class="small">K is the distorted Kalman gain.</p></div>
+      <div class="card f" data-b="1"><div class="lbl">Diffuse signal relative to prior, ρ<sub>s</sub> ≪ ρ<sub>0</sub></div>
+        <div class="eq">μ<sup>post</sup> ≈ μ<sub>0</sub> + (λ<sub>e</sub>ρ<sub>s</sub>/ρ<sub>0</sub>)·δ</div>
+        <p class="small">Prior plus a scaled λ times the prediction error. All results are computed on the exact precision form, not this approximation.</p></div>
+    </div>
+    <div class="col" style="flex:1;gap:10px">
+      <svg id="linsvg" viewBox="0 0 860 560" style="width:100%;height:560px" role="img" aria-label="Exact Kalman gain versus its linear approximation"></svg>
+      <span class="chip" style="color:var(--dim);align-self:flex-start">Curves computed from K(λ); ratios ρₛ/ρ₀ chosen for illustration</span>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 7 FEAR VS ANGER -->
+<section class="slide" data-id="ops" data-title="Fear and anger: two operators" data-beats="2">
+  <div class="kick"><b>06</b><span>The model · appraisal asymmetry</span></div>
+  <h2>Fear and anger are two operators, not one dial</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="flex:0 0 690px;gap:18px">
+      <div class="card t"><div class="lbl">Neutral</div><div class="eq">ρ<sup>post</sup> = ρ<sub>0</sub> + ρ<sub>s</sub></div></div>
+      <div class="card f" data-b="1"><div class="lbl">Fear reweights the gain</div><div class="eq">ρ<sup>post</sup> = ρ<sub>0</sub> + <span class="hl">λ</span>ρ<sub>s</sub>, λ &gt; 1</div><p class="small">Moves the mean too far; the citizen still "earns" precision from the signal, just too much of it.</p></div>
+      <div class="card a" data-b="2"><div class="lbl">Anger compresses posterior variance</div><div class="eq">ρ<sup>post</sup><sub>anger</sub> = (ρ<sub>0</sub> + ρ<sub>s</sub>)·<span class="hla">κ</span>, κ ≥ 1</div><p class="small">Does not touch the gain. Inflates certainty regardless of how informative the signal was: sure, not sensitive.</p></div>
+    </div>
+    <div class="col" style="flex:1;gap:10px">
+      <svg id="opssvg" viewBox="0 0 1000 560" style="width:100%;height:560px" role="img" aria-label="Neutral, fear and anger posteriors; illustrative values"></svg>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span class="read" id="opsread"></span><span class="chip" style="color:var(--dim)">SCHEMATIC · same illustrative values as before</span></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 8 P1 -->
+<section class="slide" data-id="ident" data-title="P1: the gain is separable from the prior" data-beats="2">
+  <div class="kick"><b>P1</b><span>Equilibrium and identification</span></div>
+  <h2>λ sets the rate of revision; the prior sets its level</h2>
+  <div class="row" style="gap:36px">
+    <div class="col" style="flex:1;gap:10px">
+      <svg id="idsvg" viewBox="0 0 1060 600" style="width:100%;height:600px" role="img" aria-label="Observationally equivalent gain and prior pairs, and their diverging belief paths; illustrative values"></svg>
+      <span class="chip" style="color:var(--dim);align-self:flex-start">SCHEMATIC · illustrative signals; ridge from μ₀′ = (μ<sup>post</sup> − K(λ′)s) / (1 − K(λ′))</span>
+    </div>
+    <div class="col" style="flex:0 0 640px;gap:14px">
+      <div class="card n"><p style="font-size:25px">One posterior cannot separate λ from a pessimistic prior: a continuous ridge of (λ, μ<sub>0</sub>) pairs fits it. A sequence of signals, or a panel of citizens, can.</p></div>
+      <div data-b="2" style="display:flex;flex-direction:column;gap:12px">
+        <table class="t" style="font-size:22px">
+          <tr><th>Model result</th><th>Measured</th><th>Bar</th></tr>
+          <tr><td>Ridge curvature, T = 1</td><td class="mono">9.4×10⁻⁶</td><td class="mono">&lt; 10⁻³ flat</td></tr>
+          <tr><td>Ridge curvature, T = 5</td><td class="mono">1.87</td><td class="mono">&gt; 10⁻² breaks</td></tr>
+          <tr><td>Panel, M = 30, λ error</td><td class="mono">3.2% / 3.1%</td><td class="mono">&lt; 5%</td></tr>
+          <tr><td>Signal-contingent route, T = 1</td><td class="mono no">6.6% · misses; secondary route</td><td class="mono">&lt; 5%</td></tr>
+        </table>
+        <div class="card a" style="padding:16px 22px"><p style="font-size:24px"><b>Scope condition.</b> Identifying the weighting attack requires panel or sequential data, not one cross-section of stated beliefs.</p></div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 9 P2 -->
+<section class="slide" data-id="dom" data-title="P2: dominance of the weighting attack" data-beats="2">
+  <div class="kick"><b>P2</b><span>Cost-ratio dominance</span></div>
+  <h2>There is a connected region where the sender strictly prefers attacking the gain to fabricating evidence</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="flex:1;gap:18px">
+      <div class="card n"><p style="font-size:26px">The region is bounded by a frontier ρ*(τ), monotone in the stake τ, and is simply connected. It is largest where fabrication is expensive relative to emotional campaigning, and comparatively insensitive to the decay of induced affect.</p></div>
+      <div class="card f" data-b="1"><div class="lbl">The sender compares distortion per unit cost</div>
+        <div class="eq" style="font-size:34px">D<sub>λ</sub> = Σ<sub>t</sub> (1−ρ<sub>e</sub>)<sup>t−1</sup> [K(λ) − K(1)] E[δ<sub>t</sub>] &nbsp;at&nbsp; c(λ)</div>
+        <div class="eq" style="font-size:34px">D<sub>b</sub> = K(1)·b·T &nbsp;at&nbsp; γ(b)</div>
+        <p class="small">Weighting attack preferred iff D<sub>λ</sub>/c(λ) &gt; D<sub>b</sub>/γ(b) at the optimal intensities.</p></div>
+    </div>
+    <div class="col" style="flex:0 0 640px;gap:16px" data-b="2">
+      <h3>Model results at ρ<sub>e</sub> = 0</h3>
+      <table class="t" style="font-size:22px">
+        <tr><td>Grid</td><td>cost ratio ρ ∈ [0.01, 100] × stake τ ∈ [0.1, 10], coarsened to 22×22; 80 Monte Carlo citizens per cell</td></tr>
+        <tr><td>Connected fraction</td><td class="mono ok">1.00</td></tr>
+        <tr><td>Boundary</td><td>1 of 21 adjacent pairs violates strict monotonicity (4.8% vs a 1% bar): one grid-step of Monte Carlo jitter</td></tr>
+      </table>
+      <p class="small">The paper notes the discretization rather than claiming a regularity condition is needed.</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 10 DECAY -->
+<section class="slide" data-id="decay" data-title="The horizon caveat" data-beats="2">
+  <div class="kick"><b>P2</b><span>Transient affect · a pre-registered prediction that failed</span></div>
+  <h2>Decay erodes the dominance region by about a fifth, not by half</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="flex:1;gap:10px">
+      <svg id="decsvg" viewBox="0 0 1000 560" style="width:100%;height:560px" role="img" aria-label="Per-period weight on the weighting attack under decay"></svg>
+      <span class="chip" style="color:var(--dim);align-self:flex-start">Weights (1−ρₑ)ᵗ⁻¹ computed from the paper's D_λ formula, T = 10</span>
+    </div>
+    <div class="col" style="flex:0 0 660px;gap:18px">
+      <div class="card n"><div class="lbl">Share of grid where the weighting attack dominates, T = 10</div>
+        <svg id="regsvg" viewBox="0 0 600 190" style="width:100%;height:190px" aria-hidden="true"></svg></div>
+      <div class="card a" data-b="1"><p style="font-size:25px"><b>Pre-registered:</b> shrink of at least 50%, and a finite horizon T* above which fabrication dominates everywhere. <b class="anger">Neither held.</b> No T* exists.</p></div>
+      <div class="card t" data-b="2"><p style="font-size:25px">The region lives mostly where fabrication is prohibitively expensive, and decay does not bite there. <b>Robust, with a modest horizon caveat</b>, not a short-horizon-only phenomenon.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 11 P3 -->
+<section class="slide" data-id="stealth" data-title="P3: correct information, distorted conclusion" data-beats="2">
+  <div class="kick"><b>P3</b><span>Truthful signals, biased posterior · and a retracted hypothesis</span></div>
+  <h2>A captured citizen can be wrong while receiving nothing but the truth. The bias shows up in mean beliefs.</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="flex:1;gap:18px">
+      <div class="card f"><p style="font-size:26px">Captured gain λ ≠ 1, truthful unbiased signals. The posterior mean is μ<sub>0</sub> + K(λ)δ̄ instead of μ<sub>0</sub> + K(1)δ̄, where δ̄ is the accumulated prediction error. When the gain is directional, the gap [K(λ) − K(1)]δ̄ does not vanish as truth accumulates.</p></div>
+      <div class="card n" data-b="1"><p style="font-size:26px">Action is the tail probability Pr(θ &gt; c), a monotone transform of the posterior mean and variance. Moving the action requires moving the mean.</p></div>
+    </div>
+    <div class="col" style="flex:0 0 700px;gap:18px" data-b="2">
+      <span class="stamp" style="align-self:flex-start">Stealth corollary retracted</span>
+      <p style="font-size:26px">Pre-registered: the sender-optimal attack would distort actions while keeping mean-belief distortion low, invisible to surveys.</p>
+      <div style="display:flex;gap:26px">
+        <div class="card a col" style="flex:1;gap:6px"><div class="lbl">Cells with stealth signature</div><div class="big anger">0.00</div></div>
+        <div class="card a col" style="flex:1;gap:6px"><div class="lbl">Rank corr., sender payoff vs mean-belief error</div><div class="big anger">0.978</div><p class="small">failure bar: above 0.7</p></div>
+      </div>
+      <p style="font-size:26px;font-weight:600">"Correct information, distorted conclusion" holds. "Invisible to measurement" does not.</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 12 P4 i -->
+<section class="slide" data-id="disc" data-title="P4(i): disclosure futility" data-beats="2">
+  <div class="kick"><b>P4</b><span>The defense asymmetry · (i) disclosure versus reassurance</span></div>
+  <h2>Against a captured citizen, disclosure competes on the object the attacker already devalued</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="flex:1;gap:10px">
+      <svg id="discsvg" viewBox="0 0 1000 560" style="width:100%;height:560px" role="img" aria-label="Weight a disclosed truthful signal receives as the captured gain varies"></svg>
+      <span class="chip" style="color:var(--dim);align-self:flex-start;white-space:normal;max-width:900px">Weight K(λ_g) computed with ρₛ = ρ₀ = 1 (illustrative); the 0.95 residual comes from the full simulation, not this curve</span>
+    </div>
+    <div class="col" style="flex:0 0 660px;gap:18px">
+      <div class="card n"><p style="font-size:25px">A disclosed truthful signal enters with weight K(λ<sub>g</sub>) ≈ λ<sub>g</sub>ρ<sub>s</sub>/ρ<sub>0</sub>, small when λ<sub>g</sub> is small. <b>Reassurance</b> targets λ<sub>g</sub> itself, after which ordinary truthful signals regain full weight.</p></div>
+      <div data-b="1" style="display:flex;gap:22px">
+        <div class="card t col" style="flex:1;gap:6px"><div class="lbl">Reassurance dominates, λ<sub>g</sub> &lt; 0.3</div><div class="big teal">100%</div><p class="small">of budget cells</p></div>
+        <div class="card a col" style="flex:1;gap:6px"><div class="lbl">Residual after pure disclosure</div><div class="big anger">0.95</div><p class="small">removes about 5% of the distortion</p></div>
+      </div>
+      <p data-b="2" style="font-size:27px;font-weight:600">The policy line is not "fact-check harder" but "restore the conditions under which facts are weighed."</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 13 P4 ii/iii -->
+<section class="slide" data-id="recov" data-title="P4(ii)–(iii): reversibility and inoculation" data-beats="2">
+  <div class="kick"><b>P4</b><span>The defense asymmetry · (ii) reversibility · (iii) inoculation spillover</span></div>
+  <h2>Fear-capture is reversible. Anger-capture is near-absorbing.</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="flex:1;gap:10px">
+      <svg id="recsvg" viewBox="0 0 1060 560" style="width:100%;height:560px" role="img" aria-label="Residual distortion under eighty truthful corrective signals, fear versus anger"></svg>
+      <span class="chip" style="color:var(--dim);align-self:flex-start">Endpoints from the paper; path shape SCHEMATIC</span>
+    </div>
+    <div class="col" style="flex:0 0 600px;gap:18px">
+      <div class="card n"><p style="font-size:25px">After 80 truthful corrective signals: fear recovers <b class="fear">62.2%</b> of the way to the neutral posterior (residual 0.38); anger recovers <b class="anger">0.0%</b> (residual 1.00). The gap clears the 15-point bar.</p></div>
+      <div class="card a" data-b="1"><p style="font-size:24px">Anger drives posterior precision so high that a new signal's weight, ρ<sub>s</sub>/(ρ<sup>post</sup> + ρ<sub>s</sub>), is negligible. Anger/division campaigns become <b>prevention</b> problems; fear/panic campaigns admit correction once the driver is removed.</p></div>
+      <div class="card t" data-b="2"><div class="lbl">(iii) Cross-channel / own-channel protection</div>
+        <svg id="inosvg" viewBox="0 0 540 130" style="width:100%;height:130px" aria-hidden="true"></svg></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 14 P5 -->
+<section class="slide" data-id="casc" data-title="P5: the weighting cascade" data-beats="2">
+  <div class="kick"><b>P5</b><span>Threshold reduction on a network</span></div>
+  <h2>Catching a neighbor's emotion reweights every later signal, so cascades start from a smaller seed</h2>
+  <div class="row" style="gap:36px">
+    <div class="col" style="flex:1;gap:10px">
+      <svg id="cassvg" viewBox="0 0 1080 560" style="width:100%;height:560px" role="img" aria-label="Critical seed fractions for action and weighting channels with confidence bands"></svg>
+      <span class="chip" style="color:var(--dim);align-self:flex-start">Thresholds and 95% bands from the paper; N = 2,500, mean degree 6, per-contact dose matched</span>
+    </div>
+    <div class="col" style="flex:0 0 600px;gap:16px">
+      <div class="card n"><p style="font-size:24px"><b>Action channel (A):</b> an activated neighbor is one more signal. <b class="fear">Weighting channel (B):</b> an activated neighbor raises one's gain on all subsequent private signals. Ratio f*<sub>B</sub>/f*<sub>A</sub>: <b>0.53</b> (Erdős–Rényi), <b>0.56</b> (Watts–Strogatz).</p></div>
+      <div class="card f" data-b="1"><p style="font-size:24px">As observed neighbors rise from two to eight, the B threshold falls (0.37 → 0.22); the A threshold is roughly flat (0.43 → 0.40).</p></div>
+      <div class="card a" data-b="2"><p style="font-size:24px"><b>Pre-registered phase transition: not found.</b> Max single-step jump 0.055 (B) vs 0.044 (A); mild hysteresis (loop area 0.037 vs 0.021). Amplification needs a nonzero grain of threat: the simulation uses a +0.08 tilt.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 15 LEDGER -->
+<section class="slide" data-id="ledger" data-title="What survives" data-beats="1">
+  <div class="kick"><b>07</b><span>Ledger</span></div>
+  <h2>Four propositions survive cleanly; one survives reformulated</h2>
+  <table class="t" style="font-size:25px">
+    <tr><th style="width:90px"></th><th>Claim</th><th>Status</th></tr>
+    <tr><td class="mono">P1</td><td>λ separable from the prior; identified from panel or sequential data</td><td class="ok">Survives · scope condition</td></tr>
+    <tr><td class="mono">P2</td><td>Connected dominance region for the weighting attack</td><td class="ok">Survives · ~20% decay caveat</td></tr>
+    <tr><td class="mono">P3</td><td>Truthful signals, biased posterior</td><td><span class="fear" style="font-weight:700">Reformulated</span> · measurable, not stealthy</td></tr>
+    <tr><td class="mono">P4</td><td>Disclosure futility, fear/anger reversibility, inoculation spillover</td><td class="ok">Survives in full</td></tr>
+    <tr><td class="mono">P5</td><td>Weighting channel lowers the cascade threshold</td><td class="ok">Survives · smooth transition</td></tr>
+  </table>
+  <div class="card a" data-b="1" style="flex-direction:row;gap:40px;align-items:center;margin-top:10px">
+    <h3 style="flex:0 0 280px;color:var(--anger)">Reported as failures</h3>
+    <p style="font-size:26px">Decay collapse of 50% or more · the stealth corollary · a discontinuous phase transition. Each reshaped the claim rather than being hidden.</p>
+  </div>
+  
+</section>
+
+<!-- 16 POLICY -->
+<section class="slide" data-id="policy" data-title="Counter-strategy" data-beats="3">
+  <div class="kick"><b>08</b><span>Counter-strategy and policy</span></div>
+  <h2>The model inverts the default counter-disinformation playbook</h2>
+  <div class="row" style="gap:28px;flex:0 0 auto">
+    <div class="card t col" style="flex:1"><h3>Restore the gain first</h3><p>The continued-influence effect is, in this model, the equilibrium signature of a captured gain. Rebuild the trust and calm that set λ near one; then expect disclosure to work.</p></div>
+    <div class="card a col" style="flex:1" data-b="1"><h3>Triage by emotion</h3><p>Anger and manufactured certainty leave a near-absorbing state: a prevention problem. Fear leaves a reversible state that correction can reach once the driver is removed.</p></div>
+    <div class="card f col" style="flex:1" data-b="2"><h3>Pick inoculation that travels</h3><p>Prebunking programs mix both ingredients. Durability against novel formats should track how much affect-awareness, not format hardening, they instill.</p></div>
+  </div>
+  <div class="card n" data-b="3"><p style="font-size:26px"><b>Cost side.</b> Generative AI plausibly lowers the cost of emotionally resonant content faster than the cost of credible fabricated evidence; if so, the weighting-dominant region expands. The "liar's dividend" is a gain attack through the information environment: authenticating individual signals misses it.</p></div>
+  
+</section>
+
+<!-- 17 CASES -->
+<section class="slide" data-id="cases" data-title="Three illustrations" data-beats="3">
+  <div class="kick"><b>09</b><span>Analytic narratives · strategy selection, not effectiveness</span></div>
+  <h2>The model rationalizes which instrument a sender selects; it does not adjudicate whether the campaign worked</h2>
+  <div class="row" style="gap:26px;flex:0 0 auto">
+    <div class="card col" style="flex:1" data-b="1"><h3>PRC toward Taiwan</h3><p style="font-size:24px">Inevitability themes set λ near zero on reassuring signals; COVID-era operations raise λ on alarming signals about government competence. Trust-suppression on reassurance, fear-amplification on threat.</p><p class="small"><b>On-path:</b> primed and unprimed communities read the same arms sale or exercise differently. <b>Gate:</b> the targeted incumbent won the 2020 election; the model cannot say why.</p></div>
+    <div class="card col" style="flex:1" data-b="2"><h3>Russia during COVID-19</h3><p style="font-size:24px">Target: the weight on official health communication, not any particular false belief about a vaccine. Disclosure futility in the field.</p><p class="small"><b>On-path:</b> official corrections underperformed among the populations most exposed to the distrust campaign, consistent with the prediction. <b>Gate:</b> pandemic anxiety, prior distrust and platforms all contributed.</p></div>
+    <div class="card col" style="flex:1" data-b="3"><h3>Russia before 2022</h3><p style="font-size:24px">A sustained narrative effort to shape how audiences would interpret events that had not yet occurred, ahead of the kinetic action and the information payload.</p><p class="small"><b>On-path:</b> priming precedes payload (Briggs 2025). <b>Gate:</b> the invasion's timing was driven by strategic and military factors outside the model.</p></div>
+  </div>
+  <p class="small" style="margin-top:auto">Each illustration checks on-path predictions and runs an outside-forces gate (Bates et al. 1998). Campaign effectiveness is not measured in the record.</p>
+  
+</section>
+
+<!-- 18 SEQUENCING -->
+<section class="slide" data-id="seq" data-title="Priming precedes payload" data-beats="2">
+  <div class="kick"><b>10</b><span>The strongest discriminating prediction · and its evidentiary status</span></div>
+  <h2>In a persuasion model the sender just sends the content. In the weighting model, it must move the gain first.</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="flex:1;gap:10px">
+      <svg id="seqsvg" viewBox="0 0 1060 520" style="width:100%;height:520px" role="img" aria-label="Schematic sequence: affective campaign raises the gain before the payload arrives"></svg>
+      <span class="chip" style="color:var(--dim);align-self:flex-start">SCHEMATIC · no estimated values</span>
+    </div>
+    <div class="col" style="flex:0 0 620px;gap:18px">
+      <div class="card f" data-b="1"><p style="font-size:25px">Not naturally generated by signal-manipulation models. Not logically unique either: an elaborated signal model with attention dynamics might rationalize late priming, and this model itself implies priming late, just before the payload, to manage decay.</p></div>
+      <div class="card n" data-b="2"><p style="font-size:25px">Claimed as <b>consistent with</b> the model and discriminating against the simplest alternatives, <b>not</b> a crucial experiment. The same ordering in the Russia–Ukraine and PRC cases strengthens the reading.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 19 LIMITS -->
+<section class="slide" data-id="limits" data-title="Scope and limits" data-beats="2">
+  <div class="kick"><b>11</b><span>Scope conditions</span></div>
+  <h2>Three limits bound the contribution</h2>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="card a"><h3>The most exposed seam</h3><p>The citizen does not strategically discount arousal it attributes to manipulation. Whether weighting attacks survive sophisticated citizens depends on an attribution-noise parameter that no source in the cognitive-warfare corpus measures.</p></div>
+    <div class="card n" data-b="1"><h3>Identification needs panels</h3><p>Empirical identification of the weighting attack requires panel or sequential data, a gap between the model and the available cross-sectional evidence on campaign effects.</p></div>
+    <div class="card n" data-b="2"><h3>Effectiveness unmeasured</h3><p>The illustrations rationalize strategy selection, which is observable. Audience-level effectiveness, the weakest link in the cognitive-warfare evidence base, stays unmeasured. The model is a representative citizen, one sender, one government, with a network only in P5.</p></div>
+  </div>
+  
+</section>
+
+<!-- 20 CLOSE -->
+<section class="slide" data-id="close" data-title="Conclusion" data-beats="0">
+  <svg id="closesvg" style="position:absolute;right:90px;top:200px;width:700px;height:520px" viewBox="0 0 700 520" aria-hidden="true"></svg>
+  <div class="kick"><b>12</b><span>Conclusion</span></div>
+  <div style="max-width:980px;display:flex;flex-direction:column;gap:30px;margin-top:40px">
+    <h2 style="font-size:60px">If cognitive warfare is an attack on the updating mechanism, defending democratic cognition is not, in the first instance, a matter of supplying better facts.</h2>
+    <p style="font:600 36px/1.3 var(--f-head);color:var(--anger)">It is a matter of protecting the conditions under which facts are weighed.</p>
+    <ul class="small" style="font-size:24px">
+      <li>The gain is separable from the prior: rate, not level</li>
+      <li>Dominance over fabrication erodes only modestly with decay</li>
+      <li>Disclosure fails against a captured gain; reassurance dominates</li>
+      <li>Fear is reversible; anger is near-absorbing</li>
+      <li>The weighting channel roughly halves the cascade threshold</li>
+    </ul>
+  </div>
+  <div style="margin-top:auto"><p class="small">Jonathan Walberg · University of Virginia</p></div>
+  
+</section>
+
+<div class="foot"><span>EMOTIONAL PRIORS AND NARRATIVE WARFARE · WALBERG · UVA</span><span id="footr"></span></div>
+<div id="prog"></div>
+</div></div>
+<div id="ui"></div>
+<div id="black" hidden></div>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={ink:'#16202A',ink2:'#3E4A57',dim:'#7B8591',rule:'#D3CEC4',grid:'#E7E3DA',navy:'#1E3550',navyL:'#DCE4EE',fear:'#C97A1E',fearL:'#F5E3C9',anger:'#B02E26',angerL:'#F3D6D2',teal:'#23756F',tealL:'#D3E8E5',trust:'#3C66A8',prior:'#8C949C'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,t,a={}){const e=s('text',Object.assign({x,y,fill:C.ink,'font-size':20},a),parent);e.textContent=t;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dens=(x,m,p)=>Math.sqrt(p/(2*Math.PI))*Math.exp(-.5*p*(x-m)*(x-m));
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+const tail=(c,m,p)=>.5*(1-erf((c-m)*Math.sqrt(p)/Math.SQRT2));
+/* illustrative parameters */
+const MU0=0,R0=1,RS=1,SIG=1.5,CTH=1;
+const postL=l=>{const p=R0+l*RS;return{m:(R0*MU0+l*RS*SIG)/p,p}};
+function curve(X,Y,m,p,x0,x1,n=160){let d='';for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(dens(x,m,p)).toFixed(1)}return d}
+function area(X,Y,m,p,x0,x1,n=80){let d=`M${X(x0).toFixed(1)} ${Y(0).toFixed(1)}`;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+='L'+X(x).toFixed(1)+' '+Y(dens(x,m,p)).toFixed(1)}return d+`L${X(x1).toFixed(1)} ${Y(0).toFixed(1)}Z`}
+
+/* ---------- title: three curves, lambda breathing ---------- */
+const TT=(()=>{const g=$('#titlesvg');const L=20,R=780,B=560,T=40;const X=lin(-2.6,3.6,L,R),Y=lin(0,1.25,B,T);
+  for(let i=0;i<6;i++)s('line',{x1:L,x2:R,y1:B-i*100,y2:B-i*100,stroke:C.grid,'stroke-width':1},g);
+  s('line',{x1:L,x2:R,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);
+  s('path',{d:curve(X,Y,MU0,R0,-2.6,3.6),fill:'none',stroke:C.prior,'stroke-width':3,'stroke-dasharray':'9 7'},g);
+  s('path',{d:curve(X,Y,SIG,RS,-2.6,3.6),fill:'none',stroke:C.teal,'stroke-width':3},g);
+  const pa=s('path',{fill:C.fearL,opacity:.8},g);const pc=s('path',{fill:'none',stroke:C.fear,'stroke-width':5},g);
+  txt(g,X(MU0),B+40,'prior',{'text-anchor':'middle','font-size':20,fill:C.prior});txt(g,X(SIG),B+40,'signal',{'text-anchor':'middle','font-size':20,fill:C.teal});
+  const lb=txt(g,R,T+10,'',{'text-anchor':'end','font-size':30,'font-weight':700,fill:C.fear});
+  return l=>{const q=postL(l);pa.setAttribute('d',area(X,Y,q.m,q.p,-2.6,3.6));pc.setAttribute('d',curve(X,Y,q.m,q.p,-2.6,3.6));lb.textContent='λ = '+l.toFixed(2)}})();
+TT(2.4);
+
+/* ---------- lambda slide ---------- */
+const LM=(()=>{const g=$('#lamsvg');const L=60,R=980,B=440,T=30;const X=lin(-2.6,3.6,L,R),Y=lin(0,1.3,B,T);
+  for(let v=-2;v<=3;v++){s('line',{x1:X(v),x2:X(v),y1:T,y2:B,stroke:C.grid},g);txt(g,X(v),B+30,v,{'text-anchor':'middle','font-size':18,fill:C.dim})}
+  txt(g,(L+R)/2,B+60,'θ, level of external threat',{'text-anchor':'middle','font-size':19,fill:C.ink2});
+  s('line',{x1:L,x2:R,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);
+  const tl=s('path',{fill:C.angerL,opacity:.85},g);
+  s('path',{d:curve(X,Y,MU0,R0,-2.6,3.6),fill:'none',stroke:C.prior,'stroke-width':3,'stroke-dasharray':'9 7'},g);
+  s('path',{d:curve(X,Y,SIG,RS,-2.6,3.6),fill:'none',stroke:C.teal,'stroke-width':3},g);
+  const nq=postL(1);s('path',{d:curve(X,Y,nq.m,nq.p,-2.6,3.6),fill:'none',stroke:C.teal,'stroke-width':2,'stroke-dasharray':'3 5',opacity:.8},g);
+  const pc=s('path',{fill:'none',stroke:C.fear,'stroke-width':5},g);
+  s('line',{x1:X(CTH),x2:X(CTH),y1:T+20,y2:B,stroke:C.anger,'stroke-width':2,'stroke-dasharray':'6 5'},g);txt(g,X(CTH)+8,T+36,'c',{'font-size':22,'font-style':'italic',fill:C.anger});
+  txt(g,X(MU0)-10,Y(dens(0,0,1))-14,'prior μ₀',{'text-anchor':'end','font-size':18,fill:C.prior});
+  txt(g,X(SIG)+66,Y(dens(SIG,SIG,1))+4,'signal s',{'font-size':18,fill:C.teal});
+  const mk=s('line',{y1:B,y2:B+12,stroke:C.fear,'stroke-width':4},g);
+  // readouts
+  const ry=520;txt(g,L,ry,'K(λ)',{'font-size':19,fill:C.ink2});const rK=txt(g,L+70,ry,'',{'font-size':22,'font-weight':700,fill:C.fear});
+  txt(g,L+230,ry,'μ post',{'font-size':19,fill:C.ink2});const rM=txt(g,L+320,ry,'',{'font-size':22,'font-weight':700,fill:C.fear});
+  txt(g,L+480,ry,'Pr(θ > c | post)',{'font-size':19,fill:C.ink2});const rP=txt(g,L+680,ry,'',{'font-size':22,'font-weight':700,fill:C.anger});
+  return l=>{const q=postL(l);pc.setAttribute('d',curve(X,Y,q.m,q.p,-2.6,3.6));tl.setAttribute('d',area(X,Y,q.m,q.p,CTH,3.6));
+    mk.setAttribute('x1',X(q.m));mk.setAttribute('x2',X(q.m));
+    rK.textContent=(l*RS/(R0+l*RS)).toFixed(2);rM.textContent=q.m.toFixed(2);rP.textContent=tail(CTH,q.m,q.p).toFixed(2);
+    $('#lamread').textContent='λ = '+l.toFixed(2);$('#lamread').style.color=l>1.02?C.fear:(l<.98?C.trust:C.teal)}})();
+LM(1);
+
+/* ---------- linearization ---------- */
+const LN=(()=>{const g=$('#linsvg');const L=90,R=830,B=470,T=30,LMX=5;const X=lin(0,LMX,L,R),Y=lin(0,1,B,T);
+  [0,.2,.4,.6,.8,1].forEach(v=>{s('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:C.grid},g);txt(g,L-12,Y(v)+6,v.toFixed(1),{'text-anchor':'end','font-size':17,fill:C.dim})});
+  for(let v=0;v<=LMX;v++)txt(g,X(v),B+28,v,{'text-anchor':'middle','font-size':17,fill:C.dim});
+  txt(g,(L+R)/2,B+58,'λ',{'text-anchor':'middle','font-size':22,fill:C.ink2,'font-style':'italic'});txt(g,L,T-10,'gain on the prediction error',{'font-size':18,fill:C.ink2});
+  s('line',{x1:L,x2:R,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);
+  const set=[[.1,C.fear,'ρₛ/ρ₀ = 0.1'],[1,C.navy,'ρₛ/ρ₀ = 1']];const dots=[];
+  set.forEach(([r,col,lab])=>{let d='',dl='';for(let i=0;i<=200;i++){const l=i/200*LMX;d+=(i?'L':'M')+X(l).toFixed(1)+' '+Y(l*r/(1+l*r)).toFixed(1);const v=l*r;if(v<=1)dl+=(dl?'L':'M')+X(l).toFixed(1)+' '+Y(v).toFixed(1)}
+    s('path',{d,fill:'none',stroke:col,'stroke-width':4.5},g);s('path',{d:dl,fill:'none',stroke:col,'stroke-width':2.5,'stroke-dasharray':'8 7'},g);
+    dots.push([s('circle',{r:10,fill:col,stroke:'#fff','stroke-width':3},g),r])});
+  txt(g,X(4.2),Y(.85*.98)+34,'ρₛ/ρ₀ = 1, exact',{'font-size':18,fill:C.navy,'text-anchor':'middle'});
+  txt(g,X(2.1),Y(.93),'dashed: linear λρₛ/ρ₀',{'font-size':17,fill:C.navy});
+  txt(g,X(3.9),Y(.27)+62,'ρₛ/ρ₀ = 0.1:',{'font-size':18,fill:C.fear,'text-anchor':'middle'});txt(g,X(3.9),Y(.27)+84,'exact ≈ linear',{'font-size':18,fill:C.fear,'text-anchor':'middle'});
+  return u=>{const l=u*LMX;dots.forEach(([c,r])=>{c.setAttribute('cx',X(l));c.setAttribute('cy',Y(l*r/(1+l*r)))})}})();
+LN(.2);
+
+/* ---------- fear vs anger ---------- */
+const OP=(()=>{const g=$('#opssvg');const L=60,R=980,B=440,T=20;const X=lin(-2.6,3.6,L,R),Y=lin(0,2.1,B,T);
+  s('line',{x1:L,x2:R,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);
+  for(let v=-2;v<=3;v++)txt(g,X(v),B+30,v,{'text-anchor':'middle','font-size':18,fill:C.dim});
+  txt(g,(L+R)/2,B+60,'θ',{'text-anchor':'middle','font-size':20,fill:C.ink2,'font-style':'italic'});
+  s('path',{d:curve(X,Y,MU0,R0,-2.6,3.6),fill:'none',stroke:C.prior,'stroke-width':2.5,'stroke-dasharray':'9 7'},g);
+  s('path',{d:curve(X,Y,SIG,RS,-2.6,3.6),fill:'none',stroke:C.teal,'stroke-width':2,opacity:.5},g);
+  const n=postL(1);const nc=s('path',{d:curve(X,Y,n.m,n.p,-2.6,3.6),fill:'none',stroke:C.teal,'stroke-width':4.5},g);
+  const fc=s('path',{fill:'none',stroke:C.fear,'stroke-width':5},g);const ac=s('path',{fill:'none',stroke:C.anger,'stroke-width':5},g);
+  const fl=txt(g,0,0,'fear',{'font-size':22,'font-weight':700,fill:C.fear});const al=txt(g,0,0,'anger',{'font-size':22,'font-weight':700,fill:C.anger,'text-anchor':'end'});
+  txt(g,X(-.45),Y(.3),'neutral',{'font-size':20,fill:C.teal,'text-anchor':'end'});
+  return(b,v)=>{fc.style.display=b>=1?'':'none';ac.style.display=b>=2?'':'none';fl.style.display=b>=1?'':'none';al.style.display=b>=2?'':'none';
+    nc.setAttribute('opacity',b>=1?.6:1);let w=RS/(n.p+RS),lab='neutral';
+    if(b>=1){const lam=b===1?v:3;const q=postL(lam);fc.setAttribute('d',curve(X,Y,q.m,q.p,-2.6,3.6));fl.setAttribute('x',X(q.m)+30);fl.setAttribute('y',Y(dens(q.m,q.m,q.p))-6);fc.setAttribute('opacity',b===2?.5:1);if(b===1){w=RS/(q.p+RS);lab='fear λ='+lam.toFixed(1)}}
+    if(b>=2){const k=v;const p=(R0+RS)*k;ac.setAttribute('d',curve(X,Y,n.m,p,-2.6,3.6,240));al.setAttribute('x',X(n.m)-24);al.setAttribute('y',Math.max(T+24,Y(dens(n.m,n.m,p))+4));w=RS/(p+RS);lab='anger κ='+k.toFixed(1)}
+    $('#opsread').innerHTML=`<span style="font-size:20px;color:${C.ink2}">${lab} · weight on next signal </span>${w.toFixed(2)}`}})();
+OP(0,1);
+
+/* ---------- identification ---------- */
+const ID=(()=>{const g=$('#idsvg');const MP=0.9,S1=1.5;const K=l=>l/(1+l);const m0=l=>(MP-K(l)*S1)/(1-K(l));
+  // top: ridge
+  const L=110,R=500,T=40,B=250;const X=lin(0,4,L,R),Y=lin(-2,1,B,T);
+  s('rect',{x:L,y:T,width:R-L,height:B-T,fill:'#fff',stroke:C.rule},g);
+  [-2,-1,0,1].forEach(v=>txt(g,L-10,Y(v)+6,v,{'text-anchor':'end','font-size':16,fill:C.dim}));[0,1,2,3,4].forEach(v=>txt(g,X(v),B+24,v,{'text-anchor':'middle','font-size':16,fill:C.dim}));
+  txt(g,(L+R)/2,B+50,'gain λ′',{'text-anchor':'middle','font-size':18,fill:C.ink2});txt(g,0,0,'prior μ₀′',{'font-size':18,fill:C.ink2,'text-anchor':'middle',transform:`translate(${L-52},${(T+B)/2}) rotate(-90)`});
+  let d='';for(let i=0;i<=120;i++){const l=.25+i/120*3.75;d+=(i?'L':'M')+X(l).toFixed(1)+' '+Y(m0(l)).toFixed(1)}s('path',{d,fill:'none',stroke:C.fear,'stroke-width':4},g);
+  txt(g,R-6,T+24,'same posterior mean',{'text-anchor':'end','font-size':16,fill:C.fear});
+  const dot=s('circle',{r:10,fill:C.fear,stroke:'#fff','stroke-width':3},g);
+  // number line on the right
+  const NL=590,NR=1040,NY=150;const NX=lin(-2,2,NL,NR);
+  s('line',{x1:NL,x2:NR,y1:NY,y2:NY,stroke:C.ink,'stroke-width':2},g);[-2,-1,0,1,2].forEach(v=>{s('line',{x1:NX(v),x2:NX(v),y1:NY-6,y2:NY+6,stroke:C.ink},g);txt(g,NX(v),NY+30,v,{'text-anchor':'middle','font-size':16,fill:C.dim})});
+  txt(g,NL,60,'what the analyst sees after one signal',{'font-size':17,fill:C.ink2});
+  const pm=s('circle',{r:9,fill:C.prior},g);const pmt=txt(g,0,NY+56,'prior',{'text-anchor':'middle','font-size':16,fill:C.prior});
+  s('circle',{cx:NX(S1),cy:NY,r:9,fill:C.teal},g);txt(g,NX(S1),NY+56,'s',{'text-anchor':'middle','font-size':18,fill:C.teal,'font-style':'italic'});
+  s('path',{d:`M${NX(MP)},${NY-14} l-10,-18 h20 z`,fill:C.anger},g);txt(g,NX(MP),NY-40,'posterior',{'text-anchor':'middle','font-size':16,fill:C.anger});
+  const rd=txt(g,NL,230,'',{'font-size':18,fill:C.ink});
+  // bottom: trajectories
+  const bg=s('g',{},g);const BL=110,BR=1040,BT=330,BB=540;const TX=lin(0,5,BL,BR),TY=lin(-1.6,1.8,BB,BT);
+  s('line',{x1:BL,x2:BR,y1:BB,y2:BB,stroke:C.ink,'stroke-width':2},bg);for(let t=0;t<=5;t++)txt(bg,TX(t),BB+26,t===0?'prior':'t='+t,{'text-anchor':'middle','font-size':16,fill:C.dim});
+  txt(bg,BL,BT-10,'posterior mean after each signal',{'font-size':17,fill:C.ink2});
+  const SS=[1.5,0.4,1.9,0.2,1.6];SS.forEach((v,i)=>s('circle',{cx:TX(i+1),cy:TY(v),r:6,fill:'none',stroke:C.teal,'stroke-width':2},bg));
+  const path=(lam,mu)=>{const pts=[[0,mu]];let m=mu,p=R0;SS.forEach((sv,i)=>{p+=lam*RS;m+=(lam*RS/p)*(sv-m);pts.push([i+1,m])});return pts};
+  const pr=[[1,m0(1),C.teal,'λ = 1, prior '+m0(1).toFixed(2)],[4,m0(4),C.fear,'λ = 4, prior '+m0(4).toFixed(2)]].map(([l,mu,col,lab])=>{const pts=path(l,mu);const pe=s('path',{fill:'none',stroke:col,'stroke-width':4},bg);const last=pts[5];txt(bg,BR-6,TY(last[1])+(l===4?-14:26),lab,{'text-anchor':'end','font-size':17,fill:col,'font-weight':600});return{pts,pe}});
+  return(b,u)=>{const l=.25+u*3.75;dot.setAttribute('cx',X(l));dot.setAttribute('cy',Y(m0(l)));const mu=clamp(m0(l),-2,2);pm.setAttribute('cx',NX(mu));pm.setAttribute('cy',NY);pmt.setAttribute('x',NX(mu));
+    rd.textContent=`λ′ = ${l.toFixed(2)}  ·  μ₀′ = ${m0(l).toFixed(2)}  ·  μ post = ${MP.toFixed(2)}`;
+    bg.style.display=b>=1?'':'none';const k=b>=1?(b>=2?5:clamp(u*5.5,1,5)):0;
+    pr.forEach(({pts,pe})=>{let d='';const n=Math.floor(k);for(let i=0;i<=n;i++)d+=(i?'L':'M')+TX(pts[i][0]).toFixed(1)+' '+TY(pts[i][1]).toFixed(1);if(n<5&&k>n){const a=pts[n],c=pts[n+1],f=k-n;d+='L'+TX(a[0]+f).toFixed(1)+' '+TY(a[1]+(c[1]-a[1])*f).toFixed(1)}pe.setAttribute('d',d)})}})();
+ID(0,.25);
+
+/* ---------- decay ---------- */
+const DC=(()=>{const g=$('#decsvg');const L=90,R=980,B=430,T=40,TT=10;const bw=(R-L)/TT;const Y=lin(0,1,B,T);
+  [0,.25,.5,.75,1].forEach(v=>{s('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:C.grid},g);txt(g,L-12,Y(v)+6,v,{'text-anchor':'end','font-size':17,fill:C.dim})});
+  txt(g,L,T-14,'weight on period t in D_λ: (1 − ρₑ)ᵗ⁻¹',{'font-size':18,fill:C.ink2});
+  const bars=[];for(let t=1;t<=TT;t++){s('rect',{x:L+(t-1)*bw+8,y:T,width:bw-16,height:B-T,fill:C.grid,opacity:.5},g);bars.push(s('rect',{x:L+(t-1)*bw+8,width:bw-16,fill:C.fear},g));txt(g,L+(t-.5)*bw,B+28,t,{'text-anchor':'middle','font-size':17,fill:C.dim})}
+  txt(g,(L+R)/2,B+56,'period t',{'text-anchor':'middle','font-size':18,fill:C.ink2});
+  const rd=txt(g,L,B+108,'',{'font-size':24,'font-weight':700,fill:C.fear});
+  return u=>{const re=u*.5;let sum=0;bars.forEach((r,i)=>{const w=Math.pow(1-re,i);sum+=w;r.setAttribute('y',Y(w));r.setAttribute('height',B-Y(w))});
+    rd.textContent=`ρₑ = ${re.toFixed(2)}   ·   Σ weights over T = 10: ${sum.toFixed(2)} of 10`}})();
+DC(0);
+(()=>{const g=$('#regsvg');const X=lin(0,1,190,580);
+  [[0,'ρₑ = 0',.581,C.navy,30],[1,'ρₑ = 0.3',.467,C.fear,100]].forEach(([i,lab,v,col,y])=>{txt(g,0,y+30,lab,{'font-size':20,fill:C.ink2});s('rect',{x:X(0),y,width:X(1)-X(0),height:44,fill:C.grid},g);s('rect',{x:X(0),y,width:X(v)-X(0),height:44,fill:col},g);txt(g,X(v)+10,y+30,v.toFixed(3),{'font-size':21,'font-weight':700,fill:col})});
+  txt(g,580,186,'−19.6%',{'text-anchor':'end','font-size':20,'font-weight':700,fill:C.anger})})();
+
+/* ---------- disclosure ---------- */
+const DS=(()=>{const g=$('#discsvg');const L=90,R=980,B=420,T=40;const X=lin(0,1,L,R),Y=lin(0,.55,B,T);
+  s('rect',{x:X(0),y:T,width:X(.3)-X(0),height:B-T,fill:C.angerL,opacity:.55},g);txt(g,X(.15),T+28,'λ_g < 0.3',{'text-anchor':'middle','font-size':18,fill:C.anger,'font-weight':700});
+  [0,.1,.2,.3,.4,.5].forEach(v=>{s('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:C.grid},g);txt(g,L-12,Y(v)+6,v.toFixed(1),{'text-anchor':'end','font-size':17,fill:C.dim})});
+  [0,.2,.4,.6,.8,1].forEach(v=>txt(g,X(v),B+28,v.toFixed(1),{'text-anchor':'middle','font-size':17,fill:C.dim}));
+  txt(g,(L+R)/2,B+56,'captured gain on government signals, λ_g',{'text-anchor':'middle','font-size':18,fill:C.ink2});txt(g,L,T-12,'weight a disclosed truthful signal receives, K(λ_g)',{'font-size':18,fill:C.ink2});
+  s('line',{x1:L,x2:R,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);
+  let d='';for(let i=0;i<=100;i++){const l=i/100;d+=(i?'L':'M')+X(l).toFixed(1)+' '+Y(l/(1+l)).toFixed(1)}s('path',{d,fill:'none',stroke:C.navy,'stroke-width':4},g);
+  s('line',{x1:L,x2:R,y1:Y(.5),y2:Y(.5),stroke:C.teal,'stroke-width':2.5,'stroke-dasharray':'8 7'},g);txt(g,R,Y(.5)-10,'neutral K(1) = 0.50',{'text-anchor':'end','font-size':18,fill:C.teal});
+  const dot=s('circle',{r:11,fill:C.anger,stroke:'#fff','stroke-width':3},g);
+  const rd=txt(g,L,B+104,'',{'font-size':23,'font-weight':700,fill:C.anger});
+  return u=>{const l=.05+u*.95;const k=l/(1+l);dot.setAttribute('cx',X(l));dot.setAttribute('cy',Y(k));rd.textContent=`λ_g = ${l.toFixed(2)} · K = ${k.toFixed(2)} · ${(k/.5*100).toFixed(0)}% of the neutral weight`}})();
+DS(1);
+
+/* ---------- recovery ---------- */
+const RC=(()=>{const g=$('#recsvg');const L=100,R=1030,B=440,T=40;const X=lin(0,80,L,R),Y=lin(0,1.1,B,T);
+  [0,.2,.4,.6,.8,1].forEach(v=>{s('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:C.grid},g);txt(g,L-12,Y(v)+6,v.toFixed(1),{'text-anchor':'end','font-size':17,fill:C.dim})});
+  [0,20,40,60,80].forEach(v=>txt(g,X(v),B+28,v,{'text-anchor':'middle','font-size':17,fill:C.dim}));
+  txt(g,(L+R)/2,B+56,'truthful corrective signals',{'text-anchor':'middle','font-size':18,fill:C.ink2});txt(g,L,T-12,'residual distortion (1 = no recovery)',{'font-size':18,fill:C.ink2});
+  s('line',{x1:L,x2:R,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);
+  const fear=t=>1-.622*(1-Math.exp(-t/28))/(1-Math.exp(-80/28));
+  const fp=s('path',{fill:'none',stroke:C.fear,'stroke-width':5},g);const ap=s('path',{fill:'none',stroke:C.anger,'stroke-width':5},g);
+  const fd=s('circle',{r:10,fill:C.fear,stroke:'#fff','stroke-width':3},g);const ad=s('circle',{r:10,fill:C.anger,stroke:'#fff','stroke-width':3},g);
+  const fl=txt(g,R,Y(.38)+34,'fear · 0.38 · recovers 62.2%',{'text-anchor':'end','font-size':20,'font-weight':700,fill:C.fear});const al=txt(g,R,Y(1)-14,'anger · 1.00 · recovers 0.0%',{'text-anchor':'end','font-size':20,'font-weight':700,fill:C.anger});
+  return u=>{const t=u*80;let d='';for(let i=0;i<=t+.001;i+=.5)d+=(d?'L':'M')+X(i).toFixed(1)+' '+Y(fear(i)).toFixed(1);fp.setAttribute('d',d);ap.setAttribute('d',`M${X(0)} ${Y(1)} L${X(t)} ${Y(1)}`);
+    fd.setAttribute('cx',X(t));fd.setAttribute('cy',Y(fear(t)));ad.setAttribute('cx',X(t));ad.setAttribute('cy',Y(1));fl.style.opacity=u>.98?1:0;al.style.opacity=u>.98?1:0}})();
+RC(1);
+(()=>{const g=$('#inosvg');const X=lin(0,1,250,520);[['gain-hardening',0,C.navy,20],['affect-awareness',.79,C.teal,74]].forEach(([l,v,col,y])=>{txt(g,0,y+26,l,{'font-size':19,fill:C.ink2});s('rect',{x:X(0),y,width:X(1)-X(0),height:36,fill:C.grid},g);s('rect',{x:X(0),y,width:Math.max(3,X(v)-X(0)),height:36,fill:col},g);txt(g,v>.5?X(v)-10:X(v)+12,y+26,v.toFixed(2),{'font-size':20,'font-weight':700,fill:v>.5?'#fff':col,'text-anchor':v>.5?'end':'start'})})})();
+
+/* ---------- cascade ---------- */
+const CS=(()=>{const g=$('#cassvg');const L=230,R=1050,X=lin(0,.5,L,R);const rows=[['Erdős–Rényi',[.393,.38,.40],[.210,.20,.22],90],['Watts–Strogatz',[.395,null,null],[.222,null,null],290]];
+  [0,.1,.2,.3,.4,.5].forEach(v=>{s('line',{x1:X(v),x2:X(v),y1:40,y2:440,stroke:C.grid},g);txt(g,X(v),470,v.toFixed(1),{'text-anchor':'middle','font-size':17,fill:C.dim})});
+  txt(g,(L+R)/2,500,'seed fraction of initially panicking citizens, f',{'text-anchor':'middle','font-size':18,fill:C.ink2});
+  const lamps=[];
+  rows.forEach(([nm,A,Bv,y])=>{txt(g,0,y+20,nm,{'font-size':21,'font-weight':700,fill:C.ink});
+    [[Bv,C.fear,'B · weighting',y+40],[A,C.ink2,'A · action',y+110]].forEach(([v,col,lab,yy])=>{txt(g,0,yy+8,lab,{'font-size':18,fill:col});s('line',{x1:L,x2:R,y1:yy,y2:yy,stroke:C.rule,'stroke-width':2},g);
+      if(v[1]!=null)s('rect',{x:X(v[1]),y:yy-14,width:X(v[2])-X(v[1]),height:28,fill:col,opacity:.22,rx:3},g);
+      s('line',{x1:X(v[0]),x2:X(v[0]),y1:yy-20,y2:yy+20,stroke:col,'stroke-width':4},g);txt(g,X(v[0]),yy-26,'f* = '+v[0].toFixed(3),{'text-anchor':'middle','font-size':17,'font-weight':700,fill:col});
+      const lp=s('rect',{x:L,y:yy-7,height:14,rx:3,fill:col,opacity:.0},g);lamps.push([lp,v[0],col])})});
+  const mk=s('line',{y1:40,y2:440,stroke:C.anger,'stroke-width':3},g);const mt=txt(g,0,34,'',{'text-anchor':'middle','font-size':17,'font-weight':700,fill:C.anger});
+  return u=>{const f=u*.5;mk.setAttribute('x1',X(f));mk.setAttribute('x2',X(f));mt.setAttribute('x',X(f));mt.textContent='f = '+f.toFixed(2);
+    lamps.forEach(([lp,th])=>{lp.setAttribute('width',Math.max(0,X(f)-L));lp.setAttribute('opacity',f>=th?.85:.18)})}})();
+CS(0);
+
+/* ---------- sequencing ---------- */
+const SQ=(()=>{const g=$('#seqsvg');const L=80,R=1040,B=380,T=60;const X=lin(0,10,L,R),Y=lin(0,1,B,T);
+  s('line',{x1:L,x2:R,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);txt(g,R,B+34,'time →',{'text-anchor':'end','font-size':18,fill:C.ink2});
+  txt(g,L,T-24,'citizen gain λ (schematic)',{'font-size':18,fill:C.ink2});
+  s('line',{x1:L,x2:R,y1:Y(.25),y2:Y(.25),stroke:C.teal,'stroke-width':2,'stroke-dasharray':'8 7'},g);txt(g,L+6,Y(.25)+24,'λ = 1',{'font-size':17,fill:C.teal});
+  s('rect',{x:X(1),y:B+50,width:X(5.5)-X(1),height:34,rx:4,fill:C.fearL,stroke:C.fear},g);txt(g,X(3.25),B+73,'affective campaign',{'text-anchor':'middle','font-size':18,'font-weight':700,fill:C.fear});
+  const pay=s('g',{},g);s('rect',{x:X(6),y:B+50,width:X(8.5)-X(6),height:34,rx:4,fill:C.navyL,stroke:C.navy},pay);txt(pay,X(7.25),B+73,'payload / events',{'text-anchor':'middle','font-size':18,'font-weight':700,fill:C.navy},pay);
+  const lam=t=>t<1?.25:t<5.5?.25+.6*(1-Math.exp(-(t-1)/1.4)):(.25+.6*(1-Math.exp(-4.5/1.4)))*Math.exp(-(t-5.5)/4)+.25*(1-Math.exp(-(t-5.5)/4));
+  const lp=s('path',{fill:'none',stroke:C.fear,'stroke-width':5},g);const dot=s('circle',{r:10,fill:C.fear,stroke:'#fff','stroke-width':3},g);
+  const arrows=s('g',{},g);for(let k=0;k<3;k++){const t=6.4+k*.8;s('line',{x1:X(t),x2:X(t),y1:B+46,y2:Y(lam(t))+16,stroke:C.navy,'stroke-width':2.5,'stroke-dasharray':'5 5'},arrows);s('circle',{cx:X(t),cy:Y(lam(t)),r:7,fill:C.navy},arrows)}
+  return u=>{const t=u*10;let d='';for(let i=0;i<=t+.001;i+=.05)d+=(d?'L':'M')+X(i).toFixed(1)+' '+Y(lam(i)).toFixed(1);lp.setAttribute('d',d);dot.setAttribute('cx',X(t));dot.setAttribute('cy',Y(lam(t)));arrows.style.opacity=t>=6.4?1:0;pay.style.opacity=t>=6?1:.25}})();
+SQ(1);
+
+/* ---------- close: small echo of title ---------- */
+const CL=(()=>{const g=$('#closesvg');const L=20,R=680,B=460,T=30;const X=lin(-2.6,3.6,L,R),Y=lin(0,1.4,B,T);
+  s('line',{x1:L,x2:R,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);
+  s('path',{d:curve(X,Y,MU0,R0,-2.6,3.6),fill:'none',stroke:C.prior,'stroke-width':3,'stroke-dasharray':'9 7'},g);
+  s('path',{d:curve(X,Y,SIG,RS,-2.6,3.6),fill:'none',stroke:C.teal,'stroke-width':3},g);
+  const pc=s('path',{fill:'none',stroke:C.fear,'stroke-width':5},g);
+  return l=>{const q=postL(l);pc.setAttribute('d',curve(X,Y,q.m,q.p,-2.6,3.6))}})();
+CL(1);
+
+/* ---------- auto-motion helpers ---------- */
+const slides=$$('.slide');const N=slides.length;let idx=0,beat=0,lastIdx=-1;
+const AUTO={stops:[],paused:false};const stopAuto=()=>{AUTO.stops.forEach(f=>f());AUTO.stops=[]};
+function every(ms,fn){if(AUTO.paused)return;const id=setInterval(fn,RM?Math.max(ms,3000):ms);AUTO.stops.push(()=>clearInterval(id))}
+function loop(fn){if(AUTO.paused)return;if(RM){let k=1;fn(0);every(3000,()=>fn(3000*k++));return}const t0=performance.now();let id;const f=t=>{fn(t-t0);id=requestAnimationFrame(f)};id=requestAnimationFrame(f);AUTO.stops.push(()=>cancelAnimationFrame(id))}
+/* slider sweep per clicker rules: 5.5 s each way, 1.5 s hold at each end (~14 s cycle); reduced motion: discrete steps every 3 s */
+function sweep(fn,start=0){if(RM){const st=[0,.25,.5,.75,1,.75,.5,.25];let k=0;fn(st[0]);every(3000,()=>{k=(k+1)%st.length;fn(st[k])});return}
+  loop(t=>{const p=(t+start)%14000;fn(p<1500?0:p<7000?ease((p-1500)/5500):p<8500?1:1-ease((p-8500)/5500))})}
+/* one-shot play then hold, repeating: 6 s run + 4 s hold */
+function play(fn,run=6000,hold=4000){if(RM){const st=[0,.33,.66,1];let k=0;fn(0);every(3000,()=>{k=(k+1)%st.length;fn(st[k])});return}loop(t=>{const p=t%(run+hold);fn(p<run?ease(p/run):1)})}
+const maxB=sl=>+(sl.dataset.beats||0);
+const lamU=u=>.15+u*3.85;
+const HOOK={
+  title(){sweep(u=>TT(.3+u*3.2),7000)},
+  lam(){sweep(u=>LM(lamU(u)),4300)},
+  lin(){sweep(LN)},
+  ops(b){if(b===0){OP(0,1);return}if(b===1){sweep(u=>OP(1,1+u*3));return}sweep(u=>OP(2,1+u*5))},
+  ident(b){if(b===0){sweep(u=>ID(0,u));return}if(b===1){play(u=>ID(1,u));return}sweep(u=>ID(2,u))},
+  decay(){sweep(DC)},
+  disc(){sweep(u=>DS(1-u))},
+  recov(){play(RC)},
+  casc(){sweep(CS)},
+  seq(){play(SQ,7000,3500)},
+  close(){sweep(u=>CL(.3+u*3.2),7000)},
+};
+function render(){const sl=slides[idx];if(lastIdx!==idx)AUTO.paused=false;stopAuto();
+  slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('[data-b]',sl).forEach(e=>e.classList.toggle('on',+e.dataset.b<=beat));
+  const h=HOOK[sl.dataset.id];if(h)h(beat,lastIdx!==idx);
+  $('#footr').textContent=String(idx+1).padStart(2,'0')+' / '+N;$('#prog').style.width=((idx+(maxB(sl)?beat/(maxB(sl)+1):0))/(N-1)*100)+'%';
+  if(location.hash!=='#slide-'+(idx+1))history.replaceState(null,'','#slide-'+(idx+1));
+  lastIdx=idx;updNotes();updOver()}
+const next=()=>{if(beat<maxB(slides[idx]))beat++;else if(idx<N-1){idx++;beat=0}render()};
+const back=()=>{if(beat>0)beat--;else if(idx>0){idx--;beat=maxB(slides[idx])}render()};
+const jump=(i,b=0)=>{idx=Math.max(0,Math.min(N-1,i));beat=Math.max(0,Math.min(maxB(slides[idx]),b));render()};
+window.__deck={get state(){return{si:idx,bi:beat,n:maxB(slides[idx])+1,slides:N}},show:jump};
+/* scale */
+const stage=$('#stage');const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'};addEventListener('resize',fit);fit();
+/* ui */
+const ui=$('#ui');let notes=null,over=null,help=null;
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+function updNotes(){if(!notes)return;const sl=slides[idx];const nx=slides[idx+1];notes.querySelector('p').textContent=$('.sn',sl)?.textContent.trim()||'';
+  notes.querySelector('.meta').innerHTML=`${idx+1} / ${N} · step ${beat}/${maxB(sl)}<br>next: ${nx?nx.dataset.title:'end'}`}
+const tNotes=()=>{if(notes){notes.remove();notes=null;return}notes=el('notes','<p></p><div class="meta"></div>');ui.append(notes);updNotes()};
+function updOver(){if(!over)return;$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+const tOver=()=>{if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b>${sl.dataset.title}</b>`;b.onclick=()=>{tOver();jump(i)};over.append(b)});ui.append(over);updOver();over.querySelector('[aria-current=true]')?.focus()};
+const tHelp=()=>{if(help){help.remove();help=null;return}help=el('help',[['Next','→  Space  PageDown  click'],['Back','←  PageUp'],['First / last','Home / End'],['Full screen','F'],['All slides','O'],['Black screen','.  or  B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)};
+const black=$('#black');
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!black.hidden){black.hidden=true;return}if(!e.repeat)next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(N-1);
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+  else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')black.hidden=!black.hidden;else if(k==='Escape'){over&&tOver();help&&tHelp()}});
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;next()});
+black.addEventListener('click',()=>{black.hidden=true});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():back()}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else render()});
+const m=/^#slide-(\d+)$/.exec(location.hash);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+addEventListener('hashchange',()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==idx)jump(+m[1]-1)});
+render();
+})();
+</script>
+
+</body>
+</html>

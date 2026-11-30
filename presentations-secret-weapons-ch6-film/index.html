@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <meta charset="utf-8">
-<title>Secret Weapon Film</title>
+<title>Show, Hide, or Say Nothing (3D)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: a fixed 1920x1080 CGSR/LLNL slide, scaled to fit the window; 3D lives in .viz boxes inside each slide. Light template only, by the lab's rules. */
@@ -517,7 +517,7 @@ const VIEWS={
      const f=.45+.55*sat((z+3.6)/7.2);Dr.pt([x,p[1],z],i%9===0?C.gold:C.blue,(s<0?0:sat(s*2))*f,4.2)}}},
  pairs:{keys:[[0,1,12,0,0,0,40]],draw(c){const k=c.k(2,1.2);[[-3.2,C.navy,'U.S. stealth'],[3.2,C.gold,'Hypersonics + ASAT']].forEach(([x,col,t],j)=>{const a=[x-1.8,0,0],b=[x+1.8,0,0];Dr.bold([a,b],col,k,2);Dr.pt(a,col,k,22);Dr.pt(b,col,k,22);
    const ph=RM?.5:(c.t*.5+j*.5)%1;Dr.pt(lerp3(a,b,E.io(ph)),C.blue,k*.8,10);label('l'+j,[x,-.6,0],t,{a:k,dy:34,cls:'big',color:j?'#B97300':'#001F5C'})})}},
- seven:{keys:[[-2,3,21,0,1,0,40],[-5,6,19,-1,2,0,40],[3,1,19,1,-.5,0,40],[0,22,13,0,0,0,44]],draw(c){const F=F_SEV;earth(F);
+ seven:{keys:[[-2,3,21,0,1,0,40],[-5,6,19,-1,2,0,40],[3,1,19,1,-.5,0,40],[0,22,13,0,0,0,44]],draw(c){const t2=c.beat===3&&!RM?Math.max(0,c.since(3)-2.8):0,ang=.28*t2*t2/(t2+1.5),ca=Math.cos(ang),sa=Math.sin(ang);const F=ang?(p=>F_SEV([p[0]*ca+p[2]*sa,p[1],-p[0]*sa+p[2]*ca])):F_SEV;earth(F);
    const kc=c.k(0,1.2),kr=c.k(1,1.2),ki=c.k(2,1.2),ku=c.k(3,1.6);
    const M=[[28.2,102,'cn','China',kc,C.cn],[39.9,116.4,'cn2','',kc,C.cn],[34,108,'cn3','',kc,C.cn],[55.8,37.6,'ru','Russia',kr,C.ru],[51,59.6,'ru2','',kr,C.ru],[21,85,'in','India',ki,C.inn]];
    const pos=[];M.forEach(([la,lo,key,txt,k,col],i)=>{if(k>0)pos.push([key,col,marker(F,la,lo,col,k,c.t+i,c.beat===3||!txt?null:key,txt,{cls:'big'})])});

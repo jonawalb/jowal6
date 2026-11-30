@@ -153,7 +153,7 @@ const TALKS = [
   document.getElementById('deck-grid').innerHTML = TALKS.filter(t => t.slides).map(t => {
     const alts = (t.slides.alts || []).map(a => `<a href="${href(a.name)}">${esc(a.label)}</a>`).join('');
     return `<article class="deck">
-      <a class="deck-cover" href="${href(t.slides.name)}" tabindex="-1" aria-hidden="true"><img src="${href(t.slides.name)}cover.jpg" alt="" loading="lazy" width="960" height="540"></a>
+      <a class="deck-cover" href="${href(t.slides.name)}" tabindex="-1" aria-hidden="true"><img src="${href(t.slides.name)}cover.jpg?v=2" alt="" loading="lazy" width="960" height="540"></a>
       <div class="deck-body">
         <span class="deck-kind">${t.tag || label[t.kind]} · ${t.year}</span>
         <p class="deck-title"><a href="${href(t.slides.name)}">${esc(t.title)}</a></p>

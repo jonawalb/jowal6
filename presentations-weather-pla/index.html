@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Storms, Lulls, and False Alarms</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 1920x1080 night-shift surface-analysis chart, scaled to the window. Faint isobars behind every slide; storm = violet, sorties = amber, calm = teal, JCRP = coral. */
+:root{
+  --bg:#0A141E; --bg2:#0E1B27; --panel:#112231; --ink:#E8EFF4; --ink2:#AEBFCB; --dim:#748A9C; --rule:#294257; --iso:#183044;
+  --sortie:#F4B23E; --storm:#A28DFF; --calm:#56C8B8; --jcrp:#FF6B57;
+  --f-head:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif; --f-body:"Barlow","Helvetica Neue",Arial,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#05090E;color:var(--ink);font-family:var(--f-body)}
+#wrap{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--bg);overflow:hidden}
+#bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.slide{position:absolute;inset:0;padding:70px 96px 104px;box-sizing:border-box;display:none;flex-direction:column;gap:22px;z-index:2}
+.slide.active{display:flex}
+#frame{position:absolute;inset:24px;border:1px solid var(--rule);pointer-events:none;z-index:1}
+#frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kick{font:500 21px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);display:flex;gap:18px;align-items:center}
+.kick b{color:var(--storm);font-weight:600}
+.kick .sw{display:inline-block;width:34px;height:2px;background:var(--storm)}
+h1{font:800 132px/.94 var(--f-head);letter-spacing:-.01em;margin:0;text-transform:uppercase}
+h2{font:700 64px/1.02 var(--f-head);letter-spacing:-.005em;margin:0;text-wrap:balance;max-width:1700px}
+h3{font:600 24px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin:0;color:var(--ink2)}
+p,li{font:400 30px/1.38 var(--f-body);margin:0;color:var(--ink)}
+.small{font-size:24px;line-height:1.4;color:var(--ink2)}
+.mono{font-family:var(--f-mono)}
+.row{display:flex;gap:40px;min-height:0;flex:1}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{background:rgba(17,34,49,.86);border:1px solid var(--rule);border-left:4px solid var(--storm);padding:24px 28px;display:flex;flex-direction:column;gap:10px}
+.card.am{border-left-color:var(--sortie)} .card.tl{border-left-color:var(--calm)} .card.co{border-left-color:var(--jcrp)} .card.nt{border-left-color:var(--ink2)}
+.take{margin-top:auto;border-top:1px solid var(--ink2);padding-top:16px;font:600 32px/1.3 var(--f-body)}
+.take span{font:600 19px/1 var(--f-mono);letter-spacing:.12em;color:var(--storm);margin-right:16px;vertical-align:4px}
+.foot{position:absolute;left:96px;right:96px;bottom:44px;display:flex;justify-content:space-between;font:500 17px/1 var(--f-mono);color:var(--dim);letter-spacing:.1em;z-index:6}
+.am{color:var(--sortie)} .st{color:var(--storm)} .tl{color:var(--calm)} .co{color:var(--jcrp)}
+.card.am,.card.tl,.card.co,.card.nt{color:var(--ink)}
+.tag{display:inline-block;font:600 17px/1 var(--f-mono);padding:7px 11px;border:1px dashed var(--sortie);color:var(--sortie);letter-spacing:.1em;text-transform:uppercase}
+[data-b]{transition:opacity .45s ease, transform .45s ease}
+[data-b]:not(.on){opacity:0;transform:translateY(10px)}
+svg [data-b]:not(.on){transform:none}
+.dimmed{opacity:.22!important}
+svg text{font-family:var(--f-mono)}
+.stat{display:flex;flex-direction:column;gap:8px}
+.stat .n{font:700 96px/.95 var(--f-head);letter-spacing:-.01em}
+.stat .l{font:500 21px/1.35 var(--f-mono);color:var(--ink2)}
+table.t{border-collapse:collapse;font:500 23px/1.2 var(--f-mono);width:100%}
+table.t th{font:600 17px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:right;padding:9px 12px;border-bottom:1px solid var(--ink2)}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;transition:background .4s,color .4s}
+table.t tr.hi td{background:rgba(162,141,255,.18);color:#fff}
+.legend{display:flex;gap:28px;font:500 20px/1 var(--f-mono);align-items:center;color:var(--ink2)}
+.legend i{display:inline-block;width:18px;height:18px;margin-right:9px;vertical-align:-3px}
+ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+ul.clean li{padding-left:30px;position:relative;font-size:28px}
+ul.clean li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:12px;border:2px solid var(--storm);border-radius:50%}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;z-index:20}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(6,12,18,.96);color:#E8EEF2;border-top:1px solid #2C4256;
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{color:#E8EEF2;font:400 17px/1.55 var(--f-body);max-width:80ch;white-space:pre-line;flex:1 1 320px;min-width:0}
+.notes .meta{font:500 13px/1.5 var(--f-mono);color:#9FB2C2;white-space:nowrap;text-align:right}
+.over{position:absolute;inset:0;background:rgba(6,12,18,.97);overflow:auto;box-sizing:border-box;
+  padding-block:calc(28px + env(safe-area-inset-top,0px)) 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:6px;padding:16px;border:1px solid #2C4256;color:#E8EEF2;min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--storm)}
+.over b{font:600 20px/1.25 var(--f-head)} .over span{font:500 12px/1.4 var(--f-mono);color:#9FB2C2}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(6,12,18,.96);color:#E8EEF2;border:1px solid #2C4256;padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font:15px/1.4 var(--f-body);max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:#9FB2C2;font-size:13px}
+#black{position:fixed;inset:0;background:#000;z-index:30}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--storm);z-index:7;transition:width .3s}
+@media (prefers-reduced-motion:reduce){[data-b],#prog,table.t td{transition:none} [data-b]:not(.on){transform:none} .spin{animation:none}}
+</style>
+
+<div id="wrap"><div id="stage" aria-live="polite">
+<svg id="bg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="frame"><svg id="ticks" aria-hidden="true"></svg></div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-id="title" data-title="Storms, Lulls, and False Alarms" data-beats="0">
+  <svg id="titlesvg" style="position:absolute;right:56px;top:60px;width:820px;height:900px" viewBox="0 0 820 900" aria-hidden="true"></svg>
+  <div class="kick"><b>Taiwan Security Monitor</b><span class="sw"></span><span>Draft of November 6, 2026</span></div>
+  <div style="margin-top:96px;display:flex;flex-direction:column;gap:34px;max-width:960px;position:relative">
+    <h1>Storms,<br>Lulls, and<br>False Alarms</h1>
+    <p style="font:500 40px/1.22 var(--f-body);color:var(--ink2);max-width:900px">What Weather Tells Us About PLA Air Activity Around Taiwan</p>
+  </div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;max-width:960px;position:relative">
+    <p style="font:600 34px/1.3 var(--f-body)">Ethan Connell, Jonathan Walberg, and TSM Staff</p>
+    <p class="small">Taiwan Security Monitor</p>
+  </div>
+  <aside class="sn" hidden>This paper asks what weather tells us about PLA air activity around Taiwan. It was prompted by the late-October to early-November 2026 surge, which drew headlines and the familiar reading that an air surge means escalation, sometimes that Beijing is preparing an invasion.
+We test that reading against nearly four years of daily data: TSM's compilation of Taiwan Ministry of National Defense daily reports, matched to model weather for the center of the Taiwan Strait. The graphic on this slide is a schematic, not a weather chart for any real date.</aside>
+</section>
+
+<!-- 2 THE ALARM -->
+<section class="slide" data-id="alarm" data-title="The week that set off the alarm" data-beats="3">
+  <div class="kick"><b>01</b><span class="sw"></span><span>The week that set off the alarm</span></div>
+  <h2>October 30 to November 5, 2026: an air surge that drew headlines</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px">
+    <div class="stat"><span class="n am">49</span><span class="l">sorties in 24 hours, 0600 Nov 2 to 0600 Nov 3. 31 entered the ADIZ.</span></div>
+    <div class="stat" data-b="1"><span class="n am">159</span><span class="l">sorties, Oct 30 to Nov 5. 102 crossed the median line or entered the ADIZ.</span></div>
+    <div class="stat" data-b="2"><span class="n co">2</span><span class="l">Joint Combat Readiness Patrols (JCRPs), announced separately by MND</span></div>
+    <div class="stat" data-b="3"><span class="n st">+562%</span><span class="l">sorties versus the previous seven days</span></div>
+  </div>
+  <svg id="alarmsvg" viewBox="0 0 1728 360" style="width:1728px;height:360px;margin-top:auto" role="img" aria-label="Daily PLA aircraft sorties October 30 to November 5, 2026: 13, 32, 19, 49, 22, 21, 3"></svg>
+  <aside class="sn" hidden>According to MND's November 3 report, the PLA flew 49 aircraft around Taiwan in the 24 hours from 0600 on November 2 to 0600 on November 3, and 31 of them entered Taiwan's ADIZ. No other day in 2026 came close.
+Across October 30 to November 5, MND counted 159 sorties, with 102 crossing the median line or entering the ADIZ. The PLA also ran two Joint Combat Readiness Patrols, combined air and naval drills that MND announces separately.
+Sorties rose 562 percent over the previous seven days. The stretch around this week was the busiest of 2026: the seven days ending November 4 reached 162. Surges like this are routinely read as escalation, sometimes as invasion preparation.</aside>
+</section>
+
+<!-- 3 TWO FACTS -->
+<section class="slide" data-id="facts" data-title="Two facts change the picture" data-beats="2">
+  <div class="kick"><b>01</b><span class="sw"></span><span>Before any statistics</span></div>
+  <h2>Two facts change the picture</h2>
+  <div class="row" style="gap:48px">
+    <div class="card col" style="flex:1;gap:18px">
+      <h3>1 · Typhoon Champi</h3>
+      <p>CWA warnings were in force from late October 21 to October 24. MND reported <b>no PLA aircraft</b> around Taiwan on any of those four days.</p>
+      <svg id="zerosvg" viewBox="0 0 760 250" style="width:100%;height:250px;margin-top:auto" role="img" aria-label="Zero sorties on October 21, 22, 23 and 24"></svg>
+    </div>
+    <div class="card am col" style="flex:1;gap:18px" data-b="1">
+      <h3>2 · A quiet year</h3>
+      <p>2026 has been the quietest of the last four years for PLA air activity, at <b>about half</b> the daily rate of 2023 to 2025.</p>
+      <svg id="yrsmall" viewBox="0 0 760 250" style="width:100%;height:250px;margin-top:auto" role="img" aria-label="Average daily sorties: 2023 12.9, 2024 13.9, 2025 14.9, 2026 7.7"></svg>
+    </div>
+  </div>
+  <p class="take" data-b="2"><span>SO</span>The storm emptied the week before the surge, and against 2026's low floor an ordinary busy week looks like a record.</p>
+  <aside class="sn" hidden>Two facts change the picture before any statistics come in.
+First, Typhoon Champi skirted Taiwan's northeast coast, with Central Weather Administration warnings in force from late October 21 to October 24, and MND reported no PLA aircraft around Taiwan on any of those four days. The storm, not a PLA decision we can see, emptied the week before the surge.
+Second, 2026 has been the quietest of the last four years for PLA air activity, at about half the daily rate of 2023 to 2025. Against that low floor, an ordinary busy week looks like a record.</aside>
+</section>
+
+<!-- 4 THREE QUESTIONS -->
+<section class="slide" data-id="questions" data-title="Three questions" data-beats="3">
+  <div class="kick"><b>01</b><span class="sw"></span><span>What this paper asks</span></div>
+  <h2>Three questions, nearly four years of daily data</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;flex:1;min-height:0">
+    <div class="col card"><h3>Q1</h3><p style="font-size:34px">Does bad weather affect PLA flying?</p>
+      <div data-b="1" style="margin-top:auto;border-top:1px solid var(--rule);padding-top:18px"><p class="st" style="font:700 46px/1.05 var(--f-head)">Yes</p><p>About five fewer sorties a day, roughly a third.</p></div></div>
+    <div class="col card"><h3>Q2</h3><p style="font-size:34px">Does the PLA make up the lost sorties once the weather clears?</p>
+      <div data-b="2" style="margin-top:auto;border-top:1px solid var(--rule);padding-top:18px"><p class="st" style="font:700 46px/1.05 var(--f-head)">No</p><p>Seven tests. None found a catch-up.</p></div></div>
+    <div class="col card"><h3>Q3</h3><p style="font-size:34px">How did October 30 to November 5 compare with prior years?</p>
+      <div data-b="3" style="margin-top:auto;border-top:1px solid var(--rule);padding-top:18px"><p class="st" style="font:700 46px/1.05 var(--f-head)">Busy but unremarkable in 2025</p><p>In 2023 to 2025, a seven-day stretch this busy came two to ten times a year.</p></div></div>
+  </div>
+  <aside class="sn" hidden>The paper asks three questions. Does bad weather affect the PLA's flying? Does the PLA make up for it later, as if it were on some kind of schedule? And how did the week of October 30 to November 5 compare with prior years?
+The short answers: bad weather cuts PLA flying by about five sorties a day, roughly a third. The PLA does not make up the lost sorties once the weather clears. And the week looks extreme mainly because 2026 has been so quiet: in 2023 through 2025, a seven-day stretch this busy came two to ten times a year.</aside>
+</section>
+
+<!-- 5 DATA -->
+<section class="slide" data-id="data" data-title="Data" data-beats="2">
+  <div class="kick"><b>02</b><span class="sw"></span><span>Data and method</span></div>
+  <h2>Daily MND counts matched to model weather in the Strait</h2>
+  <div class="row" style="gap:56px">
+    <div style="flex:0 0 700px;position:relative">
+      <svg id="mapsvg" viewBox="0 0 700 690" style="width:700px;height:690px" role="img" aria-label="Map of the Taiwan Strait with the weather reference point at 24.3 N, 119.5 E and three robustness points"></svg>
+    </div>
+    <div class="col" style="flex:1;gap:22px">
+      <div class="card am"><h3>PLA activity</h3><p>TSM PLA activity database, compiled from MND daily reports: aircraft sorties, ADIZ entries, median-line crossings, PLAN ships, official ships. Each day runs 0600 to 0600 Taipei time.</p>
+        <p class="mono" style="font-size:24px;color:var(--sortie)">Jan 1, 2023 to Nov 4, 2026 · 1,404 days</p></div>
+      <div class="card" data-b="1"><h3>Weather</h3><p>Open-Meteo historical forecast and marine archives: hourly model wind, gust and wave height, 0600 to 0600, at one grid point in the central Strait.</p>
+        <p class="small">Model data, not a station or buoy: short squalls may be missed.</p></div>
+      <div class="card nt" data-b="2"><h3>Limits</h3><p class="small" style="font-size:25px">One weather point · sorties, not flight hours · the PLA can shift to ships or to areas MND does not cover.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>The PLA activity data come from TSM's PLA activity database, which compiles MND's daily reports of aircraft sorties, ADIZ entries, median-line crossings, PLAN ships, and official ships. MND reports each day from 0600 to 0600 Taipei time, and we label each record by the day the window opens. The window is January 1, 2023, to November 4, 2026: 1,404 days. The case study adds November 5 from MND's November 6 report. MND changed its wording several times, and we code each report to the same definitions.
+Weather comes from Open-Meteo's historical forecast and marine weather archives: hourly model values for wind speed, gust speed and significant wave height, 0600 to 0600, at 24.3 N, 119.5 E in the center of the Strait. This is archived forecast-model data for a grid point, not a station or buoy, so short squalls may not be captured. The appendix reruns the tests at northern, southern and Bashi Channel points.
+Limits: one weather point may not represent the whole Strait; MND counts sorties, not flight hours; and the PLA can shift effort toward naval ships or areas MND does not cover. The map outline is approximate.</aside>
+</section>
+
+<!-- 6 DEFINITIONS -->
+<section class="slide" data-id="defs" data-title="Definitions" data-beats="2">
+  <div class="kick"><b>02</b><span class="sw"></span><span>Four definitions run throughout</span></div>
+  <h2>What counts as a storm, a calm, and a lull</h2>
+  <div class="row" style="gap:52px">
+    <svg id="defsvg" viewBox="0 0 820 640" style="flex:0 0 820px;height:640px" role="img" aria-label="Definition plane: bad-weather day if max wave at least 3 m or max gust at least 34 knots; calm day if waves under 2 m and gusts under 25 knots"></svg>
+    <div class="col" style="flex:1;gap:20px">
+      <div class="card am" data-b="1"><h3>Low day</h3><p>Nine or fewer aircraft sorties. <span class="mono am">718 days</span></p></div>
+      <div class="card" data-b="1"><h3>Weather lull · calm lull</h3><p>A run of consecutive days that are both low and bad-weather: <span class="mono st">128</span>. A run of low days in calm weather: <span class="mono tl">154</span>.</p></div>
+      <div class="card nt" data-b="2"><h3>Monthly norm</h3><p style="font-size:27px">Average sorties on days without bad weather or exercises, for that month of that year. Five named exercises (10 days) are excluded.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>Four definitions run throughout. A bad-weather day has a maximum wave height of 3 meters or more, or a maximum gust of 34 knots, gale force, or more: 465 days qualify. A calm day has waves under 2 meters and gusts under 25 knots: 592 days. Days in between are neither.
+A low day has nine or fewer aircraft sorties: 718 days. Because 2026 runs so far below earlier years, the appendix also defines a low day relative to each year's average. A weather lull is a run of consecutive days that are both low and bad-weather; there are 128. A calm lull is a run of low days in calm weather; there are 154.
+The monthly norm is the average number of sorties on days that are not exercise days and not bad-weather days, for that month of that year. So a 2026 day is compared to the 2026 norm, not to busier earlier years. The five named exercises are excluded: Joint Sword (April 8 to 10, 2023), Joint Sword-2024A (May 23 to 24, 2024), Joint Sword-2024B (October 14, 2024), Strait Thunder-2025A (April 1 to 2, 2025), and Justice Mission-2025 (December 29 to 30, 2025).</aside>
+</section>
+
+<!-- 7 FINDING 1 -->
+<section class="slide" data-id="f1" data-title="Finding one: weather suppresses flying" data-beats="2">
+  <div class="kick"><b>03</b><span class="sw"></span><span>Finding one</span></div>
+  <h2>Bad weather cuts PLA flying by about a third</h2>
+  <div class="row" style="gap:60px;align-items:stretch">
+    <div class="col" style="flex:0 0 520px;justify-content:center;gap:16px">
+      <span style="font:800 230px/.85 var(--f-head);color:var(--storm);letter-spacing:-.02em">−4.6</span>
+      <p style="font:600 34px/1.25 var(--f-body)">sorties per day on a bad-weather day</p>
+      <p class="small">versus an otherwise equivalent day: same month, same year, same weekday. Standard error 0.7 · 1,391 days.</p>
+    </div>
+    <svg id="f1svg" viewBox="0 0 560 620" style="flex:0 0 560px;height:620px" data-b="1" role="img" aria-label="Average daily sorties: 14.1 on calm days, 9.5 on bad-weather days"></svg>
+    <div class="col" style="flex:1;justify-content:center;gap:22px" data-b="2">
+      <h3>Count model</h3>
+      <div class="stat"><span class="n st">−34%</span><span class="l">all years · 95% interval −41% to −26%</span></div>
+      <div class="stat"><span class="n" style="font-size:72px">−31%</span><span class="l">2023 to 2025</span></div>
+      <div class="stat"><span class="n" style="font-size:72px">−55%</span><span class="l">2026, when the base is lower</span></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>During bad weather, the PLA flies 4.6 fewer sorties per day, with a standard error of 0.7, compared with an otherwise equivalent day with normal weather: the same month of the same year on the same day of the week. The regression uses year-month and weekday fixed effects with Newey-West standard errors, on 1,391 days after removing the ten exercise days and the first three days of 2023.
+In the count model this is a 34 percent reduction in flying, 95 percent interval minus 41 to minus 26 percent: 31 percent in 2023 to 2025 and 55 percent in 2026, when the base is lower. In raw numbers, average daily sorties fall from 14.1 on calm days to 9.5 on bad days.</aside>
+</section>
+
+<!-- 8 WAVES -->
+<section class="slide" data-id="waves" data-title="Rougher seas, fewer sorties" data-beats="2">
+  <div class="kick"><b>03</b><span class="sw"></span><span>Finding one · wave height</span></div>
+  <h2>The rougher the sea, the fewer the sorties</h2>
+  <div class="row" style="gap:52px">
+    <svg id="wavesvg" viewBox="0 0 1000 640" style="flex:0 0 1000px;height:640px" role="img" aria-label="Average daily sorties by maximum wave height: under 1 m 15.3; 3 to 4 m 10.0; over 4 m 6.9"></svg>
+    <div class="col" style="flex:1;gap:22px;justify-content:center">
+      <div class="card" data-b="1"><h3>2026 alone, waves over 4 m</h3>
+        <p><span class="mono st" style="font-size:44px">1.9</span> aircraft a day, against <span class="mono tl" style="font-size:44px">8.2</span> in calm seas. No JCRPs.</p></div>
+      <div class="card nt" data-b="2"><h3>Ships</h3>
+        <p>Official ships fall from about three a day to one as waves rise. PLAN ship counts are not much affected.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>Wave height has a consistent impact on flying. Sorties decline as the seas get rougher: an average of 15.3 sorties a day when waves are under a meter high, down to 10.0 when waves are three to four meters, and 6.9 when waves are over four meters. There is a slight bump in the two-to-three meter band; the paper's Figure 1 shows the 1 to 3 meter bands, and the text does not give their values, so they are left blank here.
+TSM's 2026 weather series confirms this at the high end: when waves were over four meters, the PLA averaged 1.9 aircraft per day, against 8.2 per day when seas were calm, and conducted no JCRPs. Official ships also decline, from about three per day to one per day, while PLAN ship counts are not much affected by wave height.</aside>
+</section>
+
+<!-- 9 LOW DAYS -->
+<section class="slide" data-id="lowdays" data-title="Quiet days and gales" data-beats="2">
+  <div class="kick"><b>03</b><span class="sw"></span><span>Finding one · quiet days</span></div>
+  <h2>Many quiet days are simply stormy days</h2>
+  <svg id="lowsvg" viewBox="0 0 1728 470" style="width:1728px;height:470px" role="img" aria-label="Bad-weather days were low days 61 percent of the time, other days 46 percent. 284 of 718 low days, about 40 percent, were bad-weather days, against 33 percent of all days."></svg>
+  <p class="take" data-b="2"><span>SO</span>Beijing's intent cannot be read into a day of zero or single-digit sorties in the middle of a gale.</p>
+  <aside class="sn" hidden>To some extent the quiet days can be attributed to bad weather. Of the 718 days since 2023 with nine sorties or fewer, 284, about 40 percent, were bad-weather days. By contrast, only 33 percent of all days were bad-weather days.
+Put the other way round: bad-weather days were low days 61 percent of the time, compared with 46 percent for other days. Beijing's intent cannot be read into a day of zero or single-digit sorties in the middle of a gale.</aside>
+</section>
+
+<!-- 10 QUOTA HYPOTHESIS -->
+<section class="slide" data-id="quota" data-title="The make-up hypothesis" data-beats="3">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Finding two · the hypothesis</span></div>
+  <h2>If the PLA flew to a quota, storms would be followed by a rebound</h2>
+  <div class="row" style="gap:48px">
+    <div style="flex:0 0 1100px;position:relative">
+      <svg id="quotasvg" viewBox="0 0 1100 600" style="width:1100px;height:600px" role="img" aria-label="Illustrative schematic: a quota schedule would produce a rebound above the norm after a storm; no catch-up means a return to the norm"></svg>
+    </div>
+    <div class="col" style="flex:1;gap:22px;justify-content:center">
+      <span class="tag" style="align-self:flex-start">Illustrative · not data</span>
+      <div class="card am" data-b="1"><h3>Quota or schedule</h3><p>Lost days are recovered: flying rises above the norm once the storm passes.</p></div>
+      <div class="card tl" data-b="2"><h3>No catch-up</h3><p>Flying simply returns to the norm.</p></div>
+      <div class="card nt" data-b="3"><h3>The test</h3><p>Seven ways. <b>No test found a catch-up.</b></p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>If the PLA worked to a training schedule or a monthly target, it would fly more once a storm passed, to recover the lost days. The curves on this slide are illustrative shapes only, to show what each idea would predict; they are not data.
+We tested the idea seven ways: activity in the days after lulls; a permutation test against random days; a regression with year-month and weekday fixed effects and Newey-West errors; the same for the days before storms; a regression with a two-week lag; and weekly and monthly totals. No test found a catch-up.</aside>
+</section>
+
+<!-- 11 AFTER LULLS -->
+<section class="slide" data-id="lulls" data-title="After the lull" data-beats="4">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Finding two · after the lull</span></div>
+  <h2>After a storm, expect PLA activity to return to its normal level, not to surge.</h2>
+  <div class="row" style="gap:40px;flex:0 0 auto">
+    <svg id="lullsvg" viewBox="0 0 1340 520" style="flex:0 0 1340px;height:520px" role="img" aria-label="Sorties against the monthly norm after lulls, all near or below zero"></svg>
+    <div class="card nt" style="flex:1;align-self:center"><h3>Following week</h3><p style="font-size:27px">1.5 fewer after weather lulls</p><p class="small" style="font-size:21px">As reported; total vs. per-day not specified.</p></div>
+  </div>
+  <p id="lullread" class="small" style="font-size:27px;min-height:40px"></p>
+  <aside class="sn" hidden>The simple check: sorties on the days right after bad-weather periods. In the three days after each of the 128 weather lulls, there were 0.1 more sorties than the monthly norm, and the median was minus 0.2. There were 0.3 fewer than normal the following day and 1.5 fewer over the following week. Even after the 39 weather lulls of three days or more, the next three days ran 0.4 below normal.
+Quiet spells in good weather end the same way. Over the three days after each of the 154 calm lulls, sorties were on average 0.1 below the norm. The paper's Figure 2 plots both kinds of lull from three days before to seven days after; the two lines are similar. The end of a storm behaves like the end of any other quiet spell.
+A permutation test puts the post-lull average, plus 0.1, slightly above a baseline drawn from random days, minus 0.8, with a p-value of about 0.07. That is weak evidence that activity returns to normal after a storm. It is no evidence that activity overshoots.</aside>
+</section>
+
+<!-- 12 COEFFICIENTS -->
+<section class="slide" data-id="coef" data-title="Regressions, weeks, months" data-beats="3">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Finding two · models</span></div>
+  <h2>Regressions, weekly totals and monthly totals agree</h2>
+  <svg id="coefsvg" viewBox="0 0 1728 600" style="width:1728px;height:600px" role="img" aria-label="Coefficient plot of six tests"></svg>
+  <p id="coefread" class="small" style="font-size:27px;min-height:40px"></p>
+  <aside class="sn" hidden>The regression gives the same answer. Each bad-weather day in the previous three days changes today's count by minus 0.3 sorties, standard error 0.4, indistinguishable from zero. The PLA does not fly extra before storms either: each bad-weather day in the next three days lowers today's count by 0.9, standard error 0.3.
+With a two-week lag, each bad-weather day costs 4.0 sorties that day, and over the following 14 days the PLA flies 0.6 fewer in total, 95 percent interval minus 4.7 to plus 3.4. Our best guess is no make-up. We can rule out making up all lost sorties, but not making up some.
+Weekly: in weeks with two or more bad-weather days, calm days ran only 0.5 above normal, against 0.1 in weeks with none; the difference, 0.4, has a 95 percent interval of minus 1.4 to 2.2. Monthly: each extra bad-weather day reduces the monthly total by about 3.6 sorties, interval 1.0 to 6.2, close to the 4.6 lost on the day of the storm. Whiskers for the first three rows are plus or minus 1.96 reported standard errors; the others are the paper's reported intervals.</aside>
+</section>
+
+<!-- 13 EVERY YEAR, EVERY SPEC -->
+<section class="slide" data-id="robust" data-title="Every year, every specification" data-beats="1">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Finding two · robustness</span></div>
+  <h2>No make-up effect in any year or specification</h2>
+  <div class="row" style="gap:56px">
+    <div class="col" style="flex:0 0 640px">
+      <h3>3 days after a weather lull, by year</h3>
+      <svg id="yearsvg" viewBox="0 0 640 520" style="width:640px;height:520px" role="img" aria-label="Sorties versus norm after weather lulls: 2023 minus 1.3, 2024 plus 0.8, 2025 plus 1.0, 2026 minus 0.1"></svg>
+      <p class="small">None distinguishable from zero.</p>
+    </div>
+    <div class="col" style="flex:1" data-b="1">
+      <h3>Appendix: alternative specifications</h3>
+      <table class="t" id="robtab"><thead><tr><th>Specification</th><th>Same day</th><th>Lagged</th><th>After lull</th></tr></thead><tbody></tbody></table>
+      <p class="small" id="robnote" style="margin-top:4px">Same-day effect −2.4 to −5.5 · lagged effect never positive.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>The result holds year by year. After weather lulls, the next three days are 1.3 below normal in 2023, 0.8 above in 2024, 1.0 above in 2025 and 0.1 below in 2026. None is statistically distinguishable from zero. Defining a low day against each year's average leaves the overall result the same: 0.2 below normal.
+The appendix reruns the main tests with different thresholds and weather points, including a point near the Bashi Channel, where the November 2 group flew. The same-day effect ranges from minus 2.4 to minus 5.5 sorties and is smallest at the Bashi Channel point. The lagged effect ranges from minus 0.2 to minus 0.6 and never turns positive. Activity in the three days after a weather lull ranges from 1.6 below to 0.6 above the norm. No specification produces a make-up effect. The highlighted row steps through the table by itself.</aside>
+</section>
+
+<!-- 14 CHAMPI TIMELINE -->
+<section class="slide" data-id="champi" data-title="Typhoon Champi and the surge" data-beats="3">
+  <div class="kick"><b>05</b><span class="sw"></span><span>Case study · Typhoon Champi</span></div>
+  <h2>The storm emptied the week before the surge</h2>
+  <svg id="tlsvg" viewBox="0 0 1728 600" style="width:1728px;height:600px" role="img" aria-label="Daily PLA aircraft sorties October 21 to November 5, 2026, with Typhoon Champi and modeled wave heights"></svg>
+  <p id="tlread" class="small" style="font-size:26px;min-height:38px;color:var(--ink)"></p>
+  <aside class="sn" hidden>The CWA issued a sea warning for Champi late on October 21 and a land warning at 1130 on October 22. Champi skirted the northeast coast, and the CWA lifted the land warning on October 24. MND opened its disaster response center at the highest level on October 22; the Taiwan army ended its Lu Sheng No. 2 exercise early that morning; Defense Minister Wellington Koo chaired a typhoon meeting on October 23.
+In the model data for the middle of the Strait, maximum wave height was 4.6 meters on October 21 and 6.5 meters on October 22, and gusts ran 53 to 64 knots from October 21 to 23. MND reported zero PLA sorties on October 21, 22, 23 and 24. Activity stayed low from October 25 to 29: 3, 3, 6, 6 and 6. A second rough spell on October 27 and 28 pushed waves above 3.5 meters.
+From October 30 to November 5, MND counted 13, 32, 19, 49, 22, 21 and 3. JCRPs ran on October 31, from 1315, with 22 aircraft, 18 across the median line, and on November 4, from 1108, with 14 aircraft, 12 across. Two of the four zero days fell inside the comparison week, which inflates the 562 percent figure. The paper gives model wave heights for only some days, so only those are drawn. The cursor steps through the days by itself.</aside>
+</section>
+
+<!-- 15 NOV 2 -->
+<section class="slide" data-id="nov2" data-title="One group made the record" data-beats="3">
+  <div class="kick"><b>05</b><span class="sw"></span><span>Case study · November 2</span></div>
+  <h2>One 36-aircraft group made the record day</h2>
+  <div class="row" style="gap:56px">
+    <div class="col" style="flex:0 0 1010px;gap:14px">
+      <svg id="nov2svg" viewBox="0 0 1010 470" style="width:1010px;height:470px" role="img" aria-label="Without the 36-aircraft group: November 2 falls from 49 to 13, the week from 159 to 123, median-line or ADIZ entries from 102 to 74"></svg>
+      <p class="small">The group of fighters, bombers, support aircraft and drones operated 0700 to 1730 in a long box south of Taiwan, from northeast of Dongsha Island to waters east of the Bashi Channel. 28 entered the southwestern ADIZ.</p>
+    </div>
+    <div class="col" style="flex:1;gap:20px">
+      <div class="card nt" data-b="2"><h3>Same day, at sea</h3><p>MND counted 6 PLAN ships and reported no carrier.</p></div>
+      <div class="card co" data-b="3"><h3>What drove the surge?</h3><p style="font-size:27px">Not established. Candidates: JCRP scheduling, training in the southern area, the political calendar. Keen Sword 27 and Beijing's response to it coincide with the surge; no evidence any of them caused it.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>MND's map for November 2 shows four groups of aircraft. One group of 36 fighters, bombers, support aircraft and drones operated from 0700 to 1730 in a long box south of Taiwan, from northeast of Dongsha Island to waters east of the Bashi Channel, and 28 of them entered the southwestern ADIZ. That one group made the record. Without it, November 2 falls to 13 sorties, the week to 123, and median-line or ADIZ entries to 74. Because it included bombers and drones, at least part of it flew from land bases, though carrier aircraft may have joined it. MND counted only six PLAN ships that day and did not report a carrier.
+Weather explains the empty week; it does not explain the surge, though the data cannot rule it out. The surge peaked on November 2, 11 days after Champi's highest seas, but began on October 30, two days after the second rough spell ended, which is when a short catch-up would show. TSM has not established what drove it.
+Candidates include JCRP scheduling, training in the southern area, and the political calendar. Keen Sword 27, the biennial U.S.-Japan exercise, ran from October 19 to 29 with about 45,000 Japanese personnel, and U.S. Marines planned to bring anti-ship and air-defense systems to Yonaguni for the first time. At the October 29 press conference of China's Ministry of National Defense, spokesperson Senior Colonel Zhang Xiaogang accused Japan of holding "so-called joint exercises" and building up the southwestern islands. On October 25, the PLA Eastern Theater Command issued a poster marking "Taiwan Retrocession Day." These events coincide with the surge; we have no evidence that any of them caused it.</aside>
+</section>
+
+<!-- 16 BASELINE -->
+<section class="slide" data-id="base" data-title="Finding three: the baseline" data-beats="2">
+  <div class="kick"><b>06</b><span class="sw"></span><span>Finding three · the baseline</span></div>
+  <h2>2026 runs at about half the pace of 2023 to 2025</h2>
+  <div class="row" style="gap:56px">
+    <svg id="basesvg" viewBox="0 0 900 600" style="flex:0 0 900px;height:600px" role="img" aria-label="Average daily sorties: 2023 12.9, 2024 13.9, 2025 14.9, 2026 7.7 through November 4; 2026 monthly averages 5.6 to 8.8"></svg>
+    <div class="col" style="flex:1;gap:24px;justify-content:center">
+      <h3 data-b="1">Same week, two baselines</h3>
+      <div class="card" data-b="1"><p class="small">Against the storm-emptied previous seven days</p><span style="font:800 92px/1 var(--f-head)" class="st">+562%</span></div>
+      <div class="card am" data-b="2"><p class="small">Against an average complete 2026 week (53 sorties)</p><span style="font:800 92px/1 var(--f-head)" class="am">about +200%</span></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>2026 is the outlier. The PLA averaged 12.9 sorties a day around Taiwan in 2023, 13.9 in 2024 and 14.9 in 2025. In 2026, through November 4, the average has been just 7.7 a day, and every month before November has averaged between 5.6 and 8.8.
+Weather explains why the week before the surge looked empty, and that low base drives much of the 562 percent jump. Against an average 2026 week of 53 sorties, the surge week was up about 200 percent: roughly three times the 2026 average for complete calendar weeks.</aside>
+</section>
+
+<!-- 17 RARITY -->
+<section class="slide" data-id="rare" data-title="How rare was the week?" data-beats="3">
+  <div class="kick"><b>06</b><span class="sw"></span><span>Finding three · how rare</span></div>
+  <h2>In 2023 to 2025, a week this busy came several times a year</h2>
+  <div class="row" style="gap:56px">
+    <svg id="raresvg" viewBox="0 0 1060 600" style="flex:0 0 1060px;height:600px" role="img" aria-label="Counts per year of busy weeks and days"></svg>
+    <div class="col" style="flex:1;gap:22px;justify-content:center">
+      <div class="card"><h3 id="rarename"></h3><p id="rarenote" style="font-size:27px"></p></div>
+      <div class="card am"><p style="font-size:27px">About <b>7%</b> of the 200 complete calendar weeks since January 2023 had 159 or more sorties.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>Only one 2026 week was busier than October 30 to November 5: the overlapping October 29 to November 4, with 162. Those are rolling windows; the busiest separate stretch in 2026 was January 12 to 18, with 110 sorties.
+Compared with previous years, the surge is not so extraordinary. There were three, five and six complete calendar weeks with 159 or more sorties in 2023, 2024 and 2025, and eight, thirteen and twelve with 123 or more, the week's total without the 36-aircraft group. Counting non-overlapping seven-day periods, there were two, seven and ten with 159 or more; one, five and nine if periods that include named exercises are excluded. About seven percent of all 200 complete calendar weeks since January 2023 had 159 or more sorties.
+Days with 45 or more sorties tell the same story: eight, seven and thirteen in 2023, 2024 and 2025, and one in 2026, November 2. In 2025 the week would have been busy but unremarkable. Anyone citing "the highest this year" should add how low this year has been.</aside>
+</section>
+
+<!-- 18 WARNING -->
+<section class="slide" data-id="warn" data-title="What invasion warning would look like" data-beats="2">
+  <div class="kick"><b>07</b><span class="sw"></span><span>Warning, not weather</span></div>
+  <h2>Sortie counts measure presence and training tempo, not invasion preparation</h2>
+  <div class="row" style="gap:52px">
+    <div class="col" style="flex:0 0 1000px;gap:14px">
+      <h3>Warning signs (DoD 2025 report to Congress; Easton)</h3>
+      <div id="warnlist" style="display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+    <div class="col" style="flex:1;gap:20px">
+      <div class="card tl" data-b="1"><h3>Oct 30 to Nov 5</h3><p style="font-size:27px">Not apparent in data available to TSM. PLAN ships: <span class="mono">51</span> for the week, about the 2026 weekly average of <span class="mono">49</span>. No named Eastern Theater Command exercise announced.</p></div>
+      <div class="card nt" data-b="2"><h3>Caveat</h3><p class="small" style="font-size:25px">TSM has not assessed every possible indicator; this is not a full warning assessment.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>Aircraft sortie counts measure presence and training tempo around Taiwan. They do not measure preparation for an amphibious assault, which would take months of visible logistics. The U.S. Department of Defense's 2025 report to Congress describes how the PLA would prepare a joint island landing campaign, and Ian Easton sets out the warning signs Taiwan should expect before an attack.
+They include concentration of amphibious ships and civilian roll-on/roll-off ferries in ports in Fujian and Zhejiang; movement of army and Rocket Force units toward the coast, with stockpiling of fuel, munitions and medical supplies, including blood; mobilization signals such as reservist and militia call-ups and requisition of civilian shipping; and air and sea traffic restrictions, with named exercises of growing size and duration.
+During October 30 to November 5 these were not apparent in the data available to TSM. MND's daily PLAN counts summed to 51 for the week, about the 2026 weekly average of 49; TSM found no announcement of a named exercise from the Eastern Theater Command; and the week's air data did not suggest invasion preparation. TSM has not assessed every possible indicator, and the paper is not a comprehensive warning assessment.</aside>
+</section>
+
+<!-- 19 HABITS -->
+<section class="slide" data-id="habits" data-title="Four habits for analysts" data-beats="3">
+  <div class="kick"><b>08</b><span class="sw"></span><span>For analysts and reporters</span></div>
+  <h2>Four habits would prevent most false alarms</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:28px;flex:1;min-height:0">
+    <div class="card"><h3>1 · Check the weather</h3><p style="font-size:34px">A storm week followed by a normal week produces a large percentage jump with no change in intent.</p></div>
+    <div class="card am" data-b="1"><h3>2 · Compare several years</h3><p style="font-size:34px">Not only the year to date. A 2026 record can be a 2025 average.</p></div>
+    <div class="card tl" data-b="2" style="flex-direction:row;gap:26px;align-items:center">
+      <div class="col" style="flex:1;gap:10px"><h3>3 · Read the ships too</h3><p style="font-size:30px">Government ships around Taiwan rose steadily through 2026.</p></div>
+      <svg id="offsvg" viewBox="0 0 330 230" style="flex:0 0 330px;height:230px" role="img" aria-label="Official ships per day: 0.6 in January 2026, 5.3 in October 2026"></svg>
+    </div>
+    <div class="card co" data-b="3"><h3>4 · Break out large groups</h3><p style="font-size:34px">One group of 36 aircraft made November 2 the busiest day of 2026.</p></div>
+  </div>
+  <aside class="sn" hidden>Four habits would prevent most false alarms.
+Check the weather before reading a trend: a storm week followed by a normal week produces a large percentage jump with no change in intent. Compare against several years, not only the year to date: a 2026 record can be a 2025 average.
+Read ships and official vessels alongside aircraft. Official ships in the surge week, 37, ran at 5.3 a day, the same as October's average and about double the 2026 average, part of a steady rise from 0.6 a day in January to 5.3 in October. That rise says more about pressure on the island than any single air surge. The small chart shows only the two reported endpoints; months in between are not drawn.
+Break out large single-area groups before calling a record. TSM will add a weather note and a 2023 to 2025 comparison to its weekly PLA activity updates and the Strait Snapshot.</aside>
+</section>
+
+<!-- 20 CONCLUSION -->
+<section class="slide" data-id="end" data-title="Conclusion" data-beats="2">
+  <div class="kick"><b>09</b><span class="sw"></span><span>Conclusion</span></div>
+  <h2 style="font-size:80px;max-width:1500px;margin-top:30px">Storms cut PLA flying by about a third, and the PLA does not make the sorties up</h2>
+  <p data-b="1" style="font-size:38px;max-width:1500px;color:var(--ink2)">The week looked extreme because 2026 runs at about half the earlier pace, and one large group made its record day. Its air data do not indicate invasion preparation; changing that would take logistics and mobilization indicators, not a high sortie count.</p>
+  <div data-b="2" style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">
+    <p class="small">Ethan Connell · Jonathan Walberg · TSM Staff<br>Taiwan Security Monitor · Draft of November 6, 2026</p>
+    <p class="mono" style="font:500 26px/1.3 var(--f-mono);color:var(--ink2)">Questions and comments welcome</p>
+  </div>
+  <aside class="sn" hidden>Storms cut PLA flying around Taiwan by about five sorties a day, roughly a third, and the PLA does not make those sorties up when the weather clears.
+The October 30 to November 5 week looks extreme because 2026 has run at about half the pace of earlier years. The week after Typhoon Champi was busy, and one large group south of Taiwan accounts for its record day. Its air data do not indicate invasion preparation. Changing that assessment would take the logistics and mobilization indicators described earlier, not a high sortie count. Thank you.</aside>
+</section>
+
+<div class="foot"><span id="footl">STORMS, LULLS, AND FALSE ALARMS · CONNELL, WALBERG &amp; TSM STAFF</span><span id="footr"></span></div>
+<div id="prog"></div>
+</div></div>
+<div id="ui"></div>
+<div id="black" hidden></div>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={ink:'#E8EFF4',ink2:'#AEBFCB',dim:'#748A9C',rule:'#294257',iso:'#183044',panel:'#112231',bg:'#0A141E',
+  sortie:'#F4B23E',storm:'#A28DFF',calm:'#56C8B8',jcrp:'#FF6B57',grey:'#5E7487'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,t,a={}){const e=s('text',Object.assign({x,y,fill:C.ink,'font-size':20},a),parent);e.textContent=t;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+const fmt=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
+
+/* ---------- background isobars (decorative) ---------- */
+(()=>{const g=$('#bg');
+  for(let i=0;i<11;i++){let d='';for(let x=-40;x<=1960;x+=40){const y=40+i*98+38*Math.sin(x/310+i*.7)+22*Math.sin(x/127+i*1.9);d+=(x===-40?'M':'L')+x+','+y.toFixed(1)}
+    s('path',{d,fill:'none',stroke:C.iso,'stroke-width':1.3},g)}
+})();
+/* ---------- frame ticks ---------- */
+(()=>{const g=$('#ticks');g.setAttribute('viewBox','0 0 1872 1032');
+  for(let x=0;x<=1872;x+=24){const big=(x/24)%10===0;s('line',{x1:x,y1:0,x2:x,y2:big?12:6,stroke:C.rule},g);s('line',{x1:x,y1:1032,x2:x,y2:1032-(big?12:6),stroke:C.rule},g)}
+  for(let y=0;y<=1032;y+=24){const big=(y/24)%10===0;s('line',{x1:0,y1:y,x2:big?12:6,y2:y,stroke:C.rule},g);s('line',{x1:1872,y1:y,x2:1872-(big?12:6),y2:y,stroke:C.rule},g)}
+})();
+
+/* typhoon glyph */
+function typhoon(g,x,y,r,col,cls){const t=s('g',{transform:`translate(${x},${y})`},g);const inner=s('g',cls?{class:cls}:{},t);
+  s('circle',{r:r*.42,fill:'none',stroke:col,'stroke-width':r*.16},inner);
+  s('path',{d:`M${r*.42},0 C${r*.5},${-r*.9} ${-r*.1},${-r*1.25} ${-r*.75},${-r*1.1}`,fill:'none',stroke:col,'stroke-width':r*.16,'stroke-linecap':'round'},inner);
+  s('path',{d:`M${-r*.42},0 C${-r*.5},${r*.9} ${r*.1},${r*1.25} ${r*.75},${r*1.1}`,fill:'none',stroke:col,'stroke-width':r*.16,'stroke-linecap':'round'},inner);return t}
+
+/* ---------- 1 title: schematic cyclone ---------- */
+(()=>{const g=$('#titlesvg');const cx=430,cy=400;
+  for(let i=1;i<=9;i++){let d='';const r0=34+i*44;for(let k=0;k<=72;k++){const a=k/72*Math.PI*2;const r=r0*(1+.13*Math.sin(2*a+i*.35)+.06*Math.cos(3*a-i*.5));
+      const X=cx+i*5+r*Math.cos(a)*1.08,Y=cy+i*4+r*Math.sin(a)*.92;d+=(k?'L':'M')+X.toFixed(1)+','+Y.toFixed(1)}
+    s('path',{d:d+'Z',fill:'none',stroke:i<4?C.storm:'#3A5A78','stroke-width':i<4?2.2:1.5,opacity:i<4?.9:.8},g)}
+  typhoon(g,cx,cy,46,C.storm,'spin');
+  // schematic sortie ticks: a bar ribbon along the bottom, unlabeled and decorative
+  const base=850;for(let k=0;k<44;k++){const h=8+((k*37)%23);s('rect',{x:30+k*17.5,y:base-h,width:9,height:h,fill:k>30?C.sortie:'#3A5A78',opacity:.85},g)}
+  txt(g,790,890,'SCHEMATIC',{'text-anchor':'end','font-size':15,fill:C.dim,'letter-spacing':'.2em'});
+})();
+
+/* ---------- 2 alarm strip ---------- */
+const WEEK=[['Oct 30',13],['Oct 31',32,1],['Nov 1',19],['Nov 2',49],['Nov 3',22],['Nov 4',21,1],['Nov 5',3]];
+(()=>{const g=$('#alarmsvg');const y=lin(0,50,300,40);const bw=170,gap=(1728-7*bw)/6;
+  s('line',{x1:0,y1:300,x2:1728,y2:300,stroke:C.ink2,'stroke-width':1.5},g);
+  WEEK.forEach(([d,v,j],i)=>{const x=i*(bw+gap);s('rect',{x,y:y(v),width:bw,height:300-y(v),fill:j?C.jcrp:C.sortie,opacity:d==='Nov 2'?1:.82},g);
+    txt(g,x+bw/2,y(v)-12,v,{'text-anchor':'middle','font-size':30,'font-weight':600});txt(g,x+bw/2,336,d,{'text-anchor':'middle','font-size':21,fill:C.ink2})});
+  const lg=s('g',{transform:'translate(1290,30)'},g);s('rect',{x:0,y:-16,width:18,height:18,fill:C.sortie},lg);txt(lg,28,0,'sorties',{'font-size':18,fill:C.ink2});
+  s('rect',{x:140,y:-16,width:18,height:18,fill:C.jcrp},lg);txt(lg,168,0,'JCRP day',{'font-size':18,fill:C.ink2});
+})();
+
+/* ---------- 3 zero tiles + small yearly bars ---------- */
+(()=>{const g=$('#zerosvg');['Oct 21','Oct 22','Oct 23','Oct 24'].forEach((d,i)=>{const x=i*190;
+    s('rect',{x:x+4,y:20,width:176,height:190,fill:'rgba(162,141,255,.12)',stroke:C.storm,'stroke-width':1.5},g);
+    txt(g,x+92,140,'0',{'text-anchor':'middle','font-size':96,'font-weight':600,fill:C.storm,'font-family':'Barlow Condensed, sans-serif'});
+    txt(g,x+92,240,d,{'text-anchor':'middle','font-size':20,fill:C.ink2});typhoon(g,x+150,50,14,C.storm)});
+})();
+const YR=[['2023',12.9],['2024',13.9],['2025',14.9],['2026',7.7]];
+(()=>{const g=$('#yrsmall');const y=lin(0,16,200,36);s('line',{x1:0,y1:200,x2:760,y2:200,stroke:C.ink2},g);
+  YR.forEach(([yr,v],i)=>{const x=20+i*185;s('rect',{x,y:y(v),width:140,height:200-y(v),fill:yr==='2026'?C.sortie:'#3E5B74'},g);
+    txt(g,x+70,y(v)-10,v.toFixed(1),{'text-anchor':'middle','font-size':24,'font-weight':600});txt(g,x+70,236,yr,{'text-anchor':'middle','font-size':20,fill:C.ink2})});
+  txt(g,0,16,'average sorties / day',{'font-size':16,fill:C.dim});
+})();
+
+/* ---------- 5 map (outline approximate) ---------- */
+(()=>{const g=$('#mapsvg');const L0=117.2,L1=122.6,A0=20.9,A1=26.6;const X=lin(L0,L1,20,680),Y=lin(A0,A1,670,20);
+  const P=pts=>pts.map(([lo,la],i)=>(i?'L':'M')+X(lo).toFixed(1)+','+Y(la).toFixed(1)).join('')+'Z';
+  for(let lo=118;lo<=122;lo++){s('line',{x1:X(lo),y1:20,x2:X(lo),y2:670,stroke:C.iso,'stroke-width':1},g);txt(g,X(lo),660,lo+'°E',{'text-anchor':'middle','font-size':14,fill:C.dim})}
+  for(let la=21;la<=26;la++){s('line',{x1:20,y1:Y(la),x2:680,y2:Y(la),stroke:C.iso,'stroke-width':1},g);txt(g,26,Y(la)-6,la+'°N',{'font-size':14,fill:C.dim})}
+  const CN=[[117.2,26.6],[120.1,26.6],[119.9,26.3],[119.6,26.0],[119.7,25.6],[119.3,25.4],[118.9,25.0],[118.6,24.6],[118.1,24.5],[117.9,24.1],[117.5,23.8],[117.2,23.6]];
+  s('path',{d:P(CN),fill:'#1A2E40',stroke:C.ink2,'stroke-width':1.4},g);
+  const TW=[[121.53,25.3],[121.95,25.0],[121.85,24.6],[121.75,24.2],[121.6,23.8],[121.45,23.3],[121.2,22.85],[120.9,22.35],[120.85,21.9],[120.7,22.1],[120.6,22.35],[120.3,22.6],[120.15,23.0],[120.1,23.5],[120.25,23.95],[120.55,24.4],[120.85,24.8],[121.05,25.05],[121.3,25.18]];
+  s('path',{d:P(TW),fill:'#1A2E40',stroke:C.ink2,'stroke-width':1.4},g);
+  txt(g,X(117.6),Y(25.6),'FUJIAN',{'font-size':18,fill:C.ink2,'letter-spacing':'.2em'});
+  txt(g,X(121.0),Y(23.8),'TAIWAN',{'font-size':18,fill:C.ink2,'letter-spacing':'.2em','text-anchor':'middle'});
+  txt(g,X(121.0),Y(21.75),'Bashi Channel',{'font-size':15,fill:C.dim});
+  // main point
+  const mx=X(119.5),my=Y(24.3);[44,30,16].forEach((r,i)=>s('circle',{cx:mx,cy:my,r,fill:'none',stroke:C.sortie,'stroke-width':i===2?3:1.2,opacity:i===2?1:.6},g));
+  s('circle',{cx:mx,cy:my,r:5,fill:C.sortie},g);
+  txt(g,mx-56,my-58,'24.3°N 119.5°E',{'font-size':20,'font-weight':600,fill:C.sortie});
+  txt(g,mx-56,my-34,'reference point',{'font-size':16,fill:C.sortie});
+  const rb=s('g',{'data-b':'2'},g);
+  [[25.5,120.5,'North'],[23.0,118.8,'South'],[21.5,120.5,'Bashi']].forEach(([la,lo,n])=>{const x=X(lo),y=Y(la);
+    s('rect',{x:x-7,y:y-7,width:14,height:14,fill:'none',stroke:C.storm,'stroke-width':2.4,transform:`rotate(45 ${x} ${y})`},rb);
+    txt(rb,x+(n==='Bashi'?-16:16),y+(n==='Bashi'?-12:6),`${n} ${la.toFixed(1)}°N ${lo.toFixed(1)}°E`,{'font-size':15,fill:C.storm,'text-anchor':n==='Bashi'?'end':'start'})});
+  txt(rb,676,40,'◇ robustness points (appendix)',{'font-size':15,fill:C.storm,'text-anchor':'end'});
+  txt(g,676,618,'outline approximate',{'font-size':13,fill:C.dim,'text-anchor':'end'});
+})();
+
+/* ---------- 6 definition plane ---------- */
+(()=>{const g=$('#defsvg');const L=90,R=790,T=30,B=540;const x=lin(0,60,L,R),y=lin(0,6,B,T);
+  // bad region: wave>=3 OR gust>=34
+  s('path',{d:`M${x(34)},${B} L${x(60)},${B} L${x(60)},${T} L${x(0)},${T} L${x(0)},${y(3)} L${x(34)},${y(3)} Z`,fill:'rgba(162,141,255,.22)',stroke:C.storm,'stroke-width':2},g);
+  s('rect',{x:x(0),y:y(2),width:x(25)-x(0),height:B-y(2),fill:'rgba(86,200,184,.2)',stroke:C.calm,'stroke-width':2},g);
+  for(let v=0;v<=60;v+=10){txt(g,x(v),B+30,v,{'text-anchor':'middle','font-size':17,fill:C.dim})}
+  for(let v=0;v<=6;v++){txt(g,L-14,y(v)+6,v,{'text-anchor':'end','font-size':17,fill:C.dim})}
+  s('line',{x1:L,y1:B,x2:R,y2:B,stroke:C.ink2},g);s('line',{x1:L,y1:B,x2:L,y2:T,stroke:C.ink2},g);
+  txt(g,(L+R)/2,B+66,'maximum gust (knots)',{'text-anchor':'middle','font-size':18,fill:C.ink2});
+  txt(g,22,(T+B)/2,'maximum wave height (m)',{'text-anchor':'middle','font-size':18,fill:C.ink2,transform:`rotate(-90 22 ${(T+B)/2})`});
+  txt(g,x(47),y(4.9),'BAD WEATHER',{'text-anchor':'middle','font-size':26,'font-weight':600,fill:C.storm});
+  txt(g,x(47),y(4.9)+32,'waves ≥ 3 m or gusts ≥ 34 kn',{'text-anchor':'middle','font-size':17,fill:C.storm});
+  txt(g,x(47),y(4.9)+70,'465 days',{'text-anchor':'middle','font-size':30,'font-weight':600,fill:C.storm});
+  txt(g,x(12.5),y(1.25),'CALM',{'text-anchor':'middle','font-size':26,'font-weight':600,fill:C.calm});
+  txt(g,x(12.5),y(1.25)+28,'< 2 m and < 25 kn',{'text-anchor':'middle','font-size':16,fill:C.calm});
+  txt(g,x(12.5),y(1.25)+62,'592 days',{'text-anchor':'middle','font-size':28,'font-weight':600,fill:C.calm});
+  txt(g,x(29.5),y(2.5)+6,'neither',{'text-anchor':'middle','font-size':17,fill:C.dim});
+  txt(g,x(34)+6,B-10,'34 kn = gale',{'font-size':14,fill:C.storm});
+})();
+
+/* ---------- 7 calm vs bad ---------- */
+(()=>{const g=$('#f1svg');const y=lin(0,16,520,40);s('line',{x1:20,y1:520,x2:540,y2:520,stroke:C.ink2},g);
+  [['Calm days',14.1,C.calm],['Bad-weather days',9.5,C.storm]].forEach(([l,v,c],i)=>{const x=50+i*260;s('rect',{x,y:y(v),width:200,height:520-y(v),fill:c,opacity:.9},g);
+    txt(g,x+100,y(v)-16,v.toFixed(1),{'text-anchor':'middle','font-size':44,'font-weight':600});txt(g,x+100,560,l,{'text-anchor':'middle','font-size':20,fill:C.ink2})});
+  txt(g,20,598,'raw average daily sorties',{'font-size':17,fill:C.dim});
+})();
+
+/* ---------- 8 waves ---------- */
+(()=>{const g=$('#wavesvg');const L=80,R=980,T=40,B=520;const y=lin(0,18,B,T);
+  [0,5,10,15].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:C.rule},g);txt(g,L-12,y(v)+6,v,{'text-anchor':'end','font-size':17,fill:C.dim})});
+  const cats=[['< 1 m',15.3],['1–2 m',null],['2–3 m',null],['3–4 m',10.0],['> 4 m',6.9]];const bw=(R-L)/5;
+  cats.forEach(([l,v],i)=>{const x=L+i*bw+22,w=bw-44;
+    if(v==null){s('rect',{x,y:y(15),width:w,height:B-y(15),fill:'none',stroke:C.dim,'stroke-dasharray':'6 7','stroke-width':1.2},g);
+      txt(g,x+w/2,y(8)-14,'value not',{'text-anchor':'middle','font-size':16,fill:C.dim});txt(g,x+w/2,y(8)+8,'in text',{'text-anchor':'middle','font-size':16,fill:C.dim});
+      if(l==='2–3 m')txt(g,x+w/2,y(8)+44,'(slight bump)',{'text-anchor':'middle','font-size':15,fill:C.dim});}
+    else{const col=i===0?C.calm:C.storm;s('rect',{x,y:y(v),width:w,height:B-y(v),fill:col,opacity:i===0?.9:(i===3?.7:1)},g);
+      txt(g,x+w/2,y(v)-14,v.toFixed(1),{'text-anchor':'middle','font-size':34,'font-weight':600})}
+    // wave glyph under label
+    let d='';for(let k=0;k<=w;k+=4){d+=(k?'L':'M')+(x+k)+','+(B+58+Math.sin(k/9)*(1.5+i*1.8)).toFixed(1)}s('path',{d,fill:'none',stroke:'#4F7392','stroke-width':2},g);
+    txt(g,x+w/2,B+34,l,{'text-anchor':'middle','font-size':20,fill:C.ink2})});
+  txt(g,L,T-12,'average daily sorties by maximum wave height · 2023 to Nov 4, 2026 · exercise days excluded',{'font-size':16,fill:C.dim});
+})();
+
+/* ---------- 9 low days ---------- */
+(()=>{const g=$('#lowsvg');const L=420,R=1660,W=R-L;
+  const bar=(y,lab,sub,p,col,b)=>{const gg=s('g',b?{'data-b':b}:{},g);txt(gg,L-24,y+30,lab,{'text-anchor':'end','font-size':24,'font-weight':600,'font-family':'Barlow, sans-serif'});txt(gg,L-24,y+58,sub,{'text-anchor':'end','font-size':16,fill:C.dim});
+    s('rect',{x:L,y,width:W,height:64,fill:'#1C3247'},gg);s('rect',{x:L,y,width:W*p/100,height:64,fill:col},gg);txt(gg,L+W*p/100-14,y+43,p+'%',{'text-anchor':'end','font-size':30,'font-weight':600,fill:'#0A141E'});return gg};
+  txt(g,L,22,'share that were LOW days (≤ 9 sorties)',{'font-size':18,fill:C.ink2});
+  bar(46,'Bad-weather days','465 days',61,C.storm);bar(130,'Other days','',46,'#7F97AB');
+  const g2=s('g',{'data-b':'1'},g);txt(g2,L,268,'share that were BAD-WEATHER days',{'font-size':18,fill:C.ink2});
+  const bar2=(y,lab,sub,p,col,txtp)=>{txt(g2,L-24,y+30,lab,{'text-anchor':'end','font-size':24,'font-weight':600,'font-family':'Barlow, sans-serif'});txt(g2,L-24,y+58,sub,{'text-anchor':'end','font-size':16,fill:C.dim});
+    s('rect',{x:L,y,width:W,height:64,fill:'#1C3247'},g2);s('rect',{x:L,y,width:W*p/100,height:64,fill:col},g2);txt(g2,L+W*p/100+14,y+43,txtp,{'font-size':28,'font-weight':600,fill:col})};
+  bar2(292,'Low days','718 days',40,C.storm,'284 · about 40%');bar2(376,'All days','1,404 days',33,'#7F97AB','33%');
+})();
+
+/* ---------- 10 quota schematic (illustrative) ---------- */
+const Q={};
+(()=>{const g=$('#quotasvg');const L=80,R=1080,T=40,B=520;const x=lin(-6,10,L,R),y=lin(-6,4,B,T);
+  s('rect',{x:x(-3),y:T,width:x(0)-x(-3),height:B-T,fill:'rgba(162,141,255,.16)'},g);
+  typhoon(g,(x(-3)+x(0))/2,T+50,20,C.storm);txt(g,(x(-3)+x(0))/2,T+104,'storm',{'text-anchor':'middle','font-size':18,fill:C.storm});
+  s('line',{x1:L,y1:y(0),x2:R,y2:y(0),stroke:C.ink,'stroke-width':1.6,'stroke-dasharray':'8 6'},g);txt(g,R,y(0)-12,'monthly norm',{'text-anchor':'end','font-size':17,fill:C.ink2});
+  txt(g,x(0),B+34,'storm ends',{'text-anchor':'middle','font-size':17,fill:C.ink2});s('line',{x1:x(0),y1:B,x2:x(0),y2:B+10,stroke:C.ink2},g);
+  txt(g,L,B+34,'before',{'font-size':17,fill:C.dim});txt(g,R,B+34,'after',{'font-size':17,fill:C.dim,'text-anchor':'end'});
+  const pre=t=>t<-3?0:(t<0?-4.6:0);
+  const path=f=>{let d='';for(let t=-6;t<=10;t+=.1){d+=(t===-6?'M':'L')+x(t).toFixed(1)+','+y(f(t)).toFixed(1)}return d};
+  const sm=(t)=>{const a=1/(1+Math.exp(-(t+3)*4)),b=1/(1+Math.exp(-(t)*4));return -4.6*(a-b)};
+  s('path',{d:path(sm),fill:'none',stroke:C.ink2,'stroke-width':3},g);
+  const qa=s('g',{'data-b':'1'},g);s('path',{d:path(t=>sm(t)+(t>0?3.0*Math.exp(-(t-1.6)*(t-1.6)/3)*(1/(1+Math.exp(-t*4))):0)),fill:'none',stroke:C.sortie,'stroke-width':5},qa);
+  txt(qa,x(3.2),y(2.8),'rebound',{'font-size':22,'font-weight':600,fill:C.sortie});
+  const qb=s('g',{'data-b':'2'},g);s('path',{d:path(t=>t<0?sm(t):sm(t)),fill:'none',stroke:C.calm,'stroke-width':5,'stroke-dasharray':'2 0'},qb);
+  txt(qb,x(5),y(0)+36,'back to the norm',{'font-size':22,'font-weight':600,fill:C.calm});
+  txt(g,L,T-12,'ILLUSTRATIVE · schematic shapes, not data',{'font-size':16,fill:C.sortie,'letter-spacing':'.08em'});
+})();
+
+/* ---------- 11 after lulls ---------- */
+const LULL=[
+  ['Day after a weather lull','128 lulls',-0.3,C.storm,1],
+  ['3 days after a weather lull','128 lulls · median −0.2',0.1,C.storm,1],
+  ['3 days after a lull of 3+ days','39 lulls',-0.4,C.storm,2],
+  ['3 days after a calm lull','154 lulls',-0.1,C.calm,3],
+  ['Random-day baseline (permutation)','post-lull +0.1 vs. this · p ≈ 0.07',-0.8,C.ink2,4]];
+const lullG=[];
+(()=>{const g=$('#lullsvg');const L=560,R=1320,T=40,B=450;const x=lin(-2,1.5,L,R);
+  s('rect',{x:x(0),y:T-20,width:R-x(0),height:B-T+20,fill:'rgba(244,178,62,.08)'},g);
+  txt(g,R-10,T,'make-up zone (above norm)',{'text-anchor':'end','font-size':17,fill:C.sortie});
+  for(let v=-2;v<=1.5;v+=.5){s('line',{x1:x(v),y1:T+10,x2:x(v),y2:B,stroke:v===0?C.ink:C.rule,'stroke-width':v===0?2:1},g);txt(g,x(v),B+30,v===0?'0 = norm':fmt(v),{'text-anchor':'middle','font-size':17,fill:v===0?C.ink:C.dim})}
+  txt(g,(L+R)/2,B+60,'sorties against the monthly norm',{'text-anchor':'middle','font-size':17,fill:C.ink2});
+  LULL.forEach(([lab,sub,v,col],i)=>{const yy=T+48+i*76;const gg=s('g',{},g);lullG.push(gg);
+    s('line',{x1:L,y1:yy,x2:R,y2:yy,stroke:C.rule,'stroke-dasharray':'2 6'},gg);
+    s('line',{x1:x(0),y1:yy,x2:x(v),y2:yy,stroke:col,'stroke-width':5},gg);
+    s('circle',{cx:x(v),cy:yy,r:13,fill:col,stroke:C.bg,'stroke-width':3},gg);
+    txt(gg,x(v)+(v>=0?22:-22),yy+7,fmt(v),{'text-anchor':v>=0?'start':'end','font-size':22,'font-weight':600,fill:col});
+    txt(gg,L-30,yy,lab,{'text-anchor':'end','font-size':23,'font-weight':600,'font-family':'Barlow, sans-serif'});
+    txt(gg,L-30,yy+24,sub,{'text-anchor':'end','font-size':15,fill:C.dim})});
+})();
+const LULLREAD=['After the 128 weather lulls: no rebound in the next day or the next three days.','Weather lulls: the next three days run +0.1 against the norm (median −0.2).',
+  'Longer storms (3+ days, 39 lulls): the next three days still run 0.4 below normal.','Calm lulls end the same way: 0.1 below the norm. A storm ends like any quiet spell.',
+  'Permutation: +0.1 is slightly above random days (−0.8), p ≈ 0.07. Weak evidence of a return to normal; none of an overshoot.'];
+
+/* ---------- 12 coefficient plot ---------- */
+const COEF=[
+  ['Bad-weather day, same day','s.e. 0.7 · 1,391 days',-4.6,-4.6-1.96*.7,-4.6+1.96*.7,C.storm],
+  ['Per bad day in previous 3 days','s.e. 0.4 · 1,391 days',-0.3,-0.3-1.96*.4,-0.3+1.96*.4,C.ink],
+  ['Per bad day in next 3 days','pre-storm · s.e. 0.3 · 1,388 days',-0.9,-0.9-1.96*.3,-0.9+1.96*.3,C.ink],
+  ['14 days after a bad day, total','95% −4.7 to +3.4 · 1,380 days',-0.6,-4.7,3.4,C.sortie],
+  ['Calm days: stormy vs. calm weeks','difference · 95% −1.4 to +2.2 · 88 and 74 weeks',0.4,-1.4,2.2,C.calm],
+  ['Monthly total, per extra bad day','95% −6.2 to −1.0 · 45 months',-3.6,-6.2,-1.0,C.storm]];
+const coefG=[];let coefFull;
+(()=>{const g=$('#coefsvg');const L=640,R=1660,T=40,B=530;const x=lin(-7,5,L,R);
+  for(let v=-7;v<=5;v++){s('line',{x1:x(v),y1:T-10,x2:x(v),y2:B,stroke:v===0?C.ink:C.rule,'stroke-width':v===0?2:1},g);txt(g,x(v),B+30,v===0?'0':fmt(v,0),{'text-anchor':'middle','font-size':17,fill:v===0?C.ink:C.dim})}
+  txt(g,(L+R)/2,B+60,'sorties (estimate and 95% interval)',{'text-anchor':'middle','font-size':17,fill:C.ink2});
+  COEF.forEach(([lab,sub,b,lo,hi,col],i)=>{const yy=T+30+i*80;const gg=s('g',{},g);coefG.push(gg);
+    s('line',{x1:x(lo),y1:yy,x2:x(hi),y2:yy,stroke:col,'stroke-width':6,'stroke-linecap':'round',opacity:.75},gg);
+    s('circle',{cx:x(b),cy:yy,r:13,fill:col,stroke:C.bg,'stroke-width':3},gg);
+    txt(gg,x(b),yy-22,fmt(b),{'text-anchor':'middle','font-size':21,'font-weight':600,fill:col});
+    txt(gg,L-30,yy,lab,{'text-anchor':'end','font-size':23,'font-weight':600,'font-family':'Barlow, sans-serif'});
+    txt(gg,L-30,yy+24,sub,{'text-anchor':'end','font-size':15,fill:C.dim})});
+  const yy=T+30+3*80;coefFull=s('g',{'data-b':'2'},g);
+  s('line',{x1:x(4),y1:yy-30,x2:x(4),y2:yy+30,stroke:C.jcrp,'stroke-width':3},coefFull);
+  txt(coefFull,x(4),yy-40,'+4.0 = full make-up',{'text-anchor':'middle','font-size':16,'font-weight':600,fill:C.jcrp});
+  txt(coefFull,x(4),yy+50,'(4.0 lost that day)',{'text-anchor':'middle','font-size':14,fill:C.jcrp});
+})();
+const COEFREAD=['Same-day loss: 4.6 sorties. Bad weather in the previous three days: −0.3, indistinguishable from zero.',
+  'No extra flying before storms either: each bad day ahead lowers today by 0.9.',
+  'Two-week lag: the 4.0 lost on the day is not fully recovered (best estimate −0.6; partial make-up not ruled out).',
+  'Weekly and monthly totals: no quota. Each extra bad day costs the month about 3.6, close to the 4.6 lost that day.'];
+
+/* ---------- 13 years + robustness ---------- */
+(()=>{const g=$('#yearsvg');const L=60,R=630,T=30,B=440;const y=lin(-2,1.5,B,T);
+  for(let v=-2;v<=1.5;v+=.5){s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:v===0?C.ink:C.rule,'stroke-width':v===0?2:1},g);txt(g,L-10,y(v)+6,v===0?'0':fmt(v),{'text-anchor':'end','font-size':16,fill:C.dim})}
+  [['2023',-1.3],['2024',0.8],['2025',1.0],['2026',-0.1]].forEach(([yr,v],i)=>{const x=L+30+i*140,w=96;const top=Math.min(y(v),y(0)),h=Math.max(3,Math.abs(y(v)-y(0)));
+    s('rect',{x,y:top,width:w,height:h,fill:yr==='2026'?C.sortie:C.storm,opacity:.9},g);
+    txt(g,x+w/2,v>=0?y(v)-12:y(v)+30,fmt(v),{'text-anchor':'middle','font-size':26,'font-weight':600});
+    txt(g,x+w/2,B+40,yr,{'text-anchor':'middle','font-size':20,fill:C.ink2})});
+  txt(g,R,T-8,'vs. monthly norm',{'text-anchor':'end','font-size':15,fill:C.dim});
+})();
+const ROB=[['Baseline (central Strait)','−4.6','−0.30','+0.12'],['Wave threshold 2.5 m','−4.3','−0.19','+0.02'],['Wave threshold 3.5 m','−4.5','−0.41','+0.02'],
+  ['Low day = 5 or fewer','−4.6','−0.30','−1.57'],['Low day = 14 or fewer','−4.6','−0.30','+0.63'],['Low day < 65% of year avg','−4.6','−0.30','−0.21'],
+  ['Northern Strait point','−5.5','−0.59','−1.29'],['Southern Strait point','−5.0','−0.22','−0.49'],['Bashi Channel point','−2.4','−0.49','+0.12']];
+(()=>{const tb=$('#robtab tbody');ROB.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML=r.map(c=>`<td>${c}</td>`).join('');tb.appendChild(tr)})})();
+
+/* ---------- 14 Champi timeline ---------- */
+const DAYS=[
+ ['Oct 21',0,'CWA sea warning 2330 · model max wave 4.6 m · gusts 53–64 kn (Oct 21–23)'],
+ ['Oct 22',0,'CWA land warning 1130 · MND disaster center at highest level · Lu Sheng No. 2 ended early · max wave 6.5 m'],
+ ['Oct 23',0,'Defense Minister Wellington Koo chairs typhoon meeting · zero PLA aircraft reported'],
+ ['Oct 24',0,'CWA lifts land warning (1430) · fourth day of zero PLA aircraft'],
+ ['Oct 25',3,'Activity stays low · Eastern Theater Command "Taiwan Retrocession Day" poster'],
+ ['Oct 26',3,'Activity stays low'],
+ ['Oct 27',6,'Second rough spell: waves above 3.5 m'],
+ ['Oct 28',6,'Second rough spell ends'],
+ ['Oct 29',6,'Keen Sword 27 ends (Oct 19–29) · PRC Ministry of National Defense press conference'],
+ ['Oct 30',13,'Surge begins, two days after the second rough spell'],
+ ['Oct 31',32,'JCRP from 1315: 22 aircraft, 18 across the median line',1],
+ ['Nov 1',19,''],
+ ['Nov 2',49,'Year’s single-day high · 31 entered the ADIZ · 11 days after Champi’s highest seas'],
+ ['Nov 3',22,''],
+ ['Nov 4',21,'JCRP from 1108: 14 aircraft, 12 across the median line',1],
+ ['Nov 5',3,'']];
+const TL={};
+(()=>{const g=$('#tlsvg');const L=70,R=1710,n=DAYS.length,sw=(R-L)/n;const x=i=>L+i*sw;const y=lin(0,50,360,40);
+  // storm bands
+  const band=(a,b,fill,label,attrs={})=>{const gg=s('g',attrs,g);s('rect',{x:x(a),y:20,width:x(b+1)-x(a),height:560,fill},gg);if(label)txt(gg,x(a)+10,74,label,{'font-size':18,'font-weight':600,fill:C.storm});return gg};
+  band(0,3,'rgba(162,141,255,.17)','TYPHOON CHAMPI · CWA warnings');
+  band(6,7,'rgba(162,141,255,.10)','',{'data-b':'1'});
+  [0,25,50].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:v?C.rule:C.ink2,'stroke-width':v?1:1.5},g);txt(g,L-10,y(v)+6,v,{'text-anchor':'end','font-size':16,fill:C.dim})});
+  txt(g,L,y(50)-12,'aircraft sorties',{'font-size':15,fill:C.dim});
+  TL.cols=[];
+  DAYS.forEach(([d,v,note,j],i)=>{const grp=i<4?'0':(i<9?'1':'2');const gg=s('g',grp==='0'?{}:{'data-b':grp},g);const bx=x(i)+14,bw=sw-28;
+    if(v===0){txt(gg,bx+bw/2,y(0)-14,'0',{'text-anchor':'middle','font-size':30,'font-weight':600,fill:C.storm})}
+    else{s('rect',{x:bx,y:y(v),width:bw,height:y(0)-y(v),fill:j?C.jcrp:C.sortie},gg);txt(gg,bx+bw/2,y(v)-10,v,{'text-anchor':'middle','font-size':22,'font-weight':600})}
+    txt(g,x(i)+sw/2,392,d.replace('Oct ','').replace('Nov ',''),{'text-anchor':'middle','font-size':17,fill:C.ink2});
+    TL.cols.push(gg)});
+  txt(g,x(0),418,'OCT',{'font-size':14,fill:C.dim,'letter-spacing':'.2em'});txt(g,x(11),418,'NOV',{'font-size':14,fill:C.dim,'letter-spacing':'.2em'});
+  // wave strip
+  const wy=lin(0,7,560,440);txt(g,L,446,'model max wave (m)',{'font-size':14,fill:C.dim});
+  s('line',{x1:L,y1:wy(0),x2:R,y2:wy(0),stroke:C.ink2},g);
+  [[0,4.6],[1,6.5]].forEach(([i,v])=>{s('rect',{x:x(i)+30,y:wy(v),width:sw-60,height:wy(0)-wy(v),fill:C.storm},g);txt(g,x(i)+sw/2,wy(v)+20,v.toFixed(1),{'text-anchor':'middle','font-size':15,'font-weight':600,fill:'#0A141E'})});
+  const w2=s('g',{'data-b':'1'},g);s('line',{x1:x(6)+10,y1:wy(3.5),x2:x(8)-10,y2:wy(3.5),stroke:C.storm,'stroke-width':3,'stroke-dasharray':'6 4'},w2);
+  txt(w2,x(7),wy(3.5)-8,'above 3.5 m',{'text-anchor':'middle','font-size':15,fill:C.storm});
+  txt(g,R,575,'other days: values not given in text',{'text-anchor':'end','font-size':13,fill:C.dim});
+  // comparison bracket
+  const br=s('g',{'data-b':'3'},g);const a=x(2)+6,b=x(9)-6;s('path',{d:`M${a},${y(28)} V${y(30)} H${b} V${y(28)}`,fill:'none',stroke:C.storm,'stroke-width':2.5},br);
+  txt(br,(a+b)/2,y(30)-14,'comparison week Oct 23–29 · two zero days',{'text-anchor':'middle','font-size':18,'font-weight':600,fill:C.storm});
+  txt(br,x(14.5),110,'+562%',{'text-anchor':'middle','font-size':40,'font-weight':600,fill:C.storm,'font-family':'Barlow Condensed, sans-serif'});
+  txt(br,x(14.5),138,'vs. comparison week',{'text-anchor':'middle','font-size':17,fill:C.ink2});
+  TL.cur=s('rect',{x:0,y:90,width:sw,height:490,fill:'none',stroke:C.ink,'stroke-width':2,opacity:0},g);TL.x=x;
+})();
+
+/* ---------- 15 Nov 2 decomposition ---------- */
+(()=>{const g=$('#nov2svg');const L=300,R=990,x=lin(0,200,L,R);
+  const rows=[['Nov 2 sorties',49,36,13,'0'],['Week total',159,36,123,'1'],['Median line or ADIZ',102,28,74,'1']];
+  rows.forEach(([lab,tot,grp,rest,b],i)=>{const yy=40+i*140;const gg=s('g',b==='0'?{}:{'data-b':b},g);
+    txt(gg,L-20,yy+40,lab,{'text-anchor':'end','font-size':24,'font-weight':600,'font-family':'Barlow, sans-serif'});
+    s('rect',{x:L,y:yy,width:x(rest)-L,height:64,fill:'#4D6A84'},gg);
+    s('rect',{x:x(rest),y:yy,width:x(tot)-x(rest),height:64,fill:C.jcrp},gg);
+    txt(gg,L+12,yy+42,rest,{'font-size':26,'font-weight':600});
+    txt(gg,x(rest)+12,yy+42,grp,{'font-size':26,'font-weight':600,fill:'#0A141E'});
+    txt(gg,x(tot)+14,yy+42,'= '+tot,{'font-size':26,'font-weight':600,fill:C.ink2});
+    txt(gg,L,yy+92,i===2?'28 of the group entered the southwestern ADIZ':'without the group: '+rest,{'font-size':16,fill:C.dim})});
+  const lg=s('g',{transform:`translate(${L},440)`},g);s('rect',{x:0,y:-16,width:18,height:18,fill:C.jcrp},lg);txt(lg,28,0,'the 36-aircraft group south of Taiwan',{'font-size':17,fill:C.ink2});
+  s('rect',{x:420,y:-16,width:18,height:18,fill:'#4D6A84'},lg);txt(lg,448,0,'everything else',{'font-size':17,fill:C.ink2});
+})();
+
+/* ---------- 16 baseline ---------- */
+(()=>{const g=$('#basesvg');const L=70,R=880,T=40,B=520;const y=lin(0,16,B,T);
+  [0,4,8,12,16].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:C.rule},g);txt(g,L-12,y(v)+6,v,{'text-anchor':'end','font-size':17,fill:C.dim})});
+  YR.forEach(([yr,v],i)=>{const x=L+30+i*200,w=140;s('rect',{x,y:y(v),width:w,height:B-y(v),fill:yr==='2026'?C.sortie:'#4D6A84'},g);
+    txt(g,x+w/2,y(v)-16,v.toFixed(1),{'text-anchor':'middle','font-size':40,'font-weight':600});
+    txt(g,x+w/2,B+36,yr==='2026'?'2026*':yr,{'text-anchor':'middle','font-size':22,fill:C.ink2})});
+  const x6=L+30+3*200;s('line',{x1:x6+170,y1:y(5.6),x2:x6+170,y2:y(8.8),stroke:C.sortie,'stroke-width':4},g);
+  [5.6,8.8].forEach(v=>{s('line',{x1:x6+160,y1:y(v),x2:x6+180,y2:y(v),stroke:C.sortie,'stroke-width':3},g)});
+  txt(g,x6+150,y(8.8)-30,'months: 5.6–8.8',{'text-anchor':'end','font-size':16,fill:C.sortie});
+  txt(g,L,B+76,'average daily sorties · *2026 through Nov 4',{'font-size':16,fill:C.dim});
+})();
+
+/* ---------- 17 rarity ---------- */
+const RARE=[
+  ['Calendar weeks with 159+ sorties',[3,5,6,null],'Complete Monday-to-Sunday weeks. 2026’s busiest separate stretch: 110 (Jan 12–18).'],
+  ['Calendar weeks with 123+ sorties',[8,13,12,null],'123 = the week without the 36-aircraft group.'],
+  ['Non-overlapping 7-day periods, 159+',[2,7,10,null],'Excluding periods with named exercises: 1, 5 and 9.'],
+  ['Days with 45+ sorties',[8,7,13,1],'2026’s one: November 2.']];
+function drawRare(k){const g=$('#raresvg');g.innerHTML='';const L=70,R=1040,T=40,B=500;const y=lin(0,14,B,T);
+  [0,2,4,6,8,10,12,14].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:C.rule},g);txt(g,L-12,y(v)+6,v,{'text-anchor':'end','font-size':17,fill:C.dim})});
+  const [name,vals,note]=RARE[k];
+  vals.forEach((v,i)=>{const x=L+40+i*240,w=160;const yr=['2023','2024','2025','2026'][i];
+    if(v==null){s('rect',{x,y:y(4.5),width:w,height:B-y(4.5),fill:'none',stroke:C.dim,'stroke-dasharray':'6 6'},g);txt(g,x+w/2,y(1.6)-40,'0 implied',{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.sortie});txt(g,x+w/2,y(1.6)+2,'(busiest separate',{'text-anchor':'middle','font-size':15,fill:C.dim});txt(g,x+w/2,y(1.6)+22,'stretch: 110)',{'text-anchor':'middle','font-size':15,fill:C.dim})}
+    else{s('rect',{x,y:y(v),width:w,height:Math.max(3,B-y(v)),fill:yr==='2026'?C.sortie:C.storm},g);txt(g,x+w/2,y(v)-14,v,{'text-anchor':'middle','font-size':40,'font-weight':600})}
+    txt(g,x+w/2,B+36,yr,{'text-anchor':'middle','font-size':22,fill:C.ink2})});
+  txt(g,L,T-14,'count per year',{'font-size':16,fill:C.dim});
+  $('#rarename').textContent=name;$('#rarenote').textContent=note}
+
+/* ---------- 18 warning list ---------- */
+(()=>{const W=['Amphibious ships and civilian ro-ro ferries concentrated in Fujian and Zhejiang ports','Army and Rocket Force units moving to the coast; fuel, munitions and blood stockpiled','Mobilization: reservist and militia call-ups, requisitioned civilian shipping','Air and sea traffic restrictions; named exercises of growing size and duration'];
+  const box=$('#warnlist');W.forEach((t,i)=>{const d=document.createElement('div');d.className='card nt';d.style.cssText='flex-direction:row;align-items:center;gap:22px;padding:18px 24px';
+    d.innerHTML=`<span style="font:700 40px/1 var(--f-head);color:var(--storm);flex:0 0 36px">${i+1}</span><p style="font-size:27px;flex:1">${t}</p><span class="mono" data-b="1" style="flex:0 0 auto;font-size:16px;letter-spacing:.08em;color:var(--calm);border:1px solid var(--calm);padding:6px 10px;max-width:190px;text-align:center;line-height:1.35">Not apparent in data available to TSM</span>`;box.appendChild(d)})})();
+
+/* ---------- 19 official ships ---------- */
+(()=>{const g=$('#offsvg');const y=lin(0,6,190,40);s('line',{x1:20,y1:190,x2:320,y2:190,stroke:C.ink2},g);
+  [[70,.6,'Jan'],[270,5.3,'Oct']].forEach(([x,v,m])=>{s('circle',{cx:x,cy:y(v),r:10,fill:C.calm},g);txt(g,x,y(v)-18,v.toFixed(1),{'text-anchor':'middle','font-size':24,'font-weight':600});txt(g,x,218,m,{'text-anchor':'middle','font-size':17,fill:C.ink2})});
+  txt(g,170,218,'2026',{'text-anchor':'middle','font-size':14,fill:C.dim});
+  txt(g,170,120,'endpoints only',{'text-anchor':'middle','font-size':15,fill:C.ink2});
+  txt(g,0,14,'official ships / day',{'font-size':14,fill:C.dim});
+})();
+
+/* ---------- deck engine ---------- */
+const slides=$$('.slide');const N=slides.length;let idx=0,beat=0,lastIdx=-1;
+const AUTO={stops:[],paused:false};const stopAuto=()=>{AUTO.stops.forEach(f=>f());AUTO.stops=[]};
+function every(ms,fn){if(AUTO.paused)return;const id=setInterval(fn,RM?Math.max(ms,3000):ms);AUTO.stops.push(()=>clearInterval(id))}
+const maxB=sl=>+(sl.dataset.beats||0);
+const HOOK={
+  lulls(b){const groups=[[0,1],[1],[2],[3],[1,4]];lullG.forEach((g,i)=>g.classList.toggle('dimmed',!groups[b].includes(i)));$('#lullread').textContent=LULLREAD[b]},
+  coef(b){const groups=[[0,1],[2],[3],[4,5]];coefG.forEach((g,i)=>g.classList.toggle('dimmed',!groups[b].includes(i)));$('#coefread').textContent=COEFREAD[b]},
+  robust(b){const rows=$$('#robtab tbody tr');rows.forEach(r=>r.classList.remove('hi'));if(b<1)return;let j=0;const show=()=>{rows.forEach((r,i)=>r.classList.toggle('hi',i===j));j=(j+1)%rows.length};show();every(4500,show)},
+  champi(b){const lim=[4,9,16,16][b];let j=0;const show=()=>{const [d,v,note]=DAYS[j];TL.cur.setAttribute('x',TL.x(j));TL.cur.setAttribute('opacity',1);
+      $('#tlread').innerHTML=`<span class="mono st">${d}</span> · <b>${v}</b> sorties${note?' · '+note:''}`;j=(j+1)%lim};show();every(2200,show)},
+  rare(b){drawRare(b)},
+};
+function render(){const sl=slides[idx];if(lastIdx!==idx)AUTO.paused=false;stopAuto();
+  slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('[data-b]',sl).forEach(e=>e.classList.toggle('on',+e.dataset.b<=beat));
+  const h=HOOK[sl.dataset.id];if(h)h(beat,lastIdx!==idx);
+  $('#footr').textContent=String(idx+1).padStart(2,'0')+' / '+N;$('#prog').style.width=((idx+(maxB(sl)?beat/(maxB(sl)+1):0))/(N-1)*100)+'%';
+  if(location.hash!=='#slide-'+(idx+1))history.replaceState(null,'','#slide-'+(idx+1));
+  lastIdx=idx;updNotes();updOver()}
+const next=()=>{if(beat<maxB(slides[idx]))beat++;else if(idx<N-1){idx++;beat=0}render()};
+const back=()=>{if(beat>0)beat--;else if(idx>0){idx--;beat=maxB(slides[idx])}render()};
+const jump=i=>{idx=Math.max(0,Math.min(N-1,i));beat=0;render()};
+/* scale */
+const stage=$('#stage');const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`};addEventListener('resize',fit);fit();
+/* ui */
+const ui=$('#ui');let notes=null,over=null,help=null;
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+function updNotes(){if(!notes)return;const sl=slides[idx];const nx=slides[idx+1];notes.querySelector('p').textContent=$('.sn',sl)?.textContent.trim()||'';
+  notes.querySelector('.meta').innerHTML=`${idx+1} / ${N} · step ${beat}/${maxB(sl)}<br>next: ${nx?nx.dataset.title:'end'}`}
+const tNotes=()=>{if(notes){notes.remove();notes=null;return}notes=el('notes','<p></p><div class="meta"></div>');ui.append(notes);updNotes()};
+function updOver(){if(!over)return;$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+const tOver=()=>{if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b>${sl.dataset.title}</b>`;b.onclick=()=>{tOver();jump(i)};over.append(b)});ui.append(over);updOver();over.querySelector('[aria-current=true]')?.focus()};
+const tHelp=()=>{if(help){help.remove();help=null;return}help=el('help',[['Next','→  Space  PageDown  click'],['Back','←  PageUp'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','.  or  B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)};
+const black=$('#black');
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!black.hidden){black.hidden=true;return}if(!e.repeat)next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(N-1);
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')black.hidden=!black.hidden;else if(k==='Escape'){over&&tOver();help&&tHelp()}});
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;next()});
+black.addEventListener('click',()=>{black.hidden=true});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():back()}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else render()});
+const m=/^#slide-(\d+)$/.exec(location.hash);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+addEventListener('hashchange',()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==idx)jump(+m[1]-1)});
+window.__deck={get state(){return [idx,beat]}};
+render();
+})();
+</script>
+
+</body>
+</html>

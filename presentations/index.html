@@ -121,23 +121,23 @@
 const TALKS = [
   { year: 2026, kind: 'invited', tag: 'Presentation', title: 'Show, Hide, or Say Nothing: Hypersonic and Anti-Satellite Weapons, 2007–2021',
     meta: 'Center for Global Security Research, Lawrence Livermore National Laboratory',
-    slides: { name: 'secret-weapons-ch6', alts: [{ label: 'Chart version', name: 'secret-weapons-ch6-charts' }, { label: '3D version', name: 'secret-weapons-ch6-film' }] } },
+    slides: { name: 'secret-weapons-ch6-film', alts: [{ label: '2D version', name: 'secret-weapons-ch6' }, { label: 'Chart version', name: 'secret-weapons-ch6-charts' }] } },
   { year: 2026, kind: 'paper', tag: 'Book chapter', title: 'Saving It for the Next War: Multiple Audiences and the Timing of Disclosure',
-    meta: 'Secret Weapons, Chapter 8 · Work in progress', slides: { name: 'secret-weapons-ch8', alts: [{ label: '3D version', name: 'secret-weapons-ch8-3d' }] } },
+    meta: 'Secret Weapons, Chapter 8 · Work in progress', slides: { name: 'secret-weapons-ch8-3d', alts: [{ label: '2D version', name: 'secret-weapons-ch8' }] } },
   { year: 2026, kind: 'paper', title: 'Weapons That Wait: A Comparative Assessment of Chinese and Taiwanese Mine Warfare and Mine Countermeasures Capability',
-    meta: 'With Ethan Connell · Working paper', slides: { name: 'mine-warfare', alts: [{ label: '3D version', name: 'mine-warfare-3d' }] } },
+    meta: 'With Ethan Connell · Working paper', slides: { name: 'mine-warfare-3d', alts: [{ label: '2D version', name: 'mine-warfare' }] } },
   { year: 2026, kind: 'paper', title: 'Calibrated Coercion: How the PLA Differentiates Its Response to US and Allied Taiwan Strait Transits',
-    meta: 'With Ethan Connell and Michael Hunzeker · Working paper', slides: { name: 'calibrated-coercion', alts: [{ label: '3D version', name: 'calibrated-coercion-3d' }] } },
+    meta: 'With Ethan Connell and Michael Hunzeker · Working paper', slides: { name: 'calibrated-coercion-3d', alts: [{ label: '2D version', name: 'calibrated-coercion' }] } },
   { year: 2026, kind: 'paper', title: 'Sonic Vectors: Music as a Channel for Affective Disinformation',
-    meta: 'Work in progress · Research design', slides: { name: 'sonic-vectors', alts: [{ label: '3D version', name: 'sonic-vectors-3d' }] } },
+    meta: 'Work in progress · Research design', slides: { name: 'sonic-vectors-3d', alts: [{ label: '2D version', name: 'sonic-vectors' }] } },
   { year: 2026, kind: 'paper', title: 'Storms, Lulls, and False Alarms: What Weather Tells Us About PLA Air Activity Around Taiwan',
-    meta: 'With Ethan Connell and TSM Staff · Taiwan Security Monitor', slides: { name: 'weather-pla', alts: [{ label: '3D version', name: 'weather-pla-3d' }] } },
+    meta: 'With Ethan Connell and TSM Staff · Taiwan Security Monitor', slides: { name: 'weather-pla-3d', alts: [{ label: '2D version', name: 'weather-pla' }] } },
   { year: 2026, kind: 'paper', title: 'Farmers and Bounty Hunters: Roster Construction, Continuity, and Winning in the NFL, 2013–2025',
-    meta: 'With Ethan Connell · Working paper', slides: { name: 'nfl-roster', alts: [{ label: '3D version', name: 'nfl-roster-3d' }] } },
+    meta: 'With Ethan Connell · Working paper', slides: { name: 'nfl-roster-3d', alts: [{ label: '2D version', name: 'nfl-roster' }] } },
   { year: 2026, kind: 'paper', title: 'Tied Hands, Turned Around: Trade Protection, Trade Requests and Credible Commitment in NHL Contracts',
-    meta: 'Working paper', slides: { name: 'nhl-trade', alts: [{ label: '3D version', name: 'nhl-trade-3d' }] } },
-  { year: 2026, kind: 'conference', title: 'Exercises as Theater: When Military Signaling Exceeds Operational Logic', meta: 'APSA · Boston, MA', slides: { name: 'exercises-theater', alts: [{ label: '3D version', name: 'exercises-theater-3d' }] } },
-  { year: 2026, kind: 'conference', title: "Shaping Minds, Shifting Power: China's Cognitive Warfare Strategy in the Indo-Pacific", meta: 'MPSA · Chicago, IL', slides: { name: 'shaping-minds', alts: [{ label: '3D version', name: 'shaping-minds-3d' }] } },
+    meta: 'Working paper', slides: { name: 'nhl-trade-3d', alts: [{ label: '2D version', name: 'nhl-trade' }] } },
+  { year: 2026, kind: 'conference', title: 'Exercises as Theater: When Military Signaling Exceeds Operational Logic', meta: 'APSA · Boston, MA', slides: { name: 'exercises-theater-3d', alts: [{ label: '2D version', name: 'exercises-theater' }] } },
+  { year: 2026, kind: 'conference', title: "Shaping Minds, Shifting Power: China's Cognitive Warfare Strategy in the Indo-Pacific", meta: 'MPSA · Chicago, IL', slides: { name: 'shaping-minds-3d', alts: [{ label: '2D version', name: 'shaping-minds' }] } },
   { year: 2026, kind: 'conference', title: 'Affective Intelligence and the Stickiness of Disinformation', meta: 'SPSA (New Orleans) · MPSA (Chicago)' },
   { year: 2026, kind: 'conference', title: 'Conceal or Reveal? Strategic Signaling in Military Technology', meta: 'SPSA · New Orleans, LA' },
   { year: 2026, kind: 'conference', title: 'AI, Cognitive Warfare, and Algorithmic Amplification in Political Conflict', meta: 'SPSA · New Orleans, LA' },
@@ -157,12 +157,12 @@ const TALKS = [
   document.getElementById('deck-grid').innerHTML = TALKS.filter(t => t.slides).map(t => {
     const alts = (t.slides.alts || []).map(a => `<a href="${href(a.name)}">${esc(a.label)}</a>`).join('');
     return `<article class="deck">
-      <a class="deck-cover" href="${href(t.slides.name)}" tabindex="-1" aria-hidden="true"><img src="${href(t.slides.name)}cover.jpg?v=2" alt="" loading="lazy" width="960" height="540"></a>
+      <a class="deck-cover" href="${href(t.slides.name)}" tabindex="-1" aria-hidden="true"><img src="${href(t.slides.name)}cover.jpg?v=3" alt="" loading="lazy" width="960" height="540"></a>
       <div class="deck-body">
         <span class="deck-kind">${t.tag || label[t.kind]} · ${t.year}</span>
         <p class="deck-title"><a href="${href(t.slides.name)}">${esc(t.title)}</a></p>
         <p class="deck-meta">${esc(t.meta)}</p>
-        <div class="deck-links"><a class="primary" href="${href(t.slides.name)}">Open slides</a>${alts}</div>
+        <div class="deck-links"><a class="primary" href="${href(t.slides.name)}">Open slides (3D)</a>${alts}</div>
       </div></article>`;
   }).join('');
 

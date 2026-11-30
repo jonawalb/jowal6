@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Sonic Vectors</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one 1920x1080 stage scaled to the window. Identity: score paper (staff hairlines), mixing-desk console strips, level meters. Light, for bright rooms. */
+:root{
+  --paper:#F3EEE4; --sheet:#F8F4EC; --ink:#1C1B22; --ink2:#46434F; --dim:#7A7582; --rule:#CFC6B6; --staff:#E2D9C8;
+  --desk:#22212A; --desk2:#2E2C37; --deskline:#45424F; --led:#E9E4F0;
+  --hot:#C8412F; --hotL:#F2D3CB; --cool:#2D6A87; --coolL:#D3E3EA; --gold:#B8861B; --goldL:#F1E2BE; --green:#3F7D55;
+  --f-head:"Fraunces","Iowan Old Style",Georgia,serif; --f-body:"Manrope","Helvetica Neue",Arial,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#15141A;color:var(--ink);font-family:var(--f-body)}
+#wrap{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--sheet);overflow:hidden}
+#staffbg{position:absolute;left:0;right:0;top:18px;height:40px;pointer-events:none;z-index:4}
+.slide{position:absolute;inset:0;padding:84px 100px 100px;box-sizing:border-box;display:none;flex-direction:column;gap:24px}
+.slide.active{display:flex}
+.kick{font:600 21px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:flex;gap:18px;align-items:center}
+.kick b{color:var(--hot);font-weight:700}
+h1{font:700 132px/0.95 var(--f-head);letter-spacing:-.02em;margin:0}
+h2{font:600 60px/1.06 var(--f-head);letter-spacing:-.015em;margin:0;text-wrap:balance;max-width:1700px}
+h3{font:700 24px/1.2 var(--f-mono);margin:0;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+p,li{font:400 31px/1.4 var(--f-body);margin:0;color:var(--ink)}
+.small{font-size:24px;line-height:1.4;color:var(--ink2)}
+.mono{font-family:var(--f-mono)}
+.lc{text-transform:none}
+.row{display:flex;gap:44px;min-height:0;flex:1}
+.col{display:flex;flex-direction:column;gap:22px;min-width:0}
+.card{background:#fff;border:1.5px solid var(--rule);border-radius:4px;padding:26px 30px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.card.hotc{border-color:var(--hot);box-shadow:inset 6px 0 0 var(--hot)}
+.card.coolc{border-color:var(--cool);box-shadow:inset 6px 0 0 var(--cool)}
+.card.goldc{border-color:var(--gold);box-shadow:inset 6px 0 0 var(--gold)}
+.take{margin-top:auto;border-top:2px solid var(--ink);padding-top:16px;font:600 31px/1.3 var(--f-body)}
+.take span{font:700 19px/1 var(--f-mono);letter-spacing:.12em;color:var(--hot);margin-right:14px;vertical-align:4px}
+.foot{position:absolute;left:100px;right:100px;bottom:36px;display:flex;justify-content:space-between;align-items:center;font:500 17px/1 var(--f-mono);color:var(--dim);letter-spacing:.08em;z-index:6}
+.chip{display:inline-block;font:700 18px/1 var(--f-mono);padding:8px 12px;border:1.5px solid currentColor;border-radius:3px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.chip.fill{background:currentColor}.chip.fill span{color:#fff}
+.stamp{display:inline-block;white-space:nowrap;font:800 20px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hot);border:3px solid var(--hot);padding:9px 14px;border-radius:3px}
+.hot{color:var(--hot)} .cool{color:var(--cool)} .gold{color:var(--gold)}
+[data-b]{transition:opacity .45s ease, transform .45s ease}
+[data-b]:not(.on){opacity:0;transform:translateY(10px)}
+svg [data-b]:not(.on){transform:none}
+.dimmed{opacity:.25!important}
+svg text{font-family:var(--f-mono)}
+.eq{font:500 64px/1.2 var(--f-head);letter-spacing:.01em;white-space:nowrap}
+.eq i{font-style:italic}
+.eq sup{font-size:.6em;vertical-align:.75em;line-height:0}
+.eq .t{transition:color .3s, background .3s;border-radius:6px;padding:0 4px}
+.eq .t.lit{background:var(--goldL);color:var(--hot)}
+/* console strip */
+.desk{background:var(--desk);border-radius:8px;color:var(--led);box-shadow:inset 0 0 0 1px var(--deskline)}
+.desk .lbl{font:600 17px/1.2 var(--f-mono);letter-spacing:.1em;color:#A8A2B4;text-transform:uppercase}
+.read{font:700 40px/1 var(--f-mono);color:var(--goldL);font-variant-numeric:tabular-nums}
+/* typology channel strips */
+.chans{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;flex:1;min-height:0}
+.chan{background:var(--desk);border-radius:8px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;color:var(--led);transition:opacity .35s, box-shadow .35s;box-shadow:inset 0 0 0 1px var(--deskline);min-width:0}
+.chan.lit{box-shadow:inset 0 0 0 3px var(--gold),0 0 0 4px var(--goldL)}
+.chan .id{font:700 46px/1 var(--f-mono);color:var(--goldL)}
+.chan .nm{font:600 29px/1.15 var(--f-head);color:#fff;min-height:68px}
+.chan .loc{font:600 20px/1.3 var(--f-mono);color:#E5B9AF;border-top:1px solid var(--deskline);padding-top:12px}
+.chan .loc b{color:#fff;font-weight:700}
+.chan .cs{font:500 21px/1.35 var(--f-body);color:#CFC9D9;margin-top:auto;border-top:1px solid var(--deskline);padding-top:12px}
+.chan svg{width:100%;height:230px}
+table.t{border-collapse:collapse;font:500 24px/1.3 var(--f-body);width:100%}
+table.t th{font:700 17px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:10px 14px;border-bottom:2px solid var(--ink)}
+table.t td{padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+#countertab td:nth-child(-n+2){white-space:nowrap}
+/* experiment grid */
+.cells{display:grid;grid-template-columns:170px 1fr 1fr;grid-auto-rows:auto;gap:10px;align-items:stretch}
+.cell{border-radius:6px;padding:14px 12px;min-height:128px;display:flex;flex-direction:column;justify-content:center;gap:6px;font:600 21px/1.2 var(--f-mono);transition:box-shadow .3s, transform .3s;box-sizing:border-box}
+.cell.pr{background:var(--hotL);color:#7E2416}.cell.ct{background:var(--coolL);color:#1C4A60}
+.cell.hl{box-shadow:0 0 0 4px var(--ink);transform:scale(1.03)}
+.cell .sub{font:500 16px/1.25 var(--f-mono);opacity:.85}
+.rh{font:700 18px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;color:var(--ink2)}
+.ch{font:700 18px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--ink2);padding-bottom:4px}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;z-index:20}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(24,23,30,.96);color:#EEEAF3;border-top:1px solid #45424F;
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{color:#EEEAF3;font:400 17px/1.55 var(--f-body);max-width:80ch;white-space:pre-line;flex:1 1 320px;min-width:0}
+.notes .meta{font:500 13px/1.5 var(--f-mono);color:#A8A2B4;white-space:nowrap;text-align:right}
+.over{position:absolute;inset:0;background:rgba(24,23,30,.97);overflow:auto;box-sizing:border-box;
+  padding-block:calc(28px + env(safe-area-inset-top,0px)) 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:6px;padding:16px;border:1px solid #45424F;color:#EEEAF3;min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--gold)}
+.over b{font:600 19px/1.25 var(--f-body)} .over span{font:500 12px/1.4 var(--f-mono);color:#A8A2B4}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(24,23,30,.96);color:#EEEAF3;border:1px solid #45424F;padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font:15px/1.4 var(--f-body);max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:#A8A2B4;font-size:13px}
+#black{position:fixed;inset:0;background:#000;z-index:30}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--gold);z-index:7;transition:width .3s}
+@media (prefers-reduced-motion:reduce){[data-b],#prog,.cell,.chan,.eq .t{transition:none} [data-b]:not(.on){transform:none}}
+</style>
+
+<div id="wrap"><div id="stage" aria-live="polite">
+<svg id="staffbg" viewBox="0 0 1920 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+<!-- 1 TITLE -->
+<section class="slide" data-id="title" data-title="Sonic Vectors" data-beats="0">
+  <svg id="titlewave" style="position:absolute;right:70px;top:150px;width:760px;height:720px" viewBox="0 0 760 720" aria-hidden="true"></svg>
+  <div class="kick"><span class="stamp">Work in progress · research design</span></div>
+  <div style="margin-top:96px;display:flex;flex-direction:column;gap:30px;max-width:960px;position:relative">
+    <h1>Sonic Vectors</h1>
+    <p style="font:500 46px/1.18 var(--f-head);color:var(--ink2);max-width:900px">Music as a channel for affective disinformation</p>
+    <p style="font-size:30px;max-width:880px">The sender mainly targets how much weight a listener gives the evidence, <span class="gold" style="font-weight:700">λ</span>, rather than mainly the evidence or the listener's prior.</p>
+  </div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;max-width:960px;position:relative">
+    <p style="font:700 34px/1.3 var(--f-body)">Jonathan Walberg</p>
+    <p class="small">Department of Politics, University of Virginia</p>
+    <p class="small" style="font-family:var(--f-mono);font-size:20px;color:var(--hot)">Theory and pre-registration design. No data have been collected. Nothing in this talk is a result.</p>
+  </div>
+  <aside class="sn" hidden>This is a research-design talk. There is a formal argument and a plan for testing it; there is no data yet. The experiment has not been run and the case catalogue has not been built, so nothing I show is a finding. Any chart with outcomes on it is labeled as a prediction.
+The core idea: disinformation in the social-media era often does not falsify the evidence or work on what people already believe. It works on how heavily people weigh whatever evidence they see. I call that weight lambda. Music is a cheap and, I argue, an unusually efficient way to push it.</aside>
+</section>
+
+<!-- 2 CASE -->
+<section class="slide" data-id="case" data-title="The motivating case" data-beats="2">
+  <div class="kick"><b>01</b><span>The motivating case</span></div>
+  <h2>A song becomes the sound of a political event</h2>
+  <div class="row" style="gap:50px">
+    <div class="col" style="flex:0 0 760px">
+      <div class="desk" style="padding:30px 34px;display:flex;flex-direction:column;gap:18px">
+        <div class="lbl">Now playing · motivating case</div>
+        <div style="font:600 52px/1.1 var(--f-head);color:#fff">"White Blank Page"</div>
+        <div style="font:500 28px/1.3 var(--f-body);color:#CFC9D9">Mumford &amp; Sons</div>
+        <svg id="casewave" viewBox="0 0 690 120" style="width:100%;height:120px" aria-hidden="true"></svg>
+        <div style="font:500 26px/1.4 var(--f-body);color:#EEEAF3">Its use following the <b style="color:#fff">January 2026 Minneapolis ICE shootings</b>.</div>
+        <div><span class="chip" style="color:var(--goldL)">Coded as M1 · emotional priming</span></div>
+      </div>
+      <p class="small" data-b="2" style="font-size:22px">No lyrics are shown or played in this talk. Cases are named, not reproduced.</p>
+    </div>
+    <div class="col" data-b="1" style="flex:1">
+      <h3>Corroborating cases</h3>
+      <div id="playlist" style="display:flex;flex-direction:column;border-top:2px solid var(--ink)"></div>
+    </div>
+  </div>
+  <div class="take" data-b="2"><span>QUESTION</span>What does the music do to how listeners update on the claims that travel with it?</div>
+  <aside class="sn" hidden>The motivating case is the use of Mumford and Sons' "White Blank Page" following the January 2026 Minneapolis ICE shootings. In the typology I will get to, it is the canonical case of the first mechanism, emotional priming.
+It is not a one-off. The design spec lists corroborating cases: "Bella Ciao," "Baraye," "Glory to Hong Kong," "Rich Men North of Richmond," "Try That in a Small Town," "Let's Go Brandon," "Harbu Darbu," and the Russian "Ya Russkiy" complex.
+I am naming these, not claiming anything yet about how many there are or how they spread. That is what the catalogue is for.</aside>
+</section>
+
+<!-- 3 CLAIM -->
+<section class="slide" data-id="claim" data-title="The core claim" data-beats="3">
+  <div class="kick"><b>02</b><span>The core claim</span></div>
+  <h2>The new attack is on how hard a claim lands, not only on the claim itself</h2>
+  <div class="row" style="gap:56px;align-items:stretch">
+    <div class="desk" style="flex:0 0 620px;padding:28px 30px;display:flex;flex-direction:column;gap:14px">
+      <div class="lbl">Three things a sender can work on</div>
+      <svg id="claimfaders" viewBox="0 0 560 520" style="width:100%;flex:1" aria-hidden="true"></svg>
+    </div>
+    <div class="col" style="flex:1;justify-content:center;gap:24px">
+      <h3>Why music should be an efficient way to move <span class="lc">λ</span> (the argument)</h3>
+      <div class="card hotc" data-b="1"><p><b>It bypasses deliberation.</b> The effect arrives before any claim is weighed.</p></div>
+      <div class="card hotc" data-b="2"><p><b>It compresses.</b> A political narrative fits in a three-minute mnemonic.</p></div>
+      <div class="card hotc" data-b="3"><p><b>It templates.</b> TikTok and Instagram Reels amplify by sound trigger, so one audio track spreads as a format.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>The core claim. Most work on disinformation looks at the signal (fake articles, doctored video) or at priors (who already believes what). The claim here is that a lot of the action is in a third place: the affective weight a listener puts on whatever claim comes next.
+Music is unusually good at moving that weight, for three reasons in the spec. It bypasses deliberative processing. It compresses a political narrative into a three-minute mnemonic. And it templates virally: TikTok and Instagram Reels amplify content by its sound, so a track becomes a reusable format.</aside>
+</section>
+
+<!-- 4 MODEL -->
+<section class="slide" data-id="model" data-title="The model" data-beats="2">
+  <div class="kick"><b>03</b><span>Formal model · setup</span></div>
+  <h2>One departure from Bayes: the evidence is raised to an affective power</h2>
+  <div class="row" style="gap:60px;align-items:center">
+    <div class="col" style="flex:1;gap:30px">
+      <div class="card" style="padding:34px 36px;gap:18px">
+        <h3>Affect-modulated updating</h3>
+        <div class="eq">posterior ∝ <i>π</i> · <i>L</i>(<i>s</i> | <i>c</i>)<sup><span class="gold">λ(<i>a</i>)</span></sup></div>
+        <p class="small">Prior <i>π</i> over a binary state; signal <i>s</i> about claim <i>c</i>. Standard Bayes is the case <span class="gold" style="font-weight:700;white-space:nowrap">λ = 1</span>.</p>
+      </div>
+      <div class="card goldc" data-b="1"><p>The listener's affect <i>a</i> = (arousal, valence). <b>λ rises with arousal</b> and with <b>valence congruence</b> between <i>a</i> and the claim.</p></div>
+      <div class="card hotc" data-b="2"><p>A rage-coded claim lands harder on a rage-primed listener.</p></div>
+    </div>
+    <div style="flex:0 0 700px;display:flex;flex-direction:column;gap:10px" data-b="1">
+      <svg id="affplane" viewBox="0 0 700 640" style="width:700px;height:640px" role="img" aria-label="Schematic affect plane with lambda rising toward high arousal and congruent valence"></svg>
+    </div>
+  </div>
+  <aside class="sn" hidden>Here is the formal setup. A receiver has a prior pi over a binary state and sees a signal s about a claim c. A standard Bayesian receiver's posterior is proportional to the prior times the likelihood.
+The one departure: the likelihood is raised to a power, lambda, that depends on the receiver's affective state a. Affect has two coordinates, arousal and valence. Lambda equals one is ordinary Bayes. Lambda is increasing in arousal and in valence congruence between the listener's state and the claim.
+The plane on the right is schematic: it shows the direction in which lambda rises, not estimated values. The intuition the spec gives: a rage-coded claim lands harder on a rage-primed listener.</aside>
+</section>
+
+<!-- 5 FADER -->
+<section class="slide" data-id="fader" data-title="Pushing λ" data-beats="1">
+  <div class="kick"><b>04</b><span>Formal model · what <span class="lc">λ</span> does</span></div>
+  <h2>Push λ up and the same evidence moves belief further</h2>
+  <div class="row" style="gap:40px;align-items:stretch">
+    <div class="desk" style="flex:0 0 300px;padding:26px 24px;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div class="lbl">Channel <span class="lc">λ</span></div>
+      <svg id="fadersvg" viewBox="0 0 240 560" style="width:240px;height:560px" aria-hidden="true"></svg>
+      <div class="read" id="lamread">λ = 0.00</div>
+    </div>
+    <div class="col" style="flex:1;gap:18px">
+      <svg id="beliefsvg" viewBox="0 0 1320 560" style="width:100%;height:560px" role="img" aria-label="Posterior belief as a function of lambda, illustrative values"></svg>
+      <div style="display:flex;gap:24px;align-items:center;justify-content:space-between">
+        <span class="chip" style="color:var(--ink2)">Illustrative values: prior 0.30, likelihood ratio 1.5. Not estimates.</span>
+        <p data-b="1" style="font-size:27px;font-weight:600;max-width:760px;text-align:right"><span class="hot">λ does not check veracity.</span> A misleading signal is amplified by the same exponent.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="sn" hidden>This is the model with made-up numbers so you can see what lambda does. The prior is 0.30 and the signal favors the claim by a likelihood ratio of 1.5. These are illustrative, not estimates.
+The fader sweeps lambda on its own. At lambda zero the listener ignores the evidence and stays at the prior. At lambda one, ordinary Bayes, the posterior is about 0.39. Push lambda higher and the same piece of evidence moves belief much further.
+The key point for disinformation: nothing in the exponent knows whether the signal is true. Whatever the signal says gets amplified.</aside>
+</section>
+
+<!-- 6 SENDER -->
+<section class="slide" data-id="sender" data-title="The sender's choice" data-beats="2">
+  <div class="kick"><b>05</b><span>Formal model · sender</span></div>
+  <h2>The sender now picks a song as well as a message</h2>
+  <div class="row" style="gap:50px;align-items:stretch">
+    <div class="col" style="flex:0 0 760px;gap:24px">
+      <div class="card coolc"><h3>Classical sender</h3><p>Chooses the signal <i>s</i>. Producing it costs <i>c<sub>s</sub></i>.</p></div>
+      <div class="card hotc" data-b="1"><h3>Extended sender</h3><p>Chooses (<i>s</i>, <i>m</i>): a signal plus a musical stimulus <i>m</i> that induces affect <i>a</i>(<i>m</i>). Producing and distributing <i>m</i> costs <i>c<sub>m</sub></i>.</p></div>
+      <div class="card goldc" data-b="2"><p>After TikTok, <i>c<sub>m</sub></i> has collapsed: one upload, then algorithmic amplification on the sound trigger.</p></div>
+    </div>
+    <div class="col" style="flex:1" data-b="1">
+      <svg id="costsvg" viewBox="0 0 860 600" style="width:100%;height:600px" role="img" aria-label="Schematic cost comparison"></svg>
+    </div>
+  </div>
+  <aside class="sn" hidden>On the sender side. The classical sender chooses a signal, at some cost c sub s. The extended sender chooses a pair: a signal and a piece of music, m, which induces an affective state in the listener. Producing and distributing the music costs c sub m.
+The spec's empirical premise is that c sub m has collapsed since TikTok: one upload, and the platform amplifies anything attached to that sound. The bars are schematic; they show the direction of the change, not measured costs.</aside>
+</section>
+
+<!-- 7 PROPOSITIONS -->
+<section class="slide" data-id="props" data-title="Three propositions" data-beats="3">
+  <div class="kick"><b>06</b><span>Formal model · propositions</span></div>
+  <h2>Three propositions</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;flex:1;align-items:stretch">
+    <div class="card hotc" data-b="1" style="gap:16px"><span class="chip" style="color:var(--hot);align-self:flex-start">P1 · Substitution</span>
+      <p>When <i>c<sub>m</sub></i> falls and λ is sensitive to affect, the sender shifts from costly signal falsification toward affect induction.</p>
+      <svg class="pmini" id="pm1" viewBox="0 0 480 200" style="width:100%;height:200px;margin-block:auto" aria-hidden="true"></svg>
+      <p class="small">Implication to test: a shift from "fake article" attacks (2016–2020) toward "true claim plus emotional overlay" (2022–).</p></div>
+    <div class="card coolc" data-b="2" style="gap:16px"><span class="chip" style="color:var(--cool);align-self:flex-start">P2 · Asymmetric defense</span>
+      <p>Text fact-checks work on <i>s</i> or <i>L</i>, not on <i>a</i>. Until affect decays, correction cannot reach λ.</p>
+      <svg class="pmini" id="pm2" viewBox="0 0 480 200" style="width:100%;height:200px;margin-block:auto" aria-hidden="true"></svg>
+      <p class="small">Offers an account of why textual correction fails against viral, affect-laden content.</p></div>
+    <div class="card goldc" data-b="3" style="gap:16px"><span class="chip" style="color:var(--gold);align-self:flex-start">P3 · Coordination via melody</span>
+      <p>One melody induces correlated affect across many listeners at once, so belief updates move together.</p>
+      <svg class="pmini" id="pm3" viewBox="0 0 480 200" style="width:100%;height:200px;margin-block:auto" aria-hidden="true"></svg>
+      <p class="small">Yields mass-mobilization equilibria that a signal-only model does not have.</p></div>
+  </div>
+  <aside class="sn" hidden>Three propositions come out of the model.
+P1, substitution: when the cost of music falls and lambda responds strongly to affect, the sender's best response shifts away from costly signal falsification toward affect induction. The empirical implication, still to be tested, is a shift from fake-article attacks in 2016 to 2020 toward true claims with an emotional overlay from 2022.
+P2, asymmetric defense: fact-checks operate on the signal or the likelihood, not on affect. Until the affective state decays, correction cannot reach lambda. That is offered as an explanation for the documented failure of textual correction against viral affect-laden content.
+P3, coordination: one melody induces correlated affect across many receivers at the same time, so belief updates are correlated, which produces mass-mobilization equilibria absent from the signal-only model. This links to a cascade-game model of moral panics in related work.</aside>
+</section>
+
+<!-- 8 MELODY -->
+<section class="slide" data-id="melody" data-title="Coordination via melody" data-beats="1">
+  <div class="kick"><b>07</b><span>P3 · illustration</span></div>
+  <h2>One melody, many listeners: updates that move together</h2>
+  <div class="row" style="gap:36px;align-items:stretch">
+    <div class="desk" style="flex:1;padding:26px 30px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">40 listeners · belief update</div><div class="lbl" id="melmode" style="color:var(--goldL)">Signal only · independent</div></div>
+      <svg id="melsvg" viewBox="0 0 1200 520" style="width:100%;flex:1" aria-hidden="true"></svg>
+    </div>
+    <div class="col" style="flex:0 0 420px;justify-content:space-between">
+      <div class="card coolc"><h3>Signal only</h3><p class="small">Each listener updates on its own. Ups and downs cancel; the aggregate stays below the threshold.</p></div>
+      <div class="card hotc" data-b="1"><h3>Melody on</h3><p class="small">A shared affective state correlates the updates. The aggregate can cross a mobilization threshold.</p></div>
+      <span class="chip" style="color:var(--hot);align-self:flex-start">Illustrative · not data</span>
+    </div>
+  </div>
+  <aside class="sn" hidden>This is an illustration of P3, not data. Forty simulated listeners, each with a level meter for how much they are updating.
+With signal only, each listener's update is independent. Some go up, some go down, and the average, the bar on the right, stays below the dashed mobilization threshold.
+Click forward: the melody comes on. Now a shared affective state drives everyone at once, so the updates are correlated and the aggregate pulses above the threshold. That is the coordination mechanism: the model predicts mass-mobilization equilibria that do not exist in a signal-only model.</aside>
+</section>
+
+<!-- 9 TYPOLOGY -->
+<section class="slide" data-id="types" data-title="Five mechanisms" data-beats="6">
+  <div class="kick"><b>08</b><span>Typology · M1–M5</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+    <h2 style="max-width:900px">Five places a song can intervene</h2>
+    <div class="eq" style="font-size:52px" aria-label="posterior proportional to pi times L of s given c to the power lambda of a"><span class="t" id="tm-pi"><i>π</i></span> · <span class="t" id="tm-L"><i>L</i></span>(<span class="t" id="tm-s"><i>s</i></span> | <i>c</i>)<sup><span class="t" id="tm-a">λ(<i>a</i>)</span></sup></div>
+  </div>
+  <div class="chans" id="chans"></div>
+  <div style="display:flex;gap:20px;align-items:center;min-height:52px">
+    <div data-b="6" style="font:600 27px/1.3 var(--f-body)"><span class="chip" style="color:var(--gold);margin-right:14px">M1–M4</span>the new attack surface &nbsp;·&nbsp; <span class="chip" style="color:var(--dim);margin:0 14px 0 6px">M5</span>conventional propaganda with sonic delivery</div>
+  </div>
+  <aside class="sn" hidden>The typology maps where in the model a sonic attacker intervenes. Each mechanism lights up the part of the updating rule it acts on.
+M1, emotional priming, acts on affect a directly. Canonical case: "White Blank Page" after the Minneapolis ICE shootings in 2026.
+M2, mnemonic compression, acts on affect crossed with memory of the signal. Case: Macklemore's "Hind's Hall," 2024.
+M3, in-group signaling, acts on the prior through identity. Case: "YMCA" at Trump rallies.
+M4, narrative compression, acts on the likelihood through framing. Case: "Rich Men North of Richmond," 2023.
+M5, literal-claim payload, acts on the signal itself. Case: "Let's Go Brandon," 2021.
+M5 is ordinary signal falsification with sonic delivery, which is to say propaganda. It is explicitly not the contribution. M1 through M4 are.</aside>
+</section>
+
+<!-- 10 CATALOGUE -->
+<section class="slide" data-id="catalog" data-title="B1: the catalogue" data-beats="2">
+  <div class="kick"><b>09</b><span>Empirical wing B1 · descriptive</span><span class="chip" style="color:var(--hot)">Planned · not yet built</span></div>
+  <h2>B1 · Catalogue song–event pairs, 2014–2026</h2>
+  <div class="row" style="gap:44px">
+    <div class="col" style="flex:0 0 560px;gap:20px">
+      <div class="desk" style="padding:24px 28px;display:flex;flex-direction:column;gap:10px">
+        <div class="lbl">Target size</div>
+        <div style="font:700 64px/1 var(--f-mono);color:var(--goldL)">n ≈ 50–75</div>
+        <div style="font:500 22px/1.35 var(--f-body);color:#CFC9D9">song–event pairs (design target)</div>
+      </div>
+      <div class="card"><h3>Scaling sources</h3>
+        <p class="small">Bösch &amp; Divon (2024) TikTok corpus</p>
+        <p class="small">Targeted TikTok / Instagram scrape: event keyword + audio fingerprint</p>
+        <p class="small">Spotify / Apple Music charts against political-event timelines</p></div>
+    </div>
+    <div class="col" style="flex:1;gap:20px">
+      <h3>Coding sheet, one row per case (blank until coded)</h3>
+      <table class="t" id="codesheet">
+        <thead><tr><th>Field</th><th>Values</th></tr></thead>
+        <tbody>
+          <tr><td>Song, artist, year</td><td class="small">—</td></tr>
+          <tr><td>Event or movement</td><td class="small">—</td></tr>
+          <tr><td>Mechanism</td><td class="small">M1–M5, multi-label permitted</td></tr>
+          <tr><td>Peak reach</td><td class="small">chart position or platform views</td></tr>
+          <tr><td>Artist stance</td><td class="small">endorsed / silent / objected</td></tr>
+          <tr><td>Platform action</td><td class="small">taken down / restricted / none</td></tr>
+          <tr><td>Downstream mobilization</td><td class="small">protest, donations, electoral effect where available</td></tr>
+        </tbody>
+      </table>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+        <div class="card goldc" data-b="1"><h3>Reliability</h3><p class="small">Two coders; Krippendorff's α ≥ 0.7 targeted on mechanism labels.</p></div>
+        <div class="card hotc" data-b="2"><h3>Priors to check, not findings</h3><p class="small">M1 dominates after 2022; M5 dominated 2016–2020; artist objection does not predict virality.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="sn" hidden>The first empirical wing is a descriptive catalogue. It motivates; it does not identify anything causally. The plan is 50 to 75 song-event pairs from 2014 to 2026. That is a target. The catalogue has not been built.
+Scaling sources: the Bösch and Divon 2024 TikTok corpus, a targeted Instagram and TikTok scrape on event keywords plus audio fingerprints, and streaming charts cross-referenced with political event timelines.
+Each case gets coded on mechanism, with multiple labels allowed, peak reach, whether the artist endorsed, stayed silent or objected, platform action, and downstream mobilization where it can be measured. Two coders, with a Krippendorff's alpha target of 0.7 on mechanism labels.
+The spec records three priors going in: M1 dominates after 2022, M5 dominated 2016 to 2020, and artist objection does not predict virality. Those are expectations to check, not findings.</aside>
+</section>
+
+<!-- 11 DESIGN -->
+<section class="slide" data-id="design" data-title="B2: 2×2×2 experiment" data-beats="3">
+  <div class="kick"><b>10</b><span>Empirical wing B2 · causal</span><span class="chip" style="color:var(--hot)">Pre-registration design · not fielded</span></div>
+  <h2>B2 · A pre-registered 2 × 2 × 2 survey experiment</h2>
+  <div class="row" style="gap:44px">
+    <div class="col" style="flex:0 0 560px;gap:18px">
+      <div class="card hotc"><h3>1 · Audio prime</h3><p class="small">Affect-priming song (M1-style; original or licensed analogue) vs. tempo-matched instrumental control</p></div>
+      <div class="card" data-b="1" style="border-color:var(--ink2)"><h3>2 · Claim domain</h3><p class="small">Immigration enforcement vs. a foreign-policy crisis (Ukraine or Taiwan, chosen at piloting)</p></div>
+      <div class="card goldc" data-b="2"><h3>3 · Claim veracity</h3><p class="small">True (verified reporting) vs. false (domain-plausible, pre-tested with naive raters)</p></div>
+    </div>
+    <div class="col" style="flex:1;gap:18px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
+        <div id="gridT"></div>
+        <div id="gridF" data-b="2"></div>
+      </div>
+      <div class="desk" data-b="3" style="padding:20px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px">
+        <div><div class="lbl">Planned sample</div><div style="font:700 40px/1.1 var(--f-mono);color:var(--goldL)">n = 2,400 · 300 per cell</div></div>
+        <div style="font:500 21px/1.4 var(--f-body);color:#CFC9D9;max-width:420px">Prolific, US sample, balanced on partisanship; between subjects</div>
+      </div>
+      <div class="mono" data-b="3" id="cellread" style="font-size:22px;color:var(--ink2);min-height:28px"></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>The causal workhorse is a pre-registered survey experiment, two by two by two, between subjects. It has not been fielded.
+Factor one is the audio prime: an affect-priming song in the M1 style, either an original composition or a licensed analogue, against a tempo-matched instrumental control. Factor two is the claim domain: immigration enforcement or a foreign-policy crisis, Ukraine or Taiwan, to be chosen at piloting. Factor three is veracity: true claims taken from verified reporting, or false claims built to be plausible in the domain and pre-tested with naive raters.
+The planned sample is 2,400 on Prolific, a US sample balanced on partisanship, 300 per cell. Once all eight cells are up, the grid cycles through them one at a time.</aside>
+</section>
+
+<!-- 12 STIMULUS -->
+<section class="slide" data-id="stim" data-title="Stimulus and outcomes" data-beats="2">
+  <div class="kick"><b>11</b><span>B2 · stimulus and outcomes</span></div>
+  <h2>A 30-second clip in which only the manipulated factors change</h2>
+  <div class="desk" style="padding:22px 28px;position:relative">
+    <span class="chip" style="position:absolute;left:28px;top:22px;color:var(--goldL);font-size:15px;padding:6px 9px">Schematic · no audio</span>
+    <svg id="stimsvg" viewBox="0 0 1660 300" style="width:100%;height:300px" aria-hidden="true"></svg>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px" data-b="1">
+    <div class="card goldc"><h3>Y1 · primary</h3><p class="small">Belief update on the claim: pre/post, 7-point Likert</p></div>
+    <div class="card"><h3>Y2</h3><p class="small">Willingness to share: binary plus intensity slider</p></div>
+    <div class="card"><h3>Y3</h3><p class="small">Willingness to mobilize: low-cost, incentivized (donate, sign a petition, opt in to contact)</p></div>
+    <div class="card"><h3>Y4 · check</h3><p class="small">Subjective affect, PANAS short form: the manipulation check</p></div>
+  </div>
+  <div class="take" data-b="2"><span>IDENTIFICATION</span>Random assignment of the audio track isolates the λ(<i>a</i>) channel.</div>
+  <aside class="sn" hidden>Each respondent sees one 30-second video: the audio prime or the control on the soundtrack, the political claim as a text overlay, and neutral B-roll. The stimuli are identical across conditions except for the manipulated factor. The timeline here is a schematic of that clip; no audio plays.
+Four outcomes. Y1, the primary outcome, is belief update on the claim, measured pre and post on a seven-point scale. Y2 is willingness to share. Y3 is willingness to mobilize, incentivized at low cost: donating to a relevant cause, signing a real petition, or opting in to follow-up contact. Y4 is subjective affect on the PANAS short form, which is the manipulation check.
+Because the audio track is randomly assigned, any difference isolates the lambda-of-a channel.</aside>
+</section>
+
+<!-- 13 PREDICTED -->
+<section class="slide" data-id="pred" data-title="Hypotheses" data-beats="3">
+  <div class="kick"><b>12</b><span>B2 · pre-registered hypotheses</span></div>
+  <h2>The test that matters: prime × veracity</h2>
+  <div class="row" style="gap:44px">
+    <div class="col" style="flex:0 0 640px;gap:16px">
+      <div class="card" id="h1c"><p class="small"><b style="color:var(--ink)">H1</b> · Main effect of prime on Y1 (one-tailed, prime &gt; control)</p></div>
+      <div class="card hotc" id="h2c"><p class="small"><b style="color:var(--ink)">H2</b> · Prime × veracity on Y1: the prime amplifies false claims more</p></div>
+      <div class="card"><p class="small"><b style="color:var(--ink)">H3</b> · Effect of prime on Y3 mediated by Y4 (PANAS arousal)</p></div>
+      <div class="card"><p class="small"><b style="color:var(--ink)">H4</b> (secondary) · Prime × claim domain</p></div>
+      <p class="small" style="font-size:22px;margin-top:auto">Bonferroni across H1–H4. Pre-analysis plan on OSF before data collection.</p>
+    </div>
+    <div class="col" style="flex:1;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span class="stamp">Predicted · hypothetical · no data</span><span class="mono small" style="font-size:21px;color:var(--ink)" id="predlab"></span></div>
+      <svg id="predsvg" viewBox="0 0 980 600" style="width:100%;height:560px" role="img" aria-label="Hypothetical interaction plot, no data"></svg>
+    </div>
+  </div>
+  <aside class="sn" hidden>These are the pre-registered hypotheses. H1 is a main effect of the prime on belief update, one-tailed. H2 is the one that matters: the prime by veracity interaction. H3 is mediation of mobilization through arousal. H4, secondary, asks whether immigration primes more than foreign policy. Bonferroni correction across the family; the pre-analysis plan goes on OSF before data collection.
+The chart is entirely hypothetical. There are no data and no numbers on the axis. First, the control line. Then H1: the prime shifts belief up for both true and false claims. Then H2: the prime amplifies the false claims more. That is the disinformation-relevant pattern; if it holds, the lambda-attack is uniquely dangerous.
+The last step shows the alternative. If the prime amplifies true and false claims equally, the mechanism collapses to ordinary persuasion and the contribution narrows to "audio is an efficient delivery channel." Both interpretations are pre-registered.</aside>
+</section>
+
+<!-- 14 POWER -->
+<section class="slide" data-id="power" data-title="Power, budget, timeline" data-beats="2">
+  <div class="kick"><b>13</b><span>B2 · planned power, budget and timeline</span></div>
+  <h2>Sized for small effects</h2>
+  <div class="row" style="gap:44px">
+    <div class="col" style="flex:0 0 900px;gap:8px">
+      <svg id="powsvg" viewBox="0 0 900 520" style="width:900px;height:520px" role="img" aria-label="Planned power curves from a normal approximation"></svg>
+      <span class="chip" style="color:var(--ink2);align-self:flex-start">Design calculation · normal approximation · <span class="lc">α</span> = .05 two-tailed</span>
+    </div>
+    <div class="col" style="flex:1;gap:18px">
+      <div class="desk" style="padding:22px 26px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px">
+        <div><div class="lbl">Planned n</div><div class="read">2,400</div></div>
+        <div><div class="lbl">Per cell</div><div class="read">300</div></div>
+        <div><div class="lbl">Any two cells</div><div class="read">d ≈ 0.23</div></div>
+        <div><div class="lbl">Prime main effect</div><div class="read">d ≈ 0.115</div></div>
+      </div>
+      <p class="small" style="font-size:22px">Power 0.80 at each. H2 (difference-in-differences across four cells of 300) is powered for d ≈ 0.32; smaller interactions would be under-powered.</p>
+      <div class="card" data-b="1"><h3>Budget and ethics</h3><p class="small">≈ $8K on Prolific (2,400 × $3.30, incentives included). IRB through UVA SBS. Every false claim is followed by a written debrief with the correction and a link to the verified source.</p></div>
+    </div>
+  </div>
+  <svg id="tlsvg" data-b="2" viewBox="0 0 1720 120" style="width:100%;height:120px" role="img" aria-label="Planned five-month timeline"></svg>
+  <aside class="sn" hidden>Power, budget and timeline, all planned. Twenty-four hundred respondents across eight cells is 300 per cell. At 80 percent power and alpha 0.05 two-tailed, that detects a standardized difference of about 0.23 between any two cells and about 0.115 on the main effect of the prime, pooling across the other factors. The curves are a normal-approximation design calculation that reproduces those two numbers; they are not results. H2, the interaction, is a difference-in-differences across four cells of 300; it is powered for d of about 0.32, and smaller interactions would be under-powered.
+Budget is about 8,000 dollars on Prolific, 2,400 respondents at 3.30 each including incentives. IRB goes through UVA IRB-SBS. Because respondents see false claims, each false stimulus is followed by a written debrief with the correction and a link to the verified source.
+Timeline: IRB submission in month one, piloting in month two, data collection in month three, analysis in months four and five.</aside>
+</section>
+
+<!-- 15 RISKS -->
+<section class="slide" data-id="risks" data-title="Risks and mitigations" data-beats="0">
+  <div class="kick"><b>14</b><span>Risks and mitigations</span></div>
+  <h2>What could go wrong, and the plan for each</h2>
+  <table class="t" style="font-size:29px;margin-block:auto">
+    <thead><tr><th style="width:40%">Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>"This is just propaganda."</td><td>M5 is propaganda; M1–M4 are new. The typology makes the line explicit.</td></tr>
+      <tr><td>No causal identification in the catalogue</td><td>B1 is descriptive by design; causal claims come only from B2.</td></tr>
+      <tr><td>Null on H2</td><td>Still a contribution: audio as an efficient persuasion channel. Both readings pre-registered.</td></tr>
+      <tr><td>Stimulus confounds: genre, familiarity, lyrics</td><td>Tempo-matched instrumental control; familiarity check; lyric-stripped version if budget allows.</td></tr>
+      <tr><td>IRB blocks incentivized mobilization (Y3)</td><td>Fall back to hypothetical intention; pre-register both.</td></tr>
+      <tr><td>External validity beyond US partisan context</td><td>Acknowledged; cross-cultural replication flagged as a next paper.</td></tr>
+    </tbody>
+  </table>
+  <aside class="sn" hidden>Six risks the spec anticipates, with a mitigation for each.
+The first objection a reviewer will raise is that this is just propaganda. The answer is the typology: M5 is propaganda, M1 through M4 are not.
+The catalogue has no causal identification, and it is not meant to. Causal claims come only from the experiment.
+If H2 is null, the paper is narrower but still publishable: audio is an efficient persuasion channel. Both readings are pre-registered.
+Stimulus confounds such as genre, familiarity and lyrics are handled with the tempo-matched instrumental control, a familiarity check, and a lyric-stripped version as a secondary control if the budget allows.
+If the IRB blocks incentivized mobilization, Y3 becomes hypothetical intention; both are pre-registered.
+And external validity beyond the US partisan context is acknowledged, with cross-cultural replication flagged as a next paper.</aside>
+</section>
+
+<!-- 16 OPEN -->
+<section class="slide" data-id="open" data-title="Open design questions" data-beats="0">
+  <div class="kick"><b>15</b><span>Open design questions · feedback welcome</span></div>
+  <h2>Four decisions still open</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;align-content:center">
+    <div class="card goldc"><h3>A third audio arm?</h3><p>A counter-song or inoculation prime would test defense, at the cost of cell size.</p></div>
+    <div class="card goldc"><h3>Prolific or MTurk?</h3><p>Prolific is recommended for data quality.</p></div>
+    <div class="card goldc"><h3>US only, or a cross-cultural arm?</h3><p>A Persian-language Baraye analogue or a Cantonese Glory analogue: deferred, but it would strengthen external validity.</p></div>
+    <div class="card goldc"><h3>Commission or license the prime?</h3><p>An original composition (about $2K, cleaner rights) or a licensed analogue (cheaper, messier rights).</p></div>
+  </div>
+  <aside class="sn" hidden>Four decisions are still open, and this is where feedback is most useful.
+First: add a third audio arm, a counter-song or inoculation prime, to test defense directly? It pays off for the defensive implications but costs cell size.
+Second: Prolific or MTurk. The spec recommends Prolific for quality.
+Third: US only, or a cross-cultural replication arm, for example a Persian-language analogue of Baraye or a Cantonese analogue of Glory to Hong Kong. That is deferred for now but would strengthen external validity.
+Fourth: commission an original composition for the M1 prime, at roughly 2,000 dollars with cleaner copyright, or license an existing analogue track, which is cheaper but messier on rights.</aside>
+</section>
+
+<!-- 17 END -->
+<section class="slide" data-id="end" data-title="Defense and next steps" data-beats="2">
+  <div class="kick"><b>16</b><span>Implications and next steps</span></div>
+  <h2>The typology doubles as a defensive map</h2>
+  <div class="row" style="gap:44px;align-items:center">
+    <div class="col" style="flex:1;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Candidate countermove by mechanism</h3><span class="chip" style="color:var(--hot)">Untested</span></div>
+      <table class="t" id="countertab" style="font-size:26px">
+        <thead><tr><th>Mechanism</th><th>Locus</th><th>Candidate countermove</th></tr></thead>
+        <tbody>
+          <tr><td>M1 · Emotional priming</td><td class="mono">a</td><td>Affective inoculation; counter-prime</td></tr>
+          <tr><td>M2 · Mnemonic compression</td><td class="mono">a × memory(s)</td><td>Disrupt the binding ritual</td></tr>
+          <tr><td>M3 · In-group signaling</td><td class="mono">π</td><td>In-group counter-narrative</td></tr>
+          <tr><td>M4 · Narrative compression</td><td class="mono">L</td><td>Counter-frame</td></tr>
+          <tr><td>M5 · Literal-claim payload</td><td class="mono">s</td><td>Standard correction</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col" style="flex:0 0 600px;gap:22px">
+      <div class="card coolc" data-b="1"><h3>Why fact-checks may miss (P2)</h3><p class="small">Text correction acts on <i>s</i> or <i>L</i>, not on affect <i>a</i>. Until <i>a</i> decays, correction cannot reach λ.</p></div>
+      <div class="desk" data-b="2" style="padding:24px 28px;display:flex;flex-direction:column;gap:12px">
+        <div class="lbl">Next</div>
+        <div style="font:500 25px/1.5 var(--f-body);color:#EEEAF3">IRB submission → piloting → OSF pre-registration → fielding · build and double-code the catalogue</div>
+        <div style="font:600 25px/1.4 var(--f-body);color:var(--goldL)">No results yet. Design feedback welcome.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="sn" hidden>To close, why this matters for defense. The same typology is an attack-surface map and a defensive playbook. Each mechanism suggests a countermove: affective inoculation or a counter-prime for M1, disrupting the binding ritual for M2, an in-group counter-narrative for M3, a counter-frame for M4, and standard correction for M5. None of these has been tested; they are candidates, and the third-arm question on the previous slide is one way to start testing them.
+P2 explains why the usual tool may miss. Fact-checks act on the signal or the likelihood, not on affect. Until the affective state decays, correction cannot reach lambda.
+Next steps: IRB, piloting, OSF pre-registration, and fielding, plus building and double-coding the catalogue. There are no results yet, and I would welcome feedback on the design. Thank you.</aside>
+</section>
+
+<div class="foot"><span>SONIC VECTORS · WALBERG · WORK IN PROGRESS · RESEARCH DESIGN</span><span id="footr"></span></div>
+<div id="prog"></div>
+</div></div>
+<div id="ui"></div>
+<div id="black" hidden></div>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={ink:'#1C1B22',ink2:'#46434F',dim:'#7A7582',rule:'#CFC6B6',staff:'#E2D9C8',hot:'#C8412F',hotL:'#F2D3CB',cool:'#2D6A87',coolL:'#D3E3EA',gold:'#B8861B',goldL:'#F1E2BE',desk:'#22212A',desk2:'#2E2C37',deskline:'#45424F',led:'#E9E4F0',ledDim:'#3A3843',green:'#3F7D55'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,t,a={}){const e=s('text',Object.assign({x,y,fill:C.ink,'font-size':20},a),parent);e.textContent=t;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+
+/* ---------- staff hairlines across the top ---------- */
+(()=>{const g=$('#staffbg');for(let i=0;i<5;i++)s('line',{x1:0,x2:1920,y1:4+i*8,y2:4+i*8,stroke:C.staff,'stroke-width':1},g);
+  [300,780,1260,1740].forEach(x=>s('line',{x1:x,x2:x,y1:4,y2:36,stroke:C.staff,'stroke-width':1.5},g))})();
+
+/* ---------- title: staff + live waveform + λ fader ---------- */
+const TW=(()=>{const g=$('#titlewave');
+  const st=s('g',{},g);for(let k=0;k<3;k++){for(let i=0;i<5;i++)s('line',{x1:0,x2:600,y1:90+k*220+i*16,y2:90+k*220+i*16,stroke:C.staff,'stroke-width':1.5},st);s('line',{x1:0,x2:0,y1:90+k*220,y2:154+k*220,stroke:C.rule,'stroke-width':2},st)}
+  const paths=[0,1,2].map(k=>s('path',{fill:'none',stroke:k===1?C.hot:(k===0?C.cool:C.ink2),'stroke-width':k===1?4:2.5,opacity:k===1?1:.7},g));
+  // fader at right
+  const fx=690;s('rect',{x:fx-46,y:40,width:92,height:640,rx:10,fill:C.desk},g);
+  s('rect',{x:fx-4,y:90,width:8,height:540,rx:4,fill:C.ledDim},g);
+  for(let i=0;i<=8;i++)s('line',{x1:fx-28,x2:fx-14,y1:90+i*67.5,y2:90+i*67.5,stroke:'#8A8496','stroke-width':2},g);
+  const thumb=s('rect',{x:fx-30,y:0,width:60,height:34,rx:4,fill:C.gold},g);s('line',{x1:fx-22,x2:fx+22,y1:0,y2:0,stroke:C.desk,'stroke-width':2,class:'tl'},g);
+  const tl=g.querySelector('.tl');txt(g,fx,72,'λ',{'text-anchor':'middle','font-size':30,'font-weight':700,fill:C.goldL,'font-family':'Fraunces, serif'});
+  return t=>{const sec=t/1000;
+    paths.forEach((p,k)=>{const y0=122+k*220;let d='';const amp=k===1?44:22;
+      for(let x=0;x<=600;x+=4){const env=Math.sin(Math.PI*x/600);const v=Math.sin(x*.045+sec*2.2+k)*.6+Math.sin(x*.11-sec*3.1+k*2)*.3+Math.sin(x*.023+sec*.9)*.4;d+=(x?'L':'M')+x+' '+(y0+v*amp*env).toFixed(1)}
+      p.setAttribute('d',d)});
+    const u=.62+.12*Math.sin(sec*.8);const y=630-u*540-17;thumb.setAttribute('y',y);tl.setAttribute('y1',y+17);tl.setAttribute('y2',y+17)}})();
+TW(2000);
+
+/* ---------- case: waveform + playlist ---------- */
+(()=>{const g=$('#casewave');for(let i=0;i<115;i++){const x=i*6;const h=10+Math.abs(Math.sin(i*.37)*38+Math.sin(i*.11)*30)*.9;s('rect',{x,y:60-h/2,width:3.5,height:h,fill:i<46?C.goldL:'#5D5A68',rx:1.5},g)}})();
+const PL=['"Bella Ciao"','"Baraye"','"Glory to Hong Kong"','"Rich Men North of Richmond"','"Try That in a Small Town"','"Let\'s Go Brandon"','"Harbu Darbu"','The Russian "Ya Russkiy" complex'];
+const plRows=PL.map((t,i)=>{const d=document.createElement('div');d.style.cssText='display:flex;gap:22px;align-items:center;padding:13px 6px;border-bottom:1px solid var(--rule);transition:background .3s';
+  d.innerHTML=`<span class="mono" style="font-size:20px;color:var(--dim);width:36px">${String(i+1).padStart(2,'0')}</span><span style="font:500 29px/1.2 var(--f-body)">${t}</span>`;$('#playlist').append(d);return d});
+const plShow=k=>plRows.forEach((r,i)=>{r.style.background=i===k?'var(--goldL)':'transparent'});
+
+/* ---------- claim: three faders s, π, λ ---------- */
+(()=>{const g=$('#claimfaders');const xs=[95,280,465],labs=[['s','signal','e.g. fake article'],['π','prior','existing beliefs'],['λ','weight','this project']];
+  xs.forEach((x,i)=>{const on=i===2;s('rect',{x:x-5,y:40,width:10,height:330,rx:5,fill:C.ledDim},g);
+    for(let k=0;k<=6;k++)s('line',{x1:x-26,x2:x-14,y1:40+k*55,y2:40+k*55,stroke:'#8A8496','stroke-width':2},g);
+    const y=on?80:250;s('rect',{x:x-32,y:y,width:64,height:34,rx:4,fill:on?C.gold:'#8A8496'},g);s('line',{x1:x-22,x2:x+22,y1:y+17,y2:y+17,stroke:C.desk,'stroke-width':2},g);
+    txt(g,x,420,labs[i][0],{'text-anchor':'middle','font-size':46,'font-weight':600,fill:on?C.goldL:C.led,'font-family':'Fraunces, serif','font-style':'italic'});
+    txt(g,x,456,labs[i][1],{'text-anchor':'middle','font-size':19,fill:on?C.goldL:'#A8A2B4'});
+    txt(g,x,486,labs[i][2],{'text-anchor':'middle','font-size':16,fill:on?C.goldL:'#8A8496'})});
+  txt(g,185,24,'usual focus',{'text-anchor':'middle','font-size':16,fill:'#A8A2B4'});s('line',{x1:60,x2:310,y1:30,y2:30,stroke:'#5D5A68','stroke-width':1.5},g);
+})();
+
+/* ---------- model: affect plane ---------- */
+(()=>{const g=$('#affplane');const L=90,R=660,T=30,B=560;
+  s('rect',{x:L,y:T,width:R-L,height:B-T,fill:'#fff',stroke:C.rule,'stroke-width':1.5},g);
+  // lambda field: lam rises with arousal (up) and with congruence (right = congruent with claim)
+  const cx=lin(0,1,L,R),cy=lin(0,1,B,T);
+  for(let i=1;i<=5;i++){const lev=i/6;let d='';for(let k=0;k<=60;k++){const v=k/60;const a=(lev*1.6-v*.8);if(a<0||a>1)continue;d+=(d?'L':'M')+cx(v).toFixed(1)+' '+cy(a).toFixed(1)}
+    s('path',{d,fill:'none',stroke:C.gold,'stroke-width':2,opacity:.25+i*.13},g)}
+  s('path',{d:`M${cx(.15)},${cy(.15)} L${cx(.85)},${cy(.85)}`,stroke:C.hot,'stroke-width':4,'marker-end':'url(#arr)'},g);
+  const df=s('defs',{},g);const m=s('marker',{id:'arr',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},df);s('path',{d:'M0,0 L10,5 L0,10 Z',fill:C.hot},m);
+  txt(g,cx(.40),cy(.50),'λ rises',{'font-size':26,'font-weight':700,fill:C.hot,transform:`rotate(-43 ${cx(.40)} ${cy(.50)})`});
+  s('circle',{cx:cx(.2),cy:cy(.2),r:11,fill:C.cool},g);txt(g,cx(.2)+18,cy(.2)+30,'calm, incongruent',{'font-size':18,fill:C.cool});
+  s('circle',{cx:cx(.85),cy:cy(.85),r:11,fill:C.hot},g);txt(g,cx(.85)-14,cy(.85)-22,'rage-primed, rage-coded claim',{'font-size':18,fill:C.hot,'text-anchor':'end'});
+  txt(g,(L+R)/2,B+40,'valence congruence with the claim →',{'text-anchor':'middle','font-size':20,fill:C.ink2});
+  txt(g,0,0,'arousal →',{'font-size':20,fill:C.ink2,'text-anchor':'middle',transform:`translate(${L-30},${(T+B)/2}) rotate(-90)`});
+  txt(g,R,B+76,'Schematic: direction only, no estimated values',{'text-anchor':'end','font-size':16,fill:C.dim});
+})();
+
+/* ---------- fader slide: λ sweep drives posterior ---------- */
+const PRI=.30,LR=1.5,LMAX=4;
+const post=l=>{const a=PRI*Math.pow(LR,l);return a/(a+(1-PRI))};
+const FD=(()=>{const g=$('#fadersvg');const top=40,bot=500,x=120;const Y=lin(0,LMAX,bot,top);
+  s('rect',{x:x-6,y:top,width:12,height:bot-top,rx:6,fill:C.ledDim},g);
+  const fill=s('rect',{x:x-6,width:12,rx:6,fill:C.gold},g);
+  for(let v=0;v<=LMAX;v+=.5){const big=v%1===0;s('line',{x1:x-(big?52:42),x2:x-22,y1:Y(v),y2:Y(v),stroke:'#8A8496','stroke-width':2},g);if(big)txt(g,x-60,Y(v)+7,v,{'text-anchor':'end','font-size':20,fill:'#A8A2B4'})}
+  s('line',{x1:x+22,x2:x+60,y1:Y(1),y2:Y(1),stroke:C.cool,'stroke-width':3},g);txt(g,x+66,Y(1)+6,'Bayes',{'font-size':18,fill:'#9CC3D6'});
+  const th=s('rect',{x:x-36,width:72,height:36,rx:5,fill:C.gold},g);const tl=s('line',{x1:x-26,x2:x+26,stroke:C.desk,'stroke-width':2.5},g);
+  const b=$('#beliefsvg');const L=110,R=1290,T=40,B=330;const X=lin(0,LMAX,L,R),PY=lin(.2,.8,B,T);
+  [.2,.3,.4,.5,.6,.7,.8].forEach(v=>{s('line',{x1:L,x2:R,y1:PY(v),y2:PY(v),stroke:'#ECE5D8','stroke-width':1},b);txt(b,L-14,PY(v)+7,v.toFixed(1),{'text-anchor':'end','font-size':18,fill:C.dim})});
+  for(let v=0;v<=LMAX;v++)txt(b,X(v),B+30,v,{'text-anchor':'middle','font-size':18,fill:C.dim});
+  txt(b,(L+R)/2,B+60,'λ, weight on the evidence',{'text-anchor':'middle','font-size':19,fill:C.ink2});
+  txt(b,L,T-14,'posterior belief in the claim',{'font-size':19,fill:C.ink2});
+  s('line',{x1:L,x2:R,y1:PY(PRI),y2:PY(PRI),stroke:C.ink2,'stroke-width':2,'stroke-dasharray':'8 7'},b);txt(b,R,PY(PRI)+28,'prior 0.30',{'text-anchor':'end','font-size':18,fill:C.ink2});
+  let d='';for(let i=0;i<=200;i++){const l=i/200*LMAX;d+=(i?'L':'M')+X(l).toFixed(1)+' '+PY(post(l)).toFixed(1)}s('path',{d,fill:'none',stroke:C.hot,'stroke-width':5},b);
+  s('circle',{cx:X(1),cy:PY(post(1)),r:8,fill:'#fff',stroke:C.cool,'stroke-width':3},b);txt(b,X(1)+14,PY(post(1))+28,'Bayes: 0.39',{'font-size':18,fill:C.cool,'font-weight':600});
+  const vl=s('line',{y1:T,y2:B,stroke:C.gold,'stroke-width':2,'stroke-dasharray':'4 5'},b);
+  const dot=s('circle',{r:13,fill:C.hot,stroke:'#fff','stroke-width':3},b);
+  // meter bars: prior vs posterior
+  const MB=420,BX=lin(0,1,280,1290);
+  txt(b,L,MB+22,'Prior',{'font-size':22,'font-weight':600,fill:C.ink2});s('rect',{x:280,y:MB,width:BX(1)-280,height:30,fill:'#ECE5D8'},b);s('rect',{x:280,y:MB,width:BX(PRI)-280,height:30,fill:C.ink2},b);txt(b,BX(PRI)+10,MB+23,'0.30',{'font-size':20,fill:C.ink2});
+  txt(b,L,MB+82,'Posterior',{'font-size':22,'font-weight':600,fill:C.hot});s('rect',{x:280,y:MB+60,width:BX(1)-280,height:30,fill:'#ECE5D8'},b);
+  const pb=s('rect',{x:280,y:MB+60,height:30,fill:C.hot},b);const pv=txt(b,0,MB+83,'',{'font-size':20,fill:C.hot,'font-weight':700});
+  return u=>{const l=u*LMAX;const y=Y(l);th.setAttribute('y',y-18);tl.setAttribute('y1',y);tl.setAttribute('y2',y);fill.setAttribute('y',y);fill.setAttribute('height',bot-y);
+    const p=post(l);vl.setAttribute('x1',X(l));vl.setAttribute('x2',X(l));dot.setAttribute('cx',X(l));dot.setAttribute('cy',PY(p));
+    pb.setAttribute('width',BX(p)-280);pv.setAttribute('x',BX(p)+10);pv.textContent=p.toFixed(2);$('#lamread').textContent='λ = '+l.toFixed(2)}})();
+FD(0);
+
+/* ---------- sender: schematic cost bars ---------- */
+const CS=(()=>{const g=$('#costsvg');const B=500,T=60;const H=lin(0,1,B,T);
+  s('line',{x1:60,x2:820,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);
+  txt(g,60,30,'Cost to the sender (schematic)',{'font-size':20,fill:C.ink2});
+  const bar=(x,col,lab)=>{const r=s('rect',{x,width:180,fill:col,rx:3},g);txt(g,x+90,B+38,lab,{'text-anchor':'middle','font-size':24,'font-weight':600,fill:col});return r};
+  const rs=bar(120,C.cool,'cₛ · signal');s('rect',{x:470,y:H(.8),width:180,height:B-H(.8),fill:'none',stroke:C.hot,'stroke-width':2,'stroke-dasharray':'8 7',rx:3},g);txt(g,560,H(.8)-16,'before',{'text-anchor':'middle','font-size':20,fill:C.hot});const rm=bar(470,C.hot,'cₘ · music');
+  rs.setAttribute('y',H(.62));rs.setAttribute('height',B-H(.62));
+  const lab=txt(g,560,0,'',{'text-anchor':'middle','font-size':22,fill:C.hot,'font-weight':700});
+  return v=>{const y=H(v);rm.setAttribute('y',y);rm.setAttribute('height',B-y);lab.setAttribute('y',Math.min(y-16,B-60));lab.textContent=v>.5?'':'after TikTok';}})();
+CS(.8);
+
+
+/* ---------- proposition minis (schematic) ---------- */
+(()=>{let g=$('#pm1');s('line',{x1:20,x2:460,y1:170,y2:170,stroke:C.ink,'stroke-width':2},g);
+  [[60,C.cool,'falsify s'],[260,C.hot,'induce a']].forEach(([x,col,l],i)=>{s('rect',{x,y:170-(i?50:120),width:120,height:i?50:120,fill:col,opacity:.9,rx:3},g);txt(g,x+60,195,l,{'text-anchor':'middle','font-size':18,fill:col,'font-weight':600})});
+  const df=s('defs',{},g);const mk=s('marker',{id:'pmA',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},df);s('path',{d:'M0,0 L10,5 L0,10 Z',fill:C.ink2},mk);
+  s('path',{d:'M190,90 C230,60 260,60 300,100',fill:'none',stroke:C.ink2,'stroke-width':2.5,'marker-end':'url(#pmA)'},g);
+  txt(g,400,60,'substitution',{'text-anchor':'middle','font-size':16,fill:C.ink2});
+  g=$('#pm2');[['s',60],['L',160],['a',300]].forEach(([k,x])=>{s('rect',{x:x-30,y:40,width:60,height:110,rx:6,fill:k==='a'?C.hotL:C.coolL,stroke:k==='a'?C.hot:C.cool,'stroke-width':2},g);txt(g,x,105,k,{'text-anchor':'middle','font-size':34,'font-style':'italic','font-family':'Fraunces, serif',fill:C.ink})});
+  txt(g,110,22,'fact-check reaches',{'text-anchor':'middle','font-size':16,fill:C.cool});s('line',{x1:40,x2:180,y1:30,y2:30,stroke:C.cool,'stroke-width':2},g);
+  txt(g,300,22,'untouched',{'text-anchor':'middle','font-size':16,fill:C.hot});
+  txt(g,400,105,'→ λ',{'text-anchor':'middle','font-size':30,fill:C.gold,'font-family':'Fraunces, serif'});txt(g,240,185,'until a decays',{'text-anchor':'middle','font-size':16,fill:C.ink2});
+  g=$('#pm3');for(let k=0;k<5;k++){let d='';for(let x=0;x<=440;x+=5){d+=(x?'L':'M')+(20+x)+' '+(30+k*32+Math.sin(x*.045)*12).toFixed(1)}s('path',{d,fill:'none',stroke:k===2?C.gold:C.ink2,'stroke-width':k===2?3.5:2,opacity:k===2?1:.55},g)}
+  txt(g,240,196,'shared rhythm across listeners',{'text-anchor':'middle','font-size':16,fill:C.ink2});
+})();
+/* ---------- melody: 40 level meters ---------- */
+const ML=(()=>{const g=$('#melsvg');const n=40,segs=14,L=20,W=880,T=30,B=470;const cw=W/n;const sh=(B-T)/segs;const meters=[];
+  for(let i=0;i<n;i++){const col=[];for(let k=0;k<segs;k++){col.push(s('rect',{x:L+i*cw+3,y:B-(k+1)*sh+2,width:cw-6,height:sh-4,rx:2,fill:C.ledDim},g))}meters.push({col,ph:Math.random()*6.28,w:.6+Math.random()*1.6,ph2:Math.random()*6.28})}
+  // aggregate meter
+  const AX=1040,AW=110;txt(g,AX+AW/2,B+36,'aggregate',{'text-anchor':'middle','font-size':18,fill:'#A8A2B4'});
+  s('rect',{x:AX,y:T,width:AW,height:B-T,rx:4,fill:C.ledDim},g);const ag=s('rect',{x:AX,width:AW,rx:4,fill:C.gold},g);
+  const thr=.62;const ty=B-thr*(B-T);s('line',{x1:L,x2:AX+AW+12,y1:ty,y2:ty,stroke:C.goldL,'stroke-width':2,'stroke-dasharray':'10 8'},g);
+  txt(g,AX-12,ty-12,'mobilization',{'text-anchor':'end','font-size':16,fill:C.goldL});txt(g,AX-12,ty+26,'threshold',{'text-anchor':'end','font-size':16,fill:C.goldL});
+  txt(g,L,B+36,'each column = one simulated listener',{'font-size':18,fill:'#A8A2B4'});
+  let mix=0,target=0;
+  const fn=(t,jump)=>{const sec=t/1000;if(jump)mix=target;else mix+=(target-mix)*.05;let sum=0;
+    const common=.5+.5*Math.sin(sec*2*Math.PI/2.4);
+    meters.forEach(m=>{const ind=.36+.22*Math.sin(sec*m.w+m.ph)+.08*Math.sin(sec*3.1*m.w+m.ph2);const cor=.22+.68*common+.05*Math.sin(sec*2.7*m.w+m.ph);
+      const v=Math.max(0,Math.min(1,(1-mix)*ind+mix*cor));sum+=v;const lit=Math.round(v*segs);
+      m.col.forEach((r,k)=>r.setAttribute('fill',k<lit?(k>=segs*.78?C.hot:(k>=segs*.55?C.gold:'#7FB59A')):C.ledDim))});
+    const a=sum/n;const y=B-a*(B-T);ag.setAttribute('y',y);ag.setAttribute('height',B-y);ag.setAttribute('fill',a>=thr?C.hot:C.gold)};
+  return{fn,set(on){target=on?1:0;$('#melmode').textContent=on?'Melody on · correlated':'Signal only · independent'}}})();
+ML.fn(1000,true);
+
+/* ---------- typology channel strips ---------- */
+const TY=[['M1','Emotional priming','<b>a</b>','"White Blank Page" (MN ICE, 2026)',['a']],
+  ['M2','Mnemonic compression','<b>a</b> × memory(<b>s</b>)','"Hind\'s Hall" (Macklemore, 2024)',['a','s']],
+  ['M3','In-group signaling','<b>π</b> via identity','"YMCA" at Trump rallies',['pi']],
+  ['M4','Narrative compression','<b>L</b> via framing','"Rich Men North of Richmond" (2023)',['L']],
+  ['M5','Literal-claim payload','<b>s</b>','"Let\'s Go Brandon" (2021)',['s']]];
+const chanEls=TY.map(([id,nm,loc,cs],i)=>{const d=document.createElement('div');d.className='chan';
+  d.innerHTML=`<div class="id">${id}</div><div class="nm">${nm}</div><svg viewBox="0 0 200 150" aria-hidden="true"></svg><div class="loc">Attack locus<br>${loc}</div><div class="cs">${cs}</div>`;$('#chans').append(d);
+  const g=d.querySelector('svg');[60,140].forEach((x,j)=>{s('rect',{x:x-4,y:10,width:8,height:130,rx:4,fill:C.ledDim},g);const y=[[30,90],[50,70],[95,40],[70,55],[110,100]][i][j];s('rect',{x:x-22,y,width:44,height:24,rx:3,fill:j===0?C.gold:'#8A8496'},g)});
+  for(let k=0;k<10;k++)s('rect',{x:96,y:136-k*13,width:8,height:9,rx:1,fill:k<[8,7,6,6,4][i]?(k>7?C.hot:'#7FB59A'):C.ledDim},g);
+  return d});
+
+/* ---------- experiment grid ---------- */
+function buildGrid(el,ver){const lab=ver?'True claims':'False claims';
+  el.innerHTML=`<div class="ch" style="text-align:left;font-size:21px;color:${ver?C.ink:C.gold};padding-bottom:10px">${lab}</div><div class="cells">
+   <div></div><div class="ch" data-b="1">Immigration</div><div class="ch" data-b="1">Foreign policy</div>
+   <div class="rh hot">Song prime</div><div class="cell pr" data-k="P-I-${ver}">Prime<span class="sub" data-b="1">Immigration<br>${ver?'True':'False'} claim</span></div><div class="cell pr" data-k="P-F-${ver}">Prime<span class="sub" data-b="1">Foreign policy<br>${ver?'True':'False'} claim</span></div>
+   <div class="rh cool">Instrumental</div><div class="cell ct" data-k="C-I-${ver}">Control<span class="sub" data-b="1">Immigration<br>${ver?'True':'False'} claim</span></div><div class="cell ct" data-k="C-F-${ver}">Control<span class="sub" data-b="1">Foreign policy<br>${ver?'True':'False'} claim</span></div></div>`}
+buildGrid($('#gridT'),1);buildGrid($('#gridF'),0);
+const allCells=$$('[data-id=design] .cell');
+
+/* ---------- stimulus timeline ---------- */
+const STM=(()=>{const g=$('#stimsvg');const L=300,R=1640,T=40;const X=lin(0,30,L,R);
+  for(let v=0;v<=30;v+=5){s('line',{x1:X(v),x2:X(v),y1:T-10,y2:290,stroke:C.deskline,'stroke-width':1},g);txt(g,X(v),T-16,'0:'+String(v).padStart(2,'0'),{'text-anchor':'middle','font-size':16,fill:'#A8A2B4'})}
+  const lanes=[['AUDIO','prime song or','tempo-matched control',C.hot],['TEXT OVERLAY','the political claim','true or false',C.gold],['VIDEO','neutral B-roll','identical across arms',C.cool]];
+  lanes.forEach(([a,b,c,col],i)=>{const y=60+i*78;txt(g,0,y+24,a,{'font-size':18,'font-weight':700,fill:col});txt(g,0,y+46,b,{'font-size':15,fill:C.led});txt(g,0,y+64,c,{'font-size':15,fill:'#A8A2B4'});
+    s('rect',{x:L,y,width:R-L,height:64,rx:6,fill:C.desk2,stroke:col,'stroke-width':1.5},g);
+    if(i===0){for(let k=0;k<266;k++){const x=L+6+k*5;const h=6+Math.abs(Math.sin(k*.29)*22+Math.sin(k*.07)*18);s('rect',{x,y:y+32-h/2,width:3,height:h,fill:col,opacity:.85},g)}}
+    if(i===1){s('rect',{x:X(4),y:y+12,width:X(26)-X(4),height:40,rx:4,fill:C.gold,opacity:.85},g);txt(g,(X(4)+X(26))/2,y+39,'CLAIM TEXT',{'text-anchor':'middle','font-size':18,'font-weight':700,fill:C.desk})}
+    if(i===2){for(let k=0;k<6;k++)s('rect',{x:X(k*5)+4,y:y+8,width:X(5)-X(0)-8,height:48,rx:3,fill:'#3E4D57'},g)}});
+  const ph=s('line',{y1:T-4,y2:292,stroke:'#fff','stroke-width':3},g);const pt=s('path',{fill:'#fff'},g);
+  const rd=txt(g,R,T-16,'',{'text-anchor':'end','font-size':16,fill:'#fff','font-weight':700});
+  return t=>{const sec=(t/1000*3)%30;const x=X(sec);ph.setAttribute('x1',x);ph.setAttribute('x2',x);pt.setAttribute('d',`M${x-9},${T-6} L${x+9},${T-6} L${x},${T+6} Z`);}})();
+STM(0);
+
+/* ---------- predicted interaction (hypothetical) ---------- */
+const PR=(()=>{const g=$('#predsvg');const L=120,R=900,T=40,B=500;const xT=L+170,xF=R-170;
+  s('line',{x1:L,x2:R,y1:B,y2:B,stroke:C.ink,'stroke-width':2},g);s('line',{x1:L,x2:L,y1:T,y2:B,stroke:C.ink,'stroke-width':2},g);
+  txt(g,xT,B+40,'True claim',{'text-anchor':'middle','font-size':24,'font-weight':600});txt(g,xF,B+40,'False claim',{'text-anchor':'middle','font-size':24,'font-weight':600});
+  txt(g,0,0,'belief update, Y1 · no scale',{'font-size':19,fill:C.ink2,'text-anchor':'middle',transform:`translate(${L-34},${(T+B)/2}) rotate(-90)`});
+  const Y=lin(0,1,B,T);
+  const line=(a,b,col,dash,w=5)=>{const gg=s('g',{style:'transition:opacity .45s'},g);s('line',{x1:xT,y1:Y(a),x2:xF,y2:Y(b),stroke:col,'stroke-width':w,'stroke-dasharray':dash||'none'},gg);s('circle',{cx:xT,cy:Y(a),r:11,fill:col},gg);s('circle',{cx:xF,cy:Y(b),r:11,fill:col},gg);return gg};
+  const ctl=line(.22,.18,C.cool);txt(ctl,xF+22,Y(.18)+8,'control',{'font-size':21,'font-weight':600,fill:C.cool});
+  const h1=line(.42,.38,C.hot,'12 9',4);const h1t=txt(h1,xF+22,Y(.38)+8,'prime, equal lift',{'font-size':21,'font-weight':600,fill:C.hot});
+  const h2=line(.44,.82,C.hot);txt(h2,xF+22,Y(.82)+8,'prime, H2',{'font-size':21,'font-weight':700,fill:C.hot});
+  const gap=s('g',{style:'transition:opacity .45s'},g);s('line',{x1:xF-34,x2:xF-34,y1:Y(.38),y2:Y(.82),stroke:C.gold,'stroke-width':4},gap);txt(gap,xF-46,Y(.6),'extra lift',{'text-anchor':'end','font-size':20,'font-weight':700,fill:C.gold});txt(gap,xF-46,Y(.6)+26,'on false claims',{'text-anchor':'end','font-size':20,'font-weight':700,fill:C.gold});
+  return b=>{h1.style.opacity=b===1?1:(b===3?.85:0);h1t.textContent=b===3?'null: parallel':'prime, H1';h2.style.opacity=b>=2?1:0;gap.style.opacity=b>=2?1:0;
+    $('#h1c').classList.toggle('hotc',b===1);$('#h2c').classList.toggle('dimmed',b===1);
+    $('#predlab').textContent=['Control only','H1: prime lifts both','H2: prime lifts false claims more','Alternative: parallel lines = ordinary persuasion'][b]}})();
+
+/* ---------- power curves (design calculation) ---------- */
+(()=>{const g=$('#powsvg');const L=90,R=870,T=30,B=440;const X=lin(0,.4,L,R),Y=lin(0,1,B,T);
+  const erf=x=>{const t=1/(1+.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+  const Phi=z=>.5*(1+erf(z/Math.SQRT2));const pow=(d,n)=>Phi(d/Math.sqrt(2/n)-1.959964)+Phi(-d/Math.sqrt(2/n)-1.959964);
+  [0,.2,.4,.6,.8,1].forEach(v=>{s('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'#ECE5D8'},g);txt(g,L-12,Y(v)+7,v.toFixed(1),{'text-anchor':'end','font-size':18,fill:C.dim})});
+  [0,.1,.2,.3,.4].forEach(v=>txt(g,X(v),B+30,v.toFixed(1),{'text-anchor':'middle','font-size':18,fill:C.dim}));
+  txt(g,(L+R)/2,B+62,'standardized effect size d',{'text-anchor':'middle','font-size':19,fill:C.ink2});txt(g,L,T-10,'power',{'font-size':19,fill:C.ink2});
+  s('line',{x1:L,x2:R,y1:Y(.8),y2:Y(.8),stroke:C.ink2,'stroke-width':2,'stroke-dasharray':'8 7'},g);txt(g,R,Y(.8)-10,'0.80',{'text-anchor':'end','font-size':18,fill:C.ink2});
+  [[1200,C.hot,'prime main effect · 1,200 vs 1,200',.115],[300,C.cool,'any two cells · 300 vs 300',.23]].forEach(([n,col,lab,d0])=>{let d='';for(let i=0;i<=200;i++){const dd=i/200*.4;d+=(i?'L':'M')+X(dd).toFixed(1)+' '+Y(pow(dd,n)).toFixed(1)}
+    s('path',{d,fill:'none',stroke:col,'stroke-width':4.5},g);s('line',{x1:X(d0),x2:X(d0),y1:Y(0),y2:Y(.8),stroke:col,'stroke-width':2,'stroke-dasharray':'3 5'},g);s('circle',{cx:X(d0),cy:Y(pow(d0,n)),r:10,fill:col,stroke:'#fff','stroke-width':2.5},g);
+    if(n===300){txt(g,X(d0)+14,Y(.8)+60,`d ≈ ${d0}`,{'font-size':20,'font-weight':700,fill:col});txt(g,X(d0)+14,Y(.8)+86,lab,{'font-size':17,fill:col})}
+    else{txt(g,X(d0)+12,Y(.25),`d ≈ ${d0}`,{'font-size':20,'font-weight':700,fill:col});['prime main effect','1,200 vs 1,200'].forEach((t,j)=>txt(g,X(d0)+12,Y(.25)+24+22*j,t,{'font-size':17,fill:col}))}});
+})();
+/* ---------- timeline as score measures ---------- */
+(()=>{const g=$('#tlsvg');const L=0,R=1720;const w=(R-L)/5;
+  for(let i=0;i<5;i++)s('line',{x1:0,x2:R,y1:30+i*10,y2:30+i*10,stroke:C.staff,'stroke-width':1.2},g);
+  for(let i=0;i<=5;i++)s('line',{x1:L+i*w,x2:L+i*w,y1:30,y2:70,stroke:C.ink2,'stroke-width':i%5===0?3:1.5},g);
+  [['Month 1','IRB submission',0,1,C.cool],['Month 2','Piloting',1,1,C.gold],['Month 3','Data collection',2,1,C.hot],['Months 4–5','Analysis',3,2,C.ink2]].forEach(([m,l,a,n,col])=>{
+    s('rect',{x:L+a*w+10,y:36,width:n*w-20,height:28,rx:14,fill:col,opacity:.9},g);txt(g,L+a*w+24,56,l,{'font-size':18,'font-weight':700,fill:'#fff'});txt(g,L+a*w+12,100,m+' (planned)',{'font-size':17,fill:C.ink2})})})();
+
+/* ---------- auto-motion helpers ---------- */
+const slides=$$('.slide');const N=slides.length;let idx=0,beat=0,lastIdx=-1;
+const AUTO={stops:[],paused:false};const stopAuto=()=>{AUTO.stops.forEach(f=>f());AUTO.stops=[]};
+function every(ms,fn){if(AUTO.paused)return;const id=setInterval(fn,RM?Math.max(ms,3000):ms);AUTO.stops.push(()=>clearInterval(id))}
+function loop(fn){if(AUTO.paused)return;if(RM){let k=1;fn(0);every(3000,()=>fn(3000*k++));return}const t0=performance.now();let id;const f=t=>{fn(t-t0);id=requestAnimationFrame(f)};id=requestAnimationFrame(f);AUTO.stops.push(()=>cancelAnimationFrame(id))}
+/* slider sweep per clicker rules: 5.5 s each way, 1.5 s hold at each end (≈14 s cycle); reduced motion: discrete steps every 3 s */
+function sweep(fn){if(RM){const st=[0,.25,.5,.75,1,.75,.5,.25];let k=0;fn(st[0]);every(3000,()=>{k=(k+1)%st.length;fn(st[k])});return}
+  loop(t=>{const p=t%14000;fn(p<1500?0:p<7000?ease((p-1500)/5500):p<8500?1:1-ease((p-8500)/5500))})}
+const maxB=sl=>+(sl.dataset.beats||0);
+const HOOK={
+  title(){loop(t=>TW(t+2000))},
+  case(b){let k=0;plShow(b>=1?0:-1);if(b>=1)every(1800,()=>{k=(k+1)%PL.length;plShow(k)})},
+  fader(){sweep(FD)},
+  sender(b){if(b<1){CS(.8);return}if(RM){CS(.12);return}loop(t=>{const u=Math.min(1,t/1600);CS(.8-.68*ease(u))})},
+  melody(b,first){ML.set(b>=1);let j=first;loop(t=>{ML.fn(t+1000,j);j=false})},
+  types(b){chanEls.forEach((c,i)=>{c.classList.toggle('dimmed',(b>=1&&b<=5&&i!==b-1)||(b===6&&i===4));c.classList.toggle('lit',(b>=1&&b<=5&&i===b-1)||(b===6&&i<4))});
+    const on=b>=1&&b<=5?TY[b-1][4]:[];['a','s','pi','L'].forEach(k=>$('#tm-'+k).classList.toggle('lit',on.includes(k)))},
+  design(b){allCells.forEach(c=>c.classList.remove('hl'));$('#cellread').textContent='';if(b<3)return;
+    const order=['P-I-1','P-F-1','C-I-1','C-F-1','P-I-0','P-F-0','C-I-0','C-F-0'];let k=0;
+    const show=()=>{allCells.forEach(c=>c.classList.toggle('hl',c.dataset.k===order[k]));const [a,d,v]=order[k].split('-');
+      $('#cellread').textContent=`Cell ${k+1} of 8 · ${a==='P'?'Song prime':'Instrumental control'} · ${d==='I'?'Immigration':'Foreign policy'} · ${v==='1'?'True':'False'} claim · 300 planned`;k=(k+1)%8};show();every(4000,show)},
+  stim(){loop(STM)},
+  pred(b){PR(b)},
+};
+function render(){const sl=slides[idx];if(lastIdx!==idx)AUTO.paused=false;stopAuto();
+  slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('[data-b]',sl).forEach(e=>e.classList.toggle('on',+e.dataset.b<=beat));
+  const h=HOOK[sl.dataset.id];if(h)h(beat,lastIdx!==idx);
+  $('#footr').textContent=String(idx+1).padStart(2,'0')+' / '+N;$('#prog').style.width=((idx+(maxB(sl)?beat/(maxB(sl)+1):0))/(N-1)*100)+'%';
+  if(location.hash!=='#slide-'+(idx+1))history.replaceState(null,'','#slide-'+(idx+1));
+  lastIdx=idx;updNotes();updOver()}
+const next=()=>{if(beat<maxB(slides[idx]))beat++;else if(idx<N-1){idx++;beat=0}render()};
+const back=()=>{if(beat>0)beat--;else if(idx>0){idx--;beat=maxB(slides[idx])}render()};
+const jump=(i,b=0)=>{idx=Math.max(0,Math.min(N-1,i));beat=Math.max(0,Math.min(maxB(slides[idx]),b));render()};
+window.__deck={get state(){return{si:idx,bi:beat,n:maxB(slides[idx])+1,slides:N}},show:jump};
+/* scale */
+const stage=$('#stage');const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`};addEventListener('resize',fit);fit();
+/* ui */
+const ui=$('#ui');let notes=null,over=null,help=null;
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+function updNotes(){if(!notes)return;const sl=slides[idx];const nx=slides[idx+1];notes.querySelector('p').textContent=$('.sn',sl)?.textContent.trim()||'';
+  notes.querySelector('.meta').innerHTML=`${idx+1} / ${N} · step ${beat}/${maxB(sl)}<br>next: ${nx?nx.dataset.title:'end'}`}
+const tNotes=()=>{if(notes){notes.remove();notes=null;return}notes=el('notes','<p></p><div class="meta"></div>');ui.append(notes);updNotes()};
+function updOver(){if(!over)return;$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+const tOver=()=>{if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b>${sl.dataset.title}</b>`;b.onclick=()=>{tOver();jump(i)};over.append(b)});ui.append(over);updOver();over.querySelector('[aria-current=true]')?.focus()};
+const tHelp=()=>{if(help){help.remove();help=null;return}help=el('help',[['Next','→  Space  PageDown  click'],['Back','←  PageUp'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','.  or  B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)};
+const black=$('#black');
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!black.hidden){black.hidden=true;return}if(!e.repeat)next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(N-1);
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')black.hidden=!black.hidden;else if(k==='Escape'){over&&tOver();help&&tHelp()}});
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;next()});
+black.addEventListener('click',()=>{black.hidden=true});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():back()}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else render()});
+const m=/^#slide-(\d+)$/.exec(location.hash);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+addEventListener('hashchange',()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==idx)jump(+m[1]-1)});
+render();
+})();
+</script>
+
+</body>
+</html>

@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <meta charset="utf-8">
-<title>Secret Weapon Talk</title>
+<title>Show, Hide, or Say Nothing</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: CGSR/LLNL lab template. One letterboxed 1920x1080 white stage, geometry taken from the pptx (EMU -> px at 144/in). Light only, by template. */
@@ -167,6 +167,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
 .r4 .card h3{font-size:38px}
 .r4 .card p{font-size:32px}
 .r4 .chip{margin-top:auto;min-height:72px;font-size:30px}
+.r4.t .card{height:auto;min-height:250px}.r4.t .card p{font-size:28px}
 .r4low{display:grid;grid-template-columns:420px 1fr;gap:40px;align-items:center}
 .twot{display:grid;grid-template-columns:922px 1fr;gap:48px;height:490px}
 .cable{background:var(--navy);border-radius:16px;color:#fff;padding:30px 41px;display:flex;flex-direction:column;gap:20px}
@@ -183,14 +184,14 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
 .qrow .card{padding:20px 30px;font-size:32px;border-radius:8px}
 </style>
 
-<div id="viewport"><div id="stage" role="region" aria-roledescription="slide deck" aria-label="Showing a Secret Weapon">
+<div id="viewport"><div id="stage" role="region" aria-roledescription="slide deck" aria-label="Show, Hide, or Say Nothing">
 
 <!-- 1 -->
-<section class="slide s-title" data-title="Showing a Secret Weapon" data-sec="intro" data-foot="title">
+<section class="slide s-title" data-title="Show, Hide, or Say Nothing" data-sec="intro" data-foot="title">
   <div class="logo" role="img" aria-label="Center for Global Security Research"></div>
-  <h1>Showing a Secret Weapon</h1>
+  <h1>Show, Hide, or Say Nothing</h1>
   <div class="rule"></div>
-  <div class="sub">Hypersonic and anti-satellite disclosure decisions, 2007–2021</div>
+  <div class="sub">Hypersonic and anti-satellite weapons, 2007–2021</div>
   <div class="wip">Work in progress</div>
   <div class="auth"><b>Jonathan Walberg, Research Associate</b><br>University of Virginia | Center for Global Security Research</div>
   <div class="prep">Prepared by LLNL under Contract DE-AC52-07NA27344.</div>
@@ -258,10 +259,10 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
 </section>
 
 <!-- 6 -->
-<section class="slide" data-title="This chapter: seven decisions, 2007–2021" data-sec="intro" data-hook="timeline">
-  <h2 class="ttl">This chapter: seven decisions, 2007–2021</h2>
-  <div class="body" style="top:288px;gap:18px">
-    <div class="dgrid">
+<section class="slide" data-title="This chapter: eleven decisions, 2007–2021" data-sec="intro" data-hook="timeline">
+  <h2 class="ttl">This chapter: eleven decisions, 2007–2021</h2>
+  <div class="body" style="top:262px;gap:14px">
+    <div class="dgrid" style="row-gap:12px">
       <div class="st b" data-b="1">China</div>
       <button class="cell b" data-b="1" data-go="case-cn07" data-k="cn07">Anti-satellite test, Jan. 2007</button>
       <button class="cell b" data-b="1" data-go="case-cn21" data-k="cn21">Orbital glide test, 2021</button>
@@ -270,14 +271,18 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
       <button class="cell b" data-b="2" data-go="case-ru18" data-k="kin">Kinzhal, Mar. 2018</button>
       <button class="cell b" data-b="2" data-go="case-ru18" data-k="av1">Avangard, Mar. 2018</button>
       <button class="cell b" data-b="2" data-go="case-ru18b" data-k="av2">Avangard flight test, Dec. 2018</button>
+      <div class="st b" data-b="2" style="font-size:30px;line-height:1.1;text-align:center">Russia (space)</div>
+      <button class="cell b" data-b="2" data-go="case-ru20" data-k="nd20">Nudol tests, Apr. and Dec. 2020</button>
+      <button class="cell b" data-b="2" data-go="case-ru20" data-k="ks20">Kosmos-2543, July 2020</button>
+      <button class="cell b" data-b="2" data-go="case-ru20" data-k="nd21">Nudol intercept, Nov. 2021</button>
       <div class="st b" data-b="3">India</div>
       <button class="cell b" data-b="3" data-go="case-in19" data-k="in19">Anti-satellite test, Mar. 2019</button>
     </div>
     <div class="viz b" data-b="3" style="height:110px;flex:none"><svg id="tl-svg" viewBox="0 0 1686 110" role="group" aria-label="The seven decisions on a time axis"></svg></div>
-    <p class="b" data-b="4" style="margin:0;font-size:30px"><b style="color:var(--blue)">What it tests:</b> whether states show the minimum needed to be believed and keep design off the record — and what they do about tests the rival has already seen.</p>
+    <p class="b" data-b="4" style="margin:0;font-size:28px"><b style="color:var(--blue)">What it tests:</b> whether states show the minimum needed to be believed and keep design off the record — and what they do about tests the rival has already seen.</p>
     <div class="take b" data-b="4"><b>Takeaway:</b>Same rival in every case (the United States), so differences come from the sender and the system.</div>
   </div>
-  <aside class="notes">Three states, two weapon types, seven decisions. All faced the United States as the main rival. Holding the rival constant lets the chapter vary the sender and the system. These are low-vulnerability cases, so they probe how the mechanism works rather than test the comparative claim.</aside>
+  <aside class="notes">Three states, two weapon types, eleven decisions: the seven main decisions plus four Russian counterspace decisions from 2020–2021 (two Nudol flight tests, Kosmos-2543, and the November 2021 intercept). All faced the United States as the main rival. Holding the rival constant lets the chapter vary the sender and the system. These are low- and medium-vulnerability cases, so they probe how the mechanism works rather than test the comparative claim.</aside>
 </section>
 
 <!-- 7 -->
@@ -310,7 +315,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
 
 <!-- 9 -->
 <section class="slide divider" data-title="The cases" data-sec="cases">
-  <div class="kicker">Six events, seven decisions</div>
+  <div class="kicker">Ten events, eleven decisions</div>
   <div class="band"><span>The cases</span></div>
   <aside class="notes">A short background on each case before the results: what happened, what the state said, and what the United States already knew.</aside>
 </section>
@@ -381,7 +386,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
     </div>
     <div class="take"><b>Takeaway:</b>Same sender, same rival: the posture moved when there was a test the rival could watch. Design stayed withheld.</div>
   </div>
-  <aside class="notes">March 1, 2018: animation, more than Mach 20 claimed, appearance explicitly withheld: partial. July 19: defense ministry videos make the flat planform visible. December 26, 2018: the Kremlin announces a flight from Dombarovsky to the Kura range in Kamchatka, with vertical and horizontal maneuvers and the target hit on time; Putin calls it 'a great New Year's present for the country'; Borisov later claims speeds close to 30 Machs. Coded full because the flight was observable to U.S. early warning, although no U.S. official has publicly confirmed tracking it. November 2019: shown to New START inspectors, who could not tell glider from shroud. There is still no public image of the vehicle.</aside>
+  <aside class="notes">March 1, 2018: animation, more than Mach 20 claimed, appearance explicitly withheld: partial. July 19: defense ministry videos make the flat planform visible. December 26, 2018: the Kremlin announces a flight from Dombarovsky to the Kura range in Kamchatka, with vertical and horizontal maneuvers and the target hit on time; Putin calls it 'a great New Year's present for the country'; Borisov later claims speeds close to 30 Machs. Coded full because the claim that the vehicle hit its target on time could be checked where the flight ended, in the Kamchatka impact area the Cobra Dane radar was built to watch, although no U.S. official has publicly confirmed tracking it. On a strict reading it is partial, since the maneuver itself could not be observed. November 2019: shown to New START inspectors, who could not tell glider from shroud. There is still no public image of the vehicle.</aside>
 </section>
 
 <!-- 13 -->
@@ -402,9 +407,9 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
   <div class="R">
     <div class="card b" data-b="4" style="flex:1"><h3>What went on the record</h3><p class="quote">Same-day FAQ: the test “is not directed against any country” and “provides credible deterrence against threats to our growing space-based assets.”</p></div>
     <div class="card b" data-b="5"><h3>What the U.S. already knew</h3><p>Any destructive test would be tracked by the U.S., China and others — as DRDO’s chief said, “the satellite is tracked by many stations”</p></div>
-    <div class="codes b" data-b="6"><span class="chip g">Posture:<span>Full</span></span><span class="chip gr">Design:<span>Mostly withheld</span></span></div>
+    <div class="codes b" data-b="6"><span class="chip g">Posture:<span>Full</span></span><span class="chip gr">Design:<span>Partly shown</span></span></div>
   </div>
-  <aside class="notes">This is the case behind the Chidambaram–Reddy exchange. India's claim pointed at an event every tracking network recorded, so it is coded full. India later gave a claimed accuracy, more than proof required, which the election and status explain better than the argument. It withheld the interceptor's reach and seeker.</aside>
+  <aside class="notes">This is the case behind the Chidambaram–Reddy exchange. India's claim pointed at an event every tracking network recorded, so it is coded full. India later gave a claimed accuracy and some interceptor subsystems, more than proof required, which the election and status explain better than the argument. It claimed but did not demonstrate the interceptor's reach, and withheld seeker data. One wrinkle: a first attempt on February 12, 2019 failed; only after The Diplomat reported it did DRDO describe the event as a successful missile-defense trial. That counts against the extension.</aside>
 </section>
 
 <!-- 14 -->
@@ -451,6 +456,23 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
   <aside class="notes">The hardest case for the argument. The U.S. had already seen the test, so denying protected nothing, yet China denied it was a weapon while a semi-official paper claimed the capability. Senior U.S. officers then challenged it on the record; Milley called it very close to a Sputnik moment. Green and Long's technological account does better here than the argument.</aside>
 </section>
 
+<!-- 15b -->
+<section class="slide" data-title="Russia’s counterspace tests" data-sec="cases" id="case-ru20">
+  <h2 class="ttl">Russia’s counterspace tests</h2>
+  <div class="date" style="position:absolute;left:117px;top:245px">April 2020 – November 2021 — four tests that U.S. Space Command made public</div>
+  <div class="body" style="top:317px;gap:22px">
+    <div class="r4 t">
+      <div class="card b" data-b="1"><h3>Nudol, Apr. 2020</h3><p>Space Command names an ASAT test; Moscow attacks the charge, not the test</p><span class="chip nv">Concealment</span></div>
+      <div class="card b" data-b="1"><h3>Kosmos-2543, July 2020</h3><p>Called an “inspection”; U.S. says it released an object</p><span class="chip nv">Concealment</span></div>
+      <div class="card b" data-b="1"><h3>Nudol, Dec. 2020</h3><p>Named by Space Command; “no official announcement”</p><span class="chip nv">Concealment</span></div>
+      <div class="card b" data-b="2"><h3>Nudol intercept, Nov. 2021</h3><p>Destroys Kosmos-1408; next day, precision “worthy of a goldsmith”</p><span class="chip g">Full</span></div>
+    </div>
+    <p class="b" data-b="3" style="margin:0;font-size:30px"><b style="color:var(--blue)">The pattern:</b> silence or a relabel for non-destructive tests the U.S. exposed; acknowledged within a day the destructive one whose debris anyone could track. Interceptor never named.</p>
+    <div class="take b" data-b="3"><b>Takeaway:</b>Same sender, same rival, opposite postures: three concealments and one full revelation.</div>
+  </div>
+  <aside class="notes">Four decisions outside the main comparison. Russia had flown the Nudol since 2014 with only routine navigational warnings. In April 2020 U.S. Space Command named a test; Russia's Foreign Ministry attacked the U.S. charge without addressing the test: concealment. July 2020: Russia announced an inspection of one of its own satellites; Space Command said Kosmos-2543 had released an object, inconsistent with an inspector: acknowledging the event but not a weapon counts as concealment, the same code as China's spacecraft in 2021. December 2020: another Nudol test, no official announcement. November 15, 2021: a Nudol missile destroyed Kosmos-1408, creating more than 1,500 pieces of trackable debris; Russia confirmed the next day, named the target and claimed accuracy: full revelation, but after U.S. exposure. These 2020 cases were found by searching for concealments, so they are not a random sample.</aside>
+</section>
+
 <!-- 16 -->
 <section class="slide divider" data-title="What the cases show" data-sec="results">
   <div class="kicker">Four results</div>
@@ -471,14 +493,14 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
         <tr data-p="1"><td>Russia, Kinzhal, Mar. 2018</td><td>Carrier releasing the missile; unverifiable speed and range</td><td class="pc pc-1">Partial</td><td>Carrier shown</td></tr>
         <tr data-p="1"><td>Russia, Avangard, Mar. 2018</td><td>Claimed speed and maneuver; animation only</td><td class="pc pc-1">Partial</td><td>Withheld</td></tr>
         <tr data-p="2"><td>Russia, Avangard, Dec. 2018</td><td>Announced flight: launch area, target range, maneuver</td><td class="pc pc-2">Full</td><td>Withheld</td></tr>
-        <tr data-p="2"><td>India, ASAT test, Mar. 2019</td><td>Intercept in low earth orbit, matched by global tracking</td><td class="pc pc-2">Full</td><td>Mostly withheld</td></tr>
+        <tr data-p="2"><td>India, ASAT test, Mar. 2019</td><td>Intercept in low earth orbit, matched by global tracking</td><td class="pc pc-2">Full</td><td>Partly shown</td></tr>
         <tr data-p="1"><td>China, DF-17, Oct. 2019</td><td>Launchers on parade; no performance data</td><td class="pc pc-1">Partial</td><td>Exterior shown</td></tr>
         <tr data-p="0"><td>China, orbital test, 2021</td><td>“Not missile, but a spacecraft”; second test ignored</td><td class="pc pc-0">Concealment</td><td>Withheld</td></tr>
       </tbody>
     </table>
-    <div class="take b" data-b="4"><b>Takeaway:</b>Full revelation happened only when there was a test the rival could watch; design almost never went on the record.</div>
+    <div class="take b" data-b="4"><b>Takeaway:</b>With the four Russian counterspace decisions: 4 concealments, 4 partial, 3 full. Full came only with a test the rival could watch.</div>
   </div>
-  <aside class="notes">Walk the table top to bottom. Four of the seven are partial: the state proved the weapon existed but made no performance claim the U.S. could check. The two full codes are the two announced tests the world could watch. The one concealment is China 2021. Design was withheld or only partly shown in every case.</aside>
+  <aside class="notes">Walk the table top to bottom. Four of the seven are partial: the state proved the weapon existed but made no performance claim the U.S. could check. The two full codes are the two announced tests the world could watch. The one concealment is China 2021. Design was withheld or only partly shown in every case. Adding the four Russian counterspace decisions gives eleven: four concealments, four partial, three full. Three codes are borderline: the December Avangard could be partial, China 2007 could be concealment, China 2021 could be partial.</aside>
 </section>
 
 <!-- 18 -->
@@ -524,20 +546,20 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
 <section class="slide" data-title="Result 4: tests the rival has already seen" data-sec="results">
   <h2 class="ttl">Result 4: tests the rival has already seen</h2>
   <div class="body" style="top:252px;gap:22px">
-    <div class="howto"><span><b>How to read it:</b> the model is silent when the rival already saw the test; the chapter’s extension predicts the state will acknowledge it.</span></div>
-    <div class="r4">
-      <div class="card b" data-b="1"><h3>China 2007</h3><p>Confirmed twelve days late</p><span class="chip gr">Source of the idea</span></div>
-      <div class="card b" data-b="2"><h3>Russia Dec. 2018</h3><p>Announced the same day</p><span class="chip g">Success</span></div>
-      <div class="card b" data-b="2"><h3>India 2019</h3><p>Announced the same day</p><span class="chip g">Success</span></div>
-      <div class="card b" data-b="3"><h3>China 2021</h3><p>“Not missile, but a spacecraft”</p><span class="chip o">Failure</span></div>
+    <div class="howto"><span><b>How to read it:</b> the model is silent when the rival already saw the test; the chapter’s extension predicts the state will acknowledge it promptly.</span></div>
+    <div class="r4 t">
+      <div class="card b" data-b="1"><h3>Source</h3><p>China 2007 and its later intercept announcements</p><span class="chip gr">Not scored</span></div>
+      <div class="card b" data-b="2"><h3>Successes (3)</h3><p>Avangard Dec. 2018; India Mar. 2019; Nudol Nov. 2021</p><span class="chip g">Acknowledged</span></div>
+      <div class="card b" data-b="3"><h3>Failures (6)</h3><p>China July and Aug. 2021; India Feb. 2019; Nudol Apr. and Dec. 2020; Kosmos-2543</p><span class="chip o">Not acknowledged</span></div>
+      <div class="card b" data-b="4"><h3>Caveats</h3><p>1988 notice rule required the Avangard launch; 2020 cases found by searching</p><span class="chip nv">Weakens both</span></div>
     </div>
     <div class="r4low b" data-b="4">
-      <div><div style="font-size:88px;font-weight:700;color:var(--blue);line-height:1">2 of 3</div><div style="font-size:26px;color:var(--grey)">out-of-sample predictions held</div></div>
+      <div><div style="font-size:88px;font-weight:700;color:var(--blue);line-height:1">3 of 9</div><div style="font-size:26px;color:var(--grey)">predictions held outside the source</div></div>
       <p style="margin:0;font-size:30px"><b style="color:var(--blue)">Sharpest contrast:</b> two strategic glide vehicles, same rival, both flights observable — Russia named its test, China called its a spacecraft.</p>
     </div>
-    <div class="take b" data-b="5"><b>Takeaway:</b>The extension mostly works, but China 2021 is a real failure that a technological account explains better.</div>
+    <div class="take b" data-b="5"><b>Takeaway:</b>The extension fails more often than it works; on China 2021, Green and Long’s technological account does better.</div>
   </div>
-  <aside class="notes">Chapter 2's model says nothing here: acknowledging a test the rival watched tells it nothing new. The chapter's extension says acknowledge anyway, because acknowledgment moves the public record, which matters to legislatures, allies and lawmakers. The extension comes from China's practice from 2007 on, so 2007 is in sample. Out of sample: Russia 2018 and India 2019 acknowledged the same day; China 2021 denied. Two of three.</aside>
+  <aside class="notes">Chapter 2's model says nothing here: acknowledging a test the rival watched tells it nothing new. The chapter's extension says acknowledge anyway, because acknowledgment moves the public record. The universe is observed tests that were destructive or that the sender, its rival, or the United States described in public; prompt means within about two days of the test or of its public exposure. The extension comes from China's practice from 2007 on, so that is not scored. Outside it: three successes (the December 2018 Avangard flight, India 2019, Russia's November 2021 intercept a day after U.S. statements) and six failures (China's July and August 2021 tests, India's failed February 2019 attempt, two Nudol tests and Kosmos-2543 in 2020). The Avangard success is weak, since the 1988 agreement already required notice of the launch. Destructive tests were acknowledged and non-destructive ones mostly not, an idea for future cases, not a finding.</aside>
 </section>
 
 <!-- 21 -->
@@ -564,9 +586,10 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
     <div class="exp">
       <div class="col b" data-b="1"><div class="hd g">Explains</div><div class="card"><ul class="bul" style="font-size:30px">
         <li>Disclosure where the model is determinate: Avangard (Mar. 2018), DF-17</li>
-        <li>Acknowledgment of observed tests: Russia 2018, India 2019</li>
+        <li>Acknowledgment of some observed tests: Russia 2018 and 2021, India 2019</li>
         <li>Design withheld in most decisions; Kinzhal shows design when proof required it</li></ul></div></div>
       <div class="col b" data-b="2"><div class="hd o">Does not explain</div><div class="card"><ul class="bul" style="font-size:30px">
+        <li>Most observed tests outside the source: 3 successes, 6 failures</li>
         <li>China’s 2021 denial (a technological account does better)</li>
         <li>The combat laser shown as hardware</li>
         <li>Volume and timing: elections, routines, arms control, status</li>
@@ -582,9 +605,9 @@ input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer
   <h2 class="ttl">Where I would value your judgment</h2>
   <div class="body" style="top:270px;gap:26px">
     <div class="qrow b" data-b="1"><span class="num-c sm">1</span><div class="card">Is “points to an event the rival could observe” the right bar for full revelation, even when the rival never confirms tracking it?</div></div>
-    <div class="qrow b" data-b="2"><span class="num-c sm">2</span><div class="card">Are the vulnerability ratings defensible — Kinzhal moderate at the floor, Avangard low, design medium?</div></div>
+    <div class="qrow b" data-b="2"><span class="num-c sm">2</span><div class="card">Are the vulnerability ratings defensible — Kinzhal medium at the floor, Avangard low, design medium?</div></div>
     <div class="qrow b" data-b="3"><span class="num-c sm">3</span><div class="card">Have you seen the two-tier floor in practice: a rival holding back a public challenge to protect sources?</div></div>
-    <div class="qrow b" data-b="4"><span class="num-c sm">4</span><div class="card">Why did China call its 2021 glide test a spacecraft when Russia had announced its own on the day it flew?</div></div>
+    <div class="qrow b" data-b="4"><span class="num-c sm">4</span><div class="card">Why did China call its 2021 glide test a spacecraft, and Russia stay silent on its 2020 Nudol tests, when both acknowledged destructive tests?</div></div>
     <p class="b" data-b="4" style="margin:0;font-size:24px;font-style:italic;color:var(--grey)">Open-source pointers only, please.</p>
   </div>
   <aside class="notes">These are the calls a technical audience can test better than my committee. Open-source pointers only, please; I am not asking anyone to confirm what U.S. intelligence did or did not track.</aside>
@@ -718,8 +741,8 @@ hooks.timeline={init(s){const svg=s.querySelector('#tl-svg'),cells=[...s.querySe
   S('line',{x1:60,x2:1650,y1:44,y2:44,stroke:C.rule,'stroke-width':3},svg);
   S('rect',{x:330,y:30,width:180,height:28,fill:'#fff'},svg);S('text',{x:420,y:51,'text-anchor':'middle',fill:C.grey,'font-size':20},svg,'2009–2017');
   [2007,2018,2019,2020,2021].forEach(y=>{S('line',{x1:X(y),x2:X(y),y1:34,y2:54,stroke:C.grey,'stroke-width':2},svg);S('text',{x:X(y)+(y<2009?0:135),y:92,'text-anchor':'middle',fill:C.grey,'font-size':22},svg,y)});
-  const P=[['cn07',2007.03,C.blue,0],['kin',2018.17,C.blue,-1],['av1',2018.17,C.blue,1],['av2',2018.99,C.blue,0],['in19',2019.24,C.blue,0],['df17',2019.75,C.blue,0],['cn21',2021.57,C.blue,0]];
-  const lane={cn07:'China',cn21:'China',df17:'China',kin:'Russia',av1:'Russia',av2:'Russia',in19:'India'};
+  const P=[['cn07',2007.03,C.blue,0],['kin',2018.17,C.blue,-1],['av1',2018.17,C.blue,1],['av2',2018.99,C.blue,0],['in19',2019.24,C.blue,0],['df17',2019.75,C.blue,0],['cn21',2021.57,C.blue,0],['nd20',2020.29,C.blue,0],['ks20',2020.54,C.blue,0],['nd21',2021.87,C.blue,0]];
+  const lane={cn07:'China',cn21:'China',df17:'China',kin:'Russia',av1:'Russia',av2:'Russia',in19:'India',nd20:'Russia',ks20:'Russia',nd21:'Russia'};
   const col={China:C.blue,Russia:C.navy,India:C.green};
   P.forEach(([k,d,_,dx])=>{const cx=X(d)+dx*14,c=S('circle',{cx,cy:44,r:12,fill:col[lane[k]],stroke:'#fff','stroke-width':3,class:'hit',style:'cursor:pointer'},svg);
     const cell=cells.find(x=>x.dataset.k===k);c.addEventListener('mouseenter',()=>cell.classList.add('hot'));c.addEventListener('mouseleave',()=>cell.classList.remove('hot'));
@@ -811,7 +834,7 @@ hooks.r2={init(s){const svg=s.querySelector('#r2-svg'),det=s.querySelector('#r2-
   const D=[['Russia, Kinzhal, 2018','No public U.S. record found','Medium','High','Not determined','Kinzhal'],
     ['China, ASAT, 2007','Monitored earlier tests; watched this one','Low','Medium','Acknowledge (extension)','China ’07'],
     ['Russia, Avangard, Mar. 2018','Tests reported 2015–16; in the 2018 NPR','Low','Medium','Disclose (model)','Avangard Mar.'],
-    ['Russia, Avangard, Dec. 2018','As above; ICBM-range flight observable','Low','Medium','Acknowledge (extension)','Avangard Dec.'],
+    ['Russia, Avangard, Dec. 2018','As above; Kamchatka impact area watched by U.S. radar','Low','Medium','Acknowledge (extension)','Avangard Dec.'],
     ['India, ASAT, 2019','Any destructive test would be tracked','Low','Medium','Acknowledge (extension)','India ’19'],
     ['China, DF-17, 2019','At least nine tests reported since 2014','Low','Medium','Disclose (model)','DF-17'],
     ['China, orbital test, 2021','U.S. tracked the flight','Low','Med.–high','Acknowledge (extension)','China ’21']];

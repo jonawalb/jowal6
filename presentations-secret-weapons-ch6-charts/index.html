@@ -203,7 +203,6 @@ const SL=[
   ${A(240,265,1590,288,'Showing a Secret Weapon','font:700 108px/1.05 var(--f-display);color:var(--title);display:flex;align-items:center')}
   ${A(240,553,1680,0,'','border-top:2px solid #2f5fc4')}
   ${A(240,586,1440,67,'Hypersonic and anti-satellite disclosure decisions, 2007–2021','font-size:40px;color:var(--ink);display:flex;align-items:center')}
-  ${A(240,653,678,76,'Work in progress','font-size:36px;color:var(--ink);display:flex;align-items:center')}
   ${A(849,880,981,67,'Jonathan Walberg, Research Associate','font-size:28px;font-weight:700;text-align:right;display:flex;align-items:center;justify-content:flex-end')}
   ${A(849,952,981,43,'University of Virginia | Center for Global Security Research','font-size:28px;text-align:right;display:flex;align-items:center;justify-content:flex-end')}
   ${A(14,950,413,34,'Prepared by LLNL under Contract DE-AC52-07NA27344.','font-size:16px;color:var(--fine);display:flex;align-items:center')}
@@ -211,14 +210,14 @@ const SL=[
   ${A(494,1016,1009,58,'The views and opinions of authors expressed herein do not necessarily state or reflect those of the United States government or Lawrence Livermore National Security, LLC, and shall not be used for advertising or product endorsement purposes.','font-size:18px;line-height:1.25;display:flex;align-items:center')}
   <img class="a" src="${IMG.nnsa}" alt="National Nuclear Security Administration" style="left:1682px;top:1015px;width:154px;height:auto">
   <div class="a num">1</div>`,
- n:'One chapter of the dissertation, Secret Weapons. I will spend a few minutes on the project as a whole, then walk through the cases, then the results, and end with the questions I most want your help on.'},
+ n:''},
 
 {t:'The puzzle',beats:1,html:TTL('The puzzle')+
   [[117,'Russia, March 2018','Putin unveils six new strategic weapons, including the Kinzhal and Avangard hypersonic systems, in a televised address','Revealed','var(--green)'],
    [996,'China, October 2021','After a press report of an orbital glide test, the Foreign Ministry says: “it’s not missile, but a spacecraft”','Denied','var(--orange)']]
   .map(([x,h,b,l,c])=>A(x,288,806,418,'','','card')+A(x+43,310,720,72,h,'font-size:40px;display:flex;align-items:center','h')+A(x+43,396,720,216,b,'font-size:32px;line-height:1.3')+A(x+43,605,259,72,l,`background:${c};font-size:32px`,'btn')).join('')+
   A(117,756,1685,173,`<span><b class="h">The question:</b> why do states reveal some military capabilities and conceal others — and when they reveal, how much do they show?</span>`,'font-size:40px;line-height:1.3','','data-beat="1"'),
- n:'Two states, similar weapons, opposite choices. Russia put the Kinzhal and the Avangard in a televised presidential address. China said its 2021 orbital glide test was a spacecraft. The project asks why states show some weapons and hide others, and what exactly they show.\n\nClick 1 = the question.'},
+ n:''},
 
 {t:'The conceal–reveal dilemma',beats:2,html:TTL('The conceal–reveal dilemma')+
   [[117,'Reveal','var(--green)','Leverage: the rival believes you are stronger and concedes more in bargaining','The rival learns what to counter, eroding the weapon’s battlefield edge'],
@@ -227,14 +226,14 @@ const SL=[
     A(x,396,806,418,'','','card')+A(x+43,418,720,187,`<b style="color:var(--green)">Gain:</b>&nbsp; ${g}`,'font-size:32px;line-height:1.3','','data-beat="1"')+
     A(x+43,598,720,202,`<b style="color:var(--orange)">Cost:</b>&nbsp; ${k}`,'font-size:32px;line-height:1.3','','data-beat="2"')).join('')+
   TAKE(857,'Which way the trade-off cuts depends on how much the rival could do with what it learns.',2),
- n:'The core trade-off of the book. Revealing a weapon makes the rival believe you are stronger, so it concedes more in bargaining. But revealing also tells the rival what to counter, which erodes the battlefield edge that made the weapon worth having. Concealing keeps the edge but forgoes the leverage, and a rival that underestimates you may push into a war it would have avoided.\n\nClicks: 1 = gains, 2 = costs + takeaway.'},
+ n:''},
 
 {t:'The argument: operational vulnerability',beats:2,html:TTL('The argument: operational vulnerability')+
   [['Vulnerability drives disclosure','States reveal capabilities when showing them lets the rival counter little, and conceal them when it lets the rival counter much.'],
    ['It depends on the rival','The same technology may be revealed to a rival that cannot counter it and concealed from one that can.'],
    ['Partial disclosure is the middle path','Prove the weapon exists without showing how it works: enough to gain leverage, not enough to build a counter.']]
   .map(([h,b],i)=>{const y=[295,504,713][i];return `<div data-beat="${i}">`+A(117,y,101,101,i+1,'font-size:44px','circ')+A(252,y-14,1541,72,h,'font-size:40px;display:flex;align-items:center','h')+A(252,y+58,1541,122,b,'font-size:32px;line-height:1.3')+`</div>`}).join(''),
- n:'Operational vulnerability: how far revealing a capability lets this particular rival neutralize part of its battlefield advantage. Because it depends on the rival, the same technology can be shown to one rival and hidden from another. And states have a middle option: prove the weapon exists without showing how it works.\n\nClicks: 1 = point 2, 2 = point 3.'},
+ n:''},
 
 {t:'The project: a model, a dataset, and paired cases',beats:0,html:TTL('The project: a model, a dataset, and paired cases')+
   [['Model','formal bargaining model','How states weigh battlefield advantage, leverage, and the risk of war; extended to multiple audiences, adversarial or allied'],
@@ -243,7 +242,7 @@ const SL=[
   .map(([n,l,b],i)=>{const x=[117,688,1260][i];return A(x,288,533,533,'','','card')+A(x+36,310,461,130,n,'font-size:80px;font-weight:700;color:var(--blue);display:flex;align-items:center')+
     A(x+36,439,461,65,l,'font-size:30px;color:var(--grey);display:flex;align-items:center')+A(x+36,511,461,302,b,'font-size:30px;line-height:1.3')}).join('')+
   TAKE(857,'Most variation lies within states: the same state reveals some weapons and conceals others.'),
- n:'Three parts. A formal bargaining model of revelation, partial disclosure and concealment, including multiple audiences. A dataset of 730 disclosure events by 111 states from 512 BCE to 2025 in five domains. And paired case studies: U.S. stealth in 1980 and 1988, and today\'s chapter on hypersonics and anti-satellite tests. The prospectus covered the model; today is one of the cases.'},
+ n:''},
 
 {t:'This chapter: seven decisions, 2007–2021',beats:0,html:TTL('This chapter: seven decisions, 2007–2021')+
   [['China',288,[['Anti-satellite test, Jan. 2007','cn07'],['Orbital glide test, 2021','cn21'],['DF-17 parade, Oct. 2019','df17']]],
@@ -254,7 +253,7 @@ const SL=[
        return A([418,886,1354][j],y,446,122,`<span>${t}</span><span class="yr" aria-hidden="true"><i style="left:${pct}%"></i></span>`,'','cell',`role="button" tabindex="-1" data-go="${d.s}" title="Open this case"`)}).join('')).join('')+
   A(117,756,1685,130,`<span><b class="h">What it tests:</b> whether states show the minimum needed to be believed and keep design off the record — and what they do about tests the rival has already seen.</span>`,'font-size:32px;line-height:1.3')+
   TAKE(893,'Same rival in every case (the United States), so differences come from the sender and the system.'),
- n:'Three states, two weapon types, seven decisions. All faced the United States as the main rival. Holding the rival constant lets the chapter vary the sender and the system. These are low-vulnerability cases, so they probe how the mechanism works rather than test the comparative claim.\n\n(Web bonus: each decision tile opens its case slide; the small line under it places the decision on 2007–2021.)'},
+ n:''},
 
 {t:'Two kinds of vulnerability',beats:1,html:TTL('Two kinds of vulnerability')+
   [['Vulnerability at the floor','How much the rival gains from the least a state must show to be believed.','If the rival has tracked the tests for years, a name and an animation suffice — the floor is cheap.'],
@@ -262,7 +261,7 @@ const SL=[
   .map(([h,b,e],i)=>{const x=[117,996][i];return `<div data-beat="${i}">`+A(x,288,806,526,'','','card')+A(x+36,318,72,72,i+1,'font-size:36px','circ')+A(x+130,318,640,72,h,'font-size:40px;display:flex;align-items:center','h')+
     A(x+36,420,734,200,b,'font-size:32px;line-height:1.3')+A(x+36,640,734,150,`<b>Example:</b> ${e}`,'font-size:28px;line-height:1.3;color:var(--grey)','it')+`</div>`}).join('')+
   TAKE(857,'Prediction: show what the floor requires, withhold design when design is vulnerable. Claims the rival cannot check are cheap talk.',1),
- n:'The chapter splits vulnerability in two. The floor: to be believed, a state must show at least something verifiable; how much would that minimum help the rival? Design: shape, seeker, guidance, carrier, basing, the details a rival needs to build a counter. Unverifiable claims, like a stated top speed, are cheap talk and do not count.\n\nClick 1 = design + takeaway.'},
+ n:''},
 
 {t:'Three postures, coded from the public record',beats:0,html:TTL('Three postures, coded from the public record')+
   [['Concealment','var(--navy)','Nothing on the record, or a denial that any weapon was involved','China 2021: “not missile, but a spacecraft”'],
@@ -272,23 +271,23 @@ const SL=[
     A(x+36,396,461,173,b,'font-size:32px;line-height:1.3;color:#fff')+A(x+36,576,461,137,`<b class="it">e.g.</b> <span class="it">${e}</span>`,'font-size:28px;line-height:1.3;color:#fff;display:flex;align-items:flex-end')}).join('')+
   A(117,749,1685,108,'Design (shape, carrier, basing) is coded separately: withheld, partly shown, or shown.','font-size:30px;color:var(--grey);display:flex;align-items:center')+
   TAKE(857,'A weapon shown without an observable test can reach only partial disclosure, however much is claimed for it.'),
- n:'Every decision gets one of three codes. The key rule is that the code reflects what the state itself put on the record, not what the rival knew from its own intelligence. A performance claim counts only if it points to something the rival could observe, like a tracked test. That is why a weapon shown without a test can only be partial, however much is claimed for it.'},
+ n:''},
 
 {t:'The cases',beats:0,sec:true,html:A(156,256,1557,296,'Six events, seven decisions','font-size:88px;font-weight:700;color:var(--blue);display:flex;align-items:flex-end;padding-bottom:30px')+
   A(0,552,1920,230,'','background:var(--blue)')+A(156,595,1557,144,'The cases','font-size:132px;font-weight:700;color:#fff;display:flex;align-items:center'),
- n:'A short background on each case before the results: what happened, what the state said, and what the United States already knew.'},
+ n:''},
 
 {t:'China’s anti-satellite test',beats:0,html:caseSlide({title:'China’s anti-satellite test',sub:'January 11, 2007',p:'P',design:'Withheld',
   facts:['A missile (U.S. designation SC-19) launched from the Xichang area destroyed China’s own Fengyun-1C weather satellite, about 865 km up','The test created more than 3,000 tracked pieces of debris','Aviation Week broke the story on January 17; the U.S., Japan, Australia and others protested','China said nothing for twelve days, then confirmed it in a few sentences'],
   quote:'“There is nothing for China to hide … [the test] was not directed at any country.” The Chinese text called it only “a test in outer space,” never “anti-satellite.”',
   knew:'Had monitored the program’s earlier tests and watched this one with missile-warning satellites',extra:debris('cn')}),
- n:'January 2007. The U.S. watched it happen and had monitored earlier tests in 2005 and 2006. China stayed silent, said \'no immediate comment\' on January 19, confirmed privately to Christopher Hill on the 22nd, and publicly on the 23rd. It never released technical information about the interceptor. From 2010 on, China announced similar tests promptly as \'midcourse missile interception\' tests: that later practice is what the chapter\'s extension is drawn from.'},
+ n:''},
 
 {t:'Russia’s March 2018 address',beats:0,html:caseSlide({title:'Russia’s March 2018 address',sub:'March 1, 2018 — seventeen days before the presidential election',p:'P',design:'Withheld / carrier',
   facts:['Putin’s annual address unveiled six new strategic systems, with video playing behind him','Kinzhal: air-launched, “10 times faster than the speed of sound,” range “over 2,000 kilometres,” in trial service since December 2017; footage of the carrier aircraft releasing it','Avangard: a “gliding wing unit” at more than Mach 20 — shown only in animation','“Nobody wanted to listen to us. So listen now.”'],
   quote:'On the Avangard: “For obvious reasons we cannot show the outer appearance of this system here … But let me assure you that we have all this and it is working well.”',
   knew:'Avangard tests reported 2015–16 and named in the 2018 Nuclear Posture Review; no public U.S. record of the Kinzhal',extra:strip(['kin','av1'])}),
- n:'Two decisions are coded from this address: the Kinzhal and the Avangard. Both are partial: Russia claimed speed and range the United States had no way to check. The difference is design: the Kinzhal\'s carrier aircraft was shown releasing the missile, the Avangard\'s appearance was explicitly withheld. The other four systems come back in the within-address comparison later.'},
+ n:''},
 
 {t:'The Avangard flight test',beats:3,html:TTL('The Avangard flight test')+SUB('December 26, 2018 — the same system, put on the record a second way')+
   `<svg class="a" style="left:0;top:400px" width="1920" height="80" aria-hidden="true">
@@ -303,42 +302,42 @@ const SL=[
     return `<div data-beat="${i}">`+A(x,317,396,72,d,'font-size:36px;display:flex;align-items:center;justify-content:center','h')+A(x+172,413,52,52,'',dotStyle+';border-radius:50%')+
       A(x,497,396,274,'','','card')+A(x+21,511,353,252,t,'font-size:30px;line-height:1.3')+(chip?A(x+86,785,223,72,chip,`background:${cc};font-size:32px`,'btn'):'')+`</div>`}).join('')+
   TAKE(886,'Same sender, same rival: the posture moved when there was a test the rival could watch. Design stayed withheld.',3),
- n:'March 1, 2018: animation, more than Mach 20 claimed, appearance explicitly withheld: partial. July 19: defense ministry videos make the flat planform visible. December 26, 2018: the Kremlin announces a flight from Dombarovsky to the Kura range in Kamchatka, with vertical and horizontal maneuvers and the target hit on time; Putin calls it \'a great New Year\'s present for the country\'; Borisov later claims speeds close to 30 Machs. Coded full because the flight was observable to U.S. early warning, although no U.S. official has publicly confirmed tracking it. November 2019: shown to New START inspectors, who could not tell glider from shroud. There is still no public image of the vehicle.\n\nClicks step through the dates: 1 = Jul. 2018, 2 = Dec. 2018 (Full), 3 = Nov. 2019 + takeaway.'},
+ n:''},
 
 {t:'India’s anti-satellite test (Mission Shakti)',beats:0,html:caseSlide({title:'India’s anti-satellite test (Mission Shakti)',sub:'March 27, 2019 — two weeks before a general election',p:'F',design:'Mostly withheld',
   facts:['A three-stage missile-defense interceptor destroyed India’s Microsat-R satellite at about 280 km','Prime Minister Modi announced it on national television the same day: “Now India is the fourth country”','The opposition accused him of campaigning; the Election Commission found no violation','129 tracked debris pieces; the last reentered in June 2022'],
   quote:'Same-day FAQ: the test “is not directed against any country” and “provides credible deterrence against threats to our growing space-based assets.”',
   knew:'Any destructive test would be tracked by the U.S., China and others — as DRDO’s chief said, “the satellite is tracked by many stations”',extra:debris('in')}),
- n:'This is the case behind the Chidambaram–Reddy exchange. India\'s claim pointed at an event every tracking network recorded, so it is coded full. India later gave a claimed accuracy, more than proof required, which the election and status explain better than the argument. It withheld the interceptor\'s reach and seeker.'},
+ n:''},
 
 {t:'China’s DF-17 at the parade',beats:0,html:caseSlide({title:'China’s DF-17 at the parade',sub:'October 1, 2019 — seventieth anniversary of the People’s Republic',p:'P',design:'Exterior shown',
   facts:['The DF-17 hypersonic glide missile appeared in public for the first time, on 16 road-mobile launchers','The parade speaker called it “conventional”; the missiles may have been models','No range, speed, accuracy or flight data were given','Its glide vehicle had been flight-tested since 2014'],
   quote:'Nothing on performance. Carnegie’s James Acton: “Chinese propaganda … is the only unclassified source for the accuracy” of the system.',
   knew:'At least nine glide-vehicle tests publicly reported since January 2014; in 2018 a Pentagon official said “we do not have defenses against those systems”',extra:strip(['df17'])}),
- n:'A display, not a test. The U.S. had followed the glide vehicle for nearly six years, so the floor was cheap. The parade showed existence and the launcher\'s exterior, which helps imagery analysts, but nothing about the glide vehicle\'s flight. Note that the Pentagon dates fielding to 2020, after the parade.'},
+ n:''},
 
 {t:'China’s orbital glide test',beats:0,html:caseSlide({title:'China’s orbital glide test',sub:'July 27, 2021 (with a second test August 13) — exposed October 16, 2021',p:'C',design:'Withheld',
   facts:['The Financial Times reported a nuclear-capable hypersonic system that circled the globe before heading to its target','China had announced the Long March launches before and after — but no announcement of the one in between','Asked on October 18, the Foreign Ministry called it a spacecraft test; the August test was never addressed','The next day a Global Times editorial said whether it was a weapons test “does not matter at all”'],
   quote:'“This was a routine test of spacecraft to verify technology of spacecraft’s reusability.” Pressed: “It’s not missile, but a spacecraft.”',
   knew:'Tracked the flight; NORAD’s commander alluded in August to “very advanced hypersonic glide vehicle capabilities”',extra:strip(['cn21'])}),
- n:'The hardest case for the argument. The U.S. had already seen the test, so denying protected nothing, yet China denied it was a weapon while a semi-official paper claimed the capability. Senior U.S. officers then challenged it on the record; Milley called it very close to a Sputnik moment. Green and Long\'s technological account does better here than the argument.'},
+ n:''},
 
 {t:'What the cases show',beats:0,sec:true,html:A(156,256,1557,296,'Four results','font-size:88px;font-weight:700;color:var(--blue);display:flex;align-items:flex-end;padding-bottom:30px')+
   A(0,552,1920,230,'','background:var(--blue)')+A(156,595,1557,144,'What the cases show','font-size:132px;font-weight:700;color:#fff;display:flex;align-items:center'),
- n:'Four results: how each decision is coded, what the argument predicted given what the rival knew, the six-system comparison inside Putin\'s address, and the extension for tests the rival has already seen.'},
+ n:''},
 
 {t:'Result 1: how each decision is coded',beats:3,html:TTL('Result 1: how each decision is coded')+HOW('one row per decision; Posture uses the three codes; Design = was the shape, carrier or launcher shown?')+
   A(117,330,1686,540,`<table class="t" id="r1"><thead><tr><th style="width:24%">Decision</th><th>What went on the record</th><th style="width:15%">Posture</th><th style="width:16%">Design</th></tr></thead><tbody>
    ${DEC.map(d=>`<tr data-beat="${{P:0,F:1,C:2}[d.p]}"><td class="b">${d.r1}</td><td>${d.rec}</td><td class="fill ${PC[d.p][0]}">${PC[d.p][1]}</td><td>${d.design}</td></tr>`).join('')}</tbody></table>`)+
   TAKE(893,'Full revelation happened only when there was a test the rival could watch; design almost never went on the record.',3),
- n:'Walk the table top to bottom. Four of the seven are partial: the state proved the weapon existed but made no performance claim the U.S. could check. The two full codes are the two announced tests the world could watch. The one concealment is China 2021. Design was withheld or only partly shown in every case.\n\nArrives with the four partials. Clicks: 1 = the two fulls, 2 = the concealment, 3 = takeaway.'},
+ n:''},
 
 {t:'Result 2: what the argument predicted',beats:2,html:TTL('Result 2: what the argument predicted')+HOW('built only from what was public before each decision; Floor and Design are the two vulnerabilities.')+
   `<div class="view" id="r2table">`+A(117,330,1686,540,`<table class="t"><thead><tr><th style="width:23%">Decision</th><th>What the U.S. knew</th><th style="width:14%">Floor</th><th style="width:14%">Design</th><th style="width:20%">Prediction</th></tr></thead><tbody>
    ${DEC.map(d=>`<tr><td class="b">${d.r2}</td><td>${d.knew}</td><td class="${d.id==='kin'?'gold':''}">${meter(d.floor)}${LV[d.floor]}</td><td class="${d.id==='kin'?'gold':''}">${meter(d.dz)}${d.dzt}</td><td>${d.pred}</td></tr>`).join('')}</tbody></table>`)+`</div>`+
   `<div class="view off" id="r2grid">${A(117,330,1686,540,'','','','id="r2gridhost"')}</div>`+
   TAKE(893,'Where the model makes a firm call (Avangard, DF-17) it is right — but these are easy, low-vulnerability calls.',2),
- n:'This table is built only from what was public before each decision. Low floor means the rival already knew enough that proving the weapon cost little. The model makes a firm prediction only for the March 2018 Avangard and the DF-17, and both were disclosed. The Kinzhal, highlighted, is the one system the U.S. had no public record of, so proof was costly and the model\'s prediction depends on things the chapter does not estimate. For the four tests the U.S. had already seen, the model is indifferent and the chapter\'s extension predicts acknowledgment.\n\nClick 1 = the same seven decisions placed on a Floor × Design grid (Kinzhal alone in the high-design corner). Click 2 = takeaway.'},
+ n:''},
 
 {t:'Result 3: six systems in one speech',beats:2,html:TTL('Result 3: six systems in one speech')+HOW('same speech, so occasion, leader and rival are held constant. Design shown = real hardware, carrier or launcher on screen.')+
   A(117,330,1686,540,`<table class="t"><thead><tr><th style="width:22%">System</th><th>What the address showed</th><th style="width:14%">Design shown</th><th style="width:13%">Floor</th><th style="width:13%">Design</th></tr></thead><tbody>
@@ -350,7 +349,7 @@ const SL=[
       ['Combat laser','Real hardware — “I do not want to reveal more details”','Yes',0,2,'orng']]
      .map(([s,w,ds,f,g,hl],i)=>`<tr data-beat="${i<3?0:1}"><td class="b">${s}</td><td>${w}</td><td class="${hl}">${ds}</td><td>${meter(f)}${LV[f]}</td><td>${meter(g)}${LV[g]}</td></tr>`).join('')}</tbody></table>`)+
   TAKE(893,'Kinzhal (gold): no U.S. record, so proof cost design — as predicted. Laser (orange): shown with nothing to prove — unexplained.',2),
- n:'The most controlled comparison in the chapter. Same leader, day, audience and rival, so differences in what was shown should come from the weapons. Systems the U.S. had tracked (Avangard, underwater vehicle) were shown only in animation. The Kinzhal, unknown to the U.S., was shown as real hardware: proving it cost design, as the argument expects. The laser is the counterexample: shown as hardware with nothing to prove. An in-service routine explains much of the same pattern.\n\nArrives with the first three systems. Clicks: 1 = the other three, 2 = takeaway.'},
+ n:''},
 
 {t:'Result 4: tests the rival has already seen',beats:3,html:TTL('Result 4: tests the rival has already seen')+HOW('the model is silent when the rival already saw the test; the chapter’s extension predicts the state will acknowledge it.')+
   [['China 2007','Confirmed twelve days late','Source of the idea','var(--grey)',0],['Russia Dec. 2018','Announced the same day','Success','var(--green)',1],['India 2019','Announced the same day','Success','var(--green)',1],['China 2021','“Not missile, but a spacecraft”','Failure','var(--orange)',2]]
@@ -359,7 +358,7 @@ const SL=[
   `<div data-beat="3">`+A(117,677,432,187,`<span style="font-size:96px;font-weight:700;color:var(--blue);line-height:1">2 of 3</span><span style="font-size:28px;color:var(--grey);margin-top:8px">out-of-sample predictions held</span>`,'display:flex;flex-direction:column;justify-content:center')+
   A(590,684,1210,187,`<span><b class="h">Sharpest contrast:</b> two strategic glide vehicles, same rival, both flights observable — Russia named its test, China called its a spacecraft.</span>`,'font-size:32px;line-height:1.3;display:flex;align-items:center')+`</div>`+
   TAKE(893,'The extension mostly works, but China 2021 is a real failure that a technological account explains better.',3),
- n:'Chapter 2\'s model says nothing here: acknowledging a test the rival watched tells it nothing new. The chapter\'s extension says acknowledge anyway, because acknowledgment moves the public record, which matters to legislatures, allies and lawmakers. The extension comes from China\'s practice from 2007 on, so 2007 is in sample. Out of sample: Russia 2018 and India 2019 acknowledged the same day; China 2021 denied. Two of three.\n\nClicks: 1 = the two successes, 2 = the failure, 3 = 2 of 3 + takeaway.'},
+ n:''},
 
 {t:'A new idea: two tiers of verifiability',beats:2,html:TTL('A new idea: two tiers of verifiability')+
   A(117,288,922,490,'','background:var(--navy);border-radius:14px')+
@@ -368,7 +367,7 @@ const SL=[
   [['Private floor','What the rival can see but will not show'],['Public floor','What the rival is willing to show'],['So what','Acknowledging moves the public record; denying is cheap until the rival exposes its evidence']]
   .map(([h,b],i)=>{const y=[302,475,648][i];return `<div data-beat="${i}">`+A(1087,y,79,79,i+1,'font-size:36px','circ')+A(1195,y-14,605,65,h,'font-size:36px;display:flex;align-items:center','h')+A(1195,y+46,605,108,b,'font-size:30px;line-height:1.3')+`</div>`}).join('')+
   TAKE(821,'Rests on one cable so far — other examples of a rival staying quiet to protect sources would help.',2),
- n:'In 2010 the U.S. judged that China\'s SC-19 intercept test advanced its ASAT program, but chose not to say so even in a private demarche, to protect sources. It said so publicly only in July 2014. So what a rival knows privately and what it will say publicly can differ. That makes acknowledgment more valuable and denial cheaper. One piece of evidence so far: a hypothesis, not a finding.\n\nClicks: 1 = public floor, 2 = so what + takeaway.'},
+ n:''},
 
 {t:'What the argument explains, and what it does not',beats:1,html:TTL('What the argument explains, and what it does not')+
   [['Explains','var(--green)',['Disclosure where the model is determinate: Avangard (Mar. 2018), DF-17','Acknowledgment of observed tests: Russia 2018, India 2019','Design withheld in most decisions; Kinzhal shows design when proof required it']],
@@ -376,19 +375,19 @@ const SL=[
   .map(([h,c,items],i)=>{const x=[117,996][i];return `<div data-beat="${i}">`+A(x,288,806,86,'',`background:${c};border-radius:6px`)+A(x+36,288,734,86,h,'font-size:40px;font-weight:700;color:#fff;display:flex;align-items:center')+
     A(x,389,806,461,'','','card')+A(x+36,410,734,432,`<ul class="bl">${items.map(t=>`<li style="font-size:32px">${t}</li>`).join('')}</ul>`)+`</div>`}).join('')+
   TAKE(878,'Vulnerability shapes what states show; domestic politics shapes when and how loudly.',1),
- n:'The successes are real but cheap: other accounts predict the same disclosures. The design prediction mostly holds but is a weak test. The failures and gaps: China 2021, the laser, and the volume and timing of disclosures, which elections, organizational routines, arms control and status explain better.\n\nClick 1 = does not explain + takeaway.'},
+ n:''},
 
 {t:'Where I would value your judgment',beats:0,html:TTL('Where I would value your judgment')+
   ['Is “points to an event the rival could observe” the right bar for full revelation, even when the rival never confirms tracking it?','Are the vulnerability ratings defensible — Kinzhal moderate at the floor, Avangard low, design medium?','Have you seen the two-tier floor in practice: a rival holding back a public challenge to protect sources?','Why did China call its 2021 glide test a spacecraft when Russia had announced its own on the day it flew?']
   .map((q,i)=>{const y=[281,442,603,765][i];return A(117,y+17,94,94,i+1,'font-size:40px','circ')+A(245,y,1558,132,'','border-radius:10px','card')+A(274,y,1505,132,q,'font-size:34px;line-height:1.25;display:flex;align-items:center')}).join('')+
   A(117,929,1685,58,'Open-source pointers only, please.','font-size:26px;color:var(--grey);display:flex;align-items:center','it'),
- n:'These are the calls a technical audience can test better than my committee. Open-source pointers only, please; I am not asking anyone to confirm what U.S. intelligence did or did not track.'},
+ n:''},
 
 {t:'Thank you',beats:0,html:`<img class="a" src="${IMG.ty}" alt="" style="left:1149px;top:18px;width:742px;height:736px;opacity:.42">
   <img class="a" src="${IMG.cgsr}" alt="Center for Global Security Research" style="left:132px;top:14px;width:496px;height:auto">`+
   A(131,374,1008,173,'Thank you','font-size:96px;font-weight:700;color:var(--blue);display:flex;align-items:center')+
   A(131,547,1008,144,'Comments and questions welcome','font-size:44px;color:var(--navy);display:flex;align-items:flex-start'),
- n:'Open for discussion; return to the questions slide.'},
+ n:''},
 ];
 
 /* ---------------- build ---------------- */
@@ -440,7 +439,7 @@ function tGrid(){if(grid){grid.remove();grid=null;return}grid=document.createEle
   SL.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}${s.beats?' · '+s.beats+' clicks':''}</span><b>${esc(s.t)}</b>`;b.setAttribute('aria-current',i===cur);b.onclick=()=>{tGrid();go(i)};grid.append(b)});
   ui.append(grid);const c=grid.querySelector('[aria-current="true"]');c&&c.focus()}
 function tHelp(){if(help){help.remove();help=null;return}help=document.createElement('div');help.className='help';
-  help.innerHTML=[['Next','→ ↓ PageDown space Enter click'],['Back','← ↑ PageUp'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','. or B'],['This help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('');ui.append(help)}
+  help.innerHTML=[['Next','→ ↓ PageDown space Enter click'],['Back','← ↑ PageUp'],['First / last','Home / End'],['Full screen','F'],['All slides','O'],['Black screen','. or B'],['This help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('');ui.append(help)}
 function tBlack(){if(black){black.remove();black=null;return}black=document.createElement('div');black.className='black';black.onclick=tBlack;ui.append(black)}
 
 /* a control swallows Enter/Space only if the mouse put focus there */
@@ -455,7 +454,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=
   else if(BACK.includes(k)){e.preventDefault();if(!e.repeat)back()}
   else if(k==='Home')go(0);else if(k==='End')go(SL.length-1);
   else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else{try{const p=document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch{}}}
-  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tGrid();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='o'||k==='O')tGrid();else if(k==='?'||k==='h'||k==='H')tHelp();
   else if(k==='.'||k==='b'||k==='B')tBlack();
   else if(k==='Escape'){help&&tHelp()}});
 document.getElementById('viewport').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go-1);return}

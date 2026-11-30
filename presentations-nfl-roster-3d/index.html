@@ -160,8 +160,6 @@ html:not(.gl3d) .viz{display:none!important}
   <h1><span class="farm">Farmers</span><span class="amp">and</span><span class="bounty">Bounty Hunters</span></h1>
   <p class="sub" style="max-width:900px">Roster construction, continuity, and winning in the NFL, 2013–2025</p>
   <p class="by">Jonathan Walberg &nbsp;·&nbsp; Ethan Connell</p>
-  <aside class="sn" hidden>Thanks for having us. This is a paper about the two ways NFL front offices put a roster together, and what that has to do with winning.
-Farming means drafting and developing your own players. Bounty hunting means acquiring players through free agency and trades. We measure how much each team leans on each approach, snap by snap, for every team-season from 2013 to 2025.</aside>
 </section>
 
 <!-- 2 TWO WAYS -->
@@ -182,10 +180,6 @@ Farming means drafting and developing your own players. Bounty hunting means acq
     <div class="ctl" style="justify-content:space-between"><span class="lbl">Homegrown share of offensive + defensive snaps, 2013–2025 average · hover a bar</span><span class="legend"><span><i style="background:var(--farm)"></i>Green Bay</span><span><i style="background:var(--bounty)"></i>Rams</span></span></div>
     <svg id="teambar" class="ix flat" viewBox="0 0 1696 250" width="1696" height="250"></svg><div class="viz ix" data-view="teambar" style="width:1696px;height:340px"></div>
   </div>
-  <aside class="sn" hidden>All 32 GMs work under the same constraints: a hard salary cap, seven rounds of draft picks and a 53-man roster. There are two ways to approach it.
-The first: accumulate the most talent at the most important positions, pay for it in cash or picks, and have a coach make it all work. The 2021 Rams are the best example. They traded first-round picks for Jalen Ramsey and Matthew Stafford, traded for Von Miller at the deadline, and won the Super Bowl.
-The second: be very selective in the draft, find players who fit the system, and keep them as they learn and grow. Green Bay is the best example.
-The bar chart is every franchise's average homegrown snap share over the panel. Green Bay is at the top. The Rams are above the median: 66 percent homegrown on average, even though they have sent more first- and second-round picks away for veterans than anyone, eight from 2013 to 2025.</aside>
 </section>
 
 <!-- 3 HYPOTHESES -->
@@ -194,13 +188,6 @@ The bar chart is every franchise's average homegrown snap share over the panel. 
   <h2>Four claims and one rival</h2>
   <p class="sub">Team quality is the snap-weighted sum of player quality plus a continuity term: <span class="mono" style="color:var(--chalk)">Q = Σ ω·θ + γ·C</span>. If γ = 0, a team is just the sum of its parts. Click a card for the test.</p>
   <div class="hyp b ix" data-b="1" id="hypcards"></div>
-  <aside class="sn" hidden>A simple framework organizes the hypotheses. It is not estimated structurally; its job is to show which observable patterns separate the explanations.
-Team quality is the snap-weighted sum of player quality plus gamma times continuity, the share of snaps played by players who were on the roster last season. Gamma is team-specific coordination capital.
-H1, cohesion: teams whose snaps go to returning players do better if gamma is positive. Homegrown share carries continuity mechanically, so once both are in the model, continuity should take over.
-H1 prime, the rival, is rookie surplus: if the premium is only cheap rookie deals, it should vanish for homegrown players on second contracts.
-H2, selection on stars: teams see their own players' quality, so homegrown stars should beat acquired stars at a similar price.
-H3, borrowing: older rosters convert future quality into current quality, good now, worse next year.
-H4, efficiency: if construction is public and predictive, betting markets should price it.</aside>
 </section>
 
 <!-- 4 WINNER'S CURSE -->
@@ -218,9 +205,6 @@ H4, efficiency: if construction is public and predictive, betting markets should
       <p class="b" data-b="1" style="color:var(--dim);font-size:26px;margin-top:22px">Homegrown players are different: the team watched them on their first contract and re-signs the ones whose quality clears its bar.</p>
     </div>
   </div>
-  <aside class="sn" hidden>This is the mechanism behind H2. Suppose J teams want a veteran on the open market, and each reads the player's value with noise. A bidder that values the player at its own signal, without shading, wins when its signal is the highest. So the winner's expected overestimate is sigma times e sub J, the expected maximum of J standard normals: about 0.56 with two bidders and 1.16 with five.
-Rational bidders should shade their bids to compensate. Evidence from baseball suggests teams do not shade enough (Burger and Walters 2008).
-Acquired players also contribute zero continuity in their first season, and since players reach free agency only after their first contract, the players you can buy are older on average than the players you can develop.</aside>
 </section>
 
 <!-- 5 DATA -->
@@ -240,9 +224,6 @@ Acquired players also contribute zero continuity in their first season, and sinc
       <p class="b" data-b="1" style="font-size:24px;color:var(--dim);margin:6px 0 0">Sources: nflverse (PFR snap counts, rosters, draft, OverTheCap contracts, trade ledger, results and closing lines, nflfastR play-by-play). Snap counts begin in 2013. Next-season models use the 384 team-seasons of 2013–2024.</p>
     </div>
   </div>
-  <aside class="sn" hidden>All data come from the nflverse project. Snap counts from Pro Football Reference start in 2013, which sets the start of the panel. They are joined with weekly rosters, draft data, OverTheCap contract histories, a player-level ledger of every trade, game results and closing lines, and nflfastR play-by-play.
-In total: 416 team-seasons, 3,407 games, and 28,234 player-team-seasons for 7,090 players, over the 2013 to 2025 regular seasons. 2026 is ongoing and excluded. Models that predict the next season use the 384 team-seasons from 2013 to 2024.
-Each cell in the grid is one team-season, shaded by its homegrown snap share.</aside>
 </section>
 
 <!-- 6 CLASSIFY -->
@@ -262,9 +243,6 @@ Each cell in the grid is one team-season, shaded by its homegrown snap share.</a
       </div>
     </div>
   </div>
-  <aside class="sn" hidden>Every player-season is classified by how the player joined that franchise. Drafted by the franchise and never left: draftee. Never drafted and first appeared on that franchise's regular-season roster: undrafted free agent. Traded to the team in the current stint: trade. Everything else is free agency, which includes veteran signings, waiver claims and homegrown players returning after time elsewhere. Draftees and UDFAs together are homegrown. Relocated franchises count as one franchise.
-The main measure is the homegrown share of offensive plus defensive snaps. Weighting matters: a practice-squad call-up is not a starter playing a thousand snaps.
-The average team: 53 percent drafted, 9 percent own UDFAs, 33 percent veteran free agents, 5 percent trades. The homegrown share fell from 65.5 percent in 2013 to 59.1 percent in 2025, while the traded share rose from 4.4 to 6.9 percent.</aside>
 </section>
 
 <!-- 7 SCATTER -->
@@ -285,9 +263,6 @@ The average team: 53 percent drafted, 9 percent own UDFAs, 33 percent veteran fr
       <div class="b legend" data-b="3" style="flex-direction:column;gap:12px"><span><i style="background:rgba(238,241,234,.45)"></i>Team-season</span><span><i style="background:var(--farm)"></i>Decile mean</span><span><i style="background:var(--pylon)"></i>Super Bowl champion</span></div>
     </div>
   </div>
-  <aside class="sn" hidden>This is the raw relationship: every team-season, homegrown snap share against regular-season win percentage, with decile means and the 13 Super Bowl champions starred.
-In the between-team model, with season fixed effects and snap-weighted age, one standard deviation more homegrown snaps, 10.5 percentage points, is associated with 5.6 points of win percentage, about one win over a 17-game season, 2.1 points of point differential per game, and 0.040 net EPA per play. It comes through both offense and defense.
-Use the season slider to show one year at a time, or pick a team to trace its path through the panel.</aside>
 </section>
 
 <!-- 8 BETWEEN / WITHIN -->
@@ -297,9 +272,6 @@ Use the season slider to show one year at a time, or pick a team to trace its pa
   <div class="ctl ix b on" data-b="0" style="margin-top:26px"><div class="seg" id="bwseg"><button type="button" aria-pressed="true" data-m="between">Between teams</button><button type="button" aria-pressed="false" data-m="within">+ Team fixed effects</button></div><span class="lbl">Bars scaled to the between-team estimate = 100 · whiskers ±1.96 SE · hover for coefficients</span></div>
   <svg id="bwchart" class="ix flat" viewBox="0 0 1696 470" width="1696" height="470" style="margin-top:18px"></svg><div class="viz ix" data-view="bw" style="width:1696px;height:470px;margin-top:18px"></div>
   <div class="takeaway b" data-b="2"><b>Read</b>Within a franchise, net EPA (p = .013), point differential (p = .035) and defensive EPA (p = .007) stay significant with team-clustered errors. Win percentage (p = .135) does not.</div>
-  <aside class="sn" hidden>Table 1 in the paper. The between model compares teams within a season. The within model adds team fixed effects, so it asks how a team does in seasons when its roster is more or less homegrown than usual. Within-franchise variation is smaller: the standard deviation drops to 7.6 points.
-The net EPA and point-differential estimates are roughly cut in half. Win percentage drops by about 60 percent. Surprisingly, the defensive estimate does not decrease at all.
-With conventional team-clustered errors, net EPA, point differential and defensive EPA are all significant within franchise; win percentage is not. Wins are a noisier function of underlying team quality than EPA is. The next slide asks whether those within estimates survive small-cluster inference.</aside>
 </section>
 
 <!-- 9 INFERENCE -->
@@ -309,9 +281,6 @@ With conventional team-clustered errors, net EPA, point differential and defensi
   <div class="ctl ix" style="margin-top:26px"><div class="seg" id="pseg"><button type="button" aria-pressed="true" data-k="0">Team-clustered</button><button type="button" aria-pressed="false" data-k="1">Wild bootstrap</button><button type="button" aria-pressed="false" data-k="2">Two-way</button><button type="button" aria-pressed="false" data-k="3">Holm</button><button type="button" aria-pressed="false" data-k="4">Benjamini–Hochberg</button></div></div>
   <svg id="pchart" class="ix flat" viewBox="0 0 1696 500" width="1696" height="500" style="margin-top:20px"></svg><div class="viz ix" data-view="pv" style="width:1696px;height:500px;margin-top:20px"></div>
   <div class="takeaway b" data-b="4"><b>Read</b>Every between-team estimate survives every correction, even Holm. Within franchises, the most defensible statement is that the effect is primarily defensive.</div>
-  <aside class="sn" hidden>Cluster-robust errors can over-reject with few clusters, so the ten Table 1 coefficients are re-tested with the restricted wild cluster bootstrap using Webb weights and 1,999 draws, two-way clustering by team and season, and permutation tests. The wild-bootstrap p-values are then corrected with Holm, for the family-wise error rate, and Benjamini-Hochberg, for the false discovery rate.
-These are the five within-franchise estimates. Under the wild bootstrap, net EPA (p = .026) and defensive EPA (p = .009) survive; point differential (.052) becomes marginal; win percentage (.164) and offensive EPA (.196) do not. Under Holm, only defensive EPA survives (p = .048). Under BH, net EPA (q = .037) and defensive EPA (q = .016) survive.
-So the abstract's line: the net EPA result is significant within franchise and driven by defense, but does not survive Holm.</aside>
 </section>
 
 <!-- 10 HORSE RACE -->
@@ -321,9 +290,6 @@ So the abstract's line: the net EPA result is significant within franchise and d
   <div class="ctl ix" style="margin-top:26px"><div class="seg" id="raceseg"><button type="button" aria-pressed="true" data-s="0">Homegrown alone</button><button type="button" aria-pressed="false" data-s="1">Continuity alone</button><button type="button" aria-pressed="false" data-s="2">Both together</button></div><span class="lbl">Coefficient (SE) · season FE + snap-weighted age · N = 416</span></div>
   <svg id="racechart" class="ix flat" viewBox="0 0 1696 520" width="1696" height="520" style="margin-top:16px"></svg><div class="viz ix" data-view="race" style="width:1696px;height:520px;margin-top:16px"></div>
   <div class="takeaway b" data-b="3"><b>Read</b>Consistent with H1: shared time in the building, not mainly better players. Selection is not ruled out.</div>
-  <aside class="sn" hidden>Continuity is the share of snaps played by players who were on the team the year before. Alone, continuity predicts at least as well as homegrown share: 0.439 versus 0.384 for net EPA.
-The test of H1 is the joint model. Continuity keeps most of its effect, 0.334 net EPA with p below .001, while homegrown share falls to 0.166 with p = .061. Per standard deviation of continuity that is 0.035 net EPA per play.
-Read this as consistent with H1: homegrown players help because they have more shared time with teammates. By construction homegrown players carry continuity and acquired players start at zero. Continuity also partly captures quality, because teams keep the players they like, so the joint model does not rule out selection.</aside>
 </section>
 
 <!-- 11 DECILES -->
@@ -340,9 +306,6 @@ Read this as consistent with H1: homegrown players help because they have more s
       <div class="card b" data-b="1"><div class="lbl cold">Continuity, squared term</div><div class="stat" style="font-size:84px">p = .98</div><div class="lbl">no curvature</div></div>
     </div>
   </div>
-  <aside class="sn" hidden>Mean net EPA per play by decile, with 95 percent intervals, computed from the team-season panel. Homegrown share rises up to about the fifth decile and then flattens: the squared term on net EPA is negative and significant, minus 0.769 with p = .008. For win percentage the quadratic is not significant (p = .134).
-Continuity shows no curvature (p = .98 on the quadratic), and its decile means rise steadily.
-So no NBA-style U-shape of the kind Sieweke and Zhao find for coordination errors, and no inverted U either. The pattern is diminishing returns.</aside>
 </section>
 
 <!-- 12 SECOND CONTRACT -->
@@ -360,9 +323,6 @@ So no NBA-style U-shape of the kind Sieweke and Zhao find for coordination error
       <p class="b" data-b="2" style="font-size:24px;color:var(--dim);margin:0">First contract approximated as three or fewer seasons in the league, which biases toward finding no difference. Differences are not significant (p = .57 and .28).</p>
     </div>
   </div>
-  <aside class="sn" hidden>If the homegrown premium came only from cheap rookie contracts, it should disappear once a homegrown player signs a second contract at a market wage. Mulholland and Jensen argue that rookie deals are the exploitable inefficiency.
-The split model enters both shares. Homegrown snaps beyond the first contract predict net EPA at 0.405 and win percentage at 0.611, versus 0.337 and 0.379 for homegrown players on rookie deals. The differences are not significant (p = .57 and .28), but the point estimate is larger for second-contract players, which is inconsistent with a pure rookie-surplus story. It is also consistent with selective retention.
-Adding the share of snaps by all first-contract players, homegrown or not, leaves the homegrown coefficient essentially unchanged at 0.409, and the first-contract coefficient is not positive.</aside>
 </section>
 
 <!-- 13 STARS -->
@@ -375,9 +335,6 @@ Adding the share of snaps by all first-contract players, homegrown or not, leave
     <div class="b" data-b="2"><div class="lbl">882 homegrown-star player-seasons · <span style="color:var(--cold)">&#9632; 846 beyond three seasons (96%)</span> · <span style="color:var(--farm)">&#9632; 36 within</span></div><svg id="waffle" class="ix flat" viewBox="0 0 620 320" width="620" height="320" style="margin-top:10px"></svg><div class="viz ix" data-view="waffle" style="width:620px;height:480px;margin-top:10px"></div></div>
   </div>
   <p class="b" data-b="1" style="margin-top:22px;max-width:1150px">Star = 5% or more of the league cap. The gap is significant for win % (p = .018) and net EPA (p = .004). Not causal: teams pay their own players only after seeing them play.</p>
-  <aside class="sn" hidden>H2. A homegrown player taking 5 percent or more of the cap is associated with 3.4 points of win percentage, p below .001. An acquired player at that price: 0.8 points, not distinguishable from zero (p = .444). The difference is significant for win percentage (p = .018) and net EPA (p = .004).
-These are not causal. Homegrown players become expensive only after the team has seen them play well, so there is selection. Acquired players come through an open market where the winner's curse can operate; market pricing erases the inside information teams have about their own players.
-Homegrown stars are not cheap: of the 882 homegrown-star player-seasons, 846, or 96 percent, are players with more than three prior seasons. So this result also bears on the rookie-surplus rival.</aside>
 </section>
 
 <!-- 14 TIMING -->
@@ -390,11 +347,6 @@ Homegrown stars are not cheap: of the 882 homegrown-star player-seasons, 846, or
     <div class="card b" data-b="2"><div class="lbl farm">This season → next season</div><div class="stat" style="font-size:84px">0.167<small> net EPA</small></div><p style="margin:8px 0 0;font-size:25px">p = .006 · +1 SD acquired-cap share predicts −2.3 pts win % next year</p></div>
     <div class="card b" data-b="3"><div class="lbl bounty">Older rosters borrow</div><div class="stat" style="font-size:84px">+8.8<small> pts now</small></div><p style="margin:8px 0 0;font-size:25px">win % per year of age · −0.023 net EPA next year (p = .011)</p></div>
   </div>
-  <aside class="sn" hidden>Winning teams re-sign players and losing teams churn, and injuries force replacement signings in bad years. Four checks.
-Early-season construction: homegrown share measured over weeks 1 to 4 predicts weeks 5 to 18, holding the early results fixed. One SD more early homegrown share goes with 2.7 points of win percentage the rest of the way (p = .005) and 1.1 points of margin per game (p < .001). This is the strongest evidence in the paper that construction leads results, because it is fixed before most injury churn.
-Next season: on the 384 team-seasons from 2013 to 2024, homegrown share predicts next season's net EPA (0.167, p = .006), controlling for this season. Acquired-cap share predicts declines in net EPA and win percentage; one SD predicts 2.3 points less win percentage.
-Borrowing: older rosters are better this year, 8.8 points of win percentage per year of age, and worse next year. The youngest third gain 0.029 net EPA the next season; the oldest third lose 0.023. That is the H3 pattern.
-Draft picks traded for veterans: no detectable association with this year's win percentage or next year's change, though these trades are rare.</aside>
 </section>
 
 <!-- 15 CONTROLS LADDER -->
@@ -403,9 +355,6 @@ Draft picks traded for veterans: no detectable association with this year's win 
   <h2>Head-coach fixed effects are our main weakness</h2>
   <div class="ctl ix" style="margin-top:22px"><div class="seg" id="ladseg"><button type="button" aria-pressed="true" data-o="0">Net EPA / play</button><button type="button" aria-pressed="false" data-o="1">Win %</button></div><span class="lbl">Coefficient on homegrown share · ±1.96 SE</span></div>
   <svg id="ladder" class="ix flat" viewBox="0 0 1696 600" width="1696" height="600" style="margin-top:10px"></svg><div class="viz ix" data-view="ladder" style="width:1696px;height:600px;margin-top:10px"></div>
-  <aside class="sn" hidden>Table 4 adds controls one at a time. A franchise quarterback could make a team look homegrown and good, so we control for a homegrown starting QB and QB age (0.340 net EPA), and for QB fixed effects (0.309, p < .001; 0.318 win percentage, p = .031). Coach tenure and coaching changes leave it in place. Lagged performance and players used, a direct churn measure, also leave it significant.
-The weakness is the coach. With head-coach fixed effects alone, net EPA stays significant (0.243, p = .027) but win percentage does not. With team and head-coach fixed effects together, neither is significant: net EPA is 0.170, p = .29. There are 121 team-coach pairs across 416 team-seasons, a median of three seasons each, so there is very little independent variation. Roster philosophy changes with the coach.
-This does not prove coaching explains the association. It says we cannot cleanly separate roster construction from coaching regime with these data. We treat them as a package. An Oster bound on the other controls needs selection on unobservables around nine to twenty times as strong as the observables to zero the result, but those controls explain little variance, so the coach result is the sharper one.</aside>
 </section>
 
 <!-- 16 FRANCHISES -->
@@ -422,8 +371,6 @@ This does not prove coaching explains the association. It says we cannot cleanly
       <p id="fnote" style="font-size:25px;color:var(--dim);margin:4px 0 0"></p>
     </div>
   </div>
-  <aside class="sn" hidden>Each franchise's 2013 to 2025 average: homegrown snap share across, share of observed cap paid to acquired players up, shaded by win percentage. At the team-season level the two measures correlate at minus 0.80. Across franchises, homegrown share correlates 0.60 with win percentage and acquired-cap share minus 0.62. Green Bay, Dallas, Baltimore, Pittsburgh and Cincinnati sit in the farming corner; the Jets, Giants, Raiders, Bears and Dolphins toward the other.
-The Rams are the public face of bounty hunting and have sent more first- and second-round picks away for veterans than anyone, eight. But their panel average, 66 percent homegrown and 39 percent of cap on acquired players, is on the farming side of both medians. They were homegrown in 2013 to 2017, 2020 and 2023; a bought base with bought stars in 2018, 2019 and 2021, including the title team with Stafford, Ramsey and Miller; a homegrown base with bought stars in 2024 and 2025. The paper calls 2022 borderline. A homegrown team that went mercenary for a few years, won a title, then went 5 and 12.</aside>
 </section>
 
 <!-- 17 TYPOLOGY -->
@@ -438,9 +385,6 @@ The Rams are the public face of bounty hunting and have sent more first- and sec
       <p class="b" data-b="2" style="font-size:25px;margin:16px 0 0">Stars-and-scrubs teams win <b>0.51</b> more playoff games than other playoff teams, conditional on making it and on regular-season record. <span style="color:var(--dim)">p = .187, 17 appearances: suggestive only.</span></p>
     </div>
   </div>
-  <aside class="sn" hidden>Split every team-season at the medians: 61.6 percent homegrown snap share and 45.1 percent acquired-cap share. Four types. Grown: homegrown base, homegrown stars. Stars-and-scrubs: homegrown base, bought stars. Mercenary: bought base, bought stars. Churn: bought base, cheap stars.
-Grown teams have the best record this season, .541, and next, .551. Mercenaries are at .470, falling to .454 next season. Churn teams, only 40, are worst at .442 and .446.
-Stars-and-scrubs teams, also only 40, average more playoff wins per appearance, 1.47 against 0.79 for Grown, and won three titles: Seattle 2013, Tampa Bay 2020 and Seattle 2025. Conditional on making the playoffs and on record, they win 0.51 more playoff games than other playoff teams, but p = .187 on 17 appearances. Plausibly, concentrated star power matters more in single-elimination games against good teams, and depth and continuity matter more over 17 games.</aside>
 </section>
 
 <!-- 17a HEATMAP -->
@@ -452,9 +396,6 @@ Stars-and-scrubs teams, also only 40, average more playoff wins per appearance, 
     <div class="readout" id="heatread"></div>
   </div>
   <p class="foot">Descriptive: mean regular-season win % in each team's seasons of each type, 2013–2025. Not regression estimates. Small n in many cells.</p>
-  <aside class="sn" hidden>Who benefits from each roster type? Each row is a franchise, sorted by its overall win percentage from 2013 to 2025. Each cell is the team's average win percentage in its seasons of that type, with the number of seasons. Empty cells mean the team never had a season of that type.
-This is descriptive: raw averages, not regression estimates, and many cells rest on one or two seasons.
-Step through the columns. Across the league, Grown seasons average .541 and Mercenary seasons .470. But look along the rows: good franchises are good in most columns, and bad franchises are bad in most columns. The row matters more than the column.</aside>
 </section>
 
 <!-- 17b FRANCHISE SCATTER -->
@@ -470,8 +411,6 @@ Step through the columns. Across the league, Grown seasons average .541 and Merc
     </div>
   </div>
   <p class="foot">Descriptive: each dot is one franchise's 13-season average. Correlation computed from the team-season panel.</p>
-  <aside class="sn" hidden>Each dot is one franchise's average over 2013 to 2025: homegrown snap share across, regular-season win percentage up. Across franchises the correlation is about 0.59. The franchises that farm are, on average, the franchises that win.
-That is a comparison between organizations. It is the between-team pattern from the main tables, and it is descriptive here. The next slide asks the within-team question: when the same franchise switches styles, does it do better in its Grown seasons?</aside>
 </section>
 
 <!-- 17c SWITCH -->
@@ -488,9 +427,6 @@ That is a comparison between organizations. It is the between-team pattern from 
     </div>
   </div>
   <p class="foot">Descriptive: raw within-team averages for the 25 teams with both Grown and Mercenary seasons; n = seasons (Grown/Mercenary). Not regression estimates.</p>
-  <aside class="sn" hidden>Now hold the franchise fixed. These are the 25 teams that had at least one Grown season and at least one Mercenary season. Each row compares the team's average win percentage in its Grown seasons with its Mercenary seasons, sorted by the gap.
-Only 12 of the 25 did better in their Grown seasons. Measured against each team's own average, Grown seasons are slightly below it, about 0.07 wins over 17 games, and Mercenary seasons slightly above, about 0.17 wins. Several rows rest on one or two seasons, so treat any single team with care.
-So the farming advantage sits with franchises: good organizations farm. It does not show up when a franchise changes style. That matches the paper's own caveat: with team and head-coach fixed effects the association disappears, because roster philosophy and coaching regime come as a package and change together. These are descriptive averages, not regression estimates.</aside>
 </section>
 
 <!-- 18 MARKET -->
@@ -505,9 +441,6 @@ So the farming advantage sits with franchises: good organizations farm. It does 
       <p class="b" data-b="2" style="font-size:25px;color:var(--dim);margin:0">At −110 pricing a bettor must cover 52.4% to break even. No quintile gets there.</p>
     </div>
   </div>
-  <aside class="sn" hidden>H4: if construction is public and predictive, betting markets should price it. Starting with each team's fourth game, we use the homegrown share from prior games that season, demeaned within season, which is known before kickoff.
-Against the closing spread, one SD more homegrown is worth 0.43 points per game (p = .009). That is a small rejection of the claim that the spread fully prices construction.
-It does not translate into covering. Cover rates by quintile, lowest to highest: 48.6, 49.5, 51.2, 50.9 and 49.9 percent, against the 52.4 percent needed at minus 110. The cover coefficient is not significant (p = .292), nor is winning relative to the vig-free moneyline (p = .462), nor early-season share against season win expectations (p = .349). The market is not perfect, but it is close.</aside>
 </section>
 
 <!-- 19 SCORECARD -->
@@ -516,9 +449,6 @@ It does not translate into covering. Cover rates by quintile, lowest to highest:
   <h2>What the evidence supports, and where it stops</h2>
   <div class="verdict ix" id="verdict" style="margin-top:36px"></div>
   <div class="card b" data-b="1" style="margin-top:26px;border-left:6px solid var(--pylon)"><div class="lbl pylon">Limits</div><p style="margin:8px 0 0;font-size:26px">Observational, not the causal effect of any front-office policy. Construction and coaching regime come as a package. Within franchises the result holds for defensive EPA and, under FDR control, net EPA; not for win %, offensive EPA, or net EPA after Holm. First contracts are approximated; cap data cover 77–85% of the cap.</p></div>
-  <aside class="sn" hidden>Pulling it together. Farming is correlated with winning in the regular season, even before injury churn, and for EPA into the following season. Within a franchise it is mostly a defensive effect. It runs through second-contract homegrown players at least as much as rookie deals, and continuity matters more than draft origin. Acquired stars do not move the needle the way grown stars do, and spending on acquired players predicts decline. Older rosters are better now and worse next year. Bounty hunting at both the base and the apex goes with losing in this sample: the Jets, Giants, Raiders and Bears are 4 of the bottom 7 in win percentage.
-Limits: this is observational; it is not the causal effect of any front-office policy, and scouting quality could confound it. Construction and coaching cannot be separated within franchises. Measurement approximates first contracts and misses some cap money.
-If the associations are partly causal: protect continuity on the offensive line, at linebacker and in the secondary; be willing to buy at running back and sometimes at the top of the roster; and if you build old, know it has a one- or two-year expiry date.</aside>
 </section>
 
 <!-- 20 THANKS -->
@@ -526,7 +456,6 @@ If the associations are partly causal: protect continuity on the offensive line,
   <p class="kick" style="margin-top:220px">Questions and comments welcome</p>
   <h1 style="font-size:170px">Teams can buy talent.<br><span class="farm">Continuity is harder to buy.</span></h1>
   <p class="by" style="font:600 34px/1.3 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;margin-top:50px">Jonathan Walberg &nbsp;·&nbsp; Ethan Connell</p>
-  <aside class="sn" hidden>Why has this not been competed away, the way the analogous baseball mispricing was? Football may have systematic non-maximizing behavior, as fourth-down decisions suggest. The more likely explanation is that teams can buy talent in the offseason, but they cannot buy continuity. And the coaching result is not only a confound; it is part of the mechanism. Coaches carry routines, and a coach who stays long enough to benefit from continuity is also a coach whose roster has continuity. Thank you.</aside>
 </section>
 
 <div id="drive" aria-hidden="true"><div class="track"></div><div class="fill"></div><div class="ball"></div></div>
@@ -1331,7 +1260,7 @@ function markOver(){$$('button',over).forEach((b,i)=>b.setAttribute('aria-curren
 function tOver(){if(over){over.remove();over=null;return}over=document.createElement('div');over.className='over';
   slides.forEach((sl,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b>${TITLES[i]}</b>`;b.onclick=()=>{tOver();go(i)};over.appendChild(b)});ui.appendChild(over);markOver();const c=$('[aria-current="true"]',over);c&&c.focus()}
 function tHelp(){if(help){help.remove();help=null;return}help=document.createElement('div');help.className='help';
-  help.innerHTML=[['Next','→  space  click'],['Back','←  right-click'],['First / last','Home  End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','.  B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('');ui.appendChild(help)}
+  help.innerHTML=[['Next','→  space  click'],['Back','←  right-click'],['First / last','Home  End'],['Full screen','F'],['All slides','O'],['Black screen','.  B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('');ui.appendChild(help)}
 function tBlack(){if(blk){blk.remove();blk=null;return}blk=document.createElement('div');blk.className='black';blk.onclick=tBlack;ui.appendChild(blk)}
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const tg=e.target;
   if(tg&&(tg.tagName==='INPUT'||tg.tagName==='SELECT'||tg.tagName==='TEXTAREA')&&e.key!=='Escape')return;const k=e.key;
@@ -1340,7 +1269,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const tg
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
   else if(k==='Home')go(0);else if(k==='End')go(N-1);
   else if(k==='f'||k==='F'){try{if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>toast('Full screen is not available here'))}}catch(_){toast('Full screen is not available here')}}
-  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
   else if(k==='.'||k==='b'||k==='B')tBlack();else if(k==='Escape'){over&&tOver();help&&tHelp();blk&&tBlack()}});
 const isIx=t=>t.closest&&t.closest('.ix,button,input,select,a,label');
 $('#viewport').addEventListener('click',e=>{if(isIx(e.target))return;advance()});

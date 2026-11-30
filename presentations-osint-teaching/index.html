@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Teaching Open-Source Intelligence</title>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* One 1920x1080 stage scaled to the window. Look: analyst's light table (warm map paper, survey teal, one amber marker). Single light look by choice. */
+:root{
+  --paper:#F3F1EA; --surface:#FBFAF6; --ink:#1C1F22; --muted:#555B61; --rule:#BDB9AE;
+  --teal:#0F5C63; --teal-l:#D5E5E3; --amber:#B5651D; --amber-l:#F3E3D1; --slate:#3D4C5C; --slate-l:#DFE4EA;
+  --f-serif:"Source Serif 4",Georgia,serif;
+  --f-sans:"Source Sans 3",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#C7C4BB;color:var(--ink);font-family:var(--f-sans)}
+#wrap{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:70px 110px 100px;box-sizing:border-box;display:none;flex-direction:column}
+.slide.active{display:flex}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(15,92,99,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,92,99,.05) 1px,transparent 1px);background-size:80px 80px}
+.slide>*{position:relative}
+.kicker{font:500 21px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:0 0 18px}
+h1,h2{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;color:var(--ink);margin:0;text-wrap:balance}
+h2{font-size:56px;line-height:1.1;margin-bottom:34px;max-width:1650px}
+p,li{font-size:30px;line-height:1.45;color:var(--ink)}
+p{margin:0 0 18px}
+.muted{color:var(--muted)}
+.cite{font:400 20px/1.4 var(--f-mono);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--rule);padding:26px 30px;box-sizing:border-box}
+.card h3{margin:0 0 10px;font-size:30px;font-weight:700;color:var(--teal)}
+.card p,.card li{font-size:28px;line-height:1.42;margin:0}
+.slide.mid{justify-content:center;padding-bottom:130px}
+.slide.mid .card{padding:32px 34px}
+.card ul{margin:0;padding-left:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tag{display:inline-block;font:600 17px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;background:var(--teal);color:#fff}
+.tag.a{background:var(--amber)}.tag.s{background:var(--slate)}
+.beat{transition:opacity .45s}
+.beat.off,.only.off{opacity:0;pointer-events:none}
+.only{transition:opacity .35s}
+.quote{border-left:5px solid var(--amber);padding:6px 0 6px 28px;font-family:var(--f-serif);font-size:36px;line-height:1.35;color:var(--ink);max-width:1550px}
+svg text{font-family:var(--f-sans)}
+.mono{font-family:var(--f-mono)}
+#pg{position:absolute;left:110px;right:110px;bottom:34px;display:flex;justify-content:space-between;font:400 17px/1 var(--f-mono);color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;z-index:2}
+/* layer stack (objectives) */
+.lay rect.face{transition:fill .35s,stroke .35s}
+.lay.now rect.face{fill:var(--teal);stroke:var(--teal)}
+.lay.now text{fill:#fff}
+/* exercise rail */
+.rail{display:flex;flex-direction:column;gap:14px}
+.node{display:flex;align-items:center;gap:18px;padding:16px 20px;border:1px solid var(--rule);background:var(--surface);transition:background .3s,border-color .3s,opacity .45s}
+.node .n{font:600 22px/1 var(--f-mono);width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--teal);color:var(--teal);flex:none}
+.node b{font-size:25px;font-weight:600}
+.node.now{background:var(--teal);border-color:var(--teal)}
+.node.now b{color:#fff}.node.now .n{border-color:#fff;color:#fff}
+.panel{position:relative}
+.panel>.only{position:absolute;inset:0}
+.row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--rule)}
+.row .k{font:600 18px/1.6 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.row p{margin:0;font-size:27px;line-height:1.42}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;font-family:var(--f-sans)}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(251,250,246,.97);border-top:2px solid var(--teal);
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{margin:0;max-width:80ch;font-size:17px;line-height:1.5;flex:1 1 320px;white-space:pre-line}
+.notes .meta{font:13px/1.5 var(--f-mono);color:var(--muted);white-space:nowrap}
+.over{position:absolute;inset:0;background:rgba(243,241,234,.98);overflow:auto;box-sizing:border-box;
+  padding-block:calc(24px + env(safe-area-inset-top,0px)) 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:4px;padding:14px;border:1px solid var(--rule);background:var(--surface);min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--amber)}
+.over b{font:600 17px/1.25 var(--f-sans)}.over span{font:12px var(--f-mono);color:var(--muted)}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--rule);
+  padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font-size:15px;max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:var(--muted)}
+#black{position:fixed;inset:0;background:#000;display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--amber);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.beat,.only,.node{transition:none}}
+</style>
+
+<div id="wrap"><div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" id="s-title" data-beats="0" data-title="Title">
+  <div style="display:grid;grid-template-columns:1040px 1fr;gap:40px;align-items:center;flex:1">
+    <div>
+      <h1 style="font-size:118px;line-height:1.0">Teaching Open-Source Intelligence</h1>
+      <div style="margin-top:64px;border-top:2px solid var(--teal);padding-top:26px">
+        <p style="font-size:34px;margin:0 0 6px;font-weight:600">Jonathan Walberg</p>
+        <p style="font-size:26px;margin:0 0 22px" class="muted">Department of Politics, University of Virginia</p>
+        <p style="font-size:34px;margin:0 0 6px;font-weight:600">Michael A. Hunzeker</p>
+        <p style="font-size:26px;margin:0" class="muted">Schar School of Policy and Government, George Mason University</p>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 700" width="620" height="700" aria-hidden="true" id="title-art"></svg>
+  </div>
+  
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide mid" id="s-storm" data-beats="2" data-title="The pressure on the degree">
+  <p class="kicker">Why this, why now</p>
+  <h2>Higher education faces a perfect storm. One critique is within our reach.</h2>
+  <div class="grid4" style="margin-top:6px">
+    <div class="card"><h3>Technological change</h3></div>
+    <div class="card"><h3>Public skepticism</h3></div>
+    <div class="card"><h3>Demographic transition</h3></div>
+    <div class="card"><h3>Targeting by the federal government</h3></div>
+  </div>
+  <p class="cite" style="margin-top:14px">Alexander 2026</p>
+  <p class="beat" data-b="1" style="margin-top:34px;max-width:1550px">Most of these trends and policies are beyond the control of any single political science department.</p>
+  <div class="quote beat" data-b="2" style="margin-top:20px">One critique is not: that a bachelor’s degree is not giving graduates the practical skills they need to compete for high-quality jobs.</div>
+  
+</section>
+
+<!-- 3 PROFESSIONALIZED FIELD + GAP -->
+<section class="slide mid" id="s-field" data-beats="2" data-title="A professional field, a teaching gap">
+  <p class="kicker">The field and the gap</p>
+  <h2>Open-source analysis is already professionalized. Its teaching in political science is not.</h2>
+  <div class="grid3">
+    <div class="card"><h3>Codified standards</h3><p>Human rights investigators, journalists, and international accountability bodies have codified how to collect, preserve, and analyze open-source data.</p><p class="cite" style="margin-top:14px">Dubberley, Koenig, and Murray 2020; OHCHR and Human Rights Center 2022</p></div>
+    <div class="card beat" data-b="1"><h3>Government demand</h3><p>The US Intelligence Community’s OSINT strategy for 2024–2026 lists developing the OSINT workforce and tradecraft as a priority.</p><p class="cite" style="margin-top:14px">ODNI and CIA 2024</p></div>
+    <div class="card beat" data-b="2" style="border-color:var(--amber)"><h3 style="color:var(--amber)">The gap</h3><p>Work on preparing intelligence analysts sits mostly in intelligence studies programs and focuses on curricular content. We found few published accounts of teaching OSINT collection, verification, and mapping to undergraduate political science students.</p><p class="cite" style="margin-top:14px">Landon-Murray 2013; Walsh 2017</p></div>
+  </div>
+  
+</section>
+
+<!-- 4 SETTING -->
+<section class="slide" id="s-tsm" data-beats="2" data-title="The setting: Taiwan Security Monitor">
+  <p class="kicker">The setting</p>
+  <h2>The Taiwan Security Monitor: a pilot program that combines faculty leadership and student power</h2>
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:60px;align-items:start">
+    <div>
+      <p>A pilot program housed at the Schar School of Policy and Government, George Mason University.</p>
+      <p>Faculty leadership plus student research assistants conduct OSINT research, geospatial analysis, and policy analysis to inform public debate on security across the Taiwan Strait.</p>
+      <p class="beat" data-b="2" style="margin-top:26px;font-weight:600;color:var(--teal)">So TSM built a semester-long experiential learning course to train its research assistants to do OSINT.</p>
+    </div>
+    <svg viewBox="0 0 760 460" width="760" height="460" aria-label="Inputs and outputs of TSM">
+      <g>
+        <rect x="0" y="40" width="300" height="90" fill="var(--slate-l)" stroke="var(--slate)"/><text x="150" y="94" text-anchor="middle" font-size="26" font-weight="600" fill="var(--slate)">Faculty leadership</text>
+        <rect x="0" y="170" width="300" height="90" fill="var(--slate-l)" stroke="var(--slate)"/><text x="150" y="224" text-anchor="middle" font-size="26" font-weight="600" fill="var(--slate)">Student power</text>
+        <path d="M300 85 L400 150 M300 215 L400 150" stroke="var(--slate)" stroke-width="3" fill="none"/>
+        <rect x="400" y="60" width="360" height="180" fill="var(--teal)"/>
+        <text x="580" y="118" text-anchor="middle" font-size="25" fill="#fff">OSINT research</text>
+        <text x="580" y="158" text-anchor="middle" font-size="25" fill="#fff">Geospatial analysis</text>
+        <text x="580" y="198" text-anchor="middle" font-size="25" fill="#fff">Policy analysis</text>
+      </g>
+      <g class="beat" data-b="1">
+        <rect x="0" y="330" width="760" height="110" fill="var(--amber-l)" stroke="var(--amber)" stroke-width="2"/>
+        <text x="380" y="378" text-anchor="middle" font-size="26" font-weight="600" fill="var(--amber)">Few of the student volunteers arrive with</text>
+        <text x="380" y="414" text-anchor="middle" font-size="26" font-weight="600" fill="var(--amber)">formal intelligence training</text>
+      </g>
+    </svg>
+  </div>
+  
+</section>
+
+<!-- 5 PEDAGOGICAL CASE -->
+<section class="slide mid" id="s-why" data-beats="2" data-title="The case beyond job skills">
+  <p class="kicker">The pedagogical case</p>
+  <h2>OSINT teaches students how to build defensible knowledge from incomplete information</h2>
+  <p style="max-width:1600px">Security studies keeps returning to an epistemological question: what do we actually know? Can open sources tell us, even partly, about claims like these?</p>
+  <div class="grid4" style="margin:10px 0 30px">
+    <div class="card"><p><b>Troop deployments</b></p></div>
+    <div class="card"><p><b>Naval exercises</b></p></div>
+    <div class="card"><p><b>Maritime coercion efforts</b></p></div>
+    <div class="card"><p><b>Base construction</b></p></div>
+  </div>
+  <p class="beat" data-b="1" style="font-family:var(--f-serif);font-size:40px;color:var(--teal)">Often we can, at least in part.</p>
+  <p class="beat muted" data-b="2" style="font-size:25px;max-width:1600px;margin-top:8px">Open sources complement rather than substitute for classified or proprietary collection. Training should clarify what a careful analyst can and cannot infer from public material, and where the evidentiary bar should rise as claims grow stronger.</p>
+  
+</section>
+
+<!-- 6 LINK TO SIMULATIONS -->
+<section class="slide mid" id="s-sims" data-beats="2" data-title="A cousin of simulations">
+  <p class="kicker">Where it fits</p>
+  <h2>Like a simulation, OSINT is learned by doing</h2>
+  <div class="grid2">
+    <div class="card"><h3>The problem</h3><p>One can show a student a tool, but the student will not learn it until using it. Reading about OSINT will not convey why verification, provenance, reproducibility, and uncertainty matter without practice and the structured analytic techniques professionals use.</p><p class="cite" style="margin-top:14px">Pherson and Heuer 2021</p></div>
+    <div class="card beat" data-b="1"><h3>The precedent</h3><p>Simulations, games, and role play let students experience abstract ideas instead of only reading about them: strategic thinking, international organizations, crisis decision-making. Set up correctly, a simulation makes students internalize the lesson.</p><p class="cite" style="margin-top:14px">Smith and Boyer 1996; Asal and Blake 2006; Hunzeker and Harkness 2014; Chasek 2005; Krain and Lantis 2006</p></div>
+  </div>
+  <div class="beat" data-b="2" style="margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <p style="font-size:26px;margin:0;border-left:4px solid var(--teal);padding-left:22px">A growing literature finds students in active-learning classes are more engaged and report greater interest.</p>
+    <p style="font-size:26px;margin:0;border-left:4px solid var(--amber);padding-left:22px">Its advantage over lecture in <i>measured outcomes</i> remains contested. <span class="cite">Krain and Lantis 2006; Raymond 2010; Baranowski and Weir 2015</span></p>
+  </div>
+  
+</section>
+
+<!-- 7 DESIGN PRINCIPLE -->
+<section class="slide mid" id="s-tie" data-beats="1" data-title="Tie every objective to the design">
+  <p class="kicker">Design rule</p>
+  <h2>Every learning objective is tied to a specific element of the course</h2>
+  <svg viewBox="0 0 1700 330" width="1700" height="330" aria-label="Objective linked to design element">
+    <rect x="0" y="60" width="520" height="150" fill="var(--teal-l)" stroke="var(--teal)" stroke-width="2"/>
+    <text x="260" y="125" text-anchor="middle" font-size="32" font-weight="700" fill="var(--teal)">Learning objective</text>
+    <text x="260" y="168" text-anchor="middle" font-size="24" fill="var(--ink)">what students should be able to do</text>
+    <line x1="520" y1="135" x2="1170" y2="135" stroke="var(--teal)" stroke-width="5"/>
+    <path d="M1150 118 L1180 135 L1150 152Z" fill="var(--teal)"/>
+    <text x="845" y="115" text-anchor="middle" font-size="24" fill="var(--muted)">explicit link</text>
+    <rect x="1180" y="60" width="520" height="150" fill="var(--surface)" stroke="var(--teal)" stroke-width="2"/>
+    <text x="1440" y="125" text-anchor="middle" font-size="32" font-weight="700" fill="var(--teal)">Design element</text>
+    <text x="1440" y="168" text-anchor="middle" font-size="24" fill="var(--ink)">the session or exercise that trains it</text>
+    <g class="beat" data-b="1">
+      <line x1="845" y1="150" x2="845" y2="250" stroke="var(--amber)" stroke-width="3" stroke-dasharray="8 8"/>
+      <text x="845" y="300" text-anchor="middle" font-size="28" font-weight="600" fill="var(--amber)">Without the link, participants can treat the exercise as a point system to be “gamed”</text>
+    </g>
+  </svg>
+  <p class="cite beat" data-b="1">Hunzeker and Harkness 2014; Asal and Blake 2006</p>
+  
+</section>
+
+<!-- 8 OBJECTIVES BUILD-UP -->
+<section class="slide" id="s-obj" data-beats="5" data-title="Six objectives, built up">
+  <p class="kicker">Learning objectives → design elements</p>
+  <h2 style="margin-bottom:20px">Six objectives, each tied to a design element</h2>
+  <div style="display:grid;grid-template-columns:760px 1fr;gap:56px;flex:1">
+    <svg viewBox="0 0 760 760" width="760" height="760" id="obj-stack" aria-label="Six learning objectives stacked as layers"></svg>
+    <div class="panel">
+      <div class="only" data-b="0">
+        <p class="tag">Objective 1 · foundation</p>
+        <h3 style="font-family:var(--f-serif);font-size:46px;margin:18px 0 14px">Disciplined inquiry</h3>
+        <p>Describe and perform a defensible workflow for collecting, archiving, verifying, analyzing, and communicating OSINT, including the ethical issues and ways to handle uncertainty across the OSINT life cycle.</p>
+        <div class="row"><span class="k">Design element</span><p>Opening session on OSINT basics: staying safe online, digital hygiene, browser fingerprinting. Ethics first, instead of treating OSINT like a scavenger hunt.</p></div>
+      </div>
+      <div class="only" data-b="1">
+        <p class="tag">Objective 2</p>
+        <h3 style="font-family:var(--f-serif);font-size:46px;margin:18px 0 14px">Geospatial literacy</h3>
+        <p>Spatial reasoning as a way of thinking, which turns qualitative propositions into testable ones.</p>
+        <div class="row"><span class="k">Design element</span><p>A stand-alone session on GIS fundamentals (coordinate systems, layers, georeferencing) with easier tools: Google Earth Pro and Google’s MyMaps. The aim is to de-intimidate, so students grasp concepts rather than memorize clicks.</p></div>
+      </div>
+      <div class="only" data-b="2">
+        <p class="tag">Objective 3</p>
+        <h3 style="font-family:var(--f-serif);font-size:46px;margin:18px 0 14px">Satellite imagery as evidence</h3>
+        <p>Access, use, and communicate satellite imagery: multi-temporal, change detection.</p>
+        <div class="row"><span class="k">Design element</span><p>Two parts. First, the ecosystem of commercial and open imagery (Planet, Copernicus/Sentinel) and pulling images from different dates. Second, before/after analysis, exporting annotated images, and the limits of imagery: how not to “overclaim.”</p></div>
+      </div>
+      <div class="only" data-b="3">
+        <p class="tag">Objective 4</p>
+        <h3 style="font-family:var(--f-serif);font-size:46px;margin:18px 0 14px">Verification reflexes through geolocation</h3>
+        <p>Geolocate and verify an image through terrain, architecture, signage, shadow, road network, and cross-referencing.</p>
+        <div class="row"><span class="k">Design element</span><p>Two sessions: imagery analysis and geolocation, then applied geolocation and verification. Students work stepwise to test a hypothesis.</p></div>
+      </div>
+      <div class="only" data-b="4">
+        <p class="tag">Objective 5</p>
+        <h3 style="font-family:var(--f-serif);font-size:46px;margin:18px 0 14px">Multi-source fusion</h3>
+        <p>Fuse vessel and aircraft tracks, imagery, and text into one analytic product.</p>
+        <div class="row"><span class="k">Design element</span><p>QGIS modules: set-up, plugins, basemaps, vector and raster data; then spatial joins, geoprocessing, temporal analysis; finally AIS, ADS-B, and imagery combined into reporting-grade maps.</p></div>
+      </div>
+      <div class="only" data-b="5">
+        <p class="tag a">Objective 6 · top of the stack</p>
+        <h3 style="font-family:var(--f-serif);font-size:46px;margin:18px 0 14px">Communication under time constraints</h3>
+        <p>Write concise memos on short timelines that state the key judgments, the evidence beneath them, and the confidence in each judgment.</p>
+        <div class="row"><span class="k">Design element</span><p>A memo-writing session: turn the results of a recent open-source search into a focused product for a decision maker.</p></div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 9 SESSION SEQUENCE -->
+<section class="slide mid" id="s-seq" data-beats="2" data-title="The session sequence">
+  <p class="kicker">Structure</p>
+  <h2>Weekly meetings, the same projects all semester, sessions in this order</h2>
+  <svg viewBox="0 0 1700 520" width="1700" height="520" id="seq-svg" aria-label="Ten sessions in order"></svg>
+  <div class="grid2 beat" data-b="2" style="margin-top:6px">
+    <p style="font-size:26px;margin:0;border-left:4px solid var(--teal);padding-left:22px">Deliberately conservative: depth in a few areas over breadth across every practitioner trick.</p>
+    <p style="font-size:26px;margin:0;border-left:4px solid var(--slate);padding-left:22px">Needs computers that can run QGIS and enough internet access to pull imagery and other data.</p>
+  </div>
+  
+</section>
+
+<!-- 10 EXERCISES WALKTHROUGH -->
+<section class="slide" id="s-ex" data-beats="5" data-title="Five exercises and a capstone">
+  <p class="kicker">Signature exercises · in the order used</p>
+  <h2 style="margin-bottom:24px">Five exercises and a capstone memo, each with a deliverable</h2>
+  <div style="display:grid;grid-template-columns:560px 1fr;gap:56px;flex:1">
+    <div class="rail">
+      <div class="node beat hl" data-b="0"><span class="n">1</span><b>Secure research environment</b></div>
+      <div class="node beat hl" data-b="1"><span class="n">2</span><b>Spatial reasoning primer</b></div>
+      <div class="node beat hl" data-b="2"><span class="n">3</span><b>Historical imagery and change detection</b></div>
+      <div class="node beat hl" data-b="3"><span class="n">4</span><b>Track fusion map</b></div>
+      <div class="node beat hl" data-b="4"><span class="n">5</span><b>Geolocation and verification gauntlet</b></div>
+      <div class="node beat hl" data-b="5"><span class="n">C</span><b>Capstone: memo for a decision maker</b></div>
+    </div>
+    <div class="panel">
+      <div class="only" data-b="0">
+        <h3 style="font-family:var(--f-serif);font-size:44px;margin:0 0 18px">Exercise 1 · Secure research environment</h3>
+        <div class="row"><span class="k">Task</span><p>Build a research environment that limits internet tracking, and document the choices and tradeoffs.</p></div>
+        <div class="row"><span class="k">Why</span><p>Students do not expect to be part of the collection. They can be: manipulated and doxxed. Topics include browser fingerprinting, data protection, and VPNs.</p></div>
+        <div class="row"><span class="k">Deliverable</span><p>A checklist of what they did to make the environment safe, plus a one-page memo on what they did and what risks remain.</p></div>
+      </div>
+      <div class="only" data-b="1">
+        <h3 style="font-family:var(--f-serif);font-size:44px;margin:0 0 18px">Exercise 2 · Spatial reasoning primer</h3>
+        <div class="row"><span class="k">Task</span><p>Take a short claim with a spatial component, e.g. “site X is within Y kilometers of facility Z,” and make a simple map that can test it.</p></div>
+        <div class="row"><span class="k">Why</span><p>A good exercise for students fairly new to GIS; there are things they may not learn by muddling through.</p></div>
+        <div class="row"><span class="k">Deliverable</span><p>An exported map, and a description of what they did: how they chose a coordinate system and how they measured.</p></div>
+      </div>
+      <div class="only" data-b="2">
+        <h3 style="font-family:var(--f-serif);font-size:44px;margin:0 0 18px">Exercise 3 · Historical imagery and change detection</h3>
+        <div class="row"><span class="k">Task</span><p>Obtain historical imagery of a known site from the Planet and Copernicus archives and do a simple before/after analysis in QGIS and Google Earth Pro.</p></div>
+        <div class="row"><span class="k">Why</span><p>Students weigh resolution, cloud coverage, and revisit rate, and must separate what they observe from how they interpret it.</p></div>
+        <div class="row"><span class="k">Deliverable</span><p>Two selected, annotated imagery panels and a paragraph on what they did and how confident they are.</p></div>
+      </div>
+      <div class="only" data-b="3">
+        <h3 style="font-family:var(--f-serif);font-size:44px;margin:0 0 18px">Exercise 4 · Track fusion map</h3>
+        <div class="row"><span class="k">Task</span><p>Produce a reporting-quality map from AIS/ADS-B tracks plus other geospatial and imagery data.</p></div>
+        <div class="row"><span class="k">Why</span><p>Tracking and presenting public data is part of TSM’s work. Tracking data offers little insight by itself; it needs proper context.</p></div>
+        <div class="row"><span class="k">Deliverable</span><p>A map export, a caption, and a short reproducibility note.</p></div>
+      </div>
+      <div class="only" data-b="4">
+        <h3 style="font-family:var(--f-serif);font-size:44px;margin:0 0 18px">Exercise 5 · Geolocation and verification gauntlet</h3>
+        <div class="row"><span class="k">Task</span><p>Geolocate images or video frames using open sources only, and verify the claimed location and time.</p></div>
+        <div class="row"><span class="k">Why</span><p>It builds from narrowing locations by key features to a full team exercise in cross-referencing temporal data, and frames OSINT as proving or disproving hypotheses.</p></div>
+        <div class="row"><span class="k">Deliverable</span><p>A geolocation sheet showing how they reached the answer, and what would make them believe they were wrong.</p></div>
+      </div>
+      <div class="only" data-b="5">
+        <h3 style="font-family:var(--f-serif);font-size:44px;margin:0 0 18px">Capstone · Memo for a decision maker</h3>
+        <div class="row"><span class="k">Task</span><p>Write a short memo based on a recent open-source finding, with a visual such as a map or annotated imagery, and set out the evidence for the conclusion in a structured way.</p></div>
+        <div class="row"><span class="k">Why</span><p>It connects the course to professional use, and fits TSM’s mission of publishing factual analysis as memos with graphics.</p></div>
+        <div class="row"><span class="k">Deliverable</span><p>The memo, with its visual.</p></div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 11 OBSERVATION VS INTERPRETATION -->
+<section class="slide" id="s-berm" data-beats="3" data-title="Observation versus interpretation">
+  <p class="kicker">Exercise 3, up close</p>
+  <h2>Separate what you observe from what you infer</h2>
+  <div style="display:grid;grid-template-columns:1120px 1fr;gap:50px;align-items:start">
+    <svg viewBox="0 0 1120 560" width="1120" height="560" id="berm-svg" aria-label="Schematic before and after imagery panels"></svg>
+    <div>
+      <div class="beat" data-b="1" style="border-left:5px solid var(--teal);padding-left:22px;margin-bottom:26px"><p class="tag">Observation</p><p style="margin-top:12px">A new berm exists in the area.</p></div>
+      <div class="beat" data-b="2" style="border-left:5px solid var(--amber);padding-left:22px;margin-bottom:26px"><p class="tag a">Interpretation</p><p style="margin-top:12px">Can the student say what the berm <i>is</i>?</p></div>
+      <div class="beat" data-b="3" style="border-left:5px solid var(--slate);padding-left:22px"><p class="tag s">Hand in</p><p style="margin-top:12px;font-size:27px">Two annotated panels and a paragraph on what they did and how confident they are.</p></div>
+    </div>
+  </div>
+  <p class="mono" style="font-size:18px;color:var(--muted);margin-top:auto">SCHEMATIC. Illustration of the article’s berm example, not real imagery.</p>
+  
+</section>
+
+<!-- 12 GEOLOCATION AS HYPOTHESIS TESTING -->
+<section class="slide mid" id="s-geo" data-beats="4" data-title="Geolocation as hypothesis testing">
+  <p class="kicker">Exercise 5, up close</p>
+  <h2>Geolocation is a stepwise test of a hypothesis</h2>
+  <svg viewBox="0 0 1700 600" width="1700" height="600" id="geo-svg" aria-label="Steps of geolocation"></svg>
+  
+</section>
+
+<!-- 13 ASSESSMENT MODEL -->
+<section class="slide mid" id="s-assess" data-beats="4" data-title="Assessment: grade the process">
+  <p class="kicker">Assessment</p>
+  <h2>Grade how well students kept the OSINT process honest</h2>
+  <p class="muted" style="max-width:1600px;font-size:27px">The old problem with simulations: it is easy to measure whether students enjoyed an exercise and hard to measure what they learned. <span class="cite">Baranowski and Weir 2015; Raymond 2010</span></p>
+  <div class="grid4" style="margin-top:22px">
+    <div class="card beat" data-b="1"><p class="tag">1</p><h3 style="margin-top:14px">Competency checklists</h3><p>Scored as binary skills, e.g. “can georeference data,” “can import layers.”</p></div>
+    <div class="card beat" data-b="2"><p class="tag">2</p><h3 style="margin-top:14px">Research logs</h3><p>Evidence of workflow: what data, how captured, when captured. Separates analysis from speculation.</p></div>
+    <div class="card beat" data-b="3"><p class="tag">3</p><h3 style="margin-top:14px">Reproducibility checks</h3><p>Peer verification: students red-team each other’s maps and geolocations by following the log.</p></div>
+    <div class="card beat" data-b="4"><p class="tag a">4</p><h3 style="margin-top:14px;color:var(--amber)">Analytic writing</h3><p>The memo, graded on cited evidence, how well it conveys the author’s certainty or uncertainty, and the quality of its graphics or tables.</p></div>
+  </div>
+  
+</section>
+
+<!-- 14 REPRODUCIBILITY LOOP -->
+<section class="slide mid" id="s-loop" data-beats="3" data-title="The peer replication loop">
+  <p class="kicker">Assessment · part 3</p>
+  <h2>A second student must be able to replicate the work from the log</h2>
+  <svg viewBox="0 0 1700 640" width="1700" height="640" id="loop-svg" aria-label="Peer verification loop"></svg>
+  
+</section>
+
+<!-- 15 WHY THE MODEL FITS -->
+<section class="slide mid" id="s-fit" data-beats="1" data-title="Why this assessment model">
+  <p class="kicker">Assessment · rationale</p>
+  <h2>The model rewards rigor and borrows what works in simulations</h2>
+  <div class="grid2">
+    <div class="card"><h3>Reflects the lab’s own values</h3><p>Monitoring, verification, and pattern identification, as emphasized by TSM, while requiring rigor in generating and communicating findings.</p></div>
+    <div class="card beat" data-b="1"><h3>Follows good simulation practice</h3><ul><li>Be explicit about objectives</li><li>Hold debriefing sessions</li><li>Focus students on specific performance measures</li></ul><p class="cite" style="margin-top:14px">Smith and Boyer 1996</p></div>
+  </div>
+  
+</section>
+
+<!-- 16 BENEFITS -->
+<section class="slide mid" id="s-ben" data-beats="2" data-title="Benefits">
+  <p class="kicker">Benefits</p>
+  <h2>What students take away</h2>
+  <div class="grid3">
+    <div class="card"><h3>How to know, not only what to think</h3><p>Students are more likely to question information they are given, and to back their own claims with evidence. Simulation researchers attribute similar benefits to crisis exercises.</p><p class="cite" style="margin-top:14px">Hunzeker and Harkness 2014</p></div>
+    <div class="card beat" data-b="1"><h3>Real, potentially publishable artifacts</h3><p>Products resemble those that open-source intelligence organizations publish to inform public discourse, which fits the active-learning literature on engagement.</p><p class="cite" style="margin-top:14px">Krain and Lantis 2006</p></div>
+    <div class="card beat" data-b="2"><h3>Skills that transfer</h3><p>Beyond cross-Strait security: human rights, arms control, maritime security, disaster response, and journalism.</p></div>
+  </div>
+  
+</section>
+
+<!-- 17 ETHICS AND SAFETY -->
+<section class="slide mid" id="s-eth" data-beats="2" data-title="Limits: ethics, safety, platform risk">
+  <p class="kicker">Limitations · 1</p>
+  <h2>Ethics, safety, and platform risk</h2>
+  <div class="grid3">
+    <div class="card"><h3>The risks</h3><p>Students may meet harmful content or do things that could violate platform terms of service. The class includes a lab session on safer browsing.</p></div>
+    <div class="card beat" data-b="1"><h3>Clear limits</h3><ul><li>No contacting the people being investigated</li><li>No doxxing</li><li>No guidance on sensitive topics that could have operational security implications for individuals or organizations</li><li>Only publicly and legally available sources</li></ul><p class="cite" style="margin-top:12px">Berkeley Protocol: OHCHR and Human Rights Center 2022</p></div>
+    <div class="card beat" data-b="2"><h3>Secondary trauma</h3><p>Investigators could experience it from graphic images online. Student investigators report that mindful viewing (muting videos, minimizing photos, not clicking certain images) and not viewing alone can help.</p><p class="cite" style="margin-top:12px">Baker et al. 2020</p></div>
+  </div>
+  
+</section>
+
+<!-- 18 OTHER LIMITS -->
+<section class="slide mid" id="s-lim" data-beats="2" data-title="Limits: skills, overclaiming, overhead">
+  <p class="kicker">Limitations · 2</p>
+  <h2>Three practical problems, and how the course handles them</h2>
+  <div class="grid3">
+    <div class="card"><h3>Uneven skills, tool shock</h3><p>Start with tools students can master easily and raise complexity slowly until they reach QGIS. Specific deliverables make labs less overwhelming.</p></div>
+    <div class="card beat" data-b="1"><h3>Overclaiming</h3><p>Novices leap from ambiguous evidence. Every claim carries a statement of confidence, and classmates check that claims can be reproduced: evidence versus inference.</p></div>
+    <div class="card beat" data-b="2"><h3>Instructor overhead</h3><p>More prep than a lecture course, as with simulations, but reusable across topics. Sentinel data is free; most high-resolution commercial data needs a license or an academic access program. Social media access has shrunk, so that module needs revising more often.</p></div>
+  </div>
+  
+</section>
+
+<!-- 19 ADAPTING -->
+<section class="slide mid" id="s-adapt" data-beats="3" data-title="Adapting the model">
+  <p class="kicker">Portability</p>
+  <h2>Swap the topic; keep the workflow</h2>
+  <div class="grid3">
+    <div class="card beat" data-b="1"><h3>Short module · 4–6 weeks</h3><p>Online safety, GIS fundamentals, working with imagery, geolocation, and the memo module could be combined.</p></div>
+    <div class="card beat" data-b="2"><h3>Full semester</h3><p>Inside a methods course or a security practicum or capstone, the full pipeline could be used; the materials are scaffolded to build on each other.</p></div>
+    <div class="card beat" data-b="3"><h3>Hybrid or remote</h3><p>Geolocation challenges and even reproducibility checks could be done asynchronously, followed by a synchronous debrief and critique of methods.</p></div>
+  </div>
+  <p style="margin-top:40px;max-width:1600px">TSM has publicly available repositories and tools that are an appropriate place to start. The approach also lets instructors point students to a curated tool ecosystem while requiring attention to process and documentation.</p>
+  
+</section>
+
+<!-- 20 CONCLUSION -->
+<section class="slide mid" id="s-end" data-beats="2" data-title="Conclusion">
+  <p class="kicker">Conclusion</p>
+  <h2>Crisis simulations teach students to think and act strategically. An OSINT lab teaches them to think and act knowledgeably under uncertainty.</h2>
+  <svg viewBox="0 0 1700 230" width="1700" height="230" id="arc-svg" aria-label="Course arc"></svg>
+  <p class="beat" data-b="1" style="margin-top:20px">Core skills: verification, geolocation, data fusion, and communication, valuable for policy careers and for research in many fields of political science.</p>
+  <p class="beat" data-b="2" style="font-family:var(--f-serif);font-size:36px;color:var(--teal);margin-top:10px">As images and maps saturate public discourse and go viral, these skills are crucial for serious analysts of security and strategy.</p>
+  
+</section>
+
+</div></div>
+<div id="ui"></div><div id="black"></div><div id="prog"></div>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const C={teal:'#0F5C63',tealL:'#D5E5E3',amber:'#B5651D',amberL:'#F3E3D1',slate:'#3D4C5C',slateL:'#DFE4EA',ink:'#1C1F22',muted:'#555B61',rule:'#BDB9AE',surface:'#FBFAF6',paper:'#F3F1EA'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function t(parent,x,y,str,attrs={}){const e=s('text',Object.assign({x,y,'font-size':22,fill:C.muted},attrs),parent);e.textContent=str;return e}
+const B=(g,b)=>{g.setAttribute('class','beat');g.setAttribute('data-b',String(b));return g};
+
+/* ---- title art: stacked map layers fusing into one product ---- */
+(()=>{const g=$('#title-art');
+  const layer=(y,fill,stroke,label,dash)=>{const gg=s('g',{},g);
+    s('path',{d:`M310 ${y} L590 ${y+110} L310 ${y+220} L30 ${y+110}Z`,fill,stroke,'stroke-width':2,'stroke-dasharray':dash||'none'},gg);
+    t(gg,310,y+118,label,{'text-anchor':'middle','font-size':24,'font-weight':600,fill:C.ink,'font-family':'JetBrains Mono, monospace'});return gg};
+  const L1=layer(430,C.surface,C.slate,'TEXT');
+  // vessel track on imagery layer
+  const L2=layer(300,C.slateL,C.slate,'');
+  s('path',{d:'M140 410 L250 380 L330 400 L430 360 L500 390',fill:'none',stroke:C.slate,'stroke-width':3,'stroke-dasharray':'2 8','stroke-linecap':'round'},L2);
+  t(L2,310,450,'IMAGERY',{'text-anchor':'middle','font-size':24,'font-weight':600,fill:C.ink,'font-family':'JetBrains Mono, monospace'});
+  const L3=layer(170,C.tealL,C.teal,'');
+  s('path',{d:'M120 280 C 220 240, 330 300, 480 250',fill:'none',stroke:C.teal,'stroke-width':4},L3);
+  [[180,262],[300,272],[420,262]].forEach(([x,y])=>s('circle',{cx:x,cy:y,r:6,fill:C.teal},L3));
+  t(L3,310,322,'TRACKS',{'text-anchor':'middle','font-size':24,'font-weight':600,fill:C.ink,'font-family':'JetBrains Mono, monospace'});
+  // product (top) with crosshair
+  const top=s('g',{},g);
+  s('path',{d:'M310 20 L590 130 L310 240 L30 130Z',fill:C.teal,stroke:C.teal,'stroke-width':2},top);
+  s('circle',{cx:310,cy:130,r:34,fill:'none',stroke:'#fff','stroke-width':3},top);
+  s('line',{x1:310,y1:80,x2:310,y2:180,stroke:'#fff','stroke-width':2},top);s('line',{x1:250,y1:130,x2:370,y2:130,stroke:'#fff','stroke-width':2},top);
+  t(top,310,224,'',{});
+  t(g,310,690,'one analytic product',{'text-anchor':'middle','font-size':24,fill:C.amber,'font-family':'JetBrains Mono, monospace'});
+})();
+
+/* ---- objectives stack (slide 8) ---- */
+(()=>{const g=$('#obj-stack');const labs=['1  Disciplined inquiry','2  Geospatial literacy','3  Imagery as evidence','4  Verification via geolocation','5  Multi-source fusion','6  Communication under time constraints'];
+  labs.forEach((l,i)=>{const y=640-i*112;const gg=s('g',{class:'beat hl lay','data-b':String(i)},g);
+    s('path',{d:`M40 ${y+18} L60 ${y} L720 ${y} L700 ${y+18}Z`,fill:i===5?C.amberL:C.tealL,stroke:C.rule},gg);
+    s('rect',{class:'face',x:40,y:y+18,width:660,height:76,fill:i===5?C.amberL:C.surface,stroke:i===5?C.amber:C.teal,'stroke-width':2},gg);
+    s('path',{d:`M700 ${y+18} L720 ${y} L720 ${y+76} L700 ${y+94}Z`,fill:i===5?C.amber:C.teal,opacity:.5},gg);
+    t(gg,66,y+67,l,{'font-size':29,'font-weight':600,fill:C.ink})});
+  t(g,40,752,'foundation at the bottom, product at the top',{'font-size':20,fill:C.muted,'font-family':'JetBrains Mono, monospace'});
+})();
+
+/* ---- session sequence (slide 9) ---- */
+(()=>{const g=$('#seq-svg');
+  const S=['Course orientation & standards','Safety and ethics','Basic spatial concepts','Accessing imagery & change detection','Production of GIS products','Advanced investigations (AIS, ADS-B, imagery)','Verification and geolocation','Collection skills (platforms)','Collection skills (non-geospatial)','Policy communication'];
+  const ph=[[0,2,'Safety and basic skills',C.slate],[3,5,'Imagery and GIS investigations',C.teal],[6,6,'Geolocation & verification',C.teal],[7,8,'Social media & online platforms',C.slate],[9,9,'Policy writing',C.amber]];
+  const W=158,gap=13,x0=4;const X=i=>x0+i*(W+gap);
+  s('line',{x1:0,y1:140,x2:1700,y2:140,stroke:C.rule,'stroke-width':2},g);
+  S.forEach((l,i)=>{const gg=s('g',{},g);const x=X(i);
+    s('circle',{cx:x+W/2,cy:140,r:24,fill:i===9?C.amber:C.teal},gg);t(gg,x+W/2,149,String(i+1),{'text-anchor':'middle','font-size':24,'font-weight':700,fill:'#fff','font-family':'JetBrains Mono, monospace'});
+    s('rect',{x,y:190,width:W,height:200,fill:C.surface,stroke:C.rule},gg);
+    // wrap label
+    const words=l.split(' ');let lines=[''];words.forEach(w=>{const c=lines[lines.length-1];if((c+' '+w).trim().length>13&&c)lines.push(w);else lines[lines.length-1]=(c+' '+w).trim()});
+    lines.forEach((ln,k)=>t(gg,x+W/2,232+k*31,ln,{'text-anchor':'middle','font-size':22,fill:C.ink}))});
+  const pg=B(s('g',{},g),1);
+  ph.forEach(([a,b,l,c])=>{const x1=X(a),x2=X(b)+W;s('rect',{x:x1,y:410,width:x2-x1,height:12,fill:c},pg);
+    const words=l.split(' ');const mid=(x1+x2)/2;const narrow=(b-a)<1;
+    if(narrow){let lines=[''];words.forEach(w=>{const cc=lines[lines.length-1];if((cc+' '+w).trim().length>14&&cc)lines.push(w);else lines[lines.length-1]=(cc+' '+w).trim()});lines.forEach((ln,k)=>t(pg,mid,456+k*28,ln,{'text-anchor':'middle','font-size':22,'font-weight':600,fill:c}))}
+    else t(pg,mid,456,l,{'text-anchor':'middle','font-size':23,'font-weight':600,fill:c})});
+  t(g,0,40,'weekly · same projects each week · syllabus in the online appendix',{'font-size':22,fill:C.muted,'font-family':'JetBrains Mono, monospace'});
+})();
+
+/* ---- berm schematic (slide 11) ---- */
+(()=>{const g=$('#berm-svg');
+  const panel=(x,label,after)=>{const gg=s('g',{},g);
+    s('rect',{x,y:40,width:530,height:440,fill:'#C9C3AE',stroke:C.ink,'stroke-width':2},gg);
+    // fields, road
+    s('path',{d:`M${x} 300 L${x+530} 220`,stroke:'#8E8A7C','stroke-width':16,fill:'none'},gg);
+    s('rect',{x:x+40,y:80,width:150,height:110,fill:'#B7B39A'},gg);s('rect',{x:x+330,y:300,width:160,height:130,fill:'#B7B39A'},gg);
+    s('rect',{x:x+230,y:90,width:60,height:40,fill:'#9C9786'},gg);
+    if(after){s('path',{d:`M${x+90} 400 C ${x+150} 340, ${x+260} 340, ${x+300} 392`,stroke:'#7C6F57','stroke-width':22,fill:'none','stroke-linecap':'round'},gg);
+      s('path',{d:`M${x+90} 400 C ${x+150} 340, ${x+260} 340, ${x+300} 392`,stroke:'#E6DDC6','stroke-width':6,fill:'none','stroke-linecap':'round',transform:'translate(0,-6)'},gg)}
+    s('rect',{x,y:0,width:150,height:36,fill:C.ink},gg);t(gg,x+75,25,label,{'text-anchor':'middle','font-size':20,fill:'#fff','font-family':'JetBrains Mono, monospace'});return gg};
+  panel(0,'DATE A',false);panel(590,'DATE B',true);
+  const ob=B(s('g',{},g),1);s('ellipse',{cx:590+195,cy:372,rx:150,ry:62,fill:'none',stroke:C.teal,'stroke-width':5},ob);
+  t(ob,590+195,540,'new berm present',{'text-anchor':'middle','font-size':26,'font-weight':600,fill:C.teal});
+  const it=B(s('g',{},g),2);t(it,590+390,300,'?',{'text-anchor':'middle','font-size':90,'font-weight':700,fill:C.amber,'font-family':'Source Serif 4, serif'});
+  t(g,265,540,'nothing there',{'text-anchor':'middle','font-size':24,fill:C.muted});
+})();
+
+/* ---- geolocation funnel (slide 12) ---- */
+(()=>{const g=$('#geo-svg');
+  const steps=[['Narrow the search region','',C.slate],['Develop candidate locations','within that region',C.teal],['Confirm on multiple elements','',C.teal],['Determine the time','from time-dependent features',C.amber]];
+  const x0=0,w0=1000;
+  steps.forEach(([a,b,c],i)=>{const gg=s('g',{},g);B(gg,i+1);const y=20+i*140,w=w0-i*170,x=x0+(w0-w)/2;
+    s('path',{d:`M${x} ${y} L${x+w} ${y} L${x+w-85} ${y+118} L${x+85} ${y+118}Z`,fill:i===3?C.amberL:C.tealL,stroke:c,'stroke-width':2},gg);
+    t(gg,x0+w0/2,y+56,(i+1)+'  '+a,{'text-anchor':'middle','font-size':30,'font-weight':700,fill:c});
+    if(b)t(gg,x0+w0/2,y+94,b,{'text-anchor':'middle','font-size':23,fill:C.ink})});
+  // the first step shows by default (beat 0)
+  g.firstChild.setAttribute('data-b','0');
+  // cues
+  const cues=['terrain','architecture','signage','shadow','road network','cross-referencing'];
+  const cg=B(s('g',{},g),3);
+  cues.forEach((c,i)=>{const y=40+i*62;s('rect',{x:1130,y,width:300,height:48,fill:C.surface,stroke:C.teal,'stroke-width':2},cg);t(cg,1150,y+33,c,{'font-size':25,fill:C.ink});
+    s('line',{x1:1130,y1:y+24,x2:1090,y2:350,stroke:C.teal,'stroke-width':1.5,opacity:.6},cg)});
+  const dl=B(s('g',{},g),4);
+  s('rect',{x:1060,y:440,width:640,height:140,fill:C.amberL,stroke:C.amber,'stroke-width':2},dl);
+  t(dl,1084,482,'GEOLOCATION SHEET',{'font-size':20,'font-weight':600,fill:C.amber,'font-family':'JetBrains Mono, monospace'});
+  t(dl,1084,522,'How I arrived at the answer',{'font-size':25,fill:C.ink});
+  t(dl,1084,558,'What would make me believe I was wrong',{'font-size':25,'font-weight':700,fill:C.ink});
+})();
+// re-index: geo steps use beats 0..3, cues at beat 2 (with step 3), sheet at beat 3
+(()=>{const g=$('#geo-svg');const kids=[...g.children];kids.slice(0,4).forEach((k,i)=>k.setAttribute('data-b',String(i)));kids[4].setAttribute('data-b','2');kids[5].setAttribute('data-b','4')})();
+
+/* ---- peer loop (slide 14) ---- */
+(()=>{const g=$('#loop-svg');
+  const box=(x,y,w,h,l1,l2,c,fill)=>{const gg=s('g',{},g);s('rect',{x,y,width:w,height:h,fill,stroke:c,'stroke-width':2},gg);
+    t(gg,x+w/2,y+h/2-(l2?4:-10),l1,{'text-anchor':'middle','font-size':29,'font-weight':700,fill:c});if(l2)t(gg,x+w/2,y+h/2+34,l2,{'text-anchor':'middle','font-size':23,fill:C.ink});return gg};
+  const arr=(d,c,gg)=>{s('path',{d,fill:'none',stroke:c,'stroke-width':4,'marker-end':'url(#ah-'+c.slice(1)+')'},gg||g)};
+  const defs=s('defs',{},g);[C.teal,C.amber,C.slate].forEach(c=>{const m=s('marker',{id:'ah-'+c.slice(1),viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);s('path',{d:'M0 0 L10 5 L0 10Z',fill:c},m)});
+  const b0=box(0,60,420,150,'Author','makes a map or geolocation',C.teal,C.tealL);
+  const g1=B(s('g',{},g),1);g.appendChild(g1);
+  g1.appendChild(box(640,60,420,150,'Research log','what data, how and when captured',C.slate,C.slateL));arr('M420 135 L630 135',C.slate,g1);
+  const g2=B(s('g',{},g),2);
+  g2.appendChild(box(1280,60,420,150,'Peer','follows the log to replicate',C.teal,C.surface));arr('M1060 135 L1270 135',C.teal,g2);
+  g2.appendChild(box(1330,330,320,130,'Replicated?','',C.ink,C.surface));arr('M1490 210 L1490 320',C.ink,g2);
+  const g3=B(s('g',{},g),3);
+  g3.appendChild(box(1330,520,320,100,'Yes: replicated','',C.teal,C.tealL));arr('M1490 460 L1490 512',C.teal,g3);
+  g3.appendChild(box(500,330,520,130,'No: author updates','the work',C.amber,C.amberL));arr('M1330 395 L1030 395',C.amber,g3);
+  arr('M500 395 C 260 395, 210 330, 210 220',C.amber,g3);
+})();
+
+/* ---- course arc (slide 20) ---- */
+(()=>{const g=$('#arc-svg');const st=['Safety & basic skills','Satellite imagery & GIS investigations','Geolocation & verification','Social media & online platforms','Fast-turnaround policy writing'];
+  const w=310,gap=37;st.forEach((l,i)=>{const x=i*(w+gap),last=i===4;const gg=s('g',{},g);
+    s('path',{d:`M${x} 40 L${x+w-30} 40 L${x+w} 110 L${x+w-30} 180 L${x} 180 L${x+30} 110Z`,fill:last?C.amber:C.teal,opacity:last?1:.55+i*.1},gg);
+    const words=l.split(' ');let lines=[''];words.forEach(wd=>{const c=lines[lines.length-1];if((c+' '+wd).trim().length>16&&c)lines.push(wd);else lines[lines.length-1]=(c+' '+wd).trim()});
+    lines.forEach((ln,k)=>t(gg,x+w/2+4,110-(lines.length-1)*15+k*30+8,ln,{'text-anchor':'middle','font-size':24,'font-weight':600,fill:'#fff'}))});
+})();
+
+/* ---- deck engine ---- */
+const slides=$$('.slide'),N=slides.length;let idx=0,beat=0;
+const maxB=sl=>+(sl.dataset.beats||0);
+const pg=document.createElement('div');pg.id='pg';$('#stage').appendChild(pg);
+function render(){const sl=slides[idx];slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('.beat',sl).forEach(e=>e.classList.toggle('off',+e.dataset.b>beat));
+  $$('.only',sl).forEach(e=>e.classList.toggle('off',+e.dataset.b!==beat));
+  $$('.hl',sl).forEach(e=>e.classList.toggle('now',+e.dataset.b===beat));
+  pg.style.display=idx===0?'none':'flex';
+  pg.innerHTML=`<span>Teaching Open-Source Intelligence · Walberg and Hunzeker</span><span>${idx+1} / ${N}</span>`;
+  if(location.hash!=='#slide-'+(idx+1))history.replaceState(null,'','#slide-'+(idx+1));
+  $('#prog').style.width=((idx+1)/N*100)+'%';if(notes)fillNotes();if(over)markOver()}
+function advance(){if(beat<maxB(slides[idx])){beat++;render()}else if(idx<N-1){idx++;beat=0;render()}}
+function back(){if(beat>0){beat--;render()}else if(idx>0){idx--;beat=maxB(slides[idx]);render()}}
+function jump(i,b=0){idx=Math.max(0,Math.min(N-1,i));beat=b;render()}
+window.__deck={get idx(){return idx},get beat(){return beat},N};
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='translate(-50%,-50%) scale('+k+')'}
+addEventListener('resize',fit);fit();
+const ui=$('#ui');let notes=null,over=null,help=null;
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+function fillNotes(){const sl=slides[idx],sn=$('.sn',sl);const nxt=slides[idx+1];notes.innerHTML='';const p=document.createElement('p');p.textContent=sn?sn.textContent.trim():'';
+  const m=document.createElement('div');m.className='meta';m.textContent=`${idx+1} / ${N} · step ${beat+1} of ${maxB(sl)+1}${nxt?' · next: '+nxt.dataset.title:''}`;notes.append(p,m)}
+function tNotes(){if(notes){notes.remove();notes=null;return}notes=el('notes','');ui.append(notes);fillNotes()}
+function markOver(){$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+function tOver(){if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.type='button';
+  b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b></b>`;b.querySelector('b').textContent=sl.dataset.title;b.onclick=e=>{e.stopPropagation();tOver();jump(i)};over.append(b)});ui.append(over);markOver();const c=$('[aria-current=true]',over);c&&c.focus()}
+function tHelp(){if(help){help.remove();help=null;return}help=el('help',[['Next','→ ↓ PageDown space click'],['Back','← ↑ PageUp Backspace'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','. or B'],['This help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)}
+function tBlack(){const b=$('#black');b.style.display=b.style.display==='block'?'none':'block'}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!e.repeat)advance()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(N-1,maxB(slides[N-1]));
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')tBlack();else if(k==='Escape'){over&&tOver();help&&tHelp()}});
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('a,button'))return;advance()});
+$('#wrap').addEventListener('contextmenu',e=>{e.preventDefault();back()});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?advance():back()}},{passive:true});
+const m=location.hash.match(/^#slide-(\d+)$/);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+render();
+})();
+</script>
+
+</body>
+</html>

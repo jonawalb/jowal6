@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Announced and Hidden</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 1920×1080 stage scaled to the window; field-blue site look (cool gray paper, navy brand, one signal red). Single light look by choice. */
+:root{
+  --paper:#ECEEF0; --surface:#F8F9FA; --ink:#16191C; --muted:#4A5158; --rule:#A9B0B7;
+  --navy:#1F3A5F; --red:#B3261E; --olive:#4B5320; --navy-l:#DDE3EA; --red-l:#F3DEDC; --olive-l:#E3E6D6;
+  --f-sans:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#C9CED3;color:var(--ink);font-family:var(--f-sans)}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:72px 110px 96px;box-sizing:border-box;display:none;flex-direction:column}
+.slide.active{display:flex}
+.kicker{font:500 22px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+h1,h2{font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+h2{font-size:58px;line-height:1.08;margin-bottom:34px}
+p,li{font-size:30px;line-height:1.45;color:var(--ink)}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:110px;right:110px;bottom:34px;display:flex;justify-content:space-between;font:400 18px/1 var(--f-mono);color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+.m{font-style:italic;white-space:nowrap}
+.m .ss{display:inline-block;vertical-align:-.32em;line-height:.95;font-size:.62em;margin-left:.04em;text-align:left}
+.m .ss sup,.m .ss sub{display:block;position:static;vertical-align:baseline;font-size:1em;line-height:.95}
+.m sub,.m sup{font-size:.62em}
+.m .up{font-style:normal}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:26px 30px}
+.card h3{margin:0 0 10px;font-size:30px;font-weight:600}
+.card p{margin:0;font-size:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tag{display:inline-block;font:600 18px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:2px}
+.t-show{background:var(--navy);color:#fff}.t-hide{background:var(--red);color:#fff}.t-save{background:var(--olive);color:#fff}
+.beat{transition:opacity .45s}
+.beat.off{opacity:0;pointer-events:none}
+.eq{font-size:38px;font-style:italic;text-align:center;margin:18px 0;color:var(--navy)}
+.box-eq{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--navy);padding:18px 26px;font-size:32px;font-style:italic;margin:14px 0}
+.read{font:500 24px/1.4 var(--f-mono);color:var(--muted)}
+.big{font:600 92px/1 var(--f-mono);color:var(--navy)}
+svg text{font-family:var(--f-sans)}
+.ax{stroke:var(--ink);stroke-width:2}
+.grid-l{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 6}
+.lbl{font-size:22px;fill:var(--muted)}
+.prop{border-left:4px solid var(--red);padding:6px 0 6px 26px;margin:10px 0 22px}
+.prop b{font:600 22px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px}
+.prop p{margin:0;font-size:30px}
+table.num{border-collapse:collapse;font-size:27px;width:100%}
+table.num td,table.num th{border-bottom:1px solid var(--rule);padding:12px 16px;text-align:left}
+table.num th{font:600 20px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+table.num td.v{font-family:var(--f-mono);text-align:right;color:var(--navy);font-weight:600}
+.meter{height:14px;background:var(--navy-l);position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--navy)}
+.pill-on{outline:3px solid var(--red);outline-offset:4px}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;font-family:var(--f-sans)}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(248,249,250,.97);border-top:2px solid var(--navy);
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{margin:0;max-width:80ch;font-size:17px;line-height:1.5;flex:1 1 320px;white-space:pre-line}
+.notes .meta{font:13px/1.5 var(--f-mono);color:var(--muted);white-space:nowrap}
+.over{position:absolute;inset:0;background:rgba(236,238,240,.98);overflow:auto;box-sizing:border-box;
+  padding-block:calc(24px + env(safe-area-inset-top,0px)) 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:4px;padding:14px;border:1px solid var(--rule);background:var(--surface);min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--red)}
+.over b{font:600 17px/1.25 var(--f-sans)}.over span{font:12px var(--f-mono);color:var(--muted)}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--rule);
+  padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font-size:15px;max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:var(--muted)}
+#black{position:fixed;inset:0;background:#000;display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--red);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.beat{transition:none}}
+
+:root{--steel:#4F7CA8}
+.quote{border-left:4px solid var(--navy);padding:4px 0 4px 26px;margin:18px 0}
+.quote p{margin:0;font-size:32px;font-style:italic;line-height:1.4}
+.who{display:block;font:500 19px/1.3 var(--f-mono);font-style:normal;color:var(--muted);margin-top:8px;letter-spacing:.03em}
+.card .num{display:inline-block;font:600 22px/1 var(--f-mono);color:#fff;background:var(--navy);padding:7px 11px;margin-bottom:12px}
+.postline{margin-top:6px;font-size:30px;line-height:1.4;min-height:90px;border-left:6px solid var(--rule);padding:6px 0 6px 24px;transition:border-color .4s}
+.daycard{margin-top:20px;background:var(--surface);border:1px solid var(--rule);border-left:6px solid var(--navy);padding:26px 34px;min-height:420px;box-sizing:border-box}
+.daycard .d{font:600 24px/1 var(--f-mono);color:var(--red);letter-spacing:.05em;text-transform:uppercase;margin:0 0 14px}
+.daycard p{margin:0 0 14px;font-size:31px}
+table.rivals td{font-size:24px;vertical-align:top;padding:12px 16px}
+table.rivals tr:nth-child(2) td{background:var(--navy-l)}
+ol.cats{margin:0;padding-left:34px}
+ol.cats li{font-size:28px;margin:0 0 12px;font-style:italic}
+.tests{display:grid;gap:22px}
+.test{display:grid;grid-template-columns:70px 1fr 260px;gap:26px;align-items:start;background:var(--surface);border:1px solid var(--rule);padding:22px 26px}
+.test h3{margin:0 0 8px;font-size:30px}.test p{margin:0;font-size:25px;line-height:1.4}
+.tn{font:600 46px/1 var(--f-mono);color:var(--navy)}
+.verd{font:600 19px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;color:#fff;text-align:center}
+.v-op{background:var(--navy)}.v-mix{background:var(--olive)}
+.doc p{font-size:24px;margin-top:14px}
+.bigq{margin-top:28px;font-size:40px;font-weight:600;color:var(--red);line-height:1.25}
+.bigq .who{font-size:20px}
+table.ledger td{font-size:25px;padding:10px 14px}
+table.ledger .tag{font-size:16px}
+table.score td{font-size:24px;vertical-align:top;padding:11px 16px}
+ol.cav{margin:0;padding-left:34px}ol.cav li{font-size:26px;margin-bottom:6px}
+svg .pop{transition:opacity .45s,transform .45s;transform-box:fill-box;transform-origin:center}
+svg .beat.off.pop{transform:scale(.2)}
+svg .grow{transition:transform 1s cubic-bezier(.3,.7,.3,1),opacity .3s;transform-box:fill-box;transform-origin:left center}
+svg .beat.off.grow{transform:scaleX(0);opacity:1}
+.slide.active .xgrow{animation:xg 1.4s .3s cubic-bezier(.3,.7,.3,1) both;transform-box:fill-box;transform-origin:left center}
+@keyframes xg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){svg .pop,svg .grow{transition:none}.slide.active .xgrow{animation:none}}
+#nov-side .card{padding:18px 24px}#nov-side .card h3{font-size:26px;margin-bottom:6px}#nov-side .card p{font-size:22px;line-height:1.38}
+table.rivals td{font-size:26px}
+#ed{margin-top:20px}
+</style>
+
+<div id="wrap"><div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" id="s-title" data-beats="0" data-title="Title">
+  <div style="margin-top:170px;max-width:1600px">
+    <h1 style="font-size:120px;line-height:1.0">Announced and Hidden</h1>
+    <p style="font-size:46px;color:var(--navy);margin:30px 0 0">The United States and Stealth, 1975–1991</p>
+  </div>
+  <svg width="1700" height="150" viewBox="0 0 1700 150" style="margin-top:80px" aria-hidden="true">
+    <rect x="0" y="50" width="1700" height="34" fill="var(--navy-l)"/>
+    <rect x="212" y="50" width="350" height="34" fill="var(--red)"/>
+    <rect x="562" y="50" width="12" height="34" fill="var(--navy)"/>
+    <rect x="574" y="50" width="850" height="34" fill="var(--olive)"/>
+    <rect x="1424" y="50" width="276" height="34" fill="var(--steel)"/>
+    <text x="0" y="122" font-size="26" fill="var(--muted)" font-family="IBM Plex Mono">1975</text>
+    <text x="1700" y="122" font-size="26" fill="var(--muted)" text-anchor="end" font-family="IBM Plex Mono">1991</text>
+  </svg>
+  <p style="margin-top:auto;font-size:32px">Jonathan Walberg · University of Virginia</p>
+  
+</section>
+
+<!-- 2 HOOK -->
+<section class="slide" id="s-hook" data-beats="3" data-title="August 22, 1980">
+  <p class="kicker">Pentagon briefing room · Friday, August 22, 1980 · 12:30 p.m.</p>
+  <h2>“A major technological advance of great military significance”</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+    <div>
+      <p style="font-size:30px;margin-top:0">Secretary of Defense Harold Brown, with Under Secretary William J. Perry and Lt. Gen. Kelly Burke.</p>
+      <div class="quote beat" data-b="1"><p>The U.S. could now build planes “that cannot be successfully intercepted with existing air defense systems.”</p></div>
+      <div class="quote beat" data-b="2" style="border-color:var(--red)"><p>“We also do not intend to make the details of the program including the appearance of the vehicles public.”</p></div>
+    </div>
+    <div class="beat" data-b="3">
+      <div class="card" style="margin-bottom:22px"><h3>The promise held</h3><p>The F-117A was operational from October 1983, flying only at night from a remote range in Nevada. The government acknowledged it on November 10, 1988, with one photo later accounts call deceptive.</p></div>
+      <div class="card" style="border-left:4px solid var(--red)"><h3>Even after combat</h3><p>After Panama (1989), Cheney wrote in March 1990: “low observable technology, signature data, and capabilities and limitations will remain SAR indefinitely.”</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 3 FOUR POSTURES (animated master timeline) -->
+<section class="slide" id="s-postures" data-beats="4" data-title="Four postures, 1975–1991">
+  <p class="kicker">The case</p>
+  <h2>Same state, same rival, same technology: four postures</h2>
+  <svg id="tl" width="1700" height="640" viewBox="0 0 1700 640" aria-label="Timeline of stealth disclosure, 1975 to 1991"></svg>
+  <div class="postline" id="tl-cap"></div>
+  
+</section>
+
+<!-- 4 ARGUMENT -->
+<section class="slide" id="s-arg" data-beats="3" data-title="The argument and its predictions">
+  <p class="kicker">What the argument predicts</p>
+  <h2>Knowing a weapon exists is not knowing how to counter it</h2>
+  <p style="max-width:1650px;margin-top:0">The book expects disclosure to track how much of a weapon’s bite each disclosure would expose to the rival. Show existence when it is cheap, buy bark, and reveal shape, signature and performance only when the bite is spent or about to be.</p>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card beat" data-b="1"><span class="num">1</span><h3>Two kinds of knowledge</h3><p>Officials distinguish the plane’s existence from its technical details, and see that the details are what would tell the Soviets how to counter it.</p></div>
+    <div class="card beat" data-b="2"><span class="num">2</span><h3>Existence, once cheap</h3><p>Existence is revealed once it can be done cheaply, because confirming it would not tell the Soviets how the plane got through radar.</p></div>
+    <div class="card beat" data-b="3"><span class="num">3</span><h3>Details, held until spent</h3><p>Technical information is protected until the bite has been spent, or is about to be spent, by incorporation into war plans or use in war.</p></div>
+  </div>
+  
+</section>
+
+<!-- 5 VERIFIABILITY FLOOR -->
+<section class="slide" id="s-floor" data-beats="3" data-title="The verifiability floor">
+  <p class="kicker">The form of disclosure</p>
+  <h2>Disclose at the floor; climb only when operations force it</h2>
+  <div style="display:grid;grid-template-columns:1000px 1fr;gap:60px;align-items:start">
+    <svg width="1000" height="600" viewBox="0 0 1000 600" aria-label="Verifiability ladder">
+      <g class="beat" data-b="0">
+        <rect x="40" y="430" width="900" height="110" fill="var(--surface)" stroke="var(--rule)"/>
+        <text x="70" y="478" font-size="30" font-weight="600" fill="var(--muted)">Press reports</text>
+        <text x="70" y="516" font-size="23" fill="var(--muted)">true, exaggerated, or planted? The Soviets could not tell</text>
+      </g>
+      <g class="beat" data-b="1">
+        <line x1="20" y1="405" x2="980" y2="405" stroke="var(--red)" stroke-width="4" stroke-dasharray="14 8"/>
+        <text x="975" y="392" font-size="24" font-weight="600" fill="var(--red)" text-anchor="end" font-family="IBM Plex Mono">VERIFIABILITY FLOOR</text>
+        <rect x="40" y="260" width="900" height="110" fill="var(--navy-l)" stroke="var(--rule)"/>
+        <text x="70" y="308" font-size="30" font-weight="600" fill="var(--navy)">Official statement by the Secretary of Defense</text>
+        <text x="70" y="346" font-size="23" fill="var(--muted)">above the floor</text>
+      </g>
+      <g class="beat" data-b="2">
+        <rect x="40" y="90" width="900" height="110" fill="var(--navy)"/>
+        <text x="70" y="138" font-size="30" font-weight="600" fill="#fff">Photos or rollouts</text>
+        <text x="70" y="176" font-size="23" fill="#DDE3EA">even higher</text>
+      </g>
+    </svg>
+    <div>
+      <p class="beat" data-b="0">The verifiability floor is the least a state must show for a rival to credit a weapon.</p>
+      <div class="prop beat" data-b="3"><b>Prediction</b><p>When the United States disclosed at all, it would disclose at the floor, and move higher only when operational considerations compelled it.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 6 RIVALS -->
+<section class="slide" id="s-rivals" data-beats="5" data-title="Rival explanations, at their strongest">
+  <p class="kicker">Table 7.1 · predictions and disconfirming evidence</p>
+  <h2>Which accounts fit both the date and the content?</h2>
+  <table class="num rivals">
+    <tr><th style="width:430px">Explanation</th><th>Evidence that would count against it</th></tr>
+    <tr><td><b>Operational vulnerability</b> (this book)</td><td>Technical data disclosed with no operational need; a Soviet counter traceable to the 1980 announcement; a line that moves with party control or the political calendar</td></tr>
+    <tr class="beat" data-b="1"><td><b>Electoral</b> (credit-claiming)</td><td>A content line designed before the political moment on other grounds; the same line held by actors with opposite political incentives; an incumbent under attack as weak forgoing a creditable reveal</td></tr>
+    <tr class="beat" data-b="2"><td><b>Budget and congressional politics</b></td><td>Secrecy kept while it costs a program support in Congress; content unchanged by the budget calendar</td></tr>
+    <tr class="beat" data-b="3"><td><b>Involuntary disclosure</b> (leaks)</td><td>Disclosure planned before the leaks; leaks with no acknowledgment; official content well short of leaked content</td></tr>
+    <tr class="beat" data-b="4"><td><b>Organizational</b> and civil-military</td><td>A content line endorsed by owner and operator alike; disclosure pressed by a service for operational reasons</td></tr>
+    <tr class="beat" data-b="5"><td><b>Technological</b> (Green and Long 2020)</td><td>A graded line inside one weapon, with categories released in order of their value to a counter; an existence-only statement that the rival credits</td></tr>
+  </table>
+  
+</section>
+
+<!-- 7 GOING BLACK -->
+<section class="slide" id="s-black" data-beats="4" data-title="Going black, 1975–1977">
+  <p class="kicker">Hiding the edge, 1975–1980</p>
+  <h2>Stealth was not a secret when it began</h2>
+  <svg id="blk" width="1700" height="420" viewBox="0 0 1700 420" aria-label="When the program was classified, by source"></svg>
+  <div class="grid2" style="margin-top:6px">
+    <p style="font-size:26px;margin:0">In press: <i>Aviation Week</i>, June 1975, on Northrop, Lockheed and McDonnell Douglas studies; <i>Aerospace Daily</i>, July 23, 1976, on Kelly Johnson’s one-man stealth aircraft. <i>Time</i>: the project “was not even stamped classified until 1977.”</p>
+    <p class="beat" data-b="4" style="font-size:26px;margin:0"><b>Likeliest reconciliation:</b> technical data became a special access program sometime after late summer 1976; “program existence” was classified by Brown in 1977. No document found fixes either date, but by late 1977 existence itself was classified.</p>
+  </div>
+  
+</section>
+
+<!-- 8 WHY HIDE EXISTENCE -->
+<section class="slide" id="s-why" data-beats="3" data-title="Why hide existence, and how long it held">
+  <p class="kicker">Why hide even existence? · inferred</p>
+  <h2>A small program and a distant aircraft</h2>
+  <div class="grid2">
+    <div class="card"><h3>Existence pointed at the technique</h3><p>In 1976 stealth was “a technology program involving a handful of people.” Naming it could point Soviet collectors at a few people and plants. Brown later refused to name contractors, which “would allow attempts … to focus in on one or a few planes.”</p></div>
+    <div class="card beat" data-b="1"><h3>Years before service</h3><p>Perry recalled demanding an operational aircraft “in four years, not 12 years.” Officials who objected in 1980 argued that years of warning would let the Soviets counter the system before it existed.</p></div>
+  </div>
+  <p class="muted beat" data-b="1" style="font-size:24px;margin:16px 0 0">No 1977 document explains the decision. Both inferences rest on what officials said three or more years later.</p>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card beat" data-b="2" style="border-left:4px solid var(--olive)"><h3>Secrecy held, with help</h3><p>June 1978: <i>Armed Forces Journal</i> editor Benjamin Schemmer withheld a detailed article at the Pentagon’s request. June 28, 1980: the <i>Washington Post</i> reported a bomber “invisible to enemy radar”; Perry and Adm. Murphy agreed “it would be better to ignore the article.”</p></div>
+    <div class="card beat" data-b="3" style="border-left:4px solid var(--red)"><h3>Outgrowing secrecy (Perry’s account)</h3><p>After the June story Perry told Brown “that a controlled announcement would be better than a series of leaks,” but recommended keeping existence classified for now. Brown asked for revised guidelines. Told under investigation on September 4, 1980; no June or July document corroborates it.</p></div>
+  </div>
+  
+</section>
+
+<!-- 9 ELEVEN DAYS -->
+<section class="slide" id="s-eleven" data-beats="7" data-title="August 11–22, 1980: eleven days">
+  <p class="kicker">August 1980 · leak, decision, announcement</p>
+  <h2>The disclosure came in eleven days</h2>
+  <svg id="ed" width="1700" height="275" viewBox="0 0 1700 275" aria-label="Day-by-day timeline, August 11 to 22, 1980"></svg>
+  <div class="daycard" id="ed-card"></div>
+  
+</section>
+
+<!-- 10 THE LINE -->
+<section class="slide" id="s-line" data-beats="3" data-title="The line Brown and Perry drew">
+  <p class="kicker">August 22, 1980 · the line</p>
+  <h2>Confirm existence; protect “information … which could facilitate Soviet countermeasures”</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start">
+    <div>
+      <p style="margin:0 0 10px;font-weight:600">Kept at the highest classification</p>
+      <ol class="cats">
+        <li>“the specific techniques which we employ to reduce detectability”</li>
+        <li>“the specific degree of success we have achieved with each of these techniques”</li>
+        <li>“the characteristics of specific vehicles being developed”</li>
+        <li>“funds being applied to specific programs”</li>
+        <li>“the schedules or the operational dates which go with these specific programs”</li>
+      </ol>
+    </div>
+    <div>
+      <div class="card beat" data-b="1"><h3>Brown’s stated reasons</h3><p>The leaks: denial was not “appropriate or credible.” And it was “now important to correct some of the leaked information” on the B-1 decision.</p></div>
+      <div class="card beat" data-b="2" style="margin-top:20px"><h3>Holding the line under questions</h3><p>No picture, no contractors, no “operational matters or … stage of development.” On the crashes: “We’re not going to talk about the test program.”</p></div>
+      <div class="beat" data-b="3" style="margin-top:20px">
+        <div class="quote"><p>“The potential already has the effect.” <span class="who">Brown</span></p></div>
+        <div class="quote"><p>“The term invisible is strictly a figure of speech.” <span class="who">Perry</span></p></div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 11 ELECTORAL CASE -->
+<section class="slide" id="s-elect" data-beats="3" data-title="The electoral case for 1980">
+  <p class="kicker">Weighing 1980 · electoral politics</p>
+  <h2>Substantial evidence the campaign shaped the announcement</h2>
+  <div class="grid2">
+    <div class="card"><h3>The House subcommittee, February 1981</h3><p>A Democrat-chaired inquiry concluded the release “was done to make the Defense Department and the administration look good in an election year, and not, as claimed, for purposes of damage-limitation.”</p></div>
+    <div class="card beat" data-b="1"><h3>A CIA routing slip, August 18, 1980</h3><p>Hearsay from a redacted writer: the research “was widely known on capitol [Hill] and would get out, so the decision was made to leak the information to the media before congress did.” The strongest contemporaneous sign the release was planned.</p></div>
+    <div class="card beat" data-b="2"><h3>The B-1 denial</h3><p>Brown denied stealth was a factor in cancelling the B-1. Asked in 2012, Perry: “Oh, yes. Absolutely.” (The 1980 denial was narrower: no bomber design existed in June 1977.)</p></div>
+    <div class="card beat" data-b="3" style="border:2px solid var(--red)"><h3>But it predicts the same content</h3><p>The strongest electoral account expects existence without parameters, the minimum that earns credit. In 1980, both stories predict what Brown said.</p></div>
+  </div>
+  
+</section>
+
+<!-- 12 THREE TESTS -->
+<section class="slide" id="s-tests" data-beats="3" data-title="Three tests that separate the stories">
+  <p class="kicker">Weighing 1980 · three tests, none decisive</p>
+  <h2>Where the line came from, who kept it, and 1988</h2>
+  <div class="tests">
+    <div class="test beat" data-b="1"><span class="tn">1</span><div><h3>Where the line came from</h3><p>On Perry’s account, the guidelines were ready on August 14 and protected “sensitive technical and operational details.” But the account is unconfirmed, the campaign was already under way by June, and a planned late-September unveiling was reported. <b>Verdict:</b> the line’s origin says nothing about whether the date ignored the election.</p></div><span class="verd v-mix">neutral on timing</span></div>
+    <div class="test beat" data-b="2"><span class="tn">2</span><div><h3>Opposite incentives, same line</h3><p>Ellis, the House critics and, above all, the Reagan administration accepted it. 1986: “Weinberger’s Pentagon is defending the same security line” Brown drew, “one so all-encompassing it extends even to program cost figures.” The content line did not change when the party in power did.</p></div><span class="verd v-op">favors operational</span></div>
+    <div class="test beat" data-b="3"><span class="tn">3</span><div><h3>1988 cut both ways</h3><p>The incumbent’s Air Force was ready to acknowledge the F-117 a month before the election; by Nunn’s account, the out-party pushed the date past it. But the content was the same as UPI described in October, plus a misleading photograph, and the reasons given were operational.</p></div><span class="verd v-mix">timing electoral, content operational</span></div>
+  </div>
+  
+</section>
+
+<!-- 13 BUDGET / LEAKS / ORGANIZATIONS -->
+<section class="slide" id="s-others" data-beats="2" data-title="Budget, leaks, organizations">
+  <p class="kicker">Weighing 1980 · the other domestic accounts</p>
+  <h2>Each explains who or when, not what</h2>
+  <div class="grid3">
+    <div class="card"><h3>Budget and Congress</h3><p>Congress required a bomber decision by March 15, 1981; senators said Perry had “oversold the ‘stealth’ aircraft.” Two readings: winning the bomber fight, or a growing program meaning more briefings. Neither predicts different content. Later, the Reagan administration kept the line while secrecy cost the B-2 support in Congress.</p></div>
+    <div class="card beat" data-b="1"><h3>Leaks</h3><p>Confirmation cost little: <i>Post</i>, <i>Aviation Week</i>, ABC and <i>Armed Forces Journal</i> had all reported it. But Brown confirmed none of the leaked techniques, numbers or production status. Perry: the <i>Post</i> story “only accelerated by a few months what I had already considered to be inevitable.”</p></div>
+    <div class="card beat" data-b="2"><h3>Organizations</h3><p>Perry, the civilian owner, pushed disclosure; Strategic Air Command, which was to fly a stealth bomber, wanted secrecy, and Ellis alone dissented openly. Owner and operator disagreed over revealing existence. As far as can be ascertained, they agreed on everything else.</p></div>
+  </div>
+  <p class="beat muted" data-b="1" style="font-size:24px;margin-top:22px">Against the book: if the <i>Armed Forces Journal</i>’s list of techniques came from Perry’s August 18 briefing, the informal disclosure went beyond the formal line. The sources do not settle the point.</p>
+  
+</section>
+
+<!-- 14 CRITICS + GREEN & LONG -->
+<section class="slide" id="s-critics" data-beats="3" data-title="The critics' strongest argument">
+  <p class="kicker">The threat to the premise</p>
+  <h2>Does confirming existence teach the rival where to look?</h2>
+  <div class="grid2">
+    <div>
+      <div class="quote" style="border-color:var(--red)"><p>Official confirmation “is far more helpful to the Soviets in making their own decisions about where to make their responses than are unconfirmed rumors.” <span class="who">House subcommittee report, 1981</span></p></div>
+      <div class="quote beat" data-b="1" style="border-color:var(--red)"><p>The real damage was that “the administration announced that the program was doable.” <span class="who">Brent Scowcroft, then advising Reagan</span></p></div>
+    </div>
+    <div>
+      <div class="card beat" data-b="2"><h3>Green and Long</h3><p>“Calling a new aircraft stealthy proves little. Demonstrating that it can evade enemy radar detection communicates much more.” With adversary responsiveness changing over time, their account fits the shift from 1977 to 1980 as well as the book does.</p></div>
+      <div class="card beat" data-b="3" style="margin-top:20px;border-left:4px solid var(--navy)"><h3>What separates them is narrower</h3><p>A graded line inside a single weapon, drawn around what “could facilitate Soviet countermeasures,” released later in sequence; and critics who imply the Soviets credited an existence-only statement. A difference of emphasis more than of kind.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 15 WHAT MOSCOW LEARNED -->
+<section class="slide" id="s-moscow" data-beats="3" data-title="What Moscow learned">
+  <p class="kicker">What Moscow learned · seen only through American intelligence</p>
+  <h2>The Soviets knew the concept; the CIA found no counter</h2>
+  <div class="grid3">
+    <div class="card doc"><span class="tag t-show">CIA · February 1984</span><p>The Soviets “did not have a Stealth program in the 1970s.” Their theory of radar cross section reduction was “comparable to that in the United States.”</p><p class="muted" style="font-size:21px">A twist (Rich’s memoir; Air Force translation, 1971): Lockheed’s engineers had used Ufimtsev’s 1962 Soviet monograph on the physical theory of diffraction. Ufimtsev: “Senior Soviet designers were absolutely uninterested in my theories.”</p></div>
+    <div class="card doc beat" data-b="1"><span class="tag t-show">SNIE 11-7/9-85/L · June 1985</span><p>The Soviets were “well aware of US plans,” but “their air defenses will remain vulnerable to penetration by Stealth aerodynamic systems for at least the next decade.” A possible path to a counter: lower-frequency radars, including the VHF Tall Rack.</p></div>
+    <div class="card doc beat" data-b="2"><span class="tag t-show">CIA · August 1, 1988</span><p>The Soviets “likely have a good understanding of US Stealth programs and technology,” partly from the Western press; more than forty percent of the Western sources they cited were by Bill Sweetman or magazines affiliated with Sweetman.</p></div>
+  </div>
+  <div class="bigq beat" data-b="3">“We have no evidence of a Soviet CLO [counter low observable] system.” <span class="who">CIA, August 1, 1988</span></div>
+  
+</section>
+
+<!-- 16 RCS SPREAD + SCENARIO -->
+<section class="slide" id="s-rcs" data-beats="2" data-title="Secrecy worked, but publicity mattered">
+  <p class="kicker">What Moscow learned · two findings</p>
+  <h2>Controls kept the numbers vague; publicity probably shaped Soviet research</h2>
+  <div style="display:grid;grid-template-columns:1040px 1fr;gap:56px;align-items:start">
+    <div>
+      <p style="font-size:26px;margin:0 0 8px">Press estimates of the B-2’s radar cross section, as the 1988 CIA memorandum reported them (log scale)</p>
+      <svg id="rcs" width="1040" height="300" viewBox="0 0 1040 300" aria-label="Range of press estimates of B-2 radar cross section"></svg>
+      <p style="font-size:24px;margin:6px 0 0" class="muted">Special access controls “have reduced the amount and quality of militarily significant reporting appearing in the press,” and the spread complicated Soviet analysis.</p>
+    </div>
+    <div class="card beat" data-b="1" style="border-left:4px solid var(--red)"><h3>“A Possible Scenario” · CIA’s best estimate</h3><p>A Soviet forecast “partially derived from Western press articles” of 1975–80 likely launched a Soviet stealth fighter research program (1976–80 plan), and press coverage of Northrop’s ATB contributed to a Soviet stealth bomber program that “probably began as early as 1980.”</p><p class="muted" style="font-size:22px;margin-top:12px">Soviet stealth aircraft, not counters; credit to press coverage, not Brown’s statement.</p></div>
+  </div>
+  <div class="prop beat" data-b="2" style="margin-top:26px"><b>Verdict</b><p>The 1980 critics were right that confirmation would be useful to the Soviets, but probably overstated how useful. The absence of evidence of a counter does not prove confirmation taught Moscow nothing.</p></div>
+  
+</section>
+
+<!-- 17 KEEPING THE F-117 HIDDEN -->
+<section class="slide" id="s-hidden" data-beats="4" data-title="Keeping the F-117 hidden, 1981–1988">
+  <p class="kicker">Keeping the F-117 hidden, 1981–1988</p>
+  <h2>Two crashes, a model kit, and congressional ridicule: no acknowledgment</h2>
+  <svg id="press" width="1700" height="440" viewBox="0 0 1700 440" aria-label="Pressure events and official acknowledgment, 1981 to 1988"></svg>
+  <div class="grid2" style="margin-top:4px">
+    <p class="beat" data-b="3" style="font-size:26px;margin:0">If leaks forced confirmation, the F-117 should have been confirmed in 1986. It was not. On the book’s argument, the plane was operational and <b>its shape was the technique</b>, so revealing it would have revealed much of what Perry’s first and third categories protected.</p>
+    <p class="beat" data-b="4" style="font-size:26px;margin:0">B-2 artist’s concept, 1988: “experts” told <i>Time</i> details like the exhaust outlets were “deliberately masked.” Gen. Welch: “Everything you see in that representation, if it’s there, is right.” Show a shape; withhold what sets the signature.</p>
+  </div>
+  
+</section>
+
+<!-- 18 NOVEMBER 1988 -->
+<section class="slide" id="s-nov88" data-beats="4" data-title="November 1988: climbing the ladder">
+  <p class="kicker">November 1988 onward · incremental disclosure</p>
+  <h2>Up the ladder one rung at a time, when operations forced it</h2>
+  <div style="display:grid;grid-template-columns:1060px 1fr;gap:50px;align-items:start">
+    <svg id="lad" width="1060" height="640" viewBox="0 0 1060 640" aria-label="Disclosure steps on the verifiability ladder"></svg>
+    <div id="nov-side">
+      <div class="card beat" data-b="1"><h3>The date: after the election</h3><p>Oct. 3: UPI reports the Air Force is about to acknowledge the fighter. Oct. 4: cancelled. Nunn: a campaign announcement would be “political use of highly classified information.” The Pentagon denied the reports. Acknowledged Nov. 10, two days after the election.</p></div>
+      <div class="card beat" data-b="2" style="margin-top:16px"><h3>The reason: daylight</h3><p>A 1990 wire report: acknowledged “in order to pave the way for daytime maneuvers.” Col. Tolin: “We could also fly and train in the day.”</p></div>
+      <div class="card beat" data-b="3" style="margin-top:16px"><h3>B-2 rollout, Nov. 22</h3><p>Press held 200 feet away, head-on, no aft view. Aldridge: “We’ll let them count it, but we’re not going to let them get up close to it.”</p></div>
+      <div class="card beat" data-b="4" style="margin-top:16px;border-left:4px solid var(--red)"><h3>The floor gives way</h3><p>An <i>Aviation Week</i> photographer in a Cessna shot the B-2 from above. May 1989: a telephoto of the F-117’s silhouette.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 19 PANAMA + CHENEY LETTER -->
+<section class="slide" id="s-panama" data-beats="3" data-title="Panama and the Cheney letter">
+  <p class="kicker">Spending the bite · 1989–1990</p>
+  <h2>Panama is a problem case; read against Perry’s categories, the 1990 letter released the least useful first</h2>
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:50px;align-items:start">
+    <div class="card" style="border-left:4px solid var(--red)"><h3>Rio Hato, December 20, 1989</h3><p>Six F-117s assigned, two dropped bombs. Cheney first claimed “pinpoint accuracy”; in April 1990 officials said a critical target was missed by hundreds of yards. Les Aspin: “It looked to me like it was show biz.” If Aspin is right, budget and organizational factors explain the first combat use better than the book does.</p></div>
+    <div>
+      <p class="beat" data-b="1" style="margin:0 0 12px;font-weight:600">Perry’s 1980 categories against Cheney’s letter of March 3, 1990</p>
+      <table class="num ledger beat" data-b="1">
+        <tr><th>Category</th><th>1980</th><th>March 1990</th></tr>
+        <tr><td>Techniques</td><td><span class="tag t-hide">protected</span></td><td class="lg beat" data-b="3"><span class="tag t-hide">withheld</span></td></tr>
+        <tr><td>Degree of success</td><td><span class="tag t-hide">protected</span></td><td class="lg beat" data-b="3"><span class="tag t-hide">withheld</span></td></tr>
+        <tr><td>Vehicle characteristics</td><td><span class="tag t-hide">protected</span></td><td><span class="lg beat tag t-show" data-b="2">external view, dimensions, weight</span> <span class="lg beat tag t-hide" data-b="3">capabilities and limitations withheld</span></td></tr>
+        <tr><td>Funds</td><td><span class="tag t-hide">protected</span></td><td class="lg beat" data-b="2"><span class="tag t-show">unit cost</span></td></tr>
+      </table>
+      <p class="beat muted" data-b="3" style="font-size:22px;margin-top:12px">Partial table (schedules not shown). The withheld items stay protected “indefinitely.” The letter cites “recent events in Panama and general media interest.” Reading the release as ordered by value to a counter is the book’s interpretation, not a rationale any official stated.</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 20 GULF WAR -->
+<section class="slide" id="s-gulf" data-beats="3" data-title="The Gulf War spent the bite">
+  <p class="kicker">Spending the bite · 1991</p>
+  <h2>The Gulf War spent the bite, and the claims were overstated</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+    <div>
+      <p style="font-size:26px;margin:0 0 6px;font-weight:600">Air Force white paper, April 1991: the first day</p>
+      <svg id="gw1" width="800" height="230" viewBox="0 0 800 230" aria-label="F-117 share of shooters and of targets hit, first day"></svg>
+      <p class="beat" data-b="1" style="font-size:26px;margin:16px 0 6px;font-weight:600">F-117 bomb hit rate</p>
+      <svg id="gw2" class="beat" data-b="1" width="800" height="230" viewBox="0 0 800 230" aria-label="Claimed versus GAO hit rate"></svg>
+    </div>
+    <div>
+      <div class="card beat" data-b="1"><h3>GAO, 1997</h3><p>The hit rate “ranged between 41 and 60 percent,” below the 80 percent claimed after the war, and “F-117s did not achieve surprise every night of the campaign.”</p></div>
+      <div class="card beat" data-b="2" style="margin-top:20px"><h3>The Soviet reply</h3><p>Col. Gen. Malyukov: in Europe the F-117 “would certainly not have been able to ‘wander about’ as freely.” An industry official: “the problem of stealth is solved, but at a shorter range.”</p></div>
+      <p class="beat" data-b="3" style="font-size:27px;margin-top:20px">What the Soviets learned from Iraq was not how to build such a plane, but that it worked. Invisibility was, as Perry said in 1980, “strictly a figure of speech.”</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 21 SCORECARD -->
+<section class="slide" id="s-score" data-beats="2" data-title="Timing versus content: the scorecard">
+  <p class="kicker">Conclusion · two layers</p>
+  <h2>Politics set the dates; vulnerability better explains the content</h2>
+  <table class="num score">
+    <tr><th style="width:330px">Account</th><th>Explains</th><th>Does not explain</th></tr>
+    <tr><td><b>Electoral</b></td><td>Timing in 1980 and 1988</td><td>A line drawn around what “could facilitate Soviet countermeasures,” before August and after the change of party</td></tr>
+    <tr><td><b>Budget</b></td><td>Timing in 1980 and 1990</td><td>An administration that wanted the B-2 keeping its cost secret while secrecy cost it support</td></tr>
+    <tr><td><b>Leaks</b></td><td>Why confirming existence was cheap</td><td>The content of 1980; no confirmation in 1986–87</td></tr>
+    <tr><td><b>Organizational</b></td><td>Who wanted to reveal: Perry in 1980, the Air Force in 1988</td><td>Why owner and operator agreed on where to draw the line</td></tr>
+    <tr><td><b>Green and Long</b></td><td>With changing responsiveness, the shift from 1977 to 1980</td><td>A graded line within a single weapon</td></tr>
+  </table>
+  <div class="grid2 beat" data-b="1" style="margin-top:24px">
+    <div class="card" style="border-left:4px solid var(--olive)"><h3>Timing</h3><p>To ignore elections and budgets is to misdate every event in an account of stealth disclosure.</p></div>
+    <div class="card beat" data-b="2" style="border-left:4px solid var(--navy)"><h3>Content</h3><p>Each step nibbled at protected categories, first a misleading photograph, then cost and dimensions, and stopped short of signature data, after daylight flying, training, or combat made it necessary.</p></div>
+  </div>
+  
+</section>
+
+<!-- 22 CONCLUSION -->
+<section class="slide" id="s-end" data-beats="2" data-title="Conclusion and caveats">
+  <p class="kicker">Conclusion</p>
+  <h2>A line around what “could facilitate Soviet countermeasures,” shared across parties for a decade</h2>
+  <p style="max-width:1650px;margin-top:0">Democratic and Republican officials broadly shared Perry’s line from 1980 to 1990, while elections and budget fights set the dates. The case is consistent with the book’s argument about content and with domestic timing, even though it cannot prove that the content did not depend on the timing.</p>
+  <div class="beat" data-b="1" style="margin-top:14px">
+    <p style="margin:0 0 8px;font-weight:600">What the case cannot do</p>
+    <ol class="cav">
+      <li>The Soviet side is seen only through American estimates.</li>
+      <li>Some motives are retrospective or from interested parties, such as Perry’s recollection of June 1980.</li>
+      <li>No incumbent charged with being soft on defense passed up a creditable reveal, the observation that would most cleanly separate the electoral account of content.</li>
+      <li>With one rival, relative vulnerability cannot be separated from that rival’s responsiveness.</li>
+    </ol>
+  </div>
+  <p class="beat" data-b="2" style="font-size:30px;color:var(--navy);font-weight:600;margin-top:16px">Only a comparison between different senders facing different rivals would do that.</p>
+  <p class="muted" style="margin-top:auto;font-size:24px">Jonathan Walberg · University of Virginia</p>
+  
+</section>
+
+</div></div>
+<div id="ui"></div><div id="black"></div><div id="prog"></div>
+
+<script>
+/* shared case data (dates and wording exactly from the chapter) */
+const DATA={};
+{const C={navy:'#1F3A5F',red:'#B3261E',olive:'#4B5320',steel:'#4F7CA8',muted:'#4A5158'};
+DATA.tl=[
+    [0,1975.45,'June 1975','Aviation Week: industry studies',1,'start',C.muted],
+    [0,1976.56,'July 23, 1976','Aerospace Daily: Kelly Johnson',-1,'start',C.muted],
+    [1,1977.3,'1977','Program existence classified',2,'start',C.red],
+    [1,1977.92,'Dec. 1, 1977','First demonstrator flight',-2,'start',C.red],
+    [1,1978.45,'June 1978','Schemmer withholds article',3,'start',C.red],
+    [1,1978.85,'Nov. 1978','Decision to build the fighter',-3,'start',C.red],
+    [1,1980.49,'June 28, 1980','Post: bomber “invisible to enemy radar”',1,'start',C.red],
+    [2,1980.64,'Aug. 22, 1980','Brown announces: existence, no parameters',4,'start',C.navy],
+    [3,1983.77,'Oct. 1983','F-117 operational, night only',-1,'start',C.olive],
+    [3,1986.52,'July 11, 1986','Crash near Bakersfield: no comment',1,'start',C.olive],
+    [3,1987.79,'Oct. 1987','Second crash, no acknowledgment',-2,'end',C.olive],
+    [4,1988.86,'Nov. 10, 1988','F-117 acknowledged, one photo',2,'end',C.steel],
+    [4,1988.9,'Nov. 22, 1988','B-2 rollout, press at 200 ft',-3,'end',C.steel],
+    [4,1989.97,'Dec. 20, 1989','Panama: Rio Hato',3,'end',C.steel],
+    [4,1990.17,'Mar. 3, 1990','Cheney letter',-4,'end',C.steel],
+    [4,1990.3,'Apr. 21, 1990','Display at Nellis',4,'end',C.steel],
+    [4,1991.05,'1991','Opening attacks on Iraq',-1,'end',C.steel]];
+DATA.tlCap=['Before 1977, not yet secret: the trade press covered stealth studies from 1975.',
+    '<b style="color:var(--red)">1977–80 · Existence classified.</b> Even the existence of the program was secret.',
+    '<b style="color:var(--navy)">August 1980 · Existence announced, not parameters.</b>',
+    '<b style="color:var(--olive)">1980–88 · Program public, fighter hidden.</b>',
+    '<b style="color:var(--steel)">From November 1988 · Fighter revealed in stages, used in combat in 1989 and 1991; signature data still protected.</b>'];
+DATA.tlCol=['#C9CED3',C.red,C.navy,C.olive,C.steel];
+DATA.ed=[
+    ['Monday, August 11','<i>Aviation Week</i>’s “Washington Roundup” mentions the “advanced technology ‘stealth’ bomber,” and reports that “several in the Senate contend” Perry had “oversold the ‘stealth’ aircraft in order to stop a Senate amendment for a new but more conventional bomber.”','The Democratic National Convention opens in New York.'],
+    ['Thursday, August 14','<i>Washington Post</i>, front page: Carter will commit to a new bomber, perhaps when accepting renomination; a top-secret way to make a bomber “virtually invisible to enemy radar.” Perry later called it the “major security break.”','SAC’s Gen. Ellis cables: “giving the Soviets years of advanced warning of a new technology system they must counter is to sound the death knell of that system.” Perry sends Brown guidelines that declassify existence but protect technical and operational details.'],
+    ['Saturday, August 16','Brown declassifies the existence of the program and adopts the new guidelines.'],
+    ['Sunday, August 17','Brown tells Carter of the plan. Carter later wrote: “I did not direct him to take that step, but I approved it then.”'],
+    ['Monday, August 18','Perry offers Schemmer an update with “some, but not all,” of what Schemmer had withheld; Schemmer testified Perry “seemed anxious” it be in print “no later than August 21.” Schemmer called it “irresponsible to let this information out at this time.”'],
+    ['Wednesday, August 20','Perry briefs the House Armed Services Committee in closed session. That evening, per the House report, ABC broadcasts a segment with charts and drawings.','Senators refuse to join a call for a press conference. Tower: “That was a brand-new concept, that you limit the damage of leaks by confirming them.”'],
+    ['August 20–22','The September <i>Armed Forces Journal</i> appears, about August 21. Schemmer reports test flights of “several versions of virtually invisible new airplanes, both manned and unmanned” since early 1978, describes the general techniques, and forecasts “300-400 planes by 1990.”'],
+    ['Friday, August 22','The press conference. According to <i>Time</i>, it was timed “to precede—and take some of the sting out of—release of a report” on the failed Iran hostage rescue. None of the official accounts mention this motive.']];
+DATA.press=[[0,1983.77,'Oct. 1983','F-117 operational (night only)',1,C.olive,'start'],[0,1985.9,'FY1986','Black budget request: $9.8 billion (+112% in two years)',3,C.olive,'end'],
+    [1,1986.52,'July 11, 1986','Crash near Bakersfield',2,C.red,'start'],[2,1986.6,'Summer 1986','~100,000 orders for “F-19” model; Wyden',1,C.red,'start'],[2,1987.79,'Oct. 1987','Second crash, north of Las Vegas',4,C.red,'end']];;
+}
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const C={navy:'#1F3A5F',red:'#B3261E',olive:'#4B5320',steel:'#4F7CA8',ink:'#16191C',muted:'#4A5158',rule:'#A9B0B7',navyL:'#DDE3EA',redL:'#F3DEDC',oliveL:'#E3E6D6',surface:'#F8F9FA'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function t(parent,x,y,str,attrs={}){const e=s('text',Object.assign({x,y,'font-size':22,fill:C.muted},attrs),parent);e.textContent=str;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+const MONO='IBM Plex Mono, monospace';
+const H={stroke:'#ECEEF0','stroke-width':6,'paint-order':'stroke','stroke-linejoin':'round'};
+function bg(parent,b,cls,delay){return s('g',{'class':'beat '+(cls||''),'data-b':String(b),style:'transition-delay:'+(delay||0)+'ms'},parent)}
+
+/* ---- slide 3: master timeline, dates exactly from the chapter ---- */
+(()=>{const g=$('#tl');const X=lin(1975,1991.6,40,1660),AY=330;
+  // posture bands
+  const bands=[[0,1975,1977,'#C9CED3','Not yet secret'],[1,1977,1980.64,C.red,'Existence classified'],[2,1980.64,1980.78,C.navy,''],[3,1980.78,1988.86,C.olive,'Program public, fighter hidden'],[4,1988.86,1991.6,C.steel,'Revealed in stages']];
+  bands.forEach(([b,a,z,c,l])=>{const gg=bg(g,b,'grow');s('rect',{x:X(a),y:AY-12,width:Math.max(6,X(z)-X(a)),height:24,fill:c},gg)});
+  s('line',{x1:40,y1:AY+12,x2:1660,y2:AY+12,stroke:C.ink,'stroke-width':2},g);
+  for(let y=1975;y<=1991;y++){s('line',{x1:X(y),y1:AY+12,x2:X(y),y2:AY+20,stroke:C.ink,'stroke-width':2},g);if(y%2===1||y===1980||y===1988)t(g,X(y),AY+40,String(y),{'text-anchor':'middle','font-size':17,'font-family':MONO})}
+  // [beat, year-fraction, date label, text, level(+above / -below), anchor, color]
+  const ev=DATA.tl;
+  const ly=l=>l>0?AY-30-(l-1)*66:AY+80+(-l-1)*66;
+  const cnt={};
+  ev.forEach(([b,yr,d,txt,l,anc,c])=>{cnt[b]=(cnt[b]||0)+1;const gg=bg(g,b,'pop',150+cnt[b]*110);const x=X(yr),y=ly(l);
+    s('line',{x1:x,y1:AY,x2:x,y2:l>0?y+8:y-40,stroke:c,'stroke-width':1.5,'stroke-dasharray':'3 4'},gg);
+    s('circle',{cx:x,cy:AY,r:10,fill:'#fff',stroke:c==='#C9CED3'?C.muted:C.ink,'stroke-width':3},gg);
+    const dx=anc==='start'?6:-6;
+    t(gg,x+dx,y-22,d,Object.assign({'font-size':17,'font-weight':600,fill:c,'font-family':MONO,'text-anchor':anc},H));
+    t(gg,x+dx,y,txt,Object.assign({'font-size':20,fill:C.ink,'text-anchor':anc},H));
+  });
+})();
+
+/* ---- slide 7: when the program went black, by source ---- */
+(()=>{const g=$('#blk');const X=lin(1975,1979.15,260,1660),AY=380;
+  s('line',{x1:260,y1:AY,x2:1680,y2:AY,class:'ax'},g);
+  for(let y=1975;y<=1979;y++){s('line',{x1:X(y),y1:AY,x2:X(y),y2:AY+10,class:'ax'},g);t(g,X(y),AY+36,String(y),{'text-anchor':'middle','font-size':20,'font-family':MONO})}
+  // press items (always visible)
+  [[1975.45,'June 1975 · Aviation Week'],[1976.56,'July 23, 1976 · Aerospace Daily']].forEach(([yr,l],i)=>{s('circle',{cx:X(yr),cy:AY,r:9,fill:C.muted},g);t(g,X(yr),AY-18-i*0,l,{'text-anchor':'middle','font-size':19,fill:C.muted})});
+  const rows=[
+    [1,'Rich, memoir (1994)','telegram classifies Have Blue, after late summer 1976',1976.7,1977.6,'arrow','end'],
+    [2,'Carter (1980)','Brown classified it “in the springtime of 1977”',1977.2,1977.46,'band','start'],
+    [3,'Perry (August 1980)','classification followed once, by summer 1977, it fit manned aircraft',1977.5,1977.75,'band','end'],
+    [4,'Perry (2012)','“very deep security” after Have Blue flew undetected over a radar range: later still',1977.92,1978.9,'arrow','end']];
+  rows.forEach(([b,who,what,a,z,kind,anc],i)=>{const y=40+i*74,gg=bg(g,b,'');
+    t(gg,0,y+8,who,{'font-size':22,'font-weight':600,fill:C.ink});
+    if(kind==='band')s('rect',{x:X(a),y:y-12,width:X(z)-X(a),height:24,fill:C.red},gg);
+    else{s('line',{x1:X(a),y1:y,x2:X(z),y2:y,stroke:C.red,'stroke-width':6},gg);s('path',{d:`M${X(z)} ${y-12} L${X(z)+20} ${y} L${X(z)} ${y+12}Z`,fill:C.red},gg);s('line',{x1:X(a),y1:y-14,x2:X(a),y2:y+14,stroke:C.red,'stroke-width':4},gg)}
+    s('line',{x1:X(a),y1:y+14,x2:X(a),y2:AY,stroke:C.red,'stroke-width':1,'stroke-dasharray':'3 5'},gg);
+    const right=X(z)+(kind==='arrow'?30:14);
+    t(gg,anc==='end'?X(a)-14:right,y+8,what,Object.assign({'font-size':21,fill:C.ink,'text-anchor':anc},H));
+  });
+  const gg=bg(g,4,'');s('circle',{cx:X(1977.92),cy:AY,r:9,fill:C.red},gg);t(gg,X(1977.92)+14,AY-18,'Dec. 1, 1977 · first demonstrator flight',{'font-size':19,fill:C.red});
+})();
+
+/* ---- slide 9: eleven days ---- */
+(()=>{const g=$('#ed');const X=lin(11,22,80,1620),AY=150;
+  const wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+  s('line',{x1:60,y1:AY,x2:1640,y2:AY,class:'ax'},g);
+  for(let d=11;d<=22;d++){s('line',{x1:X(d),y1:AY-8,x2:X(d),y2:AY+8,class:'ax'},g);t(g,X(d),AY+44,'Aug '+d,{'text-anchor':'middle','font-size':21,fill:C.ink,'font-family':MONO});t(g,X(d),AY+72,wd[d-11],{'text-anchor':'middle','font-size':18})}
+  const pts=[[0,11],[1,14],[2,16],[3,17],[4,18],[5,20],[7,22]];
+  window.__edDots=pts.map(([b,d])=>{const gg=bg(g,b,'pop');const c=s('circle',{cx:X(d),cy:AY,r:15,fill:C.navy,stroke:'#fff','stroke-width':3},gg);return [b,c]});
+  const gr=bg(g,6,'grow');s('rect',{x:X(20),y:AY-40,width:X(22)-X(20),height:14,fill:C.olive},gr);
+  t(bg(g,6,''),X(21),AY-56,'Armed Forces Journal out (date disputed)',{'text-anchor':'middle','font-size':19,fill:C.olive});
+  t(bg(g,0,''),X(11),AY-30,'Democratic convention opens',{'font-size':19,fill:C.muted});
+  t(bg(g,7,''),X(22)+30,AY+104,'Press conference',{'font-size':22,'font-weight':600,fill:C.red,'text-anchor':'end'});
+})();
+
+/* ---- slide 16: RCS spread (log scale) ---- */
+(()=>{const g=$('#rcs');const L=v=>Math.log10(v);const X=lin(-7,1,60,1000),AY=200;
+  s('line',{x1:60,y1:AY,x2:1000,y2:AY,class:'ax'},g);
+  [-6,-5,-4,-3,-2,-1,0,1].forEach(e=>{s('line',{x1:X(e),y1:AY,x2:X(e),y2:AY+10,class:'ax'},g);const tx=t(g,X(e),AY+40,'10',{'text-anchor':'middle','font-size':20,'font-family':MONO});const sp=s('tspan',{dy:-9,'font-size':14},tx);sp.textContent=String(e).replace('-','−')});
+  t(g,530,AY+80,'square meters',{'text-anchor':'middle','font-size':20});
+  s('rect',{x:X(L(1e-6)),y:AY-80,width:X(L(5))-X(L(1e-6)),height:50,fill:C.red,opacity:.85,class:'xgrow'},g);
+  s('circle',{cx:X(L(1e-6)),cy:AY-55,r:11,fill:C.ink},g);s('circle',{cx:X(L(5)),cy:AY-55,r:11,fill:C.ink},g);
+  t(g,X(L(1e-6)),AY-100,'0.000001 m²',{'font-size':22,'font-weight':600,fill:C.ink,'text-anchor':'start'});
+  t(g,X(L(5)),AY-100,'5.0 m²',{'font-size':22,'font-weight':600,fill:C.ink,'text-anchor':'end'});
+})();
+
+/* ---- slide 17: pressure vs acknowledgment ---- */
+(()=>{const g=$('#press');const X=lin(1981,1989.2,80,1680),AY=290;
+  s('line',{x1:80,y1:AY,x2:1680,y2:AY,class:'ax'},g);
+  for(let y=1981;y<=1989;y++){s('line',{x1:X(y),y1:AY,x2:X(y),y2:AY+10,class:'ax'},g);t(g,X(y),AY+36,String(y),{'text-anchor':'middle','font-size':20,'font-family':MONO})}
+  const ev=DATA.press;
+  ev.forEach(([b,yr,d,txt,l,c,anc],i)=>{const gg=bg(g,b,'pop',i*120);const x=X(yr),y=AY-40-(l-1)*66;
+    s('line',{x1:x,y1:AY,x2:x,y2:y+6,stroke:c,'stroke-width':1.5,'stroke-dasharray':'3 4'},gg);s('circle',{cx:x,cy:AY,r:10,fill:c,stroke:'#fff','stroke-width':2.5},gg);
+    const dx=anc==='start'?8:-8;t(gg,x+dx,y-20,d,Object.assign({'font-size':17,'font-weight':600,fill:c,'font-family':MONO,'text-anchor':anc},H));t(gg,x+dx,y+2,txt,Object.assign({'font-size':21,fill:C.ink,'text-anchor':anc},H))});
+  const ga=bg(g,3,'');const BY=410;t(ga,80,BY-34,'Official acknowledgment of the F-117',{'font-size':21,'font-weight':600,fill:C.navy});
+  s('path',{d:`M80 ${BY} L${X(1988.86)} ${BY} L${X(1988.86)} ${BY-28} L1680 ${BY-28}`,fill:'none',stroke:C.navy,'stroke-width':5},ga);
+  t(ga,X(1985),BY-10,'none',{'font-size':22,fill:C.navy,'font-family':MONO});t(ga,X(1988.86)-10,BY-12,'Nov. 10, 1988',{'font-size':19,fill:C.navy,'text-anchor':'end','font-family':MONO});
+})();
+
+/* ---- slide 18: ladder ---- */
+(()=>{const g=$('#lad');const X=lin(1980,1990,270,1010);
+  const rungs=[['Press reports',520],['Official statement',390],['Photo',260],['Rollout or display',130]];
+  s('rect',{x:0,y:440,width:1060,height:130,fill:C.surface},g);
+  rungs.forEach(([l,y])=>{s('line',{x1:250,y1:y,x2:1040,y2:y,stroke:C.rule,'stroke-width':1,'stroke-dasharray':'3 6'},g);t(g,236,y+7,l,{'text-anchor':'end','font-size':20,fill:C.ink})});
+  s('line',{x1:20,y1:455,x2:1040,y2:455,stroke:C.red,'stroke-width':3,'stroke-dasharray':'12 7'},g);t(g,1040,478,'VERIFIABILITY FLOOR',{'text-anchor':'end','font-size':18,fill:C.red,'font-family':MONO,'font-weight':600});
+  [1980,1982,1984,1986,1988,1990].forEach(y=>t(g,X(y),610,String(y),{'text-anchor':'middle','font-size':19,'font-family':MONO}));
+  t(g,600,636,'ordinal rungs, from the chapter’s floor; years to scale',{'text-anchor':'middle','font-size':17});
+  const p0=bg(g,0,'');s('circle',{cx:X(1980.64),cy:390,r:13,fill:C.navy},p0);t(p0,X(1980.64)+20,378,'Aug. 22, 1980 · Brown',{'font-size':19,fill:C.navy});
+  s('line',{x1:X(1980.64),y1:390,x2:X(1988.86),y2:390,stroke:C.navy,'stroke-width':4},p0);t(p0,X(1984.7),412,'held for eight years',{'font-size':19,fill:C.muted,'text-anchor':'middle'});
+  const p1=bg(g,1,'pop');s('line',{x1:X(1988.86),y1:390,x2:X(1988.86),y2:260,stroke:C.navy,'stroke-width':4},p1);s('circle',{cx:X(1988.86),cy:260,r:13,fill:C.navy},p1);t(p1,X(1988.86)-20,252,'Nov. 10, 1988 · one misleading photo',{'font-size':19,fill:C.navy,'text-anchor':'end'});
+  const p3=bg(g,3,'pop');s('line',{x1:X(1988.9),y1:260,x2:X(1988.9),y2:130,stroke:C.navy,'stroke-width':4},p3);s('circle',{cx:X(1988.9),cy:130,r:13,fill:C.navy},p3);t(p3,X(1988.9)-20,122,'Nov. 22, 1988 · B-2 rollout, 200 ft',{'font-size':19,fill:C.navy,'text-anchor':'end'});
+  const p4=bg(g,4,'pop');s('circle',{cx:X(1989.4),cy:260,r:13,fill:'none',stroke:C.red,'stroke-width':4},p4);t(p4,X(1989.4)+6,304,'May 1989 · Aviation Week',Object.assign({'font-size':18,fill:C.red,'text-anchor':'end'},H));t(p4,X(1989.4)+6,326,'F-117 telephoto (not official)',Object.assign({'font-size':18,fill:C.red,'text-anchor':'end'},H));
+})();
+
+/* ---- slide 20: Gulf bars ---- */
+(()=>{const g=$('#gw1');const X=lin(0,100,230,780);
+  [['share of shooters',2.5,C.muted],['share of targets hit',31,C.navy]].forEach(([l,v,c],i)=>{const y=20+i*90;t(g,0,y+38,l,{'font-size':22,fill:C.ink});
+    s('rect',{x:230,y,width:550,height:56,fill:'#fff',stroke:C.rule},g);s('rect',{x:230,y,width:X(v)-230,height:56,fill:c,class:'xgrow'},g);t(g,X(v)+10,y+38,(i?'over ':'')+v+'%',{'font-size':24,'font-weight':600,fill:C.ink})});
+  t(g,230,215,'0',{'font-size':18});t(g,780,215,'100%',{'font-size':18,'text-anchor':'end'});
+  const h=$('#gw2');s('rect',{x:230,y:20,width:550,height:56,fill:'#fff',stroke:C.rule},h);s('rect',{x:230,y:20,width:X(80)-230,height:56,fill:C.muted},h);t(h,0,58,'claimed after the war',{'font-size':22,fill:C.ink});t(h,X(80)+10,58,'80%',{'font-size':24,'font-weight':600,fill:C.ink});
+  s('rect',{x:230,y:110,width:550,height:56,fill:'#fff',stroke:C.rule},h);s('rect',{x:X(41),y:110,width:X(60)-X(41),height:56,fill:C.red},h);t(h,0,148,'GAO, 1997',{'font-size':22,fill:C.ink});t(h,X(60)+10,148,'41–60%',{'font-size':24,'font-weight':600,fill:C.red});
+  t(h,230,205,'0',{'font-size':18});t(h,780,205,'100%',{'font-size':18,'text-anchor':'end'});
+})();
+
+/* ---- deck engine (as in the Ch8 deck) ---- */
+const slides=$$('.slide'),N=slides.length;let idx=0,beat=0,lastIdx=-1;
+const maxB=sl=>+(sl.dataset.beats||0);
+const BEAT={
+  's-postures':b=>{const c=$('#tl-cap');c.innerHTML=DATA.tlCap[b];c.style.borderColor=DATA.tlCol[b]},
+  's-eleven':b=>{const d=DATA.ed[b];$('#ed-card').innerHTML='<p class="d">'+d[0]+'</p>'+d.slice(1).map(x=>'<p>'+x+'</p>').join('');
+    window.__edDots.forEach(([bb,c])=>{c.setAttribute('fill',bb===b||(b===6&&false)?'#B3261E':'#1F3A5F');c.setAttribute('r',bb===b?20:13)})},
+};
+function render(){const sl=slides[idx];slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('.beat',sl).forEach(e=>e.classList.toggle('off',+e.dataset.b>beat));
+  if(BEAT[sl.id])BEAT[sl.id](beat);lastIdx=idx;
+  if(location.hash!=='#slide-'+(idx+1))history.replaceState(null,'','#slide-'+(idx+1));
+  $('#prog').style.width=((idx+1)/N*100)+'%';if(notes)fillNotes();if(over)markOver()}
+function advance(){if(beat<maxB(slides[idx])){beat++;render()}else if(idx<N-1){idx++;beat=0;render()}}
+function back(){if(beat>0){beat--;render()}else if(idx>0){idx--;beat=maxB(slides[idx]);render()}}
+function jump(i,b=0){idx=Math.max(0,Math.min(N-1,i));beat=b;render()}
+window.__deck={get idx(){return idx},get beat(){return beat}};
+function fit(){const sc=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='translate(-50%,-50%) scale('+sc+')'}
+addEventListener('resize',fit);fit();
+const ui=$('#ui');let notes=null,over=null,help=null;
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+function fillNotes(){const sl=slides[idx],sn=$('.sn',sl);const nxt=slides[idx+1];notes.innerHTML='';const p=document.createElement('p');p.textContent=sn?sn.textContent.trim():'';
+  const m=document.createElement('div');m.className='meta';m.textContent=`${idx+1} / ${N} · step ${beat+1} of ${maxB(sl)+1}${nxt?' · next: '+nxt.dataset.title:''}`;notes.append(p,m)}
+function tNotes(){return;if(notes){notes.remove();notes=null;return}notes=el('notes','');ui.append(notes);fillNotes()}
+function markOver(){$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+function tOver(){if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.type='button';
+  b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b></b>`;b.querySelector('b').textContent=sl.dataset.title;b.onclick=e=>{e.stopPropagation();tOver();jump(i)};over.append(b)});ui.append(over);markOver();const c=$('[aria-current=true]',over);c&&c.focus()}
+function tHelp(){if(help){help.remove();help=null;return}help=el('help',[['Next','→ ↓ PageDown space click'],['Back','← ↑ PageUp Backspace'],['First / last','Home / End'],['Full screen','F'],['All slides','O'],['Black screen','. or B'],['This help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)}
+function tBlack(){const b=$('#black');b.style.display=b.style.display==='block'?'none':'block'}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!e.repeat)advance()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(N-1,maxB(slides[N-1]));
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}}
+  else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')tBlack();else if(k==='Escape'){over&&tOver();help&&tHelp()}});
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('a,button'))return;advance()});
+$('#wrap').addEventListener('contextmenu',e=>{e.preventDefault();back()});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?advance():back()}},{passive:true});
+const m=location.hash.match(/^#slide-(\d+)$/);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+render();
+})();
+</script>
+
+</body>
+</html>

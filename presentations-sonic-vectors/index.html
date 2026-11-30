@@ -417,8 +417,8 @@ The last step shows the alternative. If the prime amplifies true and false claim
 </section>
 
 <!-- 14 POWER -->
-<section class="slide" data-id="power" data-title="Power, budget, timeline" data-beats="2">
-  <div class="kick"><b>13</b><span>B2 · planned power, budget and timeline</span></div>
+<section class="slide" data-id="power" data-title="Power, ethics, timeline" data-beats="2">
+  <div class="kick"><b>13</b><span>B2 · planned power, ethics and timeline</span></div>
   <h2>Sized for small effects</h2>
   <div class="row" style="gap:44px">
     <div class="col" style="flex:0 0 900px;gap:8px">
@@ -433,12 +433,12 @@ The last step shows the alternative. If the prime amplifies true and false claim
         <div><div class="lbl">Prime main effect</div><div class="read">d ≈ 0.115</div></div>
       </div>
       <p class="small" style="font-size:22px">Power 0.80 at each. H2 (difference-in-differences across four cells of 300) is powered for d ≈ 0.32; smaller interactions would be under-powered.</p>
-      <div class="card" data-b="1"><h3>Budget and ethics</h3><p class="small">≈ $8K on Prolific (2,400 × $3.30, incentives included). IRB through UVA SBS. Every false claim is followed by a written debrief with the correction and a link to the verified source.</p></div>
+      <div class="card" data-b="1"><h3>Ethics</h3><p class="small">Every false claim is followed by a written debrief with the correction and a link to the verified source.</p></div>
     </div>
   </div>
   <svg id="tlsvg" data-b="2" viewBox="0 0 1720 120" style="width:100%;height:120px" role="img" aria-label="Planned five-month timeline"></svg>
-  <aside class="sn" hidden>Power, budget and timeline, all planned. Twenty-four hundred respondents across eight cells is 300 per cell. At 80 percent power and alpha 0.05 two-tailed, that detects a standardized difference of about 0.23 between any two cells and about 0.115 on the main effect of the prime, pooling across the other factors. The curves are a normal-approximation design calculation that reproduces those two numbers; they are not results. H2, the interaction, is a difference-in-differences across four cells of 300; it is powered for d of about 0.32, and smaller interactions would be under-powered.
-Budget is about 8,000 dollars on Prolific, 2,400 respondents at 3.30 each including incentives. IRB goes through UVA IRB-SBS. Because respondents see false claims, each false stimulus is followed by a written debrief with the correction and a link to the verified source.
+  <aside class="sn" hidden>Power, ethics and timeline, all planned. Twenty-four hundred respondents across eight cells is 300 per cell. At 80 percent power and alpha 0.05 two-tailed, that detects a standardized difference of about 0.23 between any two cells and about 0.115 on the main effect of the prime, pooling across the other factors. The curves are a normal-approximation design calculation that reproduces those two numbers; they are not results. H2, the interaction, is a difference-in-differences across four cells of 300; it is powered for d of about 0.32, and smaller interactions would be under-powered.
+Because respondents see false claims, each false stimulus is followed by a written debrief with the correction and a link to the verified source.
 Timeline: IRB submission in month one, piloting in month two, data collection in month three, analysis in months four and five.</aside>
 </section>
 
@@ -452,7 +452,7 @@ Timeline: IRB submission in month one, piloting in month two, data collection in
       <tr><td>"This is just propaganda."</td><td>M5 is propaganda; M1–M4 are new. The typology makes the line explicit.</td></tr>
       <tr><td>No causal identification in the catalogue</td><td>B1 is descriptive by design; causal claims come only from B2.</td></tr>
       <tr><td>Null on H2</td><td>Still a contribution: audio as an efficient persuasion channel. Both readings pre-registered.</td></tr>
-      <tr><td>Stimulus confounds: genre, familiarity, lyrics</td><td>Tempo-matched instrumental control; familiarity check; lyric-stripped version if budget allows.</td></tr>
+      <tr><td>Stimulus confounds: genre, familiarity, lyrics</td><td>Tempo-matched instrumental control; familiarity check; lyric-stripped version as a secondary control.</td></tr>
       <tr><td>IRB blocks incentivized mobilization (Y3)</td><td>Fall back to hypothetical intention; pre-register both.</td></tr>
       <tr><td>External validity beyond US partisan context</td><td>Acknowledged; cross-cultural replication flagged as a next paper.</td></tr>
     </tbody>
@@ -461,7 +461,7 @@ Timeline: IRB submission in month one, piloting in month two, data collection in
 The first objection a reviewer will raise is that this is just propaganda. The answer is the typology: M5 is propaganda, M1 through M4 are not.
 The catalogue has no causal identification, and it is not meant to. Causal claims come only from the experiment.
 If H2 is null, the paper is narrower but still publishable: audio is an efficient persuasion channel. Both readings are pre-registered.
-Stimulus confounds such as genre, familiarity and lyrics are handled with the tempo-matched instrumental control, a familiarity check, and a lyric-stripped version as a secondary control if the budget allows.
+Stimulus confounds such as genre, familiarity and lyrics are handled with the tempo-matched instrumental control, a familiarity check, and a lyric-stripped version as a secondary control.
 If the IRB blocks incentivized mobilization, Y3 becomes hypothetical intention; both are pre-registered.
 And external validity beyond the US partisan context is acknowledged, with cross-cultural replication flagged as a next paper.</aside>
 </section>
@@ -796,20 +796,5 @@ render();
 })();
 </script>
 
-<!-- fullscreen-button -->
-<style>#fsBtn{position:fixed;right:16px;top:16px;z-index:40;display:flex;align-items:center;gap:8px;padding:9px 14px;border:0;border-radius:8px;background:rgba(0,31,92,.88);color:#fff;font:600 14px/1 system-ui,-apple-system,Segoe UI,Arial,sans-serif;cursor:pointer;opacity:.92;transition:opacity .4s}
-#fsBtn svg{width:16px;height:16px}#fsBtn.idle{opacity:0;pointer-events:none}#fsBtn:focus-visible{outline:3px solid #E39A1E;outline-offset:2px;opacity:1}
-@media print{#fsBtn{display:none}}</style>
-<button id="fsBtn" type="button" aria-label="Enter full screen (F)" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
-<script>(()=>{const b=document.getElementById('fsBtn');if(!b)return;const d=document,el=d.documentElement;
-const can=!!(el.requestFullscreen||el.webkitRequestFullscreen);if(!can){b.remove();return}
-const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
-const set=()=>{const f=isFs();b.querySelector('span').textContent=f?'Exit full screen':'Full screen';b.setAttribute('aria-label',f?'Exit full screen (F)':'Enter full screen (F)')};
-let t;const wake=()=>{b.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>b.classList.add('idle'),isFs()?1500:4000)};
-['click','pointerdown','mousedown','touchstart','keydown'].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation()));
-b.addEventListener('click',()=>{if(isFs())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);r&&r.catch&&r.catch(()=>{})}b.blur()});
-d.addEventListener('fullscreenchange',()=>{set();wake()});d.addEventListener('webkitfullscreenchange',()=>{set();wake()});
-d.addEventListener('mousemove',wake,{passive:true});d.addEventListener('touchstart',wake,{passive:true});set();wake()})()</script>
-<!-- /fullscreen-button -->
 </body>
 </html>

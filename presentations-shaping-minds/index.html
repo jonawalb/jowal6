@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Shaping Minds, Shifting Power</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 1920x1080 stage scaled to the window. Identity: warm newsprint, a vermilion "signal" for Beijing's operations, one hue per public (Australia ochre, Taiwan teal, Korea indigo, Philippines plum). Light only, for bright rooms. */
+:root{
+  --paper:#F5F1E8; --card:#FFFDF8; --ink:#1A1830; --ink2:#47445E; --dim:#7A7689; --rule:#D8D1C2; --grid:#E7E1D3;
+  --sig:#C8402B; --sig2:#F2D3C9; --au:#B5761A; --tw:#11766F; --kr:#3946A0; --ph:#99306A;
+  --f-head:"Newsreader","Iowan Old Style","Georgia",serif; --f-body:"Public Sans","Helvetica Neue",Arial,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#14122A;color:var(--ink);font-family:var(--f-body)}
+#wrap{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:64px 96px 104px;box-sizing:border-box;display:none;flex-direction:column;gap:22px}
+.slide.active{display:flex}
+#edge{position:absolute;left:0;top:0;bottom:0;width:14px;display:flex;flex-direction:column;z-index:6}
+#edge i{flex:1}
+.kick{font:600 21px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);display:flex;gap:18px;align-items:center}
+.kick b{color:var(--sig);font-weight:600}
+h1{font:600 124px/0.98 var(--f-head);letter-spacing:-.02em;margin:0}
+h2{font:600 60px/1.06 var(--f-head);letter-spacing:-.015em;margin:0;text-wrap:balance;max-width:1640px}
+h3{font:600 30px/1.2 var(--f-body);margin:0}
+p,li{font:400 30px/1.38 var(--f-body);margin:0;color:var(--ink)}
+.small{font-size:24px;line-height:1.4;color:var(--ink2)}
+.mono{font-family:var(--f-mono)}
+.row{display:flex;gap:40px;min-height:0;flex:1}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--card);border:1.5px solid var(--rule);padding:24px 28px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.card h3{font:600 21px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.take{margin-top:auto;border-top:2px solid var(--ink);padding-top:16px;font:500 34px/1.28 var(--f-head)}
+.take span{font:600 18px/1 var(--f-mono);letter-spacing:.12em;color:var(--sig);margin-right:14px;vertical-align:5px;text-transform:uppercase}
+.foot{position:absolute;left:96px;right:96px;bottom:36px;display:flex;justify-content:space-between;font:500 17px/1 var(--f-mono);color:var(--dim);letter-spacing:.08em;z-index:6}
+.au{color:var(--au)} .tw{color:var(--tw)} .kr{color:var(--kr)} .ph{color:var(--ph)} .sig{color:var(--sig)}
+.chip{display:inline-block;font:600 18px/1.1 var(--f-mono);padding:7px 11px;border:1.5px solid currentColor;letter-spacing:.03em;white-space:nowrap}
+[data-b]{transition:opacity .5s ease, transform .5s ease}
+[data-b]:not(.on){opacity:0;transform:translateY(10px)}
+svg [data-b]:not(.on){transform:none}
+.dimmed{opacity:.22!important}
+svg text{font-family:var(--f-mono)}
+.serif{font-family:var(--f-head)}
+/* tables / grids */
+.sgrid{display:grid;grid-template-columns:300px 330px 1fr 1fr 1fr;gap:12px 14px;align-content:start}
+.sgrid .hd{font:600 18px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding:0 4px 6px;border-bottom:2px solid var(--ink)}
+.sgrid .c{background:var(--card);border:1.5px solid var(--rule);padding:16px 18px;font:400 23px/1.32 var(--f-body)}
+.sgrid .st{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sgrid .st b{display:block;font:600 30px/1.1 var(--f-head);margin-bottom:8px}
+.sgrid .st span{font-size:19px;line-height:1.35;color:#D9D5E6}
+.sgrid .mech{background:var(--sig2);border-color:#E7B5A7}
+.sgrid .mech b{display:block;font:600 22px/1.2 var(--f-body);color:var(--sig)}
+.sgrid .bk{border-color:var(--ink);border-width:2px}
+table.t{border-collapse:collapse;width:100%}
+table.t th{font:600 18px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:10px 14px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+table.t td{padding:16px 14px;border-bottom:1px solid var(--rule);font:400 25px/1.3 var(--f-body);vertical-align:middle}
+table.t td.cn{font:600 32px/1.1 var(--f-head)}
+/* case slides */
+.case{display:grid;grid-template-columns:1010px 1fr;gap:44px;flex:1;min-height:0}
+.srow{display:grid;grid-template-columns:280px 1fr;gap:20px;padding:16px 0;border-top:1.5px solid var(--rule)}
+.srow .lab{display:flex;flex-direction:column;gap:10px}
+.srow .lab b{font:600 20px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.srow p{font-size:26px;line-height:1.36}
+.srow .chip{white-space:normal;align-self:flex-start}
+.q3 p{font-size:33px}
+.o-eff{color:var(--sig)} .o-back{color:var(--ink)} .o-rev{color:#8A6A2E} .o-none{color:var(--dim)}
+.chart{background:var(--card);border:1.5px solid var(--rule);padding:20px 22px 16px;display:flex;flex-direction:column;gap:8px}
+.chart h3{font:600 20px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.chart .src{font:400 16px/1.35 var(--f-mono);color:var(--dim)}
+.big{font:600 96px/1 var(--f-head);letter-spacing:-.02em}
+.legend{display:flex;gap:26px;font:500 19px/1 var(--f-mono);align-items:center;flex-wrap:wrap;color:var(--ink2)}
+.legend i{display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+/* matrix */
+.mx{display:grid;grid-template-columns:220px repeat(3,1fr);gap:10px;align-content:start}
+.mx .h{font:600 19px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding:6px 4px;border-bottom:2px solid var(--ink);transition:opacity .4s}
+.mx .cn{font:600 32px/1.1 var(--f-head);display:flex;align-items:center;gap:12px}
+.mx .cn i{width:12px;height:44px;display:inline-block}
+.mx .x{padding:14px 16px;font:500 22px/1.3 var(--f-body);border:1.5px solid transparent;min-height:72px;display:flex;align-items:center;transition:opacity .4s}
+.x.eff{background:var(--sig);color:#fff}
+.x.back{background:var(--ink);color:#fff}
+.x.flip{background:linear-gradient(90deg,var(--sig) 0 50%,var(--ink) 50% 100%);color:#fff}
+.x.rev{background:repeating-linear-gradient(135deg,#F2D3C9 0 14px,#FBEDE7 14px 28px);color:var(--ink);border-color:#E3B3A5}
+.x.part{background:#FBEDE7;color:var(--ink);border-color:#E3B3A5}
+.x.none{background:var(--card);color:var(--ink2);border-color:var(--rule)}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;z-index:20}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(20,18,42,.96);color:#EEEAF5;border-top:1px solid #3A3658;
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{color:#EEEAF5;font:400 17px/1.55 var(--f-body);max-width:80ch;white-space:pre-line;flex:1 1 320px;min-width:0}
+.notes .meta{font:500 13px/1.5 var(--f-mono);color:#B4AECB;white-space:nowrap;text-align:right}
+.over{position:absolute;inset:0;background:rgba(20,18,42,.97);overflow:auto;box-sizing:border-box;
+  padding-block:calc(28px + env(safe-area-inset-top,0px)) 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:6px;padding:16px;border:1px solid #3A3658;color:#EEEAF5;min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--sig)}
+.over b{font:600 19px/1.25 var(--f-body)} .over span{font:500 12px/1.4 var(--f-mono);color:#B4AECB}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(20,18,42,.96);color:#EEEAF5;border:1px solid #3A3658;padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font:15px/1.4 var(--f-body);max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:#B4AECB;font-size:13px}
+#black{position:fixed;inset:0;background:#000;z-index:30}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--sig);z-index:7;transition:width .3s}
+@media (prefers-reduced-motion:reduce){[data-b],#prog,.mx .x,.mx .h{transition:none} [data-b]:not(.on){transform:none}}
+</style>
+
+<div id="wrap"><div id="stage" aria-live="polite">
+<div id="edge" aria-hidden="true"><i style="background:var(--au)"></i><i style="background:var(--tw)"></i><i style="background:var(--kr)"></i><i style="background:var(--ph)"></i></div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-id="title" data-title="Shaping Minds, Shifting Power" data-beats="0">
+  <svg id="tsvg" style="position:absolute;left:1060px;top:40px;width:820px;height:940px" viewBox="0 0 820 940" aria-hidden="true"></svg>
+  <div class="kick"><b>Working paper</b><span>Cognitive warfare · Indo-Pacific</span></div>
+  <div style="margin-top:96px;display:flex;flex-direction:column;gap:34px;max-width:930px;position:relative">
+    <h1>Shaping Minds,<br>Shifting Power:</h1>
+    <p style="font:400 44px/1.22 var(--f-head);color:var(--ink2);max-width:900px">Two Levels, Four Cases, and the Limits of China's Cognitive Warfare in the Indo-Pacific</p>
+  </div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;max-width:930px;position:relative">
+    <p style="font:600 36px/1.2 var(--f-body)">Jonathan Walberg</p>
+    <p class="small" style="font-size:22px">Department of Politics, University of Virginia · Taiwan Security Monitor, Schar School of Policy and Government, George Mason University</p>
+  </div>
+  <aside class="sn" hidden>This paper is about China's cognitive warfare against four Indo-Pacific democracies: Taiwan, the Philippines, Australia and South Korea. The short version of the argument is in the subtitle. Two levels: elite and mass pathways work differently and can move apart. Four cases. And limits: the same operations that succeed in one setting fail or backfire in another, and sometimes reverse within a single country.
+The graphic is schematic, not a map: signals spreading outward from Beijing toward four publics.</aside>
+</section>
+
+<!-- 2 PUZZLE -->
+<section class="slide" data-id="puzzle" data-title="The Korean puzzle" data-beats="2">
+  <div class="kick"><b>The puzzle</b><span>South Korea, 2017 and 2024</span></div>
+  <h2>The textbook success case for Chinese cognitive warfare. Then the polarity flipped.</h2>
+  <svg id="pzsvg" style="width:1728px;height:200px;flex:none" viewBox="0 0 1728 200" aria-hidden="true"></svg>
+  <div class="row" style="flex:none;gap:48px">
+    <div class="card col" data-b="1" style="flex:1;border-top:6px solid var(--sig)">
+      <h3 class="sig">2017 · elite concession</h3>
+      <p>Economic coercion over THAAD extracts the <b>“Three Noes”</b>, constraining Seoul's missile-defense and trilateral options for years.</p>
+      <p class="small">Weak countermeasures, economic dependence, a polarized alliance debate: every condition for success.</p>
+    </div>
+    <div class="card col" data-b="2" style="flex:1;border-top:6px solid var(--kr)">
+      <h3 class="kr">December 2024 · mass backfire</h3>
+      <p>Ruling-party members chant outside the National Assembly that Chinese nationals stole the election.</p>
+      <p class="small">Anti-Chinese sentiment in polling reaches historic highs in early 2025. None of this looked like a victory for Beijing.</p>
+    </div>
+  </div>
+  <div class="take" data-b="2"><span>Puzzle</span>The dominant account cannot explain the post-2024 turn. Same country, same weak defenses, opposite result.</div>
+  <aside class="sn" hidden>Start with an awkward fact for the dominant account. In December 2024, members of South Korea's ruling People Power Party stood in front of the National Assembly chanting that Chinese nationals had stolen the election. Conspiracy claims about Chinese election interference, migrant criminality and clandestine influence networks circulated widely through early 2025, and anti-Chinese sentiment in polling reached historic highs.
+Korea is supposed to be the textbook case of successful Chinese cognitive warfare. Economic coercion over THAAD extracted the 2017 Three Noes. Korea has weak institutional countermeasures, structural economic dependence and a polarized alliance debate: everything that should make influence operations work. Yet by 2024 the polarity flipped. Chinese pressure activated identity-protective backlash, and a durably vulnerable society produced one of the region's most rapid anti-China shifts.</aside>
+</section>
+
+<!-- 3 NOT UNIQUE -->
+<section class="slide" data-id="four" data-title="Not just Korea" data-beats="4">
+  <div class="kick"><b>Korea is not unique</b><span>Four democracies, four surprises</span></div>
+  <h2>Operations that succeed, fail, and sometimes produce the opposite of what their operators intended</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px">
+    <div class="card" data-b="1" style="border-top:8px solid var(--au)"><h3 class="au">Australia</h3><p>Opinion turned sharply against Beijing after 2017, even as Chinese-language WeChat ecosystems stayed co-opted.</p></div>
+    <div class="card" data-b="2" style="border-top:8px solid var(--ph)"><h3 class="ph">Philippines</h3><p>Voters elected Marcos Jr. in 2022. The new administration reversed Duterte-era accommodation and deepened U.S. alliance ties.</p></div>
+    <div class="card" data-b="3" style="border-top:8px solid var(--tw)"><h3 class="tw">Taiwan</h3><p>Voters re-elected the DPP in 2020 and again in 2024 despite saturation-level disinformation.</p></div>
+    <div class="card" data-b="4" style="border-top:8px solid var(--kr)"><h3 class="kr">South Korea</h3><p>The 2017 elite concession gave way to one of the region's most rapid anti-China shifts.</p></div>
+  </div>
+  <div class="take" data-b="4"><span>So</span>Effects vary across cases and reverse within them. A theory has to explain the motion, not only the level.</div>
+  <aside class="sn" hidden>Korea is not alone. Australian public opinion turned sharply against Beijing after 2017 even as Chinese-language WeChat ecosystems remained co-opted. Filipino voters elected Marcos Jr. in 2022; that administration reversed Duterte-era accommodation and deepened U.S. alliance engagement, driven by Chinese gray-zone escalation in the South China Sea from 2023. Taiwanese voters re-elected the DPP in 2020 and again in 2024 despite saturation-level disinformation.
+The picture is of an instrument that succeeds, fails, and sometimes produces the opposite of what its operators intended.</aside>
+</section>
+
+<!-- 4 QUESTION -->
+<section class="slide" data-id="question" data-title="Question and three moves" data-beats="3">
+  <div class="kick"><b>Research question</b></div>
+  <h2>When does China's cognitive warfare advance Beijing's objectives, and when does it fail or backfire?</h2>
+  <div class="q3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px">
+    <div class="card" data-b="1" style="padding:30px 32px"><div class="big sig" style="font-size:80px">01</div><h3 style="font:600 36px/1.15 var(--f-head)">Two levels</h3><p>Separate elite from mass pathways, and model how they interact and drift apart.</p></div>
+    <div class="card" data-b="2" style="padding:30px 32px"><div class="big sig" style="font-size:80px">02</div><h3 style="font:600 36px/1.15 var(--f-head)">Triggers</h3><p>Catalytic events, not slow structures, are the proximate movers of within-case change.</p></div>
+    <div class="card" data-b="3" style="padding:30px 32px"><div class="big sig" style="font-size:80px">03</div><h3 style="font:600 36px/1.15 var(--f-head)">The dyad</h3><p>Read every operation against Beijing's whole relationship with the target, inducements included.</p></div>
+  </div>
+  <div class="take"><span>Method</span>Structured-focused comparison: Taiwan, the Philippines, Australia, South Korea, with Japan as a shadow case.</div>
+  <aside class="sn" hidden>The question: under what conditions does China's cognitive warfare advance Beijing's strategic objectives in the Indo-Pacific, and under what conditions does it fail or backfire? The paper makes three moves that have not been jointly applied to this problem.
+First, levels of effect. Elite operations work through donations, intermediaries, intelligence cultivation and economic coercion against connected firms. Mass operations work through narrative saturation, social-media amplification and existing cleavages. They run on different clocks and can move asynchronously.
+Second, triggers. Structural variables define the menu of outcomes but do not explain why countries flip when they do. The Dastyari affair, the Hague ruling, THAAD, Afghanistan, the COVID inquiry and Korea's 2024 martial-law crisis are the events that moved things.
+Third, the dyad. The bilateral relationship includes positive inducements as well as corrosive operations. Where Beijing's broader behavior degrades the credibility of those inducements, even sophisticated corrosive operations underperform.
+The method is structured-focused comparison across four cases, with Japan as a shadow case.</aside>
+</section>
+
+<!-- 5 STRATEGIES -->
+<section class="slide" data-id="strat" data-title="Strategies and mechanisms" data-beats="3">
+  <div class="kick"><b>Three strategies</b><span>Doctrinal background: the PLA's Three Warfares (2003)</span></div>
+  <h2>Each strategy activates a specified mechanism, with its own signature of success, failure and backfire</h2>
+  <div class="sgrid" style="margin-top:6px">
+    <div class="hd">What operators do</div><div class="hd">Mechanism</div><div class="hd">Effect</div><div class="hd">Failure</div><div class="hd">Backfire</div>
+    <div class="c st" data-b="1"><b>Narrative infiltration</b><span>Media acquisition, content sharing, platform amplification, sympathetic commentators</span></div>
+    <div class="c mech" data-b="1"><b>Illusory truth</b>Repetition raises perceived credibility, whatever the source</div>
+    <div class="c" data-b="1">Frames propagate into non-state media and opinion</div>
+    <div class="c" data-b="1">Frames stay confined to state-aligned channels</div>
+    <div class="c bk" data-b="1">Exposure tracks lower favorability</div>
+    <div class="c st" data-b="2"><b>Trust erosion</b><span>Amplify existing grievances, delegitimize authoritative sources</span></div>
+    <div class="c mech" data-b="2"><b>Motivated reasoning</b>Identity filters evidence; corrections fail</div>
+    <div class="c" data-b="2">Confidence falls in already-aligned subgroups</div>
+    <div class="c" data-b="2">Change stays contained</div>
+    <div class="c bk" data-b="2">Identity-protective rejection: opinion moves the other way</div>
+    <div class="c st" data-b="3"><b>Alliance wedging</b><span>Economic leverage, diplomatic pressure, targeted information operations</span></div>
+    <div class="c mech" data-b="3"><b>Coercion and frame substitution</b>Elite: concession under concentrated pain. Mass: alliance recast as costly</div>
+    <div class="c" data-b="3">Concessions after acute pressure; eroding alliance support</div>
+    <div class="c bk" data-b="3" style="grid-column:span 2">Nationalist rally instead of concession</div>
+  </div>
+  <aside class="sn" hidden>The paper keeps three strategy categories but recasts them as operational lines of effort that activate specified mechanisms. Strategies are what operators do; mechanisms are how those operations change cognition or behavior. The doctrinal background is the Three Warfares, codified in the 2003 revision of the PLA's Political Work Regulations: public opinion warfare, psychological warfare and legal warfare.
+Narrative infiltration works through the illusory truth effect: repeated exposure raises perceived credibility regardless of source. It aims at saturation, not persuasion. Effect means frames propagate into non-state media; failure means they stay in state-aligned channels; backfire means exposure correlates with reduced favorability.
+Trust erosion works through motivated reasoning and the corrections-fail dynamic, and works best when it amplifies what audiences already partly believe. Backfire is identity-protective rejection.
+Alliance wedging has two mechanisms: at the elite level, concession under concentrated economic pain where alliances are informal or alternatives are missing; at the mass level, frame substitution that recasts the alliance as costly, unreliable or provocative. Failure or backfire shows up as nationalist rally effects.</aside>
+</section>
+
+<!-- 6 LEVELS -->
+<section class="slide" data-id="levels" data-title="Two levels, three channels" data-beats="3">
+  <div class="kick"><b>Move 1</b><span>Two levels of effect</span></div>
+  <h2>Elite and mass pathways run on different clocks, coupled by three channels</h2>
+  <div class="row">
+    <svg id="lvsvg" style="width:1000px;height:690px;flex:none" viewBox="0 0 1000 690" aria-hidden="true"></svg>
+    <div class="col" style="flex:1;gap:18px;padding-top:4px">
+      <div class="card" data-b="1" style="border-left:8px solid var(--sig)"><h3 class="sig">Cascade · slow</h3><p style="font-size:25px">Elite alignment shifts mass exposure to Chinese frames over time. Runs only as effects consolidate.</p></div>
+      <div class="card" data-b="2" style="border-left:8px solid var(--ink)"><h3>Constraint · fast once triggered</h3><p style="font-size:25px">Consolidated mass alignment narrows the elite policy space. Switches on quickly when a trigger raises salience.</p></div>
+      <div class="card" data-b="3" style="border-left:8px solid var(--kr)"><h3 class="kr">Signal · continuous</h3><p style="font-size:25px">Acute coercion against elites is visible to mass audiences.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>Elite operations work through donations, financial inducements, intelligence cultivation, family and business networks, and pressure on politically connected firms. They change the incentives of specific decision-makers. Effects are concentrated, fast, and contingent on elite tenure: the Dastyari donations, the Lotte boycott, Duterte-era Belt and Road.
+Mass operations work through narrative saturation, social-media amplification, exploitation of identity and partisan cleavages, and sympathetic outlets. Effects are diffuse, slow to consolidate, and harder to reverse: Want Want in Taiwan, the Filipino Facebook ecosystem, Australian Chinese-language media.
+The levels are coupled through three channels. Cascade: elite alignment shifts mass exposure to Chinese frames over time; it runs slowly and depends on consolidation. Constraint: consolidated mass alignment narrows the elite policy space; it can switch on quickly once a trigger raises salience. Signal: acute coercive episodes against elites are observable to mass audiences; it is continuous. The moving dots show the relative tempo, not measured rates.</aside>
+</section>
+
+<!-- 7 CONFIGURATIONS -->
+<section class="slide" data-id="config" data-title="Four configurations" data-beats="3">
+  <div class="kick"><b>Move 1, continued</b><span>Four observable configurations</span></div>
+  <h2>The levels can move together or apart. Each case lands somewhere different.</h2>
+  <div class="row">
+    <svg id="cfsvg" style="width:1180px;height:690px;flex:none" viewBox="0 0 1180 690" aria-hidden="true"></svg>
+    <div class="col" style="flex:1;gap:20px;justify-content:center">
+      <p class="small mono" style="font-size:20px">E = elite level · M = mass level<br>arrow up = toward Beijing's preferences<br>arrow down = resisting · dash = contested</p>
+      <div class="card" data-b="3" style="border-top:6px solid var(--kr)"><p style="font-size:25px">Conflating the levels produces the Korean puzzle. Separating them makes the 2024 turn legible.</p></div>
+      <p class="small" style="font-size:19px">Schematic placement from the case analyses, not measured positions.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>Four configurations are observable. Aligned success: both levels move toward Beijing's preferences, partly approximated by the Duterte-era Philippines. Aligned backfire: both resist, Australia from 2018 onward. Decoupled, elite-leading: elite alignment without mass consolidation, the Philippines under Duterte. Decoupled, mass-leading: mass alignment moves against Beijing while elites remain contested, Korea by 2024.
+Elite shifts can run ahead of mass shifts, as in the Duterte-era Philippines, or mass shifts can run ahead of elite shifts, as in Korea by 2024. Conflating the two is what produces the puzzle Korea now poses.</aside>
+</section>
+
+<!-- 8 CONSOLIDATION -->
+<section class="slide" data-id="consol" data-title="Stickiness and consolidation" data-beats="2">
+  <div class="kick"><b>Why effects reverse</b><span>Stickiness is conditional</span></div>
+  <h2>Effects stick only once they consolidate</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+    <div class="card"><h3>Indicator 1</h3><p style="font:600 34px/1.15 var(--f-head)">Cross-partisan consensus</p><p class="small">Both major parties adopt the position</p></div>
+    <div class="card"><h3>Indicator 2</h3><p style="font:600 34px/1.15 var(--f-head)">Institutionalization</p><p class="small">Legislative or regulatory codification</p></div>
+    <div class="card"><h3>Indicator 3</h3><p style="font:600 34px/1.15 var(--f-head)">Media-ecosystem restructuring</p><p class="small">New outlets, fact-checking, content regulation</p></div>
+  </div>
+  <div class="row" style="gap:32px;margin-top:10px;flex:none">
+    <div class="card" data-b="1" style="flex:1;border-left:8px solid var(--sig);background:#FBEDE7"><h3 class="sig">Unconsolidated → reversible</h3>
+      <p style="font-size:26px"><b class="ph">Philippines:</b> elite turnover undid Duterte-era gains.</p>
+      <p style="font-size:26px"><b class="kr">Korea 2017:</b> the concession held for the Moon government, then reversed at turnover.</p></div>
+    <div class="card" data-b="2" style="flex:1;border-left:8px solid var(--ink)"><h3>Consolidated → durable</h3>
+      <p style="font-size:26px"><b class="au">Australia post-2017:</b> bipartisan legislation and new institutions; resisted coercion and charm offensives.</p>
+      <p style="font-size:26px"><b class="kr">Korea post-2024:</b> approaching cross-partisan consensus; will be hard to walk back.</p></div>
+  </div>
+  <div class="take" data-b="2"><span>Korea</span>Mass alignment never consolidated in 2017, and the 2024 trigger surfaced that asymmetry.</div>
+  <aside class="sn" hidden>This resolves the puzzle of within-case change despite stickiness. Stickiness is conditional on consolidation. Unconsolidated effects remain reversible, by elite turnover as in the Philippines, or by triggers that breach identity-protective thresholds as in Korea and Australia. Consolidated effects are durable.
+Consolidation is assessed by three independent indicators: cross-partisan consensus, institutionalization, and media-ecosystem restructuring.
+Korea's 2017 concession was sticky for the Moon government until turnover; mass alignment never consolidated. Korea's post-2024 shift will be hard to walk back because it is approaching cross-partisan consensus, just as Australia's post-2017 collapse in favorability has resisted both economic coercion and diplomatic charm offensives because it was consolidated through bipartisan legislative action and institutional development.</aside>
+</section>
+
+<!-- 9 TRIGGERS -->
+<section class="slide" data-id="triggers" data-title="Triggers" data-beats="1">
+  <div class="kick"><b>Move 2</b><span>Catalytic triggers</span></div>
+  <h2>Structures set the menu. Triggers decide when a country flips.</h2>
+  <svg id="trsvg" style="width:1728px;height:300px;flex:none" viewBox="0 0 1728 300" aria-hidden="true"></svg>
+  <div class="row" style="gap:36px;flex:none;min-height:300px">
+    <div class="card" id="trcard" style="flex:1.15;border-top:8px solid var(--ink)"><h3 id="trwho">—</h3><p id="trname" style="font:600 40px/1.1 var(--f-head)">—</p><p id="trtext" style="font-size:27px">—</p></div>
+    <div class="card" data-b="1" style="flex:1"><h3>Coding rule, fixed in advance</h3>
+      <p style="font-size:24px">1 · Attributable to Chinese state behavior or a China-related issue</p>
+      <p style="font-size:24px">2 · A measurable salience shift within twelve months</p>
+      <p style="font-size:24px">3 · Precedes, not follows, the opinion or policy shift</p></div>
+  </div>
+  <aside class="sn" hidden>Structural variables, such as countermeasure capacity, economic dependency, information-ecosystem architecture and political alignment, condition possible outcomes but do not move on the time scale at which observed shifts occur. Structures explain cross-case variation; triggers explain the timing of within-case motion.
+The seven triggers: the Hague ruling in July 2016; THAAD in 2016 and 2017; the Dastyari affair, culminating in the December 2017 resignation; the COVID inquiry in 2020; Afghanistan in 2021; the Marcos-Duterte transition in 2022; and Korea's 2024 martial-law crisis. None was predictable from structures alone. The highlight cycles through them on its own.
+An event counts as a trigger only if three pre-specified conditions hold: it is independently attributable to Chinese state behavior or a China-related issue; it produces a measurable salience shift, a media-coverage spike or polling movement, within twelve months; and it precedes rather than follows the shift. The paper is candid that the design cannot rule out that triggers mark, rather than cause, change already in motion.</aside>
+</section>
+
+<!-- 10 CASES / STRUCTURE -->
+<section class="slide" data-id="cases" data-title="Case structure" data-beats="1">
+  <div class="kick"><b>Case selection</b><span>Structural variation, approximate, 2016–2024</span></div>
+  <h2>Four targeted democracies that differ on the conditions thought to mediate effects</h2>
+  <table class="t" id="cstab" style="margin-top:6px">
+    <thead><tr><th style="width:230px">Case</th><th style="width:520px">Export share to China</th><th>Alliance</th><th>Chinese diaspora salience</th><th>Prior partisan alignment on China</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="take" data-b="1"><span>Design</span>All four were targeted, so the variation is in direction and size of effect. Japan anchors the resistant end.</div>
+  <aside class="sn" hidden>The four cases vary on the structural conditions theorized to mediate cognitive-warfare effectiveness: export dependence on China, alliance architecture, diaspora salience and prior partisan alignment on China. These figures are approximate for 2016 to 2024. Taiwan's export share fell from about 28 percent in 2020 to about 21 percent by 2023 with semiconductor supply-chain diversification, so it is shown as a range.
+The case set selects on targeting: all four experienced documented Chinese operations. That is a requirement of the research question, since backfire predictions can only be tested where operations happen. The variation analyzed is in direction and magnitude. Korea after 2024, where the sign reverses, and Japan as a shadow case at the resistant extreme mitigate but do not eliminate the limitation.</aside>
+</section>
+
+<!-- 11 FIGURE 1 -->
+<section class="slide" data-id="fig" data-title="Public opinion, four panels" data-beats="5">
+  <div class="kick"><b>Figure 1</b><span>Published survey waves only · nothing interpolated · lines break where a series was not fielded</span></div>
+  <h2 style="font-size:52px">Four publics, four measures, 2015–2024</h2>
+  <svg id="figsvg" style="width:1728px;height:760px;flex:none" viewBox="0 0 1728 760" aria-hidden="true"></svg>
+  <aside class="sn" hidden>This is the public-opinion picture the case analyses develop. Each panel is a different survey and a different measure, on its own scale, so values are not comparable across panels. Every point is a published wave; nothing is interpolated, and the lines break where a series was not fielded.
+Australia: Lowy Institute, trust China to act responsibly, a great deal plus somewhat. Not asked before 2017. It falls from 54 percent in 2017 to 12 in 2022, and sits at 17 in 2024.
+Taiwan: Taiwan Foundation for Democracy, fielded by the NCCU Election Study Center: willing to fight if mainland China uses force to unify. 2018 to 2022 releases; 2023 and 2024 results were not published. 67.7 in 2018, 79.8 in May 2020, 71.9 in May 2022.
+South Korea: Pew favorable view of China. 62 percent in 2015, no 2016 wave, then 33 in 2017, a low of 19 in 2022 and 25 in 2024.
+Philippines: Social Weather Stations net trust in China, much trust minus little trust, every face-to-face round in the SWS trend table, which has no 2020 rounds. Positive only twice, in December 2016 and December 2017; the low is minus 54 in June 2024.
+The last click adds the triggers: dashed lines where the source gives a month, shaded bands where it gives only a year.</aside>
+</section>
+
+<!-- 12 PEW COMMON -->
+<section class="slide" data-id="pew" data-title="The one common measure" data-beats="3">
+  <div class="kick"><b>Figure 1, bottom panel</b><span>Pew Global Attitudes · % favorable view of China · Taiwan not surveyed</span></div>
+  <h2 style="font-size:52px">On the one shared measure, Korea and the Philippines end lower than they began; Australia falls before its mode break</h2>
+  <div class="row" style="gap:36px">
+    <svg id="pewsvg" style="width:1260px;height:720px;flex:none" viewBox="0 0 1260 720" aria-hidden="true"></svg>
+    <div class="col" style="flex:1;gap:18px;padding-top:10px">
+      <div class="card" style="border-left:8px solid var(--kr)"><h3 class="kr">South Korea</h3><p style="font-size:24px">62% in 2015 · 19% in 2022 · 25% in 2024</p></div>
+      <div class="card" data-b="1" style="border-left:8px solid var(--au)"><h3 class="au">Australia · two modes</h3><p style="font-size:24px">Phone: 58% (2015) to 21% (2021). Online panel: 12–15%, 2020–2024. Not comparable, shown separately.</p></div>
+      <div class="card" data-b="2" style="border-left:8px solid var(--ph)"><h3 class="ph">Philippines</h3><p style="font-size:24px">Surveyed 2015, 2017–2019, 2024: 54% to 34%.</p></div>
+      <p class="small" data-b="3" style="font-size:20px">Points at fieldwork month where reported, otherwise mid-year.</p>
+    </div>
+  </div>
+  <aside class="sn" hidden>The bottom panel of Figure 1 is the one measure common to three of the four cases: Pew's favorable opinion of China. Taiwan is not surveyed.
+South Korea: 62 percent favorable in 2015, no 2016 wave, 33 in 2017, 19 in 2022, 25 in 2024.
+Australia: Pew's Australian series changes from telephone to an online panel in 2020 and 2021, and the two modes are not comparable, so they are plotted separately. By phone, 58 percent in 2015 and 63 in 2017, then 16 in 2020 and 21 in 2021. Online, between 12 and 15 percent from 2020 to 2024.
+Philippines: surveyed in 2015, 2017 through 2019, and 2024; 54 percent in 2015 and 2017, 42 in 2019, 34 in 2024.</aside>
+</section>
+
+<!-- 13 TAIWAN -->
+<section class="slide" data-id="tw" data-title="Taiwan" data-beats="4">
+  <div class="kick"><b class="tw">Case 1 · Taiwan</b><span>The frontline</span></div>
+  <h2>Most targeted, and the clearest identity-protective backlash</h2>
+  <div class="case">
+    <div class="col" style="gap:0">
+      <div class="srow" data-b="1"><div class="lab"><b>Narrative infiltration</b><span class="chip o-eff">Elite, in channels</span></div><p>Want Want bought the China Times group (2008–09). Content farms and TikTok carried state framings (secondary sources).</p></div>
+      <div class="srow" data-b="2"><div class="lab"><b>Trust erosion</b><span class="chip o-back">Backfire (mass)</span></div><p>Fabricated polls, doctored images and invented scandals in 2018 and 2020; COVID-era disinformation paired with PLA ADIZ incursions. Read as proof of CCP threat.</p></div>
+      <div class="srow" data-b="3"><div class="lab"><b>Alliance wedging</b><span class="chip o-none">No elite effect</span></div><p>“Pawn” (<i>qizi</i>) narratives; “today Kabul, tomorrow Taipei” after the 2021 withdrawal.</p></div>
+      <div class="take" data-b="4" style="font-size:30px"><span>Assessment</span>Openness can ground resilience: Anti-Infiltration Act (2020), FactCheck Center, g0v, Cofacts, “humor over rumor”.</div>
+    </div>
+    <div class="chart"><h3>Willing to fight if China uses force to unify</h3><svg id="twsvg" style="width:100%;height:560px" viewBox="0 0 640 560" aria-hidden="true"></svg><div class="src">Taiwan Foundation for Democracy / NCCU ESC · % willing · 2023–24 not published</div></div>
+  </div>
+  <aside class="sn" hidden>Taiwan is China's most intensively targeted case and the laboratory for tradecraft later used across the region. All three strategies are visible; effects are partial.
+Narrative infiltration: the 2008 to 2009 acquisition of the China Times group by Want Want placed a large segment of legacy media under capital with extensive mainland interests. Content farms and TikTok carried state framings, laundered into the domestic environment, according to secondary sources.
+Trust erosion: fabricated polls, doctored images and invented scandals through LINE, Facebook and content farms in 2018 and 2020, and in the COVID period disinformation synchronized with PLA ADIZ incursions. The DPP won anyway. An identity-charged Taiwanese countermovement read the disinformation as confirming CCP threat: the clearest case of backlash among the very subgroup the operation aimed to peel off.
+Alliance wedging: sustained pawn narratives, and after the 2021 Afghanistan withdrawal, saturation of "today Kabul, tomorrow Taipei". The elite-level effect was nil. Note the chart: the willingness-to-fight survey was fielded 10 to 15 August 2021, before most of the withdrawal coverage, so it cannot measure a post-withdrawal effect.
+Countermeasures are the region's most developed and concentrate at the mass level: the 2020 Anti-Infiltration Act, the Taiwan FactCheck Center, g0v, Cofacts, media-literacy curricula, and humor over rumor.</aside>
+</section>
+
+<!-- 14 PHILIPPINES -->
+<section class="slide" data-id="ph" data-title="The Philippines" data-beats="4">
+  <div class="kick"><b class="ph">Case 2 · The Philippines</b><span>Decoupled levels</span></div>
+  <h2>Elite capture without mass consolidation, undone by one election</h2>
+  <div class="case">
+    <div class="col" style="gap:0">
+      <div class="srow" data-b="1"><div class="lab"><b>Narrative infiltration</b><span class="chip o-rev">Elite, reversed</span></div><p>A Facebook-centric public sphere. Recasting the South China Sea dispute from international law to bilateral negotiation and mutual development (Wuthnow 2017; Ma 2016).</p></div>
+      <div class="srow" data-b="2"><div class="lab"><b>Trust erosion</b><span class="chip o-eff">Partial, subgroups</span></div><p>The award recast as non-binding and unenforceable; authentic grievances amplified: colonial legacy, alliance asymmetry, fear of abandonment.</p></div>
+      <div class="srow" data-b="3"><div class="lab"><b>Alliance wedging</b><span class="chip o-rev">Strong elite, reversed</span></div><p>Duterte threatened the VFA, shelved the ruling, questioned the MDT. Marcos expanded EDCA, asserted the ruling, resumed joint patrols.</p></div>
+      <div class="take" data-b="4" style="font-size:30px"><span>Assessment</span>Mass alignment never consolidated, so elite turnover alone undid the elite-level effects.</div>
+    </div>
+    <div class="chart"><h3>Net trust in China, every survey round</h3><svg id="phsvg" style="width:100%;height:560px" viewBox="0 0 640 560" aria-hidden="true"></svg><div class="src">Social Weather Stations · % much trust − % little trust · no 2020 rounds</div></div>
+  </div>
+  <aside class="sn" hidden>The Philippines is the cleanest case of decoupled levels: significant elite effect under Duterte, from 2016 to 2022, without mass consolidation, and substantial reversal under Marcos Jr. from 2022.
+Narrative infiltration: the country ranks among the world's highest in per-capita Facebook use, so the platform is the de facto public sphere. State outlets post in English and Tagalog; troll networks and pro-China influencers amplify. The central thrust reframed the South China Sea dispute from a frame anchored in international law, where the 2016 Permanent Court of Arbitration ruling rejected the nine-dash line, to one emphasizing bilateral negotiation and mutual development (Wuthnow 2017; Ma 2016).
+Trust erosion exploited real grievances rather than inventing them.
+Alliance wedging worked under Duterte: threats to abrogate the Visiting Forces Agreement, non-enforcement of the ruling, questioning of the Mutual Defense Treaty. The 2022 transition is a within-case test: Marcos reversed the VFA disputes, expanded EDCA, asserted the ruling and resumed joint patrols.
+The chart is SWS net trust. It is negative in almost every round; the only positive readings are December 2016 and December 2017, early in the Duterte years. Shading marks the two presidencies by year.</aside>
+</section>
+
+<!-- 15 AUSTRALIA -->
+<section class="slide" data-id="au" data-title="Australia" data-beats="4">
+  <div class="kick"><b class="au">Case 3 · Australia</b><span>From penetration to mobilized resistance</span></div>
+  <h2>A trigger aligned elite and mass attention, and both resisted</h2>
+  <div class="case">
+    <div class="col" style="gap:0">
+      <div class="srow" data-b="1"><div class="lab"><b>Narrative infiltration</b><span class="chip o-rev">Elite, reversed after 2017</span></div><p>Chinese-language papers, radio and WeChat accounts largely co-opted by United Front-linked entities; donations; Confucius Institutes. The Dastyari affair (2017) made it a public issue within months.</p></div>
+      <div class="srow" data-b="2"><div class="lab"><b>Trust erosion</b><span class="chip o-back">Backfire (mass)</span></div><p>Criticism framed as racism and “Cold War mentality”; real chilling effects, met by an equally identity-charged sovereignty defense.</p></div>
+      <div class="srow" data-b="3"><div class="lab"><b>Alliance wedging</b><span class="chip o-back">Rally, no concession</span></div><p>Tariffs on wine, barley, coal, lobster and timber from 2020. No concession on Huawei, the COVID inquiry or alignment; alliance support rose.</p></div>
+      <div class="take" data-b="4" style="font-size:30px"><span>Assessment</span>Aligned backfire, then institutionalized: the Foreign Influence Transparency Scheme Act 2018. Effective, not costless.</div>
+    </div>
+    <div class="chart"><h3>Trust China to act responsibly</h3><svg id="ausvg" style="width:100%;height:560px" viewBox="0 0 640 560" aria-hidden="true"></svg><div class="src">Lowy Institute Poll · % a great deal + somewhat · not asked before 2017</div></div>
+  </div>
+  <aside class="sn" hidden>Australia is the clearest case of trigger-driven change and of aligned backfire. By the mid-2010s conditions favored Chinese operations: deep economic interdependence, a substantial Chinese-Australian diaspora, and Five Eyes membership. By 2020 Australia had built one of the region's strongest counter-influence architectures and absorbed targeted coercion without concession.
+Narrative infiltration penetrated Chinese-language media: by the mid-2010s the overwhelming majority of Chinese-language newspapers, radio stations and WeChat public accounts had been co-opted by entities linked to the United Front Work Department. The 2017 Dastyari affair, in which a sitting Labor senator accepted payments from a CCP-linked donor and adopted South China Sea positions contradicting his party's platform, was the trigger. Attention moved from a marginal intelligence concern to broad partisan and media salience within months.
+Trust erosion framed criticism as racism and Cold War mentality and produced documented chilling effects on academics and journalists, but it was counter-mobilized. On the chart: Lowy trust in China fell from 52 percent in 2018 to 16 percent in 2021 and 12 percent in 2022.
+Alliance wedging after the 2018 Huawei 5G exclusion and the 2020 COVID-inquiry call: tariffs on wine, barley, coal, lobster and timber. Neither the elite nor the mass prediction is supported. Support for the alliance and Five Eyes rose during coercion.
+The Foreign Influence Transparency Scheme Act 2018 is the regional reference model, with a real civil-liberties critique.</aside>
+</section>
+
+<!-- 16 KOREA -->
+<section class="slide" data-id="kr" data-title="South Korea" data-beats="4">
+  <div class="kick"><b class="kr">Case 4 · South Korea</b><span>Elite concession, mass backfire</span></div>
+  <h2>One case, eight years, both outcomes</h2>
+  <div class="case">
+    <div class="col" style="gap:0">
+      <div class="srow" data-b="1"><div class="lab"><b>Infiltration · trust erosion</b><span class="chip o-eff">2016–17 effect</span><span class="chip o-back">Backfire by 2024</span></div><p>State media framed THAAD as offensive provocation and the U.S. as imposing rivalry costs. Receptive progressive audiences in 2016–17; a hardened anti-China identity by 2024.</p></div>
+      <div class="srow" data-b="2"><div class="lab"><b>Wedging · 2017</b><span class="chip o-eff">Strong elite</span></div><p>Lotte boycott, group-tourism ban (arrivals down ~48%), cultural-export limits: $7.5–15.6B in estimated costs. October 2017: the Three Noes.</p></div>
+      <div class="srow" data-b="3"><div class="lab"><b>Wedging · 2024</b><span class="chip o-rev">Reversed</span></div><p>Camp David trilateralism and wider exercises. The December 2024 martial-law crisis channeled interference conspiracy claims into street protest.</p></div>
+      <div class="take" data-b="4" style="font-size:30px"><span>Assessment</span>The same repertoire, read against a record of coercive Chinese behavior, is consistent with backlash; the 2024 crisis accelerated, not initiated, the shift.</div>
+    </div>
+    <div class="chart"><h3>Favorable view of China</h3><svg id="krsvg" style="width:100%;height:560px" viewBox="0 0 640 560" aria-hidden="true"></svg><div class="src">Pew Research Center Global Attitudes · % favorable · no 2016 wave</div></div>
+  </div>
+  <aside class="sn" hidden>South Korea is the most theoretically productive case. The 2017 THAAD episode produced a textbook elite wedging outcome; the 2024 to 2025 anti-China turn produced an equally textbook mass backfire.
+Infiltration and trust erosion: linguistic barriers and a competitive media market made capture of Korean outlets harder, so Beijing relied on its own Korean-language state media, amplification of existing opposition to U.S. bases, and business associations with PRC investments. THAAD was framed as offensive provocation; the U.S. as imposing great-power costs without compensation. These found progressive audiences in 2016 and 2017.
+2017: retaliation from late 2016 through 2017 included an unofficial boycott of Lotte, a group-tourism ban that cut arrivals by about 48 percent, cultural-export restrictions and regulatory harassment. Estimates of the impact range from 7.5 to 15.6 billion dollars. In October 2017 the Moon government communicated the Three Noes: no additional THAAD batteries, no U.S.-led regional missile-defense network, no trilateral alliance with the U.S. and Japan. The Moon coalition was already disposed toward accommodation, and coercion supplied pretext and cover.
+2024: the Yoon government deepened trilateral cooperation through Camp David. The paper describes Korean opinion deteriorating from 2022 (Pew favorable was 24% in 2020, 19% in 2022, then 22% and 25% in 2023–24), driven by COVID-origins tensions, food-safety scares, fishing-fleet incursions and Beijing's alignment with Russia. The December 2024 crisis was primarily domestic, but interference conspiracy claims channeled existing anti-China sentiment into street-protest-scale mobilization. Structure did not change. Salience did. The framework interprets this as consistent with backfire under degraded inducement credibility, and the crisis accelerated rather than initiated the shift.</aside>
+</section>
+
+<!-- 17 JAPAN -->
+<section class="slide" data-id="jp" data-title="Japan, the shadow case" data-beats="2">
+  <div class="kick"><b>Shadow case · Japan</b><span>The resistant anchor</span></div>
+  <h2>Targeted on all three strategies, durably resistant at both levels</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="card col" style="flex:1.1"><h3>Targeted</h3>
+      <p style="font-size:26px"><b>Infiltration</b> around Senkaku and Okinawa coverage</p>
+      <p style="font-size:26px"><b>Trust erosion</b> via pacifist constituencies; Yasukuni and textbook frames</p>
+      <p style="font-size:26px"><b>Wedging</b> in the 2010 rare-earth episode and the 2012 Senkaku crisis</p></div>
+    <div class="card col" data-b="1" style="flex:1;border-top:8px solid var(--ink)"><h3>Mass level</h3><div class="big"><span style="font:600 40px/1 var(--f-head)">below </span>15%</div><p style="font-size:24px">favorable toward China in every Genron NPO–China Daily survey since 2010</p></div>
+    <div class="card col" data-b="1" style="flex:1;border-top:8px solid var(--ink)"><h3>Elite level</h3><svg id="jpsvg" style="width:100%;height:96px" viewBox="0 0 420 96" aria-hidden="true"></svg><p style="font-size:24px">LDP, CDP and Komeito consensus on the alliance and Senkaku held through five prime-ministerial turnovers</p></div>
+  </div>
+  <div class="take" data-b="2"><span>Scope condition</span>Where mass alignment is consolidated against Beijing beforehand, both pathways fail. That is what Korea is becoming after 2024.</div>
+  <aside class="sn" hidden>Japan addresses the selection concern. It has been targeted on all three strategies: narrative infiltration around Senkaku and Okinawa coverage, trust erosion through pacifist constituencies and historical-grievance frames around Yasukuni and textbooks, and wedging that combined diplomatic pressure with economic coercion in the 2010 rare-earth episode and the 2012 Senkaku nationalization crisis. On paper its structural profile is at least as favorable to Beijing as Australia's.
+Yet mass favorability toward China has held below 15 percent in the annual Genron NPO and China Daily survey since 2010, and elite consensus across the LDP, the Constitutional Democratic Party and Komeito has held through five prime-ministerial turnovers.
+The framework predicts this: a consolidated anti-China mass baseline runs the constraint channel continuously; trust erosion has no grievances to amplify where favorability is already at a floor; and concession is foreclosed where commitments are formal and elite consensus is bipartisan.</aside>
+</section>
+
+<!-- 18 MATRIX -->
+<section class="slide" data-id="matrix" data-title="Cross-case comparison" data-beats="3">
+  <div class="kick"><b>Comparison</b><span>Effect by strategy and level (Table 2)</span></div>
+  <h2 style="font-size:54px">Trust erosion backfires at the mass level in three of four cases. Elite gains are the fragile ones.</h2>
+  <div class="mx" id="mx"></div>
+  <div class="legend" style="margin-top:4px"><span><i style="background:var(--sig)"></i>effect for Beijing</span><span><i style="background:#FBEDE7;border:1.5px solid #E3B3A5"></i>partial</span><span><i style="background:repeating-linear-gradient(135deg,#F2D3C9 0 5px,#FBEDE7 5px 10px);border:1.5px solid #E3B3A5"></i>gain, then reversed</span><span><i style="background:linear-gradient(90deg,var(--sig) 50%,var(--ink) 50%)"></i>effect, then backfire</span><span><i style="background:var(--ink)"></i>backfire</span><span><i style="background:var(--card);border:1.5px solid var(--rule)"></i>no elite effect</span></div>
+  <p class="small mono" style="font-size:17px;margin-top:-8px">* Taiwan alliance wedging: mass-level effect not shown, source pending.</p>
+  <div class="take" id="mxtake" style="font-size:30px;min-height:80px"></div>
+  <aside class="sn" hidden>Putting the four cases side by side.
+Narrative infiltration achieves elite penetration most reliably and mass penetration least reliably. In every case it works inside co-opted channels: Want Want in Taiwan, Chinese-language WeChat in Australia, Facebook troll networks in the Philippines, Korean-language state media in Korea. Propagation beyond them is partial in Duterte's Philippines, transient in Korea before 2017, and absent in Australia and Taiwan.
+Trust erosion works where authentic grievances supply material, and least where grievances must be manufactured. Mass backfire is the dominant outcome in three of four cases: Taiwan, Australia, and Korea by 2024.
+Alliance wedging succeeds at the elite level where coercion hits vulnerable sectors and commitments are informal or contested: Korea 2017, the Philippines 2016 to 2022. It fails where elite consensus on the alliance is consolidated. In no case has it produced a durable mass-level reduction in alliance support. The Three Noes is real; a durable Korean opinion shift toward China is not.</aside>
+</section>
+
+<!-- 19 DYAD -->
+<section class="slide" data-id="dyad" data-title="The dyadic prediction" data-beats="2">
+  <div class="kick"><b>Move 3</b><span>The dyad and a falsifying prediction</span></div>
+  <h2>Corrosive operations ride on the credibility of Beijing's positive offer</h2>
+  <svg id="dysvg" style="width:1728px;height:250px;flex:none" viewBox="0 0 1728 250" aria-hidden="true"></svg>
+  <div class="card" data-b="1" style="flex:none;border-left:8px solid var(--sig)"><p style="font:500 34px/1.25 var(--f-head)">Prediction: as Chinese positive-inducement credibility declines, the marginal effectiveness of corrosive operations should decline too.</p><p class="small">Credibility is measured the year <i>before</i> the trigger window, independently of operation outcomes.</p></div>
+  <svg id="dy2svg" data-b="2" style="width:1728px;height:230px;flex:none" viewBox="0 0 1728 230" aria-hidden="true"></svg>
+  <aside class="sn" hidden>The dyadic move. Beijing's relationship with each target includes positive inducements, such as Belt and Road infrastructure, soft-power overtures and economic-partnership framings, alongside corrosive operations. The effectiveness of the corrosive side depends on the credibility of the positive framing, and that credibility is conditioned by Beijing's broader behavior: coercive episodes, gray-zone pressure, Hong Kong, Xinjiang, the post-2022 alignment with Russia.
+That yields a falsifying prediction: as positive-inducement credibility declines, the marginal effectiveness of corrosive operations should decline too. To avoid tautology, credibility is measured independently, as the share seeing Chinese economic engagement as beneficial or Chinese conduct as responsible, in the year before the trigger window.
+Two checks. In Korea, Asan Institute polling on China as economic partner versus military threat shifted toward the threat pole between 2021 and 2023, before the December 2024 crisis. In Australia, Lowy's measure of China as more an economic partner than a security threat declined sharply between 2016 and 2018, before the COVID-inquiry coercion. In both, pre-trigger credibility decline precedes post-trigger backfire. The timelines show windows and ordering only; the paper does not report those series' values.</aside>
+</section>
+
+<!-- 20 POLICY + FALSIFIERS -->
+<section class="slide" data-id="policy" data-title="Policy and falsifiers" data-beats="1">
+  <div class="kick"><b>Implications</b><span>What follows, and what would prove it wrong</span></div>
+  <h2>Build for both levels, and expect backfire to help</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="flex:1;gap:14px">
+      <h3 style="font:600 21px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)">Policy</h3>
+      <div class="card" style="padding:22px 26px"><p style="font-size:28px"><b>Target both levels.</b> FITS-style rules for elites; civic tech and media literacy for masses. Korea shows the cost of neither.</p></div>
+      <div class="card" style="padding:22px 26px"><p style="font-size:28px"><b>Diversify trade.</b> Cuts wedging exposure; does nothing for narrative operations.</p></div>
+      <div class="card" style="padding:22px 26px"><p style="font-size:28px"><b>Anticipate triggers.</b> Capacity built in advance beats capacity built in response.</p></div>
+      <div class="card" style="padding:22px 26px"><p style="font-size:28px"><b>Backfire is a feature.</b> Open attribution activates identity-protective defense.</p></div>
+    </div>
+    <div class="col" data-b="1" style="flex:1;gap:14px">
+      <h3 style="font:600 21px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sig)">Would falsify the framework</h3>
+      <div class="card" style="padding:22px 26px;border-left:6px solid var(--sig)"><p style="font-size:28px">Mass propagation in a state with bipartisan consensus and pluralistic media.</p></div>
+      <div class="card" style="padding:22px 26px;border-left:6px solid var(--sig)"><p style="font-size:28px">Sustained, salient coercion met with accommodation rather than backlash.</p></div>
+      <div class="card" style="padding:22px 26px;border-left:6px solid var(--sig)"><p style="font-size:28px">Elite turnover that leaves a concession intact despite low mass alignment.</p></div>
+    </div>
+  </div>
+  <aside class="sn" hidden>Four policy findings. Counter-influence architecture should be level-targeted: FITS-style measures address elite capture but not mass operations, and Taiwanese civic tech and media-literacy curricula address mass operations but not elite capture. A target state needs both; Korea illustrates the cost of having neither. Economic diversification reduces wedging vulnerability where coercion targets concentrated sectors but does not touch narrative operations. Triggers can be anticipated: a high-salience event opens a window in which elite and mass attention align, and capacity that already exists is worth more than capacity built in response. And backfire is a feature, not a bug: identity-protective cognition is a defensive resource, and public attribution and humor-based counter-narratives activate it.
+Three falsifying conditions. One: documented mass propagation in a state with bipartisan elite consensus and pluralistic, professionalized media would refute the narrative-infiltration specification. Two: sustained salient coercion met with accommodation rather than backlash would refute the trust-erosion specification. Three: a turnover that does not reverse a concession despite low mass alignment would refute the decoupling argument.
+Limits: public sources only; descriptive, single-coder frame analysis; no untargeted comparison cases; and a 2016 to 2024 window that catches a phenomenon in mid-evolution.</aside>
+</section>
+
+<!-- 21 CLOSE -->
+<section class="slide" data-id="close" data-title="Conclusion" data-beats="1">
+  <svg id="csvg" style="position:absolute;right:96px;top:150px;width:560px;height:560px" viewBox="0 0 560 560" aria-hidden="true"></svg>
+  <div class="kick"><b>Conclusion</b></div>
+  <div style="display:flex;flex-direction:column;gap:30px;max-width:1020px;margin-top:40px">
+    <p style="font:500 56px/1.15 var(--f-head)">Structures set the menu.</p>
+    <p style="font:500 56px/1.15 var(--f-head)">Triggers decide which option is realized.</p>
+    <p style="font:500 56px/1.15 var(--f-head)" class="sig">Beijing's own record decides how publics read the operations.</p>
+  </div>
+  <div data-b="1" style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+    <p style="font:600 64px/1 var(--f-head)">Thank you.</p>
+    <p style="font:600 30px/1.2 var(--f-body)">Jonathan Walberg</p>
+    <p class="small" style="font-size:22px">Department of Politics, University of Virginia · Taiwan Security Monitor, Schar School, George Mason University</p>
+  </div>
+  <aside class="sn" hidden>To close. Observable shifts cluster around catalytic events rather than slow structural change. Structures determine the menu; triggers determine which option is realized; and the Chinese behavioral record determines how target populations interpret the operations.
+The practical upshot is that cognitive warfare is not an all-purpose instrument. Elite gains are real but fragile, tied to the tenure of specific leaders. At the mass level, operations that breach identity-protective thresholds tend to produce mobilized opposition rather than erosion. For democracies, that is a defensive resource. Thank you.</aside>
+</section>
+
+<div class="foot"><span>SHAPING MINDS, SHIFTING POWER · WALBERG</span><span id="footr"></span></div>
+<div id="prog"></div>
+</div></div>
+<div id="ui"></div>
+<div id="black" hidden></div>
+
+<script>
+const OP={"au":[[2017.5,54,2017,"2017"],[2018.5,52,2018,"2018"],[2019.5,32,2019,"2019"],[2020.5,23,2020,"2020"],[2021.5,16,2021,"2021"],[2022.5,12,2022,"2022"],[2023.5,15,2023,"2023"],[2024.5,17,2024,"2024"]],"kr":[[2015.5,62,2015,"Spring 2015"],[2017.5,33,2017,"Spring 2017"],[2018.5,38,2018,"Spring 2018"],[2019.5,35,2019,"Spring 2019"],[2020.5,24,2020,"Summer 2020"],[2021.5,22,2021,"Spring 2021"],[2022.5,19,2022,"Spring 2022"],[2023.5,22,2023,"Spring 2023"],[2024.5,25,2024,"Spring 2024"]],"ph_pew":[[2015.5,54,2015,"Spring 2015"],[2017.5,54,2017,"Spring 2017"],[2018.5,53,2018,"Spring 2018"],[2019.5,42,2019,"Spring 2019"],[2024.5,34,2024,"Spring 2024"]],"au_ph":[[2015.5,58,2015,"Spring 2015"],[2016.5,52,2016,"Spring 2016"],[2017.5,63,2017,"Spring 2017"],[2018.5,48,2018,"Spring 2018"],[2019.5,37,2019,"Spring 2019"],[2020.5,16,2020,"Summer 2020"],[2021.5,21,2021,"Spring 2021"]],"au_on":[[2020.4583,12,2020,"June 2020"],[2021.2083,15,2021,"March 2021"],[2022.5,14,2022,"Spring 2022"],[2023.5,13,2023,"Spring 2023"],[2024.5,14,2024,"Spring 2024"]],"ph":[[2015.2083,-35,2015,"2015-03"],[2015.4583,-45,2015,"2015-06"],[2015.7083,-46,2015,"2015-09"],[2015.9583,-44,2015,"2015-12"],[2016.2917,-37,2016,"2016-04"],[2016.4583,-24,2016,"2016-06"],[2016.7083,-33,2016,"2016-09"],[2016.9583,9,2016,"2016-12"],[2017.2083,-4,2017,"2017-03"],[2017.4583,-13,2017,"2017-06"],[2017.7083,-13,2017,"2017-09"],[2017.9583,7,2017,"2017-12"],[2018.4583,-35,2018,"2018-06"],[2018.7083,-16,2018,"2018-09"],[2018.9583,-7,2018,"2018-12"],[2019.2083,-6,2019,"2019-03"],[2019.4583,-24,2019,"2019-06"],[2019.7083,-33,2019,"2019-09"],[2019.9583,-27,2019,"2019-12"],[2021.375,-22,2021,"2021-05"],[2021.4583,-27,2021,"2021-06"],[2021.7083,-32,2021,"2021-09"],[2021.9583,-32,2021,"2021-12"],[2022.2917,-20,2022,"2022-04"],[2022.4583,-17,2022,"2022-06"],[2022.7917,-8,2022,"2022-10"],[2022.9583,-6,2022,"2022-12"],[2023.2083,-24,2023,"2023-03"],[2023.5417,-24,2023,"2023-07"],[2023.7917,-43,2023,"2023-10"],[2023.9583,-41,2023,"2023-12"],[2024.2917,-43,2024,"2024-04"],[2024.4583,-54,2024,"2024-06"],[2024.7083,-45,2024,"2024-09"],[2024.9583,-30,2024,"2024-12"]],"tw":[[2018.5,67.7,2018,"2018"],[2019.2917,68.2,2019,"2019-04"],[2020.375,79.8,2020,"2020-05"],[2021.625,72.5,2021,"2021-08"],[2022.375,71.9,2022,"2022-05"]]};
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={ink:'#1A1830',ink2:'#47445E',dim:'#7A7689',rule:'#D8D1C2',grid:'#E7E1D3',card:'#FFFDF8',paper:'#F5F1E8',sig:'#C8402B',sig2:'#F2D3C9',au:'#B5761A',tw:'#11766F',kr:'#3946A0',ph:'#99306A'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,t,a={}){const e=s('text',Object.assign({x,y,fill:C.ink,'font-size':18},a),parent);if(a['font-family'])e.style.fontFamily=a['font-family'];e.textContent=t;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+const fmt=v=>(v>0&&!Number.isInteger(v)?v.toFixed(1):String(v)).replace('-','−');
+
+/* ---------- engine state shared with hooks ---------- */
+const AUTO={stops:[]};const stopAuto=()=>{AUTO.stops.forEach(f=>f());AUTO.stops=[]};
+function every(ms,fn){const id=setInterval(fn,RM?Math.max(ms,3000):ms);AUTO.stops.push(()=>clearInterval(id))}
+function ticker(fn){ // continuous animation at ~25 fps; RM: one step every 3 s
+  const t0=performance.now();let k=0;fn(0);
+  const id=setInterval(()=>{k++;fn(RM?k*1.2:(performance.now()-t0)/1000)},RM?3000:40);AUTO.stops.push(()=>clearInterval(id))}
+
+/* ---------- time-series helpers ---------- */
+function axes(g,o){ // o: L,R,T,B,x0,x1,y0,y1,yt,xt,fs
+  const x=lin(o.x0,o.x1,o.L,o.R),y=lin(o.y0,o.y1,o.B,o.T);const fs=o.fs||16;
+  o.yt.forEach(v=>{s('line',{x1:o.L,y1:y(v),x2:o.R,y2:y(v),stroke:v===0&&o.y0<0?C.dim:C.grid,'stroke-width':v===0&&o.y0<0?1.4:1},g);txt(g,o.L-10,y(v)+fs*0.35,fmt(v),{'text-anchor':'end','font-size':fs,fill:C.dim})});
+  s('line',{x1:o.L,y1:o.B,x2:o.R,y2:o.B,stroke:C.ink2,'stroke-width':1.4},g);
+  o.xt.forEach(v=>{s('line',{x1:x(v),y1:o.B,x2:x(v),y2:o.B+6,stroke:C.ink2,'stroke-width':1.2},g);txt(g,x(v),o.B+fs+10,String(v).replace(/^20/,o.short?"'":'20'),{'text-anchor':'middle','font-size':fs,fill:C.dim})});
+  return {x,y}}
+function series(g,pts,sc,o){ // pts [[t,v,year,label]]; lines break when consecutive waves are more than one calendar year apart
+  const col=o.col,r=o.r||6,lw=o.lw||3;const segs=[];let cur=[];
+  pts.forEach((p,i)=>{if(i&&p[2]-pts[i-1][2]>1){segs.push(cur);cur=[]}cur.push(i)});segs.push(cur);
+  const paths=segs.map(()=>s('path',{fill:'none',stroke:col,'stroke-width':lw,'stroke-linejoin':'round','stroke-dasharray':o.dash||'none'},g));
+  const dots=pts.map(p=>s('circle',{cx:sc.x(p[0]),cy:sc.y(p[1]),r,fill:o.hollow?C.card:col,stroke:o.hollow?col:C.card,'stroke-width':o.hollow?2.5:1.5},g));
+  const labs=(o.labels||[]).map(([i,dx,dy,anchor])=>{const p=pts[i];const t=txt(g,sc.x(p[0])+dx,sc.y(p[1])+dy,fmt(p[1])+(o.unit||''),{'text-anchor':anchor||'middle','font-size':o.lfs||17,'font-weight':600,fill:col});return [i,t]});
+  function set(n){segs.forEach((sg,k)=>{const q=sg.filter(i=>i<n);paths[k].setAttribute('d',q.length>1?q.map((i,j)=>(j?'L':'M')+sc.x(pts[i][0]).toFixed(1)+','+sc.y(pts[i][1]).toFixed(1)).join(''):'')});
+    dots.forEach((d,i)=>d.setAttribute('opacity',i<n?1:0));labs.forEach(([i,t])=>t.setAttribute('opacity',i<n?1:0))}
+  set(pts.length);
+  return {n:pts.length,set,
+    play(dur){if(RM){set(pts.length);return}let k=0;set(0);const step=Math.max(40,dur/pts.length);const id=setInterval(()=>{k++;set(k);if(k>=pts.length)clearInterval(id)},step);AUTO.stops.push(()=>{clearInterval(id);set(pts.length)})}}}
+function band(g,sc,a,b,T,B,label,col,o={}){const gg=s('g',o.attrs||{},g);s('rect',{x:sc.x(a),y:T,width:sc.x(b)-sc.x(a),height:B-T,fill:col,opacity:o.op||.12},gg);
+  if(label)txt(gg,sc.x(a)+6,T+(o.ly||18),label,{'font-size':o.fs||14,fill:col,'font-weight':600});return gg}
+function vline(g,sc,t,T,B,label,col,o={}){const gg=s('g',o.attrs||{},g);s('line',{x1:sc.x(t),y1:T,x2:sc.x(t),y2:B,stroke:col,'stroke-width':1.6,'stroke-dasharray':'6 5'},gg);
+  if(label){const X=sc.x(t)+(o.left?-6:6);txt(gg,X,T+(o.ly||18),label,{'font-size':o.fs||14,fill:col,'font-weight':600,'text-anchor':o.left?'end':'start'})}return gg}
+
+/* ---------- 1 title: schematic signal field ---------- */
+const TT={};
+(()=>{const g=$('#tsvg');const BJ=[170,250];
+  const NODES=[['kr','South Korea',470,150],['tw','Taiwan',455,420],['ph','Philippines',505,600],['au','Australia',600,830]];
+  TT.rings=[0,1,2,3].map(()=>s('circle',{cx:BJ[0],cy:BJ[1],r:0,fill:'none',stroke:C.sig,'stroke-width':2}, g));
+  // seeded dots
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  TT.clouds=NODES.map(([k,name,cx,cy])=>{const dots=[];for(let i=0;i<46;i++){const a=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*92;const d=s('circle',{cx:cx+Math.cos(a)*rr,cy:cy+Math.sin(a)*rr*0.8,r:5.5,fill:C[k],opacity:.85},g);dots.push([d,Math.hypot(cx+Math.cos(a)*rr-BJ[0],cy+Math.sin(a)*rr*0.8-BJ[1])])}
+    txt(g,cx+110,cy+6,name,{'font-size':20,fill:C[k],'font-weight':600,'font-family':'Public Sans, sans-serif'});return {k,dots}});
+  s('circle',{cx:BJ[0],cy:BJ[1],r:13,fill:C.sig},g);txt(g,BJ[0],BJ[1]-26,'Beijing',{'font-size':20,fill:C.sig,'font-weight':600,'text-anchor':'middle','font-family':'Public Sans, sans-serif'});
+  TT.BJ=BJ;})();
+function titleFrame(t){const P=6.4,MAX=900;
+  const radii=TT.rings.map((c,i)=>{const r=((t/P+i/4)%1)*MAX;c.setAttribute('r',r.toFixed(1));c.setAttribute('opacity',(Math.max(0,1-r/MAX)*0.55).toFixed(3));return r});
+  TT.clouds.forEach(cl=>cl.dots.forEach(([d,dist])=>{const hit=radii.some(r=>Math.abs(r-dist)<26);d.setAttribute('fill',hit?C.sig:C[cl.k]);d.setAttribute('r',hit?7:5.5)}))}
+
+/* ---------- 2 puzzle timeline ---------- */
+(()=>{const g=$('#pzsvg');const x=lin(2015,2025.5,40,1690);
+  s('line',{x1:40,y1:110,x2:1690,y2:110,stroke:C.ink,'stroke-width':2},g);
+  for(let yy=2015;yy<=2025;yy++){s('line',{x1:x(yy),y1:102,x2:x(yy),y2:118,stroke:C.ink,'stroke-width':1.5},g);txt(g,x(yy),150,yy,{'text-anchor':'middle','font-size':20,fill:C.dim})}
+  const a=s('g',{'data-b':'1'},g);s('rect',{x:x(2016),y:96,width:x(2018)-x(2016),height:28,fill:C.sig,opacity:.18},a);txt(a,x(2016),84,'THAAD coercion, 2016–17',{'font-size':20,fill:C.sig,'font-weight':600});
+  s('circle',{cx:x(2017+9.5/12),cy:110,r:13,fill:C.sig},a);txt(a,x(2017+9.5/12)+20,190,'Three Noes · Oct 2017',{'font-size':20,fill:C.ink,'font-weight':600});
+  const b=s('g',{'data-b':'2'},g);s('circle',{cx:x(2024+11.5/12),cy:110,r:13,fill:C.kr},b);txt(b,x(2024+11.5/12),84,'Martial-law crisis · Dec 2024',{'font-size':20,fill:C.kr,'font-weight':600,'text-anchor':'end'});
+  s('path',{d:`M${x(2018.2)},66 C${x(2020.5)},40 ${x(2022.5)},40 ${x(2024.6)},66`,fill:'none',stroke:C.ink2,'stroke-width':1.6,'stroke-dasharray':'4 6'},b);txt(b,x(2021.4),24,'polarity flips',{'text-anchor':'middle','font-size':18,fill:C.ink2});
+})();
+
+/* ---------- 6 levels diagram ---------- */
+const LV={};
+(()=>{const g=$('#lvsvg');
+  const box=(y,h,title,col,lines,tags)=>{s('rect',{x:20,y,width:960,height:h,fill:C.card,stroke:col,'stroke-width':2.5},g);s('rect',{x:20,y,width:14,height:h,fill:col},g);
+    txt(g,60,y+50,title,{'font-size':36,'font-weight':600,fill:col,'font-family':'Newsreader, Georgia, serif'});
+    lines.forEach((l,i)=>txt(g,60,y+90+i*30,l,{'font-size':20,fill:C.ink2,'font-family':'Public Sans, sans-serif'}));
+    tags.forEach((t,i)=>{const w=t.length*11.5+26;const X=960-tags.slice(i).reduce((a,tt)=>a+tt.length*11.5+26+10,0);s('rect',{x:X,y:y+22,width:w,height:36,fill:'none',stroke:col,'stroke-width':1.5},g);txt(g,X+13,y+46,t,{'font-size':18,fill:col,'font-weight':600})})};
+  box(10,190,'Elite pathway',C.sig,['Donations, intermediaries, intelligence cultivation,','pressure on politically connected firms'],['concentrated','fast','tenure-bound']);
+  box(480,190,'Mass pathway',C.ink,['Narrative saturation, social-media amplification,','exploiting identity and partisan cleavages'],['diffuse','slow','hard to reverse']);
+  const ch=[['cascade','M190,200 C150,290 150,390 190,480',C.sig,'cascade','down'],['constraint','M500,480 C540,390 540,290 500,200',C.ink,'constraint','up'],['signal','M810,200 C850,290 850,390 810,480',C.kr,'signal','down']];
+  LV.ch=ch.map(([id,d,col,lab],i)=>{const gg=s('g',{'data-b':String(i+1)},g);const p=s('path',{d,fill:'none',stroke:col,'stroke-width':3,opacity:.45},gg);
+    const tip=id==='constraint'?'M488,214 L500,196 L512,214':(id==='cascade'?'M178,466 L190,484 L202,466':'M798,466 L810,484 L822,466');s('path',{d:tip,fill:'none',stroke:col,'stroke-width':3},gg);
+    txt(gg,id==='cascade'?225:(id==='constraint'?560:870),345,lab,{'font-size':24,'font-weight':600,fill:col});
+    const pulses=[0,1,2,3].map(()=>s('circle',{r:8,fill:col},gg));return {p,pulses,len:0}});
+})();
+const LVSPEC=[[7.0,2],[1.6,3],[3.0,4]]; // period (s), visible pulses — relative tempo only
+function lvFrame(t,b){LV.ch.forEach((c,i)=>{if(!c.len)c.len=c.p.getTotalLength();const [P,n]=LVSPEC[i];
+  c.pulses.forEach((pl,j)=>{if(j>=n||b<i+1){pl.setAttribute('opacity',0);return}const f=((t/P)+j/n)%1;const pt=c.p.getPointAtLength(f*c.len);pl.setAttribute('cx',pt.x);pl.setAttribute('cy',pt.y);pl.setAttribute('opacity',(Math.sin(f*Math.PI)).toFixed(2))})})}
+
+/* ---------- 7 configurations ---------- */
+const CF={};
+(()=>{const g=$('#cfsvg');const X0=210,Y0=70,W=470,H=290;
+  txt(g,X0+W/2,40,'LEVELS ALIGNED',{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.ink2,'letter-spacing':'.1em'});
+  txt(g,X0+W+W/2,40,'LEVELS DECOUPLED',{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.ink2,'letter-spacing':'.1em'});
+  txt(g,180,Y0+H/2-8,'Toward',{'text-anchor':'end','font-size':20,'font-weight':600,fill:C.sig});txt(g,180,Y0+H/2+18,'Beijing',{'text-anchor':'end','font-size':20,'font-weight':600,fill:C.sig});
+  txt(g,180,Y0+H+H/2-8,'Against',{'text-anchor':'end','font-size':20,'font-weight':600,fill:C.ink});txt(g,180,Y0+H+H/2+18,'Beijing',{'text-anchor':'end','font-size':20,'font-weight':600,fill:C.ink});
+  const Q=[[0,0,'Aligned success',[1,1]],[1,0,'Decoupled, elite-leading',[1,0]],[0,1,'Aligned backfire',[-1,-1]],[1,1,'Decoupled, mass-leading',[0,-1]]];
+  CF.q=Q.map(([cx,cy,name,em])=>{const x=X0+cx*W,y=Y0+cy*H;s('rect',{x:x+4,y:y+4,width:W-8,height:H-8,fill:cy?'#ECEAF2':'#FBEDE7',stroke:C.rule,'stroke-width':1.5},g);
+    txt(g,x+24,y+42,name,{'font-size':27,'font-weight':600,fill:C.ink,'font-family':'Newsreader, Georgia, serif'});
+    // E/M glyph
+    em.forEach((d,k)=>{const gx=x+W-100+k*46,gy=y+30;txt(g,gx+14,gy+12,k?'M':'E',{'text-anchor':'middle','font-size':18,fill:C.ink2,'font-weight':600});
+      const col=d>0?C.sig:(d<0?C.ink:C.dim);if(d===0)s('line',{x1:gx+2,y1:gy+48,x2:gx+26,y2:gy+48,stroke:col,'stroke-width':4},g);
+      else s('path',{d:d>0?`M${gx+14},${gy+68} L${gx+14},${gy+26} M${gx+3},${gy+38} L${gx+14},${gy+24} L${gx+25},${gy+38}`:`M${gx+14},${gy+24} L${gx+14},${gy+66} M${gx+3},${gy+54} L${gx+14},${gy+68} L${gx+25},${gy+54}`,fill:'none',stroke:col,'stroke-width':4},g)});
+    return [x,y]});
+  const tag=(b,qx,qy,dx,dy,col,label,sub)=>{const gg=s('g',{'data-b':String(b)},g);const x=X0+qx*W+dx,y=Y0+qy*H+dy;s('circle',{cx:x,cy:y,r:14,fill:col},gg);txt(gg,x+24,y+7,label,{'font-size':23,'font-weight':600,fill:col,'font-family':'Public Sans, sans-serif'});if(sub)txt(gg,x+24,y+34,sub,{'font-size':17,fill:C.ink2});return gg};
+  tag(1,0,0,40,140,C.ph,'Philippines, Duterte era','partly');
+  tag(1,1,0,40,140,C.ph,'Philippines under Duterte','elite moves, mass never consolidates');
+  tag(2,0,1,40,140,C.au,'Australia, 2018 on','both levels resist');
+  tag(3,1,1,40,140,C.kr,'South Korea by 2024','mass turns; elites contested');
+  const ar=s('g',{'data-b':'1'},g);txt(ar,X0+W+40,Y0+H-40,'2022: elite turnover reverses it',{'font-size':17,fill:C.ph,'font-style':'italic'});
+})();
+
+/* ---------- 9 trigger timeline ---------- */
+const TRIG=[ // [t0,t1|null,country,name,date label,text] — dates as given in the paper
+  [2016+6.5/12,null,'ph','Hague ruling','July 2016','The arbitral ruling rejects China’s nine-dash-line claims.'],
+  [2016,2018,'kr','THAAD','2016–17','Lotte boycott, tourism ban and cultural restrictions help produce the Three Noes in October 2017.'],
+  [2017+11.5/12,null,'au','Dastyari affair','resignation Dec 2017','A Labor senator took payments from a CCP-linked donor. Within months the issue moved from intelligence circles to broad partisan and media salience.'],
+  [2020,2021,'au','COVID inquiry','2020','After the Huawei 5G exclusion and the inquiry call: tariffs on wine, barley, coal, lobster and timber. Rally, not concession.'],
+  [2021,2022,'tw','Afghanistan withdrawal','2021','State media saturate Taiwan with “today Kabul, tomorrow Taipei”.'],
+  [2022,2023,'ph','Marcos–Duterte transition','2022','Elite turnover reverses Duterte-era accommodation: VFA disputes ended, EDCA expanded, the ruling asserted.'],
+  [2024+11.5/12,null,'kr','Martial-law crisis','Dec 2024','A domestic crisis, but interference conspiracy claims channel accumulated anti-China sentiment into street protest.']];
+const NAMES={au:'Australia',tw:'Taiwan',kr:'South Korea',ph:'Philippines'};
+const TR={};
+(()=>{const g=$('#trsvg');const x=lin(2015.6,2025.4,230,1700);const lanes={ph:50,kr:105,au:160,tw:215};
+  for(let yy=2016;yy<=2025;yy++){s('line',{x1:x(yy),y1:25,x2:x(yy),y2:245,stroke:C.grid,'stroke-width':1},g);txt(g,x(yy),282,yy,{'text-anchor':'middle','font-size':20,fill:C.dim})}
+  Object.entries(lanes).forEach(([k,y])=>{s('line',{x1:230,y1:y,x2:1700,y2:y,stroke:C.rule,'stroke-width':1},g);txt(g,210,y+7,NAMES[k],{'text-anchor':'end','font-size':20,fill:C[k],'font-weight':600,'font-family':'Public Sans, sans-serif'})});
+  TR.items=TRIG.map(([a,b,k,name])=>{const gg=s('g',{},g);const y=lanes[k];
+    if(b)s('rect',{x:x(a),y:y-14,width:x(b)-x(a),height:28,rx:14,fill:C[k]},gg);else s('circle',{cx:x(a),cy:y,r:14,fill:C[k]},gg);
+    const right=b?x(b)+12:x(a)+22;const left=x(a)-22;const fitsRight=right+name.length*11.5<1710;
+    txt(gg,fitsRight?right:left,y+7,name,{'font-size':19,'font-weight':600,fill:C[k],'text-anchor':fitsRight?'start':'end'});
+    return gg});
+})();
+function trShow(j){TR.items.forEach((gg,i)=>gg.setAttribute('opacity',i===j?1:.25));const t=TRIG[j];
+  $('#trwho').textContent=NAMES[t[2]]+' · '+t[4];$('#trwho').style.color=C[t[2]];$('#trcard').style.borderTopColor=C[t[2]];$('#trname').textContent=t[3];$('#trtext').textContent=t[5]}
+
+/* ---------- 10 structure table ---------- */
+(()=>{const rows=[['Taiwan','tw',21,28,'21–28%','Informal (TRA)','High (cross-strait identity)','DPP–KMT cleavage'],
+  ['Philippines','ph',15,null,'~15%','Formal (MDT)','Moderate','Permissive under Duterte'],
+  ['Australia','au',39,null,'~39%','Formal (ANZUS) + Five Eyes','High (1.4M+)','Bipartisan post-2017'],
+  ['South Korea','kr',25,null,'~25%','Formal (US-ROK)','Low–moderate','Progressive–conservative cleavage']];
+  const tb=$('#cstab tbody');rows.forEach(r=>{const tr=document.createElement('tr');
+    const w=460,x=v=>v/45*w;let bar=`<svg width="${w+60}" height="40" viewBox="0 0 ${w+60} 40" style="display:block">`;
+    bar+=`<rect x="0" y="10" width="${w}" height="20" fill="${C.grid}"/>`;
+    if(r[3]){bar+=`<rect x="0" y="10" width="${x(r[2])}" height="20" fill="${C[r[1]]}"/><rect x="${x(r[2])}" y="10" width="${x(r[3])-x(r[2])}" height="20" fill="${C[r[1]]}" opacity=".4"/>`}
+    else bar+=`<rect x="0" y="10" width="${x(r[2])}" height="20" fill="${C[r[1]]}"/>`;
+    bar+=`<text x="${x(r[3]||r[2])+10}" y="27" font-size="19" font-weight="600" fill="${C.ink}">${r[4]}</text></svg>`;
+    tr.innerHTML=`<td class="cn" style="color:${C[r[1]]}">${r[0]}</td><td>${bar}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td>`;tb.appendChild(tr)});
+  const tr=document.createElement('tr');tr.innerHTML=`<td colspan="5" style="border:0;padding-top:10px"><span class="small mono" style="font-size:17px">Bars: 0–45% scale. Taiwan's share fell from ~28% (2020) to ~21% (2023), shown as a range.</span></td>`;tb.appendChild(tr)})();
+
+/* ---------- 11 Figure 1 four panels ---------- */
+const FIG={};
+(()=>{const g=$('#figsvg');const PW=820,PH=345,GX=88,GY=50;
+  const P=[['au','Australia','Trust China to act responsibly (Lowy)',[0,60],[0,20,40,60],'%',[[0,-12,-4,'end'],[5,0,26],[7,0,-14]],'not asked before 2017'],
+           ['tw','Taiwan','Willing to fight if China uses force to unify (TFD)',[50,90],[50,60,70,80,90],'%',[[0,0,-14],[2,0,-14],[4,0,-14]],'series begins 2018 · 2023–24 not published'],
+           ['kr','South Korea','Favorable view of China (Pew)',[0,70],[0,35,70],'%',[[0,14,5,'start'],[1,0,-14],[6,0,26],[8,0,-14]],'no 2016 wave'],
+           ['ph','Philippines','Net trust in China (SWS, each round)',[-60,20],[-60,-40,-20,0,20],'',[[0,0,-12],[7,0,-14],[32,-12,8,'end'],[34,0,-14]],'no 2020 rounds']];
+  FIG.p=P.map(([k,name,meas,yr,yt,unit,labels,note],i)=>{const ox=(i%2)*(PW+GX),oy=Math.floor(i/2)*(PH+GY);const gg=s('g',{transform:`translate(${ox},${oy})`},g);
+    const L=60,R=PW-34,T=46,B=PH-34;
+    const tt=txt(gg,0,20,'',{});const t1=s('tspan',{'font-size':26,'font-weight':600,fill:C[k]},tt);t1.style.fontFamily='Newsreader, Georgia, serif';t1.textContent=name;
+    const t2=s('tspan',{'font-size':16,fill:C.ink2,dx:14},tt);t2.textContent=meas;
+    const sc=axes(gg,{L,R,T,B,x0:2015,x1:2025,y0:yr[0],y1:yr[1],yt,xt:[2015,2017,2019,2021,2023,2025],fs:15});
+    txt(gg,k==='ph'?sc.x(2019.75):L+8,B-10,note,{'font-size':14,fill:C.dim});
+    const trg=s('g',{'data-b':'5'},gg);
+    const lineG=s('g',{},gg);
+    const ser=series(lineG,OP[k],sc,{col:C[k],r:k==='ph'?4.5:6,lw:k==='ph'?2.4:3,labels,unit,lfs:16});
+    return {k,sc,ser,trg,T,B}});
+  const [au,tw,kr,ph]=FIG.p;
+  vline(au.trg,au.sc,2017+11.5/12,au.T,au.B,'Dastyari resigns, Dec 2017',C.sig,{ly:au.B-au.T-10,fs:14});
+  band(au.trg,au.sc,2020,2021,au.T,au.B,'COVID inquiry',C.sig,{ly:36,fs:14});
+  band(tw.trg,tw.sc,2021,2022,tw.T,tw.B,'Afghanistan',C.sig,{ly:16,fs:14});
+  band(kr.trg,kr.sc,2016,2018,kr.T,kr.B,'THAAD 2016–17',C.sig,{ly:16,fs:14});
+  vline(kr.trg,kr.sc,2024+11.5/12,kr.T,kr.B,'Martial law, Dec 2024',C.sig,{left:true,ly:16,fs:14});
+  vline(ph.trg,ph.sc,2016+6.5/12,ph.T,ph.B,'Hague ruling',C.sig,{left:true,ly:16,fs:14});
+  band(ph.trg,ph.sc,2022,2023,ph.T,ph.B,'Marcos–Duterte',C.sig,{ly:16,fs:14});
+})();
+
+/* ---------- 12 Pew common ---------- */
+const PEW={};
+(()=>{const g=$('#pewsvg');const sc=axes(g,{L:80,R:1230,T:40,B:650,x0:2015,x1:2025,y0:0,y1:70,yt:[0,10,20,30,40,50,60,70],xt:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],fs:19});
+  txt(g,80,22,'% favorable',{'font-size':18,fill:C.dim});
+  PEW.kr=series(g,OP.kr,sc,{col:C.kr,r:9,lw:4,labels:[[0,16,6,'start'],[6,0,-18],[8,0,-18]],unit:'%',lfs:19});
+  const a=s('g',{'data-b':'1'},g);
+  PEW.auph=series(a,OP.au_ph,sc,{col:C.au,r:9,lw:4,labels:[[0,-16,4,'end'],[2,0,-18]],unit:'%',lfs:19});
+  PEW.auon=series(a,OP.au_on,sc,{col:C.au,r:8,lw:3,hollow:true,dash:'8 6',labels:[[0,-14,6,'end'],[4,0,28]],unit:'%',lfs:19});
+  txt(a,sc.x(2019.4),sc.y(4),'mode break: phone (solid) → online (hollow)',{'font-size':17,fill:C.au});
+  const p=s('g',{'data-b':'2'},g);
+  PEW.ph=series(p,OP.ph_pew,sc,{col:C.ph,r:9,lw:4,labels:[[0,-16,16,'end'],[3,0,-18],[4,0,-18]],unit:'%',lfs:19});
+})();
+
+/* ---------- case charts ---------- */
+const CASE={};
+(()=>{const mk=(id,k,y0,y1,yt,labels,unit)=>{const g=$('#'+id);const sc=axes(g,{L:64,R:620,T:30,B:510,x0:2015,x1:2025,y0,y1,yt,xt:[2015,2017,2019,2021,2023,2025],fs:17});return {g,sc}};
+  // Taiwan
+  let {g,sc}=mk('twsvg','tw',50,90,[50,60,70,80,90]);
+  band(g,sc,2021,2022,30,510,'Afghanistan, 2021',C.sig,{ly:22,fs:15});
+  CASE.tw=series(g,OP.tw,sc,{col:C.tw,r:9,lw:4,unit:'%',lfs:19,labels:[[0,0,-20],[1,0,30],[2,0,-20],[3,0,32],[4,0,-20]]});
+  OP.tw.forEach((p,i)=>{if(i)txt(g,sc.x(p[0]),i%2?sc.y(p[1])+56:sc.y(p[1])-46,p[3],{'text-anchor':'middle','font-size':14,fill:C.dim})});
+  // Philippines
+  ({g,sc}=mk('phsvg','ph',-60,20,[-60,-40,-20,0,20]));
+  band(g,sc,2016,2022,30,510,'Duterte',C.sig,{ly:24,fs:16,op:.09});
+  band(g,sc,2022,2025,30,510,'Marcos Jr.',C.kr,{ly:24,fs:16,op:.09});
+  vline(g,sc,2016+6.5/12,30,510,'',C.sig);txt(g,sc.x(2016+6.5/12)-6,500,'Hague ruling',{'font-size':14,fill:C.sig,'text-anchor':'end'});
+  CASE.ph=series(g,OP.ph,sc,{col:C.ph,r:6,lw:3,lfs:17,labels:[[7,0,-14],[11,0,-14],[32,0,30],[34,0,-14]]});
+  // Australia
+  ({g,sc}=mk('ausvg','au',0,60,[0,20,40,60]));
+  vline(g,sc,2017+11.5/12,30,510,'Dastyari resigns, Dec 2017',C.sig,{ly:460,fs:15});
+  band(g,sc,2020,2021,30,510,'COVID inquiry',C.sig,{ly:48,fs:15});
+  CASE.au=series(g,OP.au,sc,{col:C.au,r:9,lw:4,unit:'%',lfs:19,labels:[[0,-12,-14,'end'],[1,12,-16,'start'],[4,0,-20],[5,0,32],[7,0,-20]]});
+  // Korea
+  ({g,sc}=mk('krsvg','kr',0,70,[0,35,70]));
+  band(g,sc,2016,2018,30,510,'THAAD',C.sig,{ly:22,fs:15});
+  vline(g,sc,2017+9.5/12,30,510,'',C.sig);txt(g,sc.x(2017+9.5/12)+6,500,'Three Noes',{'font-size':14,fill:C.sig});
+  vline(g,sc,2024+11.5/12,30,510,'Martial law',C.sig,{left:true,ly:22,fs:15});
+  CASE.kr=series(g,OP.kr,sc,{col:C.kr,r:9,lw:4,unit:'%',lfs:19,labels:[[0,14,6,'start'],[1,0,32],[2,0,-20],[6,0,32],[8,0,-20]]});
+})();
+
+/* ---------- 17 Japan turnover ticks ---------- */
+(()=>{const g=$('#jpsvg');s('line',{x1:10,y1:48,x2:410,y2:48,stroke:C.ink,'stroke-width':6},g);
+  for(let i=0;i<5;i++){const x=50+i*80;s('line',{x1:x,y1:20,x2:x,y2:76,stroke:C.sig,'stroke-width':4},g)}
+  txt(g,10,94,'consensus line, five turnovers (schematic)',{'font-size':14,fill:C.dim})})();
+
+/* ---------- 18 matrix ---------- */
+const MX=[['Taiwan','tw',[['part','Elite (channels); partial mass backfire'],['back','Backfire (mass)'],['none','No elite effect*']]],
+  ['Philippines','ph',[['rev','Elite (Duterte era), reversed'],['part','Partial mass (subgroups)'],['rev','Strong elite, reversed under Marcos']]],
+  ['Australia','au',[['rev','Elite (Chinese-language), reversed post-2017'],['back','Backfire (mass)'],['back','Backfire (rally), no elite concession']]],
+  ['South Korea','kr',[['flip','Mass effect 2016–17, backfire by 2024'],['flip','Subgroup effect 2016–17, backfire by 2024'],['rev','Strong elite 2017, reversed by 2024']]]];
+const MXT=['Read across: no strategy works everywhere, and every case shows backfire or reversal somewhere.',
+  'Narrative infiltration penetrates elites most reliably and masses least. Saturation does not become propagation where independent media exist.',
+  'Trust erosion needs authentic grievances. Mass backfire in three of four cases.',
+  'Alliance wedging wins elite concessions against vulnerable sectors, but nowhere a durable mass-level drop in alliance support.'];
+(()=>{const m=$('#mx');m.innerHTML='<div class="h"></div><div class="h" data-c="0">Narrative infiltration</div><div class="h" data-c="1">Trust erosion</div><div class="h" data-c="2">Alliance wedging</div>';
+  MX.forEach(([n,k,cells])=>{m.insertAdjacentHTML('beforeend',`<div class="cn" style="color:${C[k]}"><i style="background:${C[k]}"></i>${n}</div>`+cells.map(([c,t],j)=>`<div class="x ${c}" data-c="${j}">${t}</div>`).join(''))})})();
+
+/* ---------- 19 dyad ---------- */
+(()=>{const g=$('#dysvg');const B=[[0,'Beijing’s broader behavior','coercion · gray-zone pressure','Hong Kong · Xinjiang · Russia alignment',C.ink],[600,'Credibility of positive inducements','Belt and Road · soft power','economic-partnership framings',C.kr],[1200,'Effectiveness of corrosive operations','infiltration · erosion · wedging','',C.sig]];
+  B.forEach(([x,t,a,b,col])=>{s('rect',{x:x+2,y:20,width:520,height:200,fill:C.card,stroke:col,'stroke-width':2.5},g);s('rect',{x:x+2,y:20,width:520,height:10,fill:col},g);
+    txt(g,x+28,86,t,{'font-size':27,'font-weight':600,fill:col,'font-family':'Newsreader, Georgia, serif'});txt(g,x+28,136,a,{'font-size':19,fill:C.ink2});if(b)txt(g,x+28,168,b,{'font-size':19,fill:C.ink2})});
+  [[524,598],[1124,1198]].forEach(([a,b])=>{s('path',{d:`M${a},120 L${b-6},120 M${b-20},106 L${b-4},120 L${b-20},134`,fill:'none',stroke:C.ink,'stroke-width':3},g)});
+  const g2=$('#dy2svg');const x=lin(2015.5,2025.5,280,1700);
+  for(let yy=2016;yy<=2025;yy++){s('line',{x1:x(yy),y1:10,x2:x(yy),y2:180,stroke:C.grid},g2);txt(g2,x(yy),212,yy,{'text-anchor':'middle','font-size':19,fill:C.dim})}
+  const row=(y,k,name,a,b,wl,t,tl)=>{txt(g2,260,y+8,name,{'text-anchor':'end','font-size':24,'font-weight':600,fill:C[k],'font-family':'Public Sans, sans-serif'});
+    s('rect',{x:x(a),y:y-18,width:x(b)-x(a),height:36,fill:C[k],opacity:.25},g2);txt(g2,x(a)+10,y+7,wl,{'font-size':17,fill:C.ink,'font-weight':600});
+    if(Array.isArray(t)){s('rect',{x:x(t[0]),y:y-14,width:x(t[1])-x(t[0]),height:28,rx:14,fill:C.sig},g2);txt(g2,x(t[1])+14,y+7,tl,{'font-size':17,fill:C.sig,'font-weight':600})}
+    else{s('circle',{cx:x(t),cy:y,r:13,fill:C.sig},g2);txt(g2,x(t)+14,y-26,tl,{'font-size':17,fill:C.sig,'font-weight':600,'text-anchor':'end'})}};
+  row(55,'au','Australia',2016,2019,'Lowy: partner vs threat declines, 2016–18',[2020,2021],'COVID-inquiry coercion, 2020');
+  row(145,'kr','South Korea',2021,2024,'Asan: shift to threat pole, 2021–23',2024+11.5/12,'Dec 2024 crisis');
+})();
+
+/* ---------- 21 close motif ---------- */
+const CL={};
+(()=>{const g=$('#csvg');const cx=280,cy=280;CL.r=[0,1,2].map(()=>s('circle',{cx,cy,r:0,fill:'none',stroke:C.sig,'stroke-width':2},g));
+  s('circle',{cx,cy,r:12,fill:C.sig},g);
+  ['au','tw','kr','ph'].forEach((k,i)=>{const a=-Math.PI/2+i*Math.PI/2+Math.PI/4;s('circle',{cx:cx+Math.cos(a)*200,cy:cy+Math.sin(a)*200,r:30,fill:C[k]},g)})})();
+function closeFrame(t){CL.r.forEach((c,i)=>{const r=((t/6+i/3)%1)*270;c.setAttribute('r',r.toFixed(1));c.setAttribute('opacity',(Math.max(0,1-r/270)*.6).toFixed(3))})}
+
+/* ---------- deck engine ---------- */
+const slides=$$('.slide');const N=slides.length;let idx=0,beat=0,lastIdx=-1,lastBeat=0,cameFwd=true;
+const maxB=sl=>+(sl.dataset.beats||0);
+const HOOK={
+  title(){ticker(titleFrame)},
+  levels(b){ticker(t=>lvFrame(t,b))},
+  triggers(b,first){let j=0;trShow(0);every(4500,()=>{j=(j+1)%TRIG.length;trShow(j)})},
+  fig(b,first,step){FIG.p.forEach((p,i)=>{if(i>b-1)p.ser.set(0);else if(i===b-1&&step)p.ser.play(p.ser.n>20?3200:2000);else p.ser.set(p.ser.n)})},
+  pew(b,first,step){const list=[['kr',0],['auph',1],['auon',1],['ph',2]];
+    list.forEach(([k,bb])=>{const sr=PEW[k];if(bb>b)return;if((bb===b&&step)||(first&&cameFwd&&bb===0&&b===0))sr.play(2200);else sr.set(sr.n)})},
+  tw(b,first){if(first&&cameFwd)CASE.tw.play(1800);else CASE.tw.set(CASE.tw.n)},
+  ph(b,first){if(first&&cameFwd)CASE.ph.play(3200);else CASE.ph.set(CASE.ph.n)},
+  au(b,first){if(first&&cameFwd)CASE.au.play(2000);else CASE.au.set(CASE.au.n)},
+  kr(b,first){if(first&&cameFwd)CASE.kr.play(2000);else CASE.kr.set(CASE.kr.n)},
+  matrix(b){$$('#mx [data-c]').forEach(e=>e.classList.toggle('dimmed',b>0&&+e.dataset.c!==b-1));$('#mxtake').innerHTML='<span>'+(b?'Pattern':'Overall')+'</span>'+MXT[b]},
+  close(){ticker(closeFrame)},
+};
+function render(){const sl=slides[idx];const first=lastIdx!==idx;const step=!first&&beat===lastBeat+1;stopAuto();
+  slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('[data-b]',sl).forEach(e=>e.classList.toggle('on',+e.dataset.b<=beat));
+  const h=HOOK[sl.dataset.id];if(h)h(beat,first,step);
+  $('#footr').textContent=String(idx+1).padStart(2,'0')+' / '+N;$('#prog').style.width=((idx+(maxB(sl)?beat/(maxB(sl)+1):0))/(N-1)*100)+'%';
+  if(location.hash!=='#slide-'+(idx+1))history.replaceState(null,'','#slide-'+(idx+1));
+  lastIdx=idx;lastBeat=beat;updNotes();updOver()}
+const next=()=>{if(beat<maxB(slides[idx]))beat++;else if(idx<N-1){idx++;beat=0;cameFwd=true}render()};
+const back=()=>{if(beat>0)beat--;else if(idx>0){idx--;beat=maxB(slides[idx]);cameFwd=false}render()};
+const jump=i=>{idx=Math.max(0,Math.min(N-1,i));beat=0;cameFwd=true;render()};
+/* scale */
+const stage=$('#stage');const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`};addEventListener('resize',fit);fit();
+/* ui */
+const ui=$('#ui');let notes=null,over=null,help=null;
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+function updNotes(){if(!notes)return;const sl=slides[idx];const nx=slides[idx+1];notes.querySelector('p').textContent=$('.sn',sl)?.textContent.trim()||'';
+  notes.querySelector('.meta').innerHTML=`${idx+1} / ${N} · step ${beat}/${maxB(sl)}<br>next: ${nx?nx.dataset.title:'end'}`}
+const tNotes=()=>{if(notes){notes.remove();notes=null;return}notes=el('notes','<p></p><div class="meta"></div>');ui.append(notes);updNotes()};
+function updOver(){if(!over)return;$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+const tOver=()=>{if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b>${sl.dataset.title}</b>`;b.onclick=()=>{tOver();jump(i)};over.append(b)});ui.append(over);updOver();over.querySelector('[aria-current=true]')?.focus()};
+const tHelp=()=>{if(help){help.remove();help=null;return}help=el('help',[['Next','→  Space  PageDown  click'],['Back','←  PageUp'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','.  or  B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)};
+const black=$('#black');
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!black.hidden){black.hidden=true;return}if(!e.repeat)next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(N-1);
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')black.hidden=!black.hidden;else if(k==='Escape'){over&&tOver();help&&tHelp()}});
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;next()});
+black.addEventListener('click',()=>{black.hidden=true});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():back()}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else{lastIdx=-1;cameFwd=false;render()}});
+const m=/^#slide-(\d+)$/.exec(location.hash);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+addEventListener('hashchange',()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==idx)jump(+m[1]-1)});
+window.__deck={get state(){return {si:idx,bi:beat,n:maxB(slides[idx])+1,slides:N}},show(i,b){idx=i;beat=b||0;lastIdx=-1;cameFwd=false;render()}};
+render();
+})();
+</script>
+
+</body>
+</html>

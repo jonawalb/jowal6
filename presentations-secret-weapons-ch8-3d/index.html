@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Saving It for the Next War (3D)</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 1920×1080 stage scaled to the window; field-blue site look (cool gray paper, navy brand, one signal red). Single light look by choice. */
+:root{
+  --paper:#ECEEF0; --surface:#F8F9FA; --ink:#16191C; --muted:#4A5158; --rule:#A9B0B7;
+  --navy:#1F3A5F; --red:#B3261E; --olive:#4B5320; --navy-l:#DDE3EA; --red-l:#F3DEDC; --olive-l:#E3E6D6;
+  --f-sans:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#C9CED3;color:var(--ink);font-family:var(--f-sans)}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:72px 110px 96px;box-sizing:border-box;display:none;flex-direction:column}
+.slide.active{display:flex}
+.kicker{font:500 22px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+h1,h2{font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+h2{font-size:58px;line-height:1.08;margin-bottom:34px}
+p,li{font-size:30px;line-height:1.45;color:var(--ink)}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:110px;right:110px;bottom:34px;display:flex;justify-content:space-between;font:400 18px/1 var(--f-mono);color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+.m{font-style:italic;white-space:nowrap}
+.m .ss{display:inline-block;vertical-align:-.32em;line-height:.95;font-size:.62em;margin-left:.04em;text-align:left}
+.m .ss sup,.m .ss sub{display:block;position:static;vertical-align:baseline;font-size:1em;line-height:.95}
+.m sub,.m sup{font-size:.62em}
+.m .up{font-style:normal}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:26px 30px}
+.card h3{margin:0 0 10px;font-size:30px;font-weight:600}
+.card p{margin:0;font-size:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tag{display:inline-block;font:600 18px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:2px}
+.t-show{background:var(--navy);color:#fff}.t-hide{background:var(--red);color:#fff}.t-save{background:var(--olive);color:#fff}
+.beat{transition:opacity .45s}
+.beat.off{opacity:0;pointer-events:none}
+.eq{font-size:38px;font-style:italic;text-align:center;margin:18px 0;color:var(--navy)}
+.box-eq{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--navy);padding:18px 26px;font-size:32px;font-style:italic;margin:14px 0}
+.read{font:500 24px/1.4 var(--f-mono);color:var(--muted)}
+.big{font:600 92px/1 var(--f-mono);color:var(--navy)}
+svg text{font-family:var(--f-sans)}
+.ax{stroke:var(--ink);stroke-width:2}
+.grid-l{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 6}
+.lbl{font-size:22px;fill:var(--muted)}
+.prop{border-left:4px solid var(--red);padding:6px 0 6px 26px;margin:10px 0 22px}
+.prop b{font:600 22px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px}
+.prop p{margin:0;font-size:30px}
+table.num{border-collapse:collapse;font-size:27px;width:100%}
+table.num td,table.num th{border-bottom:1px solid var(--rule);padding:12px 16px;text-align:left}
+table.num th{font:600 20px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+table.num td.v{font-family:var(--f-mono);text-align:right;color:var(--navy);font-weight:600}
+.meter{height:14px;background:var(--navy-l);position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--navy)}
+.pill-on{outline:3px solid var(--red);outline-offset:4px}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;font-family:var(--f-sans)}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(248,249,250,.97);border-top:2px solid var(--navy);
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{margin:0;max-width:80ch;font-size:17px;line-height:1.5;flex:1 1 320px;white-space:pre-line}
+.notes .meta{font:13px/1.5 var(--f-mono);color:var(--muted);white-space:nowrap}
+.over{position:absolute;inset:0;background:rgba(236,238,240,.98);overflow:auto;box-sizing:border-box;
+  padding-block:calc(24px + env(safe-area-inset-top,0px)) 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:4px;padding:14px;border:1px solid var(--rule);background:var(--surface);min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:var(--red)}
+.over b{font:600 17px/1.25 var(--f-sans)}.over span{font:12px var(--f-mono);color:var(--muted)}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--rule);
+  padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font-size:15px;max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:var(--muted)}
+#black{position:fixed;inset:0;background:#000;display:none}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--red);transition:width .3s}
+/* 3D layer: one WebGL canvas over the stage; each .viz box is a scissored viewport */
+.viz{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:2px;box-sizing:border-box;min-height:180px}
+.viz.in{background:transparent;border:0}
+#gl{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:4;pointer-events:none}
+#labels{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;font:500 19px/1.2 var(--f-sans);color:var(--ink);white-space:nowrap;
+  text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 6px var(--surface),0 0 8px var(--surface)}
+.lab.big{font-weight:600;font-size:22px;color:var(--navy)}
+.lab.sm{font-size:16px;color:var(--muted)}
+.lab.mono{font:600 18px/1.2 var(--f-mono)}
+.lab sub,.lab sup{font-size:.66em;line-height:0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;z-index:23;
+  padding:8px 16px;font:14px var(--f-sans);transition:opacity .5s;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center}
+
+@media (prefers-reduced-motion:reduce){.beat{transition:none}.toast{transition:none}}
+</style>
+
+<div id="wrap"><div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" id="s-title" data-beats="0" data-title="Title">
+  <div style="margin-top:150px;max-width:1500px">
+    <p class="kicker">Secret Weapons, Chapter 8 · Work in progress</p>
+    <h1 style="font-size:104px;line-height:1.02">Saving It for the Next War</h1>
+    <p style="font-size:40px;color:var(--navy);margin:26px 0 0">Multiple audiences and the timing of disclosure</p>
+  </div>
+  <div class="viz in" data-view="title" style="width:1700px;height:300px;margin-top:40px"></div>
+  <p style="margin-top:auto;font-size:28px">Jonathan Walberg · University of Virginia</p>
+</section>
+
+<!-- 2 F-117 -->
+<section class="slide" id="s-f117" data-beats="3" data-title="One secret, many rivals">
+  <p class="kicker">Motivation</p>
+  <h2>A weapon's secret is a single stock, spent against every rival</h2>
+  <svg width="1700" height="270" viewBox="0 60 1700 270" aria-label="F-117 timeline">
+    <line x1="60" y1="170" x2="1640" y2="170" class="ax"/>
+    <g class="beat" data-b="0"><circle cx="240" cy="170" r="16" fill="var(--navy)"/><text x="240" y="120" text-anchor="middle" font-size="28" font-weight="600" fill="var(--navy)">Built for one rival</text><text x="240" y="230" text-anchor="middle" class="lbl">to penetrate Soviet air defenses</text></g>
+    <g class="beat" data-b="1"><circle cx="820" cy="170" r="16" fill="var(--red)"/><text x="820" y="120" text-anchor="middle" font-size="28" font-weight="600" fill="var(--red)">First combat use: Panama, 1989</text><text x="820" y="230" text-anchor="middle" class="lbl">a lesser opponent</text></g>
+    <g class="beat" data-b="1"><circle cx="1260" cy="170" r="16" fill="var(--red)"/><text x="1260" y="120" text-anchor="middle" font-size="28" font-weight="600" fill="var(--red)">Iraq, 1991</text><text x="1260" y="230" text-anchor="middle" class="lbl">another lesser opponent</text></g>
+    <g class="beat" data-b="2"><path d="M820 200 C 900 300, 1150 300, 1240 260" fill="none" stroke="var(--olive)" stroke-width="3" stroke-dasharray="8 8"/><path d="M820 200 C 600 320, 330 320, 250 210" fill="none" stroke="var(--olive)" stroke-width="3" stroke-dasharray="8 8"/><text x="530" y="315" text-anchor="middle" font-size="24" fill="var(--olive)">every use teaches the main rival</text></g>
+  </svg>
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:40px;flex:1;min-height:0;margin-top:10px"><p class="beat" data-b="3" style="max-width:1500px;margin-top:0">Showing a capability to win a bargain with one rival, or using it in a fight with one rival, conveys information to every other potential rival.</p>
+  <div class="viz" data-view="f117"></div></div>
+</section>
+
+<!-- 3 WHY ONE RECEIVER ISN'T ENOUGH -->
+<section class="slide" id="s-why" data-beats="1" data-title="Why one receiver is not enough">
+  <p class="kicker">The gap</p>
+  <h2>A one-receiver model ignores what the capability is still worth afterwards</h2>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card"><h3>One receiver</h3><p>The sender shows or hides, then bargains once. The game ends, so the capability's residual value after this bargain is irrelevant.</p></div>
+    <div class="card beat" data-b="1" style="border-color:var(--red)"><h3>Two receivers, in sequence</h3><p>Whatever the first receiver learns, by seeing the capability shown or used in war, the second learns too. The sender decides how much of the value to spend now and how much to hold.</p></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 700px;gap:40px;margin-top:44px;flex:1;min-height:0"><div class="beat" data-b="1">
+    <p style="margin:0 0 10px;font-weight:600">Three questions</p>
+    <ol style="margin:0;padding-left:34px">
+      <li>When does a future rival make a state more secretive with its current rival?</li>
+      <li>When will it forgo all leverage the capability gives it now, to keep the surprise for the future rival?</li>
+      <li>What does that do to the risk of war?</li>
+    </ol>
+  </div>
+  <div class="viz" data-view="why"></div></div>
+</section>
+
+<!-- 4 GAME: PLAYERS + NATURE -->
+<section class="slide" id="s-players" data-beats="2" data-title="Players and Nature's draws">
+  <p class="kicker">The model · players</p>
+  <h2>One sender, two receivers, met in sequence</h2>
+  <div class="grid3">
+    <div class="card"><h3>Players</h3><p><span class="m">S</span> bargains with <span class="m">R_{1}</span>, then with <span class="m">R_{2}</span>. Each stage <span class="m">t</span> is a dispute over a good worth 1.</p></div>
+    <div class="card beat" data-b="1"><h3>Nature, draw 1</h3><p><span class="m">S</span> is armed with probability <span class="m">ϕ</span> ∈ (0,1), unarmed with <span class="m">1 − ϕ</span>. The type is the same in both stages; only <span class="m">S</span> sees it.</p></div>
+    <div class="card beat" data-b="2"><h3>Nature, draw 2</h3><p>The bark against <span class="m">R_{1}</span>, <span class="m">Δ_{s}^{1}</span>, from <span class="m">F</span> on [0, <span class="m">Δ_{h}^{1}</span>]. <span class="m">S</span> and <span class="m">R_{1}</span> see it; <span class="m">R_{2}</span> does not.</p></div>
+  </div>
+  <p class="muted" style="margin-top:40px">All other parameters, and <span class="m">F</span>, are common knowledge.</p>
+  <div class="viz" data-view="players" style="flex:1;min-height:0;margin-top:10px"></div>
+</section>
+
+<!-- 5 GAME TREE -->
+<section class="slide" id="s-tree" data-beats="4" data-title="Four moves per stage">
+  <p class="kicker">The model · moves in each stage</p>
+  <h2>Disclose, demand, respond, then use or withhold</h2>
+  <div style="display:grid;grid-template-columns:1080px 1fr;gap:40px;align-items:start">
+    <div class="viz" data-view="tree" style="width:1080px;height:640px"></div>
+    <ol style="margin:0;padding-left:30px">
+      <li class="beat" data-b="1"><b>Disclosure.</b> If armed, <i>show</i> or <i>conceal</i>. Showing reveals existence and functionality. Unarmed conceals by default.</li>
+      <li class="beat" data-b="2"><b>Demand.</b> Take-it-or-leave-it: <span class="m">R_{t}</span> gets <span class="m">X</span> ∈ [0,1], <span class="m">S</span> keeps <span class="m">1 − X</span>.</li>
+      <li class="beat" data-b="3"><b>Response.</b> <span class="m">R_{t}</span> accepts, or goes to war.</li>
+      <li class="beat" data-b="4"><b>Use.</b> In a war after concealment, <i>use</i> (reveals how it works) or <i>withhold</i> (keeps the secret, fights without it).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6 PAYOFFS -->
+<section class="slide" id="s-pay" data-beats="3" data-title="Payoffs: bite, bark, cost">
+  <p class="kicker">The model · payoffs</p>
+  <h2>Bite if the rival has not seen it, bark if it has</h2>
+  <div class="viz" data-view="pay" style="width:1700px;height:330px;margin-bottom:24px"></div>
+  <div class="grid3 beat" data-b="3" style="margin-top:6px">
+    <div class="card"><h3>Peace</h3><p><span class="m">S</span> gets <span class="m">1 − X</span>, <span class="m">R_{t}</span> gets <span class="m">X</span>.</p></div>
+    <div class="card"><h3>War</h3><p>Each side gets its chance of winning minus its cost, <span class="m">k_{S}</span> or <span class="m">k_{R_t}</span>; total <span class="m">k_{t} ≡ k_{S} + k_{R_t}</span>.</p></div>
+    <div class="card"><h3>Two stages</h3><p><span class="m">S</span> maximizes stage 1 + <span class="m">δ</span> × stage 2, with <span class="m">δ</span> &gt; 0 (may exceed 1). Each receiver cares only about its own stage.</p></div>
+  </div>
+</section>
+
+<!-- 7 INFORMATION + ASSUMPTIONS (exposure timeline) -->
+<section class="slide" id="s-assume" data-beats="3" data-title="What the second rival sees">
+  <p class="kicker">The model · information</p>
+  <h2>Exposure carries over; nothing else does</h2>
+  <div class="viz" data-view="expo" style="width:1700px;height:430px"></div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card"><h3>Assumption 1 · Exposure is public</h3><p>If the capability is shown to or used against <span class="m">R_{1}</span>, how it works becomes known to <span class="m">R_{2}</span>.</p></div>
+    <div class="card"><h3>Assumption 2 · Limited observation</h3><p><span class="m">R_{2}</span> sees only whether the capability was exposed: not the bargaining, the outcome, whether war occurred, or <span class="m">Δ_{s}^{1}</span>; and <span class="m">F</span> puts positive weight on [0, <span class="m">h_{1}</span>).</p></div>
+  </div>
+</section>
+
+<!-- 8 STAGE 2 BENCHMARK -->
+<section class="slide" id="s-lemma1" data-beats="3" data-title="Stage 2: the one-receiver benchmark">
+  <p class="kicker">Solving stage 2 · Lemma 1</p>
+  <h2>Against a lone rival: show if the bark beats the net gain from hiding</h2>
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:start">
+    <div>
+      <p class="beat" data-b="0">If the armed sender conceals, it wants the full-bite demand; the unarmed sender wants to copy it. So the receiver must sometimes refuse the large demand.</p>
+      <div class="box-eq beat" data-b="1"><span class="m">q_{t} ≡ Δ_{h}^{t} / (Δ_{h}^{t} + k_{t})</span> <span class="muted" style="font-style:normal;font-size:24px">refusal probability</span><br><span class="m">h_{t} ≡ (Δ_{h}^{t})<sup>2</sup> / (Δ_{h}^{t} + k_{t}) = Δ_{h}^{t} − q_{t}k_{t}</span> <span class="muted" style="font-style:normal;font-size:24px">net gain from concealing</span></div>
+      <div class="prop beat" data-b="2"><b>Lemma 1</b><p>If <span class="m">Δ_{s}^{t} &gt; h_{t}</span>, the armed sender shows and the receiver accepts. If <span class="m">Δ_{s}^{t} ≤ h_{t}</span>, it conceals and demands <span class="m">X_{H}^{t}</span>; the unarmed sender offers <span class="m">X_{L}^{t}</span>; the receiver refuses <span class="m">X_{H}^{t}</span> with probability <span class="m">q_{t}</span>. War occurs with probability <span class="m">ϕq_{t}</span>.</p></div>
+      <p class="beat" data-b="3" style="font-weight:600;color:var(--navy)">Neither <span class="m">q_{t}</span> nor <span class="m">h_{t}</span> contains <span class="m">ϕ</span>: the equilibrium is the same for every interior prior.</p>
+    </div>
+    <div><div class="viz" data-view="lemma1" style="width:760px;height:480px"></div><p class="muted" style="font-size:20px;margin:12px 0 0">Schematic positions; values from the example would sit close together.</p></div>
+  </div>
+</section>
+
+<!-- 9 WHY R1 FIGHTS -->
+<section class="slide" id="s-fight" data-beats="3" data-title="Why the receiver fights a known armed sender">
+  <p class="kicker">Stage 1 · a strange feature</p>
+  <h2>The receiver fights a sender it knows is armed</h2>
+  <p>Only the armed sender makes the large demand <span class="m">X_{H}^{1}</span>. Yet <span class="m">R_{1}</span> refuses it with probability <span class="m">q_{1}</span>.</p>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card beat" data-b="1"><h3>1 · Not doubt, deterrence</h3><p>A receiver that always gave in would invite every unarmed sender to bluff. At <span class="m">X_{H}^{1}</span> it is indifferent, so refusing costs it nothing in expectation.</p></div>
+    <div class="card beat" data-b="2"><h3>2 · Existence, not workings</h3><p>The demand advertises the bite without giving it away. Knowing the capability exists does not let the receiver counter it.</p></div>
+    <div class="card beat" data-b="3"><h3>3 · Purification</h3><p>With small private variation in the receiver's cost of war, <span class="m">q_{1}</span> is roughly the share of receiver types that refuse (Harsanyi 1973).</p></div>
+  </div>
+  <div class="prop beat" data-b="3" style="margin-top:30px"><b>Corollary 1 · Wars over known but unseen capabilities</b><p>In the hiding equilibrium, every war with <span class="m">R_{1}</span> is fought against a sender <span class="m">R_{1}</span> knows to be armed, with a capability it cannot yet counter.</p></div>
+  <div class="viz" data-view="fight" style="flex:1;min-height:0;margin-top:8px"></div>
+</section>
+
+<!-- 10 OMEGA + STAGE 2 VALUES -->
+<section class="slide" id="s-omega" data-beats="2" data-title="The value of secrecy, Ω">
+  <p class="kicker">Stage 2 values · Lemmas 2 and 3</p>
+  <h2>Ω: what the secret is still worth against the next rival</h2>
+  <div class="box-eq"><span class="m">W^{e} = σ_{2} + k_{R_2} + Δ_{s}^{2}</span>    <span class="m">W^{c} = W^{e} + Ω</span>    <span class="m">W^{u} = σ_{2} + k_{R_2}</span></div>
+  <div class="eq beat" data-b="1"><span class="m">Ω ≡ max{0, h_{2} − Δ_{s}^{2}}</span></div>
+  <div class="grid2 beat" data-b="2">
+    <div class="card"><h3>Ω &gt; 0</h3><p>The sender would conceal from <span class="m">R_{2}</span> if the capability were still secret. The later rival can shape the first bargain.</p></div>
+    <div class="card"><h3>Ω = 0</h3><p>The sender would show to <span class="m">R_{2}</span> anyway, as with a nuclear test, whose value lies in being observed. Stage 1 is the one-receiver game (Proposition B1).</p></div>
+  </div>
+  <div class="viz" data-view="omega" style="flex:1;min-height:0;margin-top:28px"></div>
+</section>
+
+<!-- 11 THREE COURSES + LEMMA 4 -->
+<section class="slide" id="s-three" data-beats="3" data-title="Show, hide, or save">
+  <p class="kicker">Stage 1 · three ways to play an armed hand</p>
+  <h2>Show, hide, or save</h2>
+  <p class="muted" style="margin:0 0 20px">Common part: <span class="m">C ≡ σ_{1} + k_{R_1} + δ(σ_{2} + k_{R_2} + Δ_{s}^{2})</span></p>
+  <div class="grid3">
+    <div class="card beat" data-b="1"><span class="tag t-show">Show</span><div class="eq" style="font-size:34px"><span class="m">U_{show} = C + Δ_{s}^{1}</span></div><p>Earns the bark now and exposes the capability for stage 2.</p></div>
+    <div class="card beat" data-b="2"><span class="tag t-hide">Hide</span><div class="eq" style="font-size:34px"><span class="m">U_{hide} = C + h_{1} + δ(1 − q_{1})Ω</span></div><p>Demands <span class="m">X_{H}^{1}</span> and uses the capability if war comes. The secret survives only if <span class="m">R_{1}</span> accepts.</p></div>
+    <div class="card beat" data-b="3"><span class="tag t-save">Save</span><div class="eq" style="font-size:34px"><span class="m">U_{save} = C + δΩ</span></div><p>Makes the unarmed sender's demand <span class="m">X_{L}^{1}</span>. Nothing extra now; the secret is kept for certain.</p></div>
+  </div>
+  <div class="prop beat" data-b="3" style="margin-top:30px"><b>Lemma 4 · Use or withhold</b><p>In a war after concealment, the armed sender uses the capability if and only if <span class="m">Δ_{h}^{1} ≥ δΩ</span>. Hiding is a real option only then.</p></div>
+  <div class="viz" data-view="three" style="flex:1;min-height:0;margin-top:6px"></div>
+</section>
+
+<!-- 12 PROPOSITION 1 REGION MAP (auto) -->
+<section class="slide" id="s-prop1" data-beats="1" data-title="Proposition 1: the threshold T">
+  <p class="kicker">The main result · Proposition 1</p>
+  <h2>A second rival widens the range of concealment</h2>
+  <div style="display:grid;grid-template-columns:980px 1fr;gap:46px;align-items:start">
+    <div class="viz" data-view="p1" style="width:980px;height:640px"></div>
+    <div>
+      <div class="box-eq" style="font-size:30px"><span class="m">T ≡ max{h_{1} + δ(1 − q_{1})Ω, δΩ}</span></div>
+      <p style="font-size:27px">Show if <span class="m">Δ_{s}^{1} &gt; T</span>. Otherwise hide if <span class="m">Δ_{h}^{1} &gt; δΩ</span>, save if <span class="m">Δ_{h}^{1} &lt; δΩ</span>.</p>
+      <div class="card" style="margin-top:16px"><p class="read" id="p1read">δΩ = 0.000</p><p style="font-size:34px;margin-top:10px" id="p1choice"></p></div>
+      <p class="beat muted" data-b="1" style="font-size:24px;margin-top:20px">War with <span class="m">R_{1}</span> occurs with probability <span class="m">ϕq_{1}</span> only under hiding; none under showing or saving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 PROPOSITION 2 (auto δ) -->
+<section class="slide" id="s-prop2" data-beats="1" data-title="Proposition 2: war risk rises, then falls">
+  <p class="kicker">Proposition 2 · the numerical example</p>
+  <h2>As the next contest matters more, war risk rises, then falls</h2>
+  <div style="display:grid;grid-template-columns:760px 1fr;gap:50px;align-items:start">
+    <div>
+      <div class="card"><p class="read">weight on the later contest</p><p class="big" id="p2d">δ = 0.00</p></div>
+      <svg id="p2bars" width="760" height="330" viewBox="0 0 760 330" style="margin-top:18px" aria-label="Armed sender's payoff above C by course"></svg>
+    </div>
+    <div>
+      <div class="viz" data-view="p2" style="width:880px;height:560px"></div>
+      <p class="beat" data-b="1" style="font-size:27px;margin-top:6px">Hiding is the most dangerous course across both stages: war risk in stage 1 and, if the secret survives, again in stage 2.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 NUMBERS -->
+<section class="slide" id="s-example" data-beats="2" data-title="The numerical example">
+  <p class="kicker">A numerical example</p>
+  <h2>A capability whose value against the later rival is all surprise</h2>
+  <div class="grid2" style="align-items:start">
+    <table class="num">
+      <tr><th>Parameter</th><th style="text-align:right">Value</th></tr>
+      <tr><td><span class="m">σ_{1} = σ_{2}</span></td><td class="v">0.4</td></tr>
+      <tr><td><span class="m">k_{S} = k_{R_1} = k_{R_2}</span> (so <span class="m">k_{1} = k_{2}</span>)</td><td class="v">0.08 (0.16)</td></tr>
+      <tr><td>Bite / bark against <span class="m">R_{1}</span></td><td class="v">0.12 / 0.06</td></tr>
+      <tr><td>Bite / bark against <span class="m">R_{2}</span></td><td class="v">0.267 / 0</td></tr>
+      <tr><td><span class="m">ϕ</span></td><td class="v">0.5</td></tr>
+    </table>
+    <table class="num beat" data-b="1">
+      <tr><th>Result</th><th style="text-align:right">Value</th></tr>
+      <tr><td><span class="m">h_{1}</span> (below the bark: a lone rival would see it)</td><td class="v">≈ 0.051</td></tr>
+      <tr><td><span class="m">h_{2} = Ω</span></td><td class="v">≈ 0.167</td></tr>
+      <tr><td><span class="m">q_{1}</span> / <span class="m">q_{2}</span></td><td class="v">≈ 0.43 / 0.63</td></tr>
+      <tr class="beat" data-b="2"><td>Show → hide → save at <span class="m">δ</span></td><td class="v">≈ 0.09 / 0.72</td></tr>
+      <tr class="beat" data-b="2"><td>War with <span class="m">R_{1}</span> under hiding</td><td class="v">≈ 0.21</td></tr>
+      <tr class="beat" data-b="2"><td>War in either stage: hide / save</td><td class="v">≈ 0.39 / 0.31</td></tr>
+    </table>
+  </div>
+  <div class="viz" data-view="example" style="flex:1;min-height:0;margin-top:30px"></div>
+</section>
+
+<!-- 15 IMPLICATIONS -->
+<section class="slide" id="s-impl" data-beats="4" data-title="Implications B1–B4">
+  <p class="kicker">Implications</p>
+  <h2>Four things the second rival does</h2>
+  <div style="display:grid;grid-template-columns:1fr 640px;gap:28px;flex:1;min-height:0;align-items:start"><div class="grid2">
+    <div class="card beat" data-b="1"><h3>Matters only if it would be kept in the dark · B1</h3><p>If <span class="m">Δ_{s}^{2} ≥ h_{2}</span>, then <span class="m">Ω = 0</span> and the choice against <span class="m">R_{1}</span> is the one-receiver choice.</p></div>
+    <div class="card beat" data-b="2"><h3>More secrecy toward the first rival · B2</h3><p><span class="m">T</span> exceeds <span class="m">h_{1}</span> and is nondecreasing in <span class="m">δ</span> and <span class="m">Ω</span>. The price is a positive chance of war whenever the sender hides rather than shows.</p></div>
+    <div class="card beat" data-b="3"><h3>Saving is peaceful · B3</h3><p>The sender saves if and only if <span class="m">δΩ &gt; Δ_{h}^{1}</span>: no war with <span class="m">R_{1}</span>, which never learns how it works and is better off than under hiding or showing.</p></div>
+    <div class="card beat" data-b="4"><h3>The prior drops out · B4</h3><p><span class="m">ϕ</span> appears in none of <span class="m">T</span>, <span class="m">q_{1}</span>, <span class="m">q_{2}</span>: suspicion changes how often war occurs, not which course the armed sender takes.</p></div>
+  </div>
+  <div class="viz" data-view="impl" style="height:640px"></div></div>
+</section>
+
+<!-- 16 SAME RIVAL LATER + FORWARD-LOOKING -->
+<section class="slide" id="s-same" data-beats="2" data-title="The same rival, later">
+  <p class="kicker">Timing · one rival, two moments</p>
+  <h2>Read stage 2 as the same rival, years later</h2>
+  <div class="grid2">
+    <div class="card"><h3>A useful heuristic</h3><p><span class="m">δ</span> bundles how likely, how important and how far away the later contest is. A reveal today starts the rival's clock on its counter. If the surprise value will erode anyway, <span class="m">Ω</span> falls, <span class="m">T</span> falls, and the sender is more willing to show or use it now (B5).</p></div>
+    <div class="card beat" data-b="1"><h3>But not the same game</h3><p>A single rival watches the stage 1 bargaining, so Assumption 2 fails and Proposition 1's thresholds do not carry over.</p></div>
+  </div>
+  <div class="prop beat" data-b="2" style="margin-top:30px"><b>Proposition B6 · A rival that looks ahead</b><p>If the rival weights stage 2 by <span class="m">δ_{R}</span> &gt; 0 (given <span class="m">Ω &gt; 0</span> and <span class="m">Δ_{h}^{1} ≥ δΩ</span>), at <span class="m">X_{H}^{1}</span> it strictly prefers war, because war exposes the capability and raises its stage 2 payoff by <span class="m">Δ_{h}^{2} − Δ_{s}^{2}</span>. Hiding is more dangerous than the two-rival model says. The full equilibrium is left to future work.</p></div>
+  <div class="viz" data-view="same" style="flex:1;min-height:0;margin-top:4px"></div>
+</section>
+
+<!-- 17 COUNTER-CLOCK MODEL (auto H) -->
+<section class="slide" id="s-clock" data-beats="0" data-title="The counter-clock model">
+  <p class="kicker">A counter-clock model · Proposition 3</p>
+  <h2>Reveal at once, or hold until the crisis, never in between</h2>
+  <div style="display:grid;grid-template-columns:1000px 1fr;gap:46px;align-items:start">
+    <div class="viz" data-view="clock" style="width:1000px;height:640px"></div>
+    <div>
+      <div class="box-eq" style="font-size:28px"><span class="m">Δ_{s}(L) = Δ_{∞} + Ge^{−λL}</span><br><span class="m">f(L) = βL + Δ_{∞} + Ge^{−λL}</span></div>
+      <p style="font-size:26px">Under Assumption 3 (the rival does not see acquisition; the holding equilibrium is selected): <span class="m">f</span> is convex, so the best lead is an endpoint. Reveal early iff <span class="m">f(H) ≥ max{Δ_{0}, h}</span>.</p>
+      <div class="card"><p class="read" id="clkread">H = 1</p><p id="clkchoice" style="font-size:32px;margin-top:8px"></p></div>
+      <p class="muted" style="font-size:20px;margin-top:14px">Figure 8.4 values: <span class="m">β</span> = 0.01, <span class="m">Δ_{∞}</span> = 0.02, <span class="m">G</span> = 0.06, <span class="m">h</span> = 0.10. <span class="m">λ</span> = 0.25 chosen here for illustration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 PROPOSITION 4 / COROLLARY 2 (auto λ) -->
+<section class="slide" id="s-hstar" data-beats="1" data-title="Proposition 4 and Corollary 2">
+  <p class="kicker">Proposition 4 · Corollary 2</p>
+  <h2>The faster the rival counters, the longer the lead needed to reveal early</h2>
+  <div style="display:grid;grid-template-columns:1000px 1fr;gap:46px;align-items:start">
+    <div class="viz" data-view="hstar" style="width:1000px;height:620px"></div>
+    <div>
+      <div class="card"><p class="read" id="hread">λ = 0.05</p><p class="big" id="hval" style="font-size:72px;margin-top:8px">H* = 2.8</p></div>
+      <p class="muted" style="font-size:20px;margin:14px 0 0">H*(λ) computed from Figure 8.4 parameters; λ values illustrative.</p>
+      <p style="font-size:26px;margin-top:16px">Early reveal is likelier the further off the crisis, the bigger the display benefit <span class="m">β</span>, and the slower the counter (<span class="m">λ</span>, <span class="m">G</span>).</p>
+      <div class="prop beat" data-b="1"><b>Corollary 2</b><p style="font-size:26px">With <span class="m">h &gt; Δ_{0}</span>, a faster counter clock can switch the sender from revealing early (no war) to hiding at the crisis (war with probability <span class="m">ϕq</span>), never the reverse.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 B8 PARTIAL EXPOSURE (auto ε) -->
+<section class="slide" id="s-b8" data-beats="1" data-title="Extension: partial exposure (B8)">
+  <p class="kicker">Extensions · Proposition B8</p>
+  <h2>Wars that expose only part of a capability make hiding cheaper</h2>
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:start">
+    <div>
+      <p>Let a war in which the capability is used expose it to <span class="m">R_{2}</span> with probability <span class="m">ε</span> ∈ (0,1].</p>
+      <div class="box-eq" style="font-size:29px">save iff <span class="m">δεΩ &gt; Δ_{h}^{1}</span><br>show iff <span class="m">Δ_{s}^{1} &gt; max{h_{1} + δ(1 − εq_{1})Ω, δΩ}</span></div>
+      <p class="beat" data-b="1">As <span class="m">ε</span> falls, saving shrinks, hiding grows, and war with <span class="m">R_{1}</span> weakly rises. A war far from the later rival's collection is a cheap war for the later contest.</p>
+    </div>
+    <div>
+      <div class="card"><p class="read">illustrative: chapter's example parameters, <span class="m">δ</span> = 1 chosen here</p><p class="big" id="b8e">ε = 1.0</p></div>
+      <svg id="b8svg" width="760" height="300" viewBox="0 0 760 300" style="margin-top:16px" aria-label="Course and war risk by exposure probability"></svg>
+    </div>
+  </div>
+  <div class="viz" data-view="b8" style="flex:1;min-height:0;margin-top:8px"></div>
+</section>
+
+<!-- 20 B9 + B10 -->
+<section class="slide" id="s-b9b10" data-beats="3" data-title="Extensions: demonstration and watching (B9, B10)">
+  <p class="kicker">Extensions · Propositions B9 and B10</p>
+  <h2>When the real audience is someone else</h2>
+  <div class="grid2">
+    <div class="card"><h3>Demonstration to a third party · B9</h3><p>If <span class="m">R_{2}</span> credits only what it sees used or shown against someone else, and the capability is worth more shown than hidden against <span class="m">R_{2}</span> (<span class="m">Δ_{s}^{2} &gt; h_{2}</span>, so <span class="m">Ω_{D} &lt; 0</span>), a state never saves it and shows it to <span class="m">R_{1}</span> to impress <span class="m">R_{2}</span>. If <span class="m">δ|Ω_{D}| &gt; k_{1}</span> and <span class="m">Δ_{h}^{1} − k_{1} &gt; Δ_{s}^{1}</span>, it fights <span class="m">R_{1}</span> to use the capability where <span class="m">R_{2}</span> can see. D1 support is verified numerically.</p></div>
+    <div class="card beat" data-b="1"><h3>The later rival watches · B10</h3><p>A successful bluff now pays twice, so <span class="m">R_{1}</span> must refuse more often:</p>
+      <div class="eq" style="font-size:30px"><span class="m">q̃_{1} = (Δ_{h}^{1} + δΔ_{h}^{2}) / (Δ_{h}^{1} + δΔ_{h}^{2} + k_{1}) &gt; q_{1}</span></div>
+      <svg id="b10svg" width="700" height="150" viewBox="0 0 700 150" class="beat" data-b="2" aria-label="Refusal probability with and without observation"></svg>
+    </div>
+  </div>
+  <p class="beat" data-b="3" style="margin-top:24px;font-size:28px">In the example with <span class="m">δ</span> = 0.5, observation moves war earlier rather than making it more frequent; it raises war overall only if <span class="m">δ &gt; (Δ_{h}^{1} + k_{1}) / k_{2}</span>. Under one specification of beliefs, transparency can become a self-fulfilling convention.</p>
+  <div class="viz" data-view="b9" style="flex:1;min-height:0;margin-top:6px"></div>
+</section>
+
+<!-- 21 PREDICTIONS -->
+<section class="slide" id="s-pred" data-beats="2" data-title="Nine predictions">
+  <p class="kicker">Empirical implications</p>
+  <h2>Nine predictions for the case studies and the data</h2>
+  <div class="grid3" style="gap:18px">
+    <div class="card"><h3 style="font-size:24px">P1 · Saving for the next war</h3><p style="font-size:22px">Concealment is likelier when a later rival's value of the capability depends on surprise.</p></div>
+    <div class="card"><h3 style="font-size:24px">P2 · Peaceful saving</h3><p style="font-size:22px">When the later contest dominates, capabilities stay out of current disputes, which settle.</p></div>
+    <div class="card"><h3 style="font-size:24px">P3 · Intermediate danger</h3><p style="font-size:22px">War over a concealed capability peaks in the middle range.</p></div>
+    <div class="card beat" data-b="1"><h3 style="font-size:24px">P4 · Use it or lose it</h3><p style="font-size:22px">If surprise will erode anyway, show or use it now.</p></div>
+    <div class="card beat" data-b="1"><h3 style="font-size:24px">P5 · Rival suspicion</h3><p style="font-size:22px">The prior predicts how often war occurs, not disclosure.</p></div>
+    <div class="card beat" data-b="1"><h3 style="font-size:24px">P6 · Now or on the eve</h3><p style="font-size:22px">Full revelations cluster after acquisition and right before crises (given the functional forms).</p></div>
+    <div class="card beat" data-b="2"><h3 style="font-size:24px">P7 · Known but not yet counterable</h3><p style="font-size:22px">Wars begin after the rival knows the capability exists, before it can counter it.</p></div>
+    <div class="card beat" data-b="2"><h3 style="font-size:24px">P8 · Demonstration</h3><p style="font-size:22px">States show, or even fight, one rival to be seen by another.</p></div>
+    <div class="card beat" data-b="2"><h3 style="font-size:24px">P9 · Watched disputes</h3><p style="font-size:22px">Hiding while a later rival watches makes the current dispute more dangerous.</p></div>
+  </div>
+</section>
+
+<!-- 22 LIMITS -->
+<section class="slide" id="s-limits" data-beats="1" data-title="Scope and limitations">
+  <p class="kicker">Scope and limitations</p>
+  <h2>What later work should relax</h2>
+  <ol style="margin:0;padding-left:34px;columns:2;column-gap:60px">
+    <li>Assumption 2: when the later rival watches, D1 has not yet resolved the multiple equilibria.</li>
+    <li>The counter-clock model takes the crisis date as known and exogenous, with one rival; the endpoint result rests on the functional forms.</li>
+    <li>No partial disclosure: no ladder of hints, partial reveals, and full revelation.</li>
+    <li class="beat" data-b="1">Receivers are adversaries; allies are a different audience (partly in <span class="m">β</span>).</li>
+    <li class="beat" data-b="1">Payoffs are linear; bite and bark are fixed numbers.</li>
+    <li class="beat" data-b="1">The forward-looking rival (B6) is solved only in part.</li>
+  </ol>
+</section>
+
+<!-- 23 CONCLUSION -->
+<section class="slide" id="s-end" data-beats="2" data-title="Conclusion">
+  <p class="kicker">Conclusion</p>
+  <h2>A secret is spent wherever it is exposed, to everyone watching</h2>
+  <div class="grid3">
+    <div class="card"><h3>Allocation</h3><p>A later rival matters only if the sender would conceal from it; then the sender conceals more now, and saves the capability when the later contest dominates.</p></div>
+    <div class="card beat" data-b="1"><h3>War</h3><p>For a capability it would show a lone rival, the later rival's effect on war with the current one is hump-shaped.</p></div>
+    <div class="card beat" data-b="2"><h3>Timing</h3><p>Reveal as soon as you have it or on the eve of the crisis (under the chapter's functional form assumptions); the faster the rival counters, the more often states wait, and when waiting means hiding, war becomes likelier.</p></div>
+  </div>
+  <div class="viz" data-view="concl" style="flex:1;min-height:0;margin:26px 0 18px"></div>
+  <p class="muted" style="margin-top:auto">Jonathan Walberg · University of Virginia · Comments welcome</p>
+</section>
+
+<canvas id="gl"></canvas><div id="labels"></div>
+</div></div>
+<div id="ui"></div><div id="black"></div><div id="prog"></div>
+
+<script>
+(()=>{'use strict';
+const NOTES=["One chapter of the book, the one that takes the model past a single rival. A weapon's secret is a single stock, and the state draws on it against every rival it faces. I will set up the two-receiver game, give the main result and the numbers, and then turn to timing.", "The F-117 was built to penetrate Soviet air defenses, but its first combat use was against Panama in 1989 and then Iraq in 1991. A state rarely uses a weapon against only one rival. Every use against a lesser opponent taught the main opponent something about how the aircraft worked. So revealing a capability to win a deal with one adversary, or using it in a fight with one adversary, conveys information to other potential adversaries.", "In a one-receiver model the state shows or hides before one bargain, and the game ends, so what the capability is worth afterwards does not matter. Here the sender faces two receivers in sequence, and whatever the first learns the second learns too. The chapter asks three questions: when the prospect of a future rival makes a state more secretive with its current rival, when the state gives up all the leverage the capability would give it now to keep the surprise for the future rival, and what this does to the risk of war.", "The sender interacts with two receivers in sequence. Nature makes two independent draws. First, whether the sender holds a new capability: armed with probability phi, unarmed otherwise. The type is the same across the two stages and only the sender observes it. Second, the capability's bark against the first receiver, drawn from a distribution F on zero to the bite. The sender and the first receiver observe this draw but the second receiver does not. Everything else is common knowledge.", "Each stage has four moves. Disclosure: an armed sender can show or conceal; showing reveals both existence and functionality; an unarmed sender has nothing to show and conceals by default. Demand: the sender makes a take-it-or-leave-it offer giving the receiver X and keeping one minus X. Response: the receiver accepts or goes to war. Use: if war breaks out after concealment, the armed sender chooses to use the capability, which reveals how it works, or withhold it, which keeps it secret but means fighting without it.", "In stage t the sender wins a war without the capability with probability sigma t. If the receiver has not seen the capability, the probability rises by the bite, delta h. If the receiver has seen it and countered it, it rises only by the bark, delta s, between zero and the bite. War costs k S and k R, shares of the good, and k t is the total. The sender maximizes its stage 1 payoff plus delta times its stage 2 payoff; delta can exceed one because the second contest may be bigger. Each receiver cares only about its own stage.", "Assumption 1, exposure is public: if the capability is shown to the first receiver or used in war against it, how it works becomes known to the second. Assumption 2, limited observation: the second receiver sees only whether the capability was exposed in stage 1, not the bargaining, the outcome, whether war occurred, or the bark. Lemma 2 shows that a fully Bayesian second receiver then holds a belief strictly between zero and one after any unexposed history, which is all the results need. The extensions drop this assumption.", "Stage 2 has no future to protect, so it is the one-receiver game. If the armed sender shows, it is full information: the sender offers the receiver exactly its war payoff and the receiver accepts. If it conceals, the armed sender wants X H, which extracts the full bite; the unarmed sender can only get X L, but it wants to make the armed sender's demand. So the receiver must refuse the large demand with probability q, set so that bluffing does not pay. h is the armed sender's gain from concealing net of the war risk it brings: the full bite minus q times the total cost of war. The sender shows if the bark exceeds h and conceals otherwise. Neither q nor h contains phi, so the prior does not matter.", "Only the armed sender makes the large demand, so when the first receiver gets it, it knows the sender is armed, and it still fights with probability q1. First, it does not fight because it doubts the capability exists. It fights because a receiver that always gave in would invite every unarmed sender to bluff; at X H it is indifferent, so refusal costs it nothing in expectation. Second, the demand shows only that the capability exists, not how it works, so the receiver still cannot counter it. Third, the mixed strategy need not be read literally: with small private variation in the cost of war, q1 is about the share of receiver types that refuse. Hence Corollary 1: wars over secret capabilities begin after the rival knows the capability exists, but before it can counter it.", "Lemma 2: under Assumption 2 the second receiver's belief after any unexposed history is strictly between zero and one, and Lemma 1 holds for any interior belief, so the second receiver plays the same way after every unexposed history. Lemma 3 then gives the stage 2 values: W e after exposure, which is the bark; W c if the capability is still concealed, which adds Omega; and W u for the unarmed sender. Omega is the maximum of zero and h2 minus the bark against R2. It is positive exactly when the sender would want to conceal from the second rival if it still could, and zero if it would show anyway. When it is zero, the later rival changes nothing about the first bargain: Proposition B1.", "An armed sender has three courses. Show: earn the bark now and expose the capability for stage 2. Hide: conceal, demand X H, and use the capability if war breaks out; it earns h1 now, as in the one-receiver game, and keeps the secret only if the first receiver accepts, which happens with probability one minus q1. Save: conceal and make the unarmed sender's demand, leaving the capability out of the bargain; it earns nothing extra now but keeps the secret for certain. Lemma 4: in a war after concealment the sender uses the capability if and only if its bite against the current rival is at least delta times Omega. If it would withhold, the first receiver faces the same war as against an unarmed sender and refuses any demand above X L, so hiding collapses into saving.", "This is the chapter's Figure 8.2, with the bite against the first rival at 0.12 and k1 at 0.16. The horizontal axis is the weighted value of secrecy against the second rival, delta times Omega; the vertical axis is the bark against the first rival. The solid line is the threshold T; the dashed line is where delta Omega equals the bite. With a single receiver the sender shows if its bark exceeds h1. A second receiver raises the value of concealing: by delta times one minus q1 times Omega if it hides, the value of secrecy times the chance the secret survives stage 1, or by delta Omega in full if it saves, at the cost of its leverage now. The marker moves along the example's bark of 0.06 and the readout says which course the sender takes.", "Proposition 2: fix stage 1 with h1 below the bark below the bite, and Omega positive. As delta rises from zero, the armed sender moves from showing to hiding to saving. War with the first rival is zero, then phi q1, then zero. War in either stage is zero, then phi times q1 plus one minus q1 times q2, then phi q2. In the chapter's example, with sigma 0.4, all costs 0.08, bite 0.12 and bark 0.06 against R1, bite 0.267 and no bark against R2, and phi 0.5: the sender shows below delta of about 0.09, hides between 0.09 and 0.72, and saves above. War with R1 is about 0.21 under hiding; war in either stage is about 0.39 under hiding and 0.31 under saving. The most dangerous configuration is the middle one.", "The example: sigma 0.4 in both stages, which turns out not to matter for stage 2; all costs 0.08, so total costs 0.16. Against R1 the bite is 0.12 and the bark 0.06. Against R2 the bite is 0.267 and there is no bark, so all of its value against the later rival depends on surprise. Phi is 0.5. Against R1 alone h1 is 0.0144 over 0.28, about 0.051, below the bark, so a lone-rival sender would show. Against R2, h2 and Omega are about 0.167. The refusal probabilities are about 0.43 and 0.63. The sender shows below delta of about 0.09, hides up to about 0.72, and saves above. With a modest weight of about 0.1 on the later contest, war in the present dispute jumps from 0 to about 0.21.", "First, a later rival shapes the first bargain only if the sender would conceal from it; if its bark against R2 is at least h2, Omega is zero and nothing changes. Second, when it matters, T exceeds h1 and rises with delta and Omega, so the sender conceals more from the first rival, at the price of a chance of war whenever it hides. Third, the sender saves exactly when delta Omega exceeds the bite against R1; then no war with R1 occurs, R1 never learns how the capability works, and R1 is better off than if the sender had hidden or shown it. And in the selected equilibrium the armed sender never fights R1 while withholding: it saves by not making demands that need the capability. Fourth, the prior phi affects how often war occurs, not which course the sender takes.", "The model can also be read as one rival at two moments: a crisis today and a likely contest in ten years. Delta then combines how likely, how important and how far away that contest is, and a reveal today starts the rival's counter clock. If the surprise value will fade anyway, Omega is lower and the sender is more willing to show or use the capability now: Axelrod's wasting asset, now spendable at the bargaining table as well. But a single rival observes the stage 1 bargaining, so the thresholds of Proposition 1 do not carry over. And a rival that cares about stage 2 is no longer indifferent at the large demand: it strictly prefers war, because war exposes the capability. That makes hiding more dangerous. How the sender adjusts its demand is left to future work.", "Now time directly. The sender acquires a capability H units of time before a crisis whose date is known. If it reveals with lead time L, the rival starts countering, and the capability's value at the crisis is delta infinity plus G e to the minus lambda L. G is the slow part of operational vulnerability and lambda the speed of the rival's counter clock. Beta is a flow of peacetime benefits while the capability is shown. The value of revealing with lead L is f of L; holding until the crisis is worth the larger of delta zero and h. Because f is convex, the best lead is an endpoint: reveal as soon as acquired, or hold. Revealing early lets the state reap the display benefit for longest, but the rival's counters erode the capability fastest just after revelation. The result depends on these functional forms, and on Assumption 3: the rival does not observe acquisition, and where both a holding and an early-revealing equilibrium exist, the holding one is selected. The chapter's equilibrium-selection remark notes that if the rival expected armed senders to reveal early, silence would mark a sender as unarmed, and both equilibria can exist for intermediate values when h exceeds delta zero, so expectations of transparency can be self-fulfilling.", "This is Figure 8.4's logic. With beta 0.01, delta infinity 0.02, G 0.06, so delta zero is 0.08, and h 0.10, a sender that holds would hide at the crisis. The early-reveal margin is f of H minus the hold value. It rises with the display benefit and falls with the counter rate and the slowly strippable part. With beta positive there is a unique cutoff lead H star: reveal early if and only if H is at least H star. As lambda grows, the required lead rises toward h minus delta infinity over beta, which is 8. Corollary 2: when holding means hiding, a faster counter clock can move the sender from revealing early, where there is no war, to hiding at the crisis, where war occurs with probability q given an armed sender, and never the other way. As on the previous slide, this is under Assumption 3, with the holding equilibrium selected where both exist. The H star curve is computed from the Figure 8.4 parameters; the lambda values stepped through are illustrative.", "Assumption 1, that use against the first rival exposes the capability completely to the second, may not hold: a strong rival may observe a war with a weak one imperfectly, or the capability may work differently against its defenses. Let using it expose it with probability epsilon. Then the sender saves if and only if delta epsilon Omega exceeds the bite against R1, and the threshold for showing becomes the max of h1 plus delta times one minus epsilon q1 times Omega, and delta Omega. As epsilon falls, saving shrinks, hiding grows, and war with R1 weakly increases. For illustration, with the chapter's example parameters and delta set to one here (the chapter does not give this case), the sender saves while epsilon is above about 0.72 and hides below; that cutoff is computed for this illustration, not taken from the chapter.", "B9: suppose the sender cannot show the capability to the second rival directly, because a rival discounts staged tests and credits only use in a real crisis or war. Then a state shows the capability to a rival it would otherwise keep in the dark, because the real audience is someone else. If demonstration is worth more than the cost of a war with the first rival, and the bite minus the cost of war exceeds the bark against it, the sender fights the first rival in order to use the capability where the second can see. B10: if the later rival watches everything in stage 1, a successful bluff pays twice, so the first rival must refuse more often. In the example with delta 0.5, the refusal probability rises from about 0.43 to about 0.61 and war with R1 from about 0.21 to about 0.31, but war in either stage after hiding falls from about 0.39 to about 0.31. Observation raises war overall only if delta exceeds bite plus cost over k2. And under one belief specification, showing and concealing equilibria coexist; those results are provisional.", "Nine predictions, each about disclosure to a current rival holding bite and bark constant. P1, concealment is more likely when a later rival's value of the capability depends on surprise. P2, when the later contest dominates, disputes settle without war. P3, war is most likely in the middle range. P4, if surprise will erode anyway, show or use it now. P5, the rival's prior predicts the frequency of war, not disclosure. P6, revelations cluster right after acquisition and on the eve of crises. P7, wars begin after the rival knows a capability exists but before it can counter it. P8, states show or even fight one rival to impress another. P9, hiding while a later rival watches makes the current dispute more dangerous. Saving is the hardest to detect, because a state that saves looks exactly like a state with nothing; the chapter proposes ex post records, the order of first use, internal deliberations, and a selection caveat.", "The base model rests on Assumption 2; when the later rival watches, showing and concealing equilibria coexist under one system of off-path beliefs, and whether D1 resolves that is open. The counter-clock model assumes the crisis date is known and exogenous, one rival, and functional forms that put the optimal lead at an endpoint; if the rival could choose the timing, or a reveal changed the chance of crisis, there would be strategy the model ignores. There is no partial disclosure. Receivers are adversaries, and allies are different; beta captures part of that. Payoffs are linear and bite and bark fixed. For Propositions B7 to B9, a richer second contest changes magnitudes, not the structure of the stage 1 decision, provided the unarmed sender's stage 2 payoff does not depend on stage 1. And the forward-looking rival is only partly solved.", "A weapon's secret is spent wherever it is exposed, and it is exposed to everyone watching. A later rival matters only if the sender would conceal from it; then it makes the sender conceal more from the current rival and, when the later contest dominates, keeps the capability out of the current dispute altogether. For a capability the sender would show a lone rival, the effect on war with the current rival rises and then falls. Modeling the counter explicitly, states reveal as soon as they have a capability or on the eve of the crisis it was built for, and the faster their rivals counter, the more often they wait; when waiting means hiding, war becomes likelier. And when third parties watch, reputation makes concealment more dangerous in the first dispute."];
+const TITLES=["Title", "One secret, many rivals", "Why one receiver is not enough", "Players and Nature's draws", "Four moves per stage", "Payoffs: bite, bark, cost", "What the second rival sees", "Stage 2: the one-receiver benchmark", "Why the receiver fights a known armed sender", "The value of secrecy, Ω", "Show, hide, or save", "Proposition 1: the threshold T", "Proposition 2: war risk rises, then falls", "The numerical example", "Implications B1–B4", "The same rival, later", "The counter-clock model", "Proposition 4 and Corollary 2", "Extension: partial exposure (B8)", "Extensions: demonstration and watching (B9, B10)", "Nine predictions", "Scope and limitations", "Conclusion"];
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL={navy:'#1F3A5F',red:'#B3261E',olive:'#4B5320',ink:'#16191C',muted:'#4A5158',rule:'#A9B0B7',navyL:'#DDE3EA',redL:'#F3DEDC',oliveL:'#E3E6D6',surface:'#F8F9FA'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function t(parent,x,y,str,attrs={}){const e=s('text',Object.assign({x,y,'font-size':22,fill:PAL.muted},attrs),parent);e.textContent=str;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+
+/* ---- math markup: A_{b}^{c}, A^{c}_{b}, A_{b}, A^{c} inside .m (from the original deck) ---- */
+function mathify(el){
+  let h=el.innerHTML;
+  h=h.replace(/_\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\^\{([^{}]*)\}/g,(m,a,b)=>`<span class="ss"><sup>${b}</sup><sub>${a.replace(/_(\w)/g,'<sub>$1</sub>')}</sub></span>`);
+  h=h.replace(/\^\{([^{}]*)\}_\{([^{}]*)\}/g,(m,b,a)=>`<span class="ss"><sup>${b}</sup><sub>${a}</sub></span>`);
+  h=h.replace(/_\{([^{}]*)\}/g,(m,a)=>`<sub>${a.replace(/_(\w)/g,'<sub>$1</sub>')}</sub>`);
+  h=h.replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>');
+  el.innerHTML=h;
+}
+$$('.m').forEach(mathify);
+
+/* ---- model (chapter's formulas and example values, as in the original deck) ---- */
+const P={s:0.4,kS:0.08,kR1:0.08,kR2:0.08,Dh1:0.12,Ds1:0.06,Dh2:0.267,Ds2:0,phi:0.5};
+const k1=P.kS+P.kR1,k2=P.kS+P.kR2;
+const q=(Dh,k)=>Dh/(Dh+k), hh=(Dh,k)=>Dh*Dh/(Dh+k);
+const q1=q(P.Dh1,k1),h1=hh(P.Dh1,k1),q2=q(P.Dh2,k2),h2=hh(P.Dh2,k2);
+const Om=Math.max(0,h2-P.Ds2);
+function choice(Ds1,x){const T=Math.max(h1+(1-q1)*x,x);if(Ds1>T)return'show';return P.Dh1>=x?'hide':'save'}
+const war=d=>{const c=choice(P.Ds1,d*Om);return{c,r1:c==='hide'?P.phi*q1:0,all:c==='hide'?P.phi*(q1+(1-q1)*q2):c==='save'?P.phi*q2:0}};
+/* counter-clock model, Figure 8.4 values; λ = 0.25 on slide 17 as in the original */
+const CK={b:0.01,Dinf:0.02,G:0.06,h:0.10,lam:0.25};
+const fL=(L,lam=CK.lam)=>CK.b*L+CK.Dinf+CK.G*Math.exp(-lam*L);
+const Hstar=lam=>{let lo=0,hi=100;for(let k=0;k<80;k++){const m=(lo+hi)/2;if(fL(m,lam)>=CK.h)hi=m;else lo=m}return hi};
+const qtil=(P.Dh1+0.5*P.Dh2)/(P.Dh1+0.5*P.Dh2+k1);
+window.__ch8={q1,h1,q2,h2,Om,choice,qt:qtil};
+
+/* live values the auto-steppers set; the 3D views follow them */
+const LIVE={p1x:0,d:0,H:1,lam:0.05,eps:1};
+
+/* ---- auto-motion (clicker rules): steady discrete steps, hold, restart ---- */
+const AUTO={stops:[]};
+function stopAuto(){AUTO.stops.forEach(f=>f());AUTO.stops=[]}
+function stepper(vals,fn,ms=1300,hold=3000){let i=0,stop=false,tid;const show=()=>fn(vals[i],i);show();
+  const tick=()=>{if(stop)return;if(i<vals.length-1){i++;show();tid=setTimeout(tick,RM?3000:ms)}else{tid=setTimeout(()=>{if(stop)return;i=0;show();tid=setTimeout(tick,RM?3000:ms)},hold)}};
+  tid=setTimeout(tick,RM?3000:ms);AUTO.stops.push(()=>{stop=true;clearTimeout(tid)})}
+const range=(a,b,st)=>{const o=[];for(let v=a;v<=b+1e-9;v+=st)o.push(+v.toFixed(4));return o};
+const setTxt=(sel,v)=>{const e=$(sel);if(e)e.textContent=v};
+const setHTML=(sel,v)=>{const e=$(sel);if(e)e.innerHTML=v};
+
+/* slide 12: Prop 1 readout (region map is drawn in 3D) */
+const P1=x=>{LIVE.p1x=x;const c=choice(P.Ds1,x),T=Math.max(h1+(1-q1)*x,x);
+  setTxt('#p1read',`δΩ = ${x.toFixed(3)}   T = ${T.toFixed(3)}   bark = ${P.Ds1.toFixed(2)}`);
+  setHTML('#p1choice',`<span class="tag t-${c}">${c}</span> &nbsp;${c==='show'?'bark exceeds T':c==='hide'?'conceal, and Δh¹ > δΩ':'conceal, and δΩ > Δh¹'}`)};
+
+/* slide 13: payoff bars stay 2D (as in the original); war chart is 3D */
+const P2=(()=>{const gb=$('#p2bars');if(!gb)return d=>{LIVE.d=d};
+  const bx=lin(0,0.2,180,720);const rows=[['show',PAL.navy],['hide',PAL.red],['save',PAL.olive]];
+  const bars=rows.map(([k,c],i)=>{const y=40+i*95;t(gb,0,y+38,k.toUpperCase(),{'font-size':26,'font-weight':700,fill:c});
+    s('rect',{x:180,y,width:540,height:56,fill:'#fff',stroke:PAL.rule},gb);
+    const r=s('rect',{x:180,y,height:56,fill:c},gb);const v=t(gb,728,y+38,'',{'font-size':22,fill:PAL.ink,'text-anchor':'end'});return{r,v,k}});
+  t(gb,180,320,'armed sender’s payoff above C',{'font-size':20});
+  return d=>{LIVE.d=d;const x=d*Om,w=war(d);setTxt('#p2d','δ = '+d.toFixed(2));
+    const U={show:P.Ds1,hide:h1+(1-q1)*x,save:x};const hideOK=P.Dh1>=x;
+    bars.forEach(b=>{const val=U[b.k];b.r.setAttribute('width',Math.max(0,bx(Math.min(val,0.2))-180));
+      b.r.setAttribute('opacity',b.k===w.c?1:.28);b.r.setAttribute('fill-opacity',b.k==='hide'&&!hideOK?.0:1);
+      b.r.setAttribute('stroke',b.k==='hide'&&!hideOK?PAL.red:'none');b.r.setAttribute('stroke-dasharray','6 5');
+      b.v.textContent=(b.k==='hide'&&!hideOK?'unavailable · ':'')+val.toFixed(3)+(b.k===w.c?'  ◀ chosen':'')})}})();
+
+/* slide 17: counter clock readout */
+const CLK=H=>{LIVE.H=H;const early=fL(H)>=Math.max(CK.Dinf+CK.G,CK.h);setTxt('#clkread',`H = ${H}   f(H) = ${fL(H).toFixed(3)}`);
+  setHTML('#clkchoice',early?'<span class="tag t-show">reveal at once</span>&nbsp; f(H) ≥ 0.10':'<span class="tag t-hide">hold, hide at the crisis</span>&nbsp; f(H) &lt; 0.10')};
+/* slide 18: H*(λ) readout */
+const HS=lam=>{LIVE.lam=lam;setTxt('#hread','λ = '+lam.toFixed(2));setTxt('#hval','H* = '+Hstar(lam).toFixed(1))};
+
+/* slide 19: B8 ε stepping, δ = 1 (as in the original) */
+const B8=(()=>{const g=$('#b8svg'),d=1;if(!g)return e=>{LIVE.eps=e};
+  const res=e=>{const save=d*e*Om>P.Dh1,T=Math.max(h1+d*(1-e*q1)*Om,d*Om);const c=P.Ds1>T?'show':save?'save':'hide';return{c,T,war:c==='hide'?P.phi*q1:0}};
+  const rows=[['Course',''],['War with R₁',''],['Show threshold',''],['δεΩ vs bite 0.12','']];
+  const cells=rows.map((r,i)=>{const y=50+i*66;t(g,0,y,r[0],{'font-size':26,fill:PAL.ink});s('line',{x1:0,y1:y+22,x2:760,y2:y+22,stroke:PAL.rule},g);return t(g,760,y,'',{'font-size':28,'text-anchor':'end',fill:PAL.navy,'font-family':'IBM Plex Mono, monospace','font-weight':600})});
+  return e=>{LIVE.eps=e;const r=res(e);setTxt('#b8e','ε = '+e.toFixed(1));cells[0].textContent=r.c.toUpperCase();cells[0].setAttribute('fill',r.c==='hide'?PAL.red:r.c==='save'?PAL.olive:PAL.navy);
+    cells[1].textContent=r.war.toFixed(2);cells[2].textContent='T = '+r.T.toFixed(3);cells[3].textContent=(d*e*Om).toFixed(3)+(d*e*Om>P.Dh1?' > ':' ≤ ')+'0.12'}})();
+
+/* slide 20: B10 bars (2D, as in the original) */
+(()=>{const g=$('#b10svg');if(!g)return;const d=0.5,qt=(P.Dh1+d*P.Dh2)/(P.Dh1+d*P.Dh2+k1);const X=lin(0,1,230,680);
+  [['base model q₁',q1,PAL.navy],['watched, δ = 0.5',qt,PAL.red]].forEach(([l,v,c],i)=>{const y=20+i*62;t(g,0,y+32,l,{'font-size':22,fill:PAL.ink});
+    s('rect',{x:230,y,width:450,height:44,fill:'#fff',stroke:PAL.rule},g);s('rect',{x:230,y,width:X(v)-230,height:44,fill:c},g);t(g,X(v)+8,y+32,v.toFixed(2),{'font-size':22,fill:PAL.ink,'font-weight':600})})})();
+
+const HOOK={
+  's-prop1':()=>stepper(range(0,0.2,0.01),P1),
+  's-prop2':()=>stepper(range(0,1.2,0.05),P2),
+  's-clock':()=>stepper(range(1,12,1),CLK),
+  's-hstar':()=>stepper([0.05,0.1,0.15,0.25,0.35,0.5,0.75,1,1.5,2,3],HS,1400),
+  's-b8':()=>stepper(range(0.1,1,0.1).reverse(),B8,1400),
+};
+
+/* ================= 3D engine (from the Chapter 6 film deck) ================= */
+const sat=x=>x<0?0:x>1?1:x,mix=(a,b,t)=>a+(b-a)*t,D2R=Math.PI/180;
+const E={io3:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out3:t=>1-Math.pow(1-t,3),io:t=>.5-.5*Math.cos(Math.PI*t)};
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]},lerp3=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function spline(keys,u){const n=keys.length-1;if(n<1)return keys[0].slice();const x=Math.max(0,Math.min(n,u)),i=Math.min(n-1,Math.floor(x)),t=x-i,
+  p0=keys[Math.max(0,i-1)],p1=keys[i],p2=keys[i+1],p3=keys[Math.min(n,i+2)];
+  return p1.map((_,k)=>.5*(2*p1[k]+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t*t+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t*t*t))}
+function persp(fov,asp,n,f){const t=1/Math.tan(fov*D2R/2);return[t/asp,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]}
+function lookAt(e,c,up){const z=norm(sub(e,c)),x=norm(cross(up,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]}
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let v=0;for(let k=0;k<4;k++)v+=a[k*4+r]*b[c*4+k];o[c*4+r]=v}return o}
+const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+/* deck meaning colours: navy = show, red = hide / war, olive = save. Globe countries get their own hues. */
+const C={navy:hex('#1F3A5F'),red:hex('#B3261E'),olive:hex('#4B5320'),ink:hex('#16191C'),muted:hex('#4A5158'),rule:hex('#A9B0B7'),
+  navyL:hex('#DDE3EA'),redL:hex('#F3DEDC'),oliveL:hex('#E3E6D6'),surf:hex('#F8F9FA'),mid:hex('#7D8FA6'),pale:hex('#C6CDD4'),
+  ussr:hex('#6A4C93'),pan:hex('#B7791F'),irq:hex('#1B7F86')};
+const CSS={navy:'#1F3A5F',red:'#B3261E',olive:'#4B5320',ink:'#16191C',muted:'#4A5158'};
+function fib(n,r){const o=[],g=Math.PI*(3-Math.sqrt(5));for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,rr=Math.sqrt(1-y*y),th=g*i;o.push([Math.cos(th)*rr*r,y*r,Math.sin(th)*rr*r])}return o}
+
+const canvas=document.getElementById('gl');let gl=null;
+try{gl=canvas.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true})}catch(e){gl=null}
+let prog,vao,vbo,U={};
+const VS=`#version 300 es
+layout(location=0) in vec3 aP;layout(location=1) in vec4 aC;layout(location=2) in float aS;
+uniform mat4 uVP;uniform float uK;out vec4 vC;out float vS;
+void main(){gl_Position=uVP*vec4(aP,1.);vC=aC;vS=aS;gl_PointSize=clamp(aS*uK,1.,128.);}`;
+const FS=`#version 300 es
+precision highp float;in vec4 vC;in float vS;uniform int uMode;uniform float uFade;out vec4 o;
+void main(){float a=vC.a;
+ if(uMode==1){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;a*=1.-smoothstep(.62,1.,r);}
+ else if(uMode==2){float e=abs(vS);a*=1.-smoothstep(.55,1.,e);}
+ a*=uFade;o=vec4(vC.rgb*a,a);}`;
+function sh(ty,src){const x=gl.createShader(ty);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
+if(gl){try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
+  for(const n of['uVP','uK','uMode','uFade'])U[n]=gl.getUniformLocation(prog,n);
+  vao=gl.createVertexArray();gl.bindVertexArray(vao);vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,1,gl.FLOAT,false,32,28);
+}catch(e){console.error(e);gl=null}}
+class Batch{constructor(){this.a=new Float32Array(1<<16);this.n=0}
+  v(p,c,a,sz){if(this.n+8>this.a.length){const b=new Float32Array(this.a.length*2);b.set(this.a);this.a=b}const A=this.a,i=this.n;A[i]=p[0];A[i+1]=p[1];A[i+2]=p[2];A[i+3]=c[0];A[i+4]=c[1];A[i+5]=c[2];A[i+6]=a;A[i+7]=sz;this.n=i+8}}
+const BP=new Batch(),BR=new Batch(),BT=new Batch();
+const CAM={eye:[0,0,20],vp:null,pw:0,rect:null};
+const Dr={
+  pt(p,c,a,sz){if(a>.003)BP.v(p,c,Math.min(1,a),sz)},
+  seg(p,q,c,a,px){if(a<=.003)return;a=Math.min(1,a);const m=lerp3(p,q,.5),d=norm(sub(q,p)),v=norm(sub(CAM.eye,m));let sd=cross(d,v);if(len(sd)<1e-6)sd=[0,1,0];sd=norm(sd);
+    const hw=(px*.5+.6)*len(sub(m,CAM.eye))*CAM.pw*2,o=mul(sd,hw),a0=sub(p,o),a1=add(p,o),b0=sub(q,o),b1=add(q,o);
+    BR.v(a0,c,a,-1);BR.v(a1,c,a,1);BR.v(b1,c,a,1);BR.v(a0,c,a,-1);BR.v(b1,c,a,1);BR.v(b0,c,a,-1)},
+  poly(pts,c,a,px,closed){for(let i=0;i<pts.length-1;i++)this.seg(pts[i],pts[i+1],c,a,px);if(closed&&pts.length>2)this.seg(pts[pts.length-1],pts[0],c,a,px)},
+  bold(pts,c,a,px,closed){this.poly(pts,C.surf,a*.9,px*3.2,closed);this.poly(pts,c,a,px,closed)},
+  tri(p,q,r,c,a){if(a<=.003)return;BT.v(p,c,a,0);BT.v(q,c,a,0);BT.v(r,c,a,0)},
+  quad(p,q,r,s4,c,a){this.tri(p,q,r,c,a);this.tri(p,r,s4,c,a)},
+  box(cen,sz,c,a,px,fill){const[x,y,z]=cen,[w,h,d]=sz.map(v=>v/2);const P8=[[x-w,y-h,z-d],[x+w,y-h,z-d],[x+w,y+h,z-d],[x-w,y+h,z-d],[x-w,y-h,z+d],[x+w,y-h,z+d],[x+w,y+h,z+d],[x-w,y+h,z+d]];
+    if(fill){this.quad(P8[3],P8[2],P8[6],P8[7],c,fill);this.quad(P8[4],P8[5],P8[6],P8[7],c,fill*.7);this.quad(P8[1],P8[2],P8[6],P8[5],c,fill*.5);this.quad(P8[0],P8[3],P8[7],P8[4],c,fill*.5)}
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>this.seg(P8[i],P8[j],c,a,px))},
+  circle(cen,r,u,v,c,a,px,n=72,t0=0,t1=Math.PI*2){const pts=[];for(let i=0;i<=n;i++){const th=t0+(t1-t0)*i/n;pts.push(add(cen,add(mul(u,Math.cos(th)*r),mul(v,Math.sin(th)*r))))}this.poly(pts,c,a,px)},
+};
+/* labels: HTML anchored to 3D points, in slide px */
+const LAB=document.getElementById('labels');const labPool=new Map();let labUsed=new Set(),labPrefix='';let FADE=1;
+function label(key,p,html,o={}){key=labPrefix+key;labUsed.add(key);let el=labPool.get(key);if(!el){el=document.createElement('div');LAB.append(el);labPool.set(key,el)}
+  const cls='lab '+(o.cls||'');if(el.className!==cls)el.className=cls;
+  if(el._h!==html){el.innerHTML=html;el._h=html}
+  const v=CAM.vp,x=v[0]*p[0]+v[4]*p[1]+v[8]*p[2]+v[12],y=v[1]*p[0]+v[5]*p[1]+v[9]*p[2]+v[13],w=v[3]*p[0]+v[7]*p[1]+v[11]*p[2]+v[15];
+  let a=(o.a==null?1:o.a)*FADE;if(w<=.1)a=0;if(o.earth){const f=dot(norm(p),norm(sub(CAM.eye,p)));if(f<0)a*=sat(1+f*6)}
+  const R=CAM.rect,sx=R.x+(x/w*.5+.5)*R.w+(o.dx||0),sy=R.y+(.5-y/w*.5)*R.h+(o.dy==null?-6:o.dy);
+  const inside=sx>R.x-4&&sx<R.x+R.w+4&&sy>R.y&&sy<R.y+R.h+20;if(!inside)a=0;
+  el.style.opacity=a.toFixed(3);
+  /* keep the whole label inside its viz box */
+  const lw=el.offsetWidth,fx=o.ax==null?.5:parseFloat(o.ax)/100;let lx=sx-fx*lw;lx=Math.max(R.x+6,Math.min(R.x+R.w-lw-6,lx));
+  el.style.transform=`translate(${lx.toFixed(1)}px,${sy.toFixed(1)}px) translate(0,${o.ay==null?'-100%':o.ay})`;
+  el.style.color=o.color||''}
+function labelsEnd(){for(const[k,el]of labPool)if(!labUsed.has(k)){el.remove();labPool.delete(k)}labUsed=new Set()}
+
+/* ---------- world + chart helpers ---------- */
+const R=6.371,SPHERE=fib(1300,R);
+/* country borders: Natural Earth 1:110m admin-0 (public domain), simplified */
+const BORDERS=[[[-16.1,180],[-16.6,180],[-17.0,178.7],[-16.6,178.6],[-16.1,180]],[[-17.5,178.1],[-17.3,178.4],[-17.6,178.7],[-18.2,178.6],[-18.2,177.4],[-17.7,177.3],[-17.4,177.7],[-17.5,178.1]],[[-0.9,33.9],[-3.1,37.7],[-3.7,37.8],[-4.7,39.2],[-5.9,38.7],[-6.5,38.8],[-6.8,39.4],[-8.5,39.2],[-10.3,40.3],[-10.9,39.5],[-11.7,36.5],[-11.5,34.6],[-10.2,34.3],[-9.4,33.7],[-8.3,30.7],[-7.1,30.2],[-6.5,29.6],[-4.5,29.3],[-4.5,29.8],[-3.4,30.8],[-2.4,30.5],[-2.3,30.8],[-1.7,30.8],[-1.1,30.4],[-0.9,33.9]],[[27.7,-8.7],[25.9,-8.7],[25.9,-12.0],[23.4,-11.9],[23.3,-12.9],[22.8,-13.1],[21.3,-12.9],[21.3,-16.8],[21.0,-17.1],[21.4,-17.0],[21.5,-14.8],[23.7,-13.9],[24.8,-12.5],[26.9,-11.4],[27.1,-8.8],[27.7,-8.7]],[[49,-122.8],[50.4,-125.6],[50.8,-127.4],[51.7,-128.0],[52.3,-127.9],[52.8,-129.1],[53.6,-129.3],[54.3,-130.5],[54.8,-130.5],[55.3,-130.0],[55.9,-130.0],[56.6,-131.7],[58.4,-133.4],[59.8,-135.5],[58.9,-137.5],[60,-139.0],[60.3,-141.0],[69.7,-141.0],[68.9,-136.5],[69.6,-134.4],[69.5,-132.9],[70.2,-129.8],[69.8,-129.1],[70.0,-128.4],[70.5,-128.1],[69.5,-125.8],[70.2,-124.4],[69.4,-124.3],[69.9,-122.7],[69.8,-121.5],[69.0,-117.6],[68.9,-115.2],[68.4,-113.9],[67.9,-115.3],[67.7,-113.5],[68.0,-109.9],[67.4,-108.9],[67.9,-107.8],[68.3,-108.8],[68.7,-108.2],[68.8,-106.2],[68.0,-104.3],[68.1,-103.2],[67.6,-101.5],[67.8,-98.4],[68.4,-98.6],[68.6,-97.7],[68.2,-96.1],[67.3,-96.1],[68.1,-95.5],[68.1,-94.7],[69.1,-94.2],[70.1,-96.5],[71.2,-96.4],[71.9,-95.2],[71.3,-92.9],[70.2,-91.5],[69.7,-92.4],[69.5,-90.5],[68.5,-90.6],[69.3,-89.2],[68.6,-88.0],[67.9,-88.3],[67.2,-87.4],[68.8,-85.6],[69.9,-85.5],[69.7,-82.6],[69.2,-81.3],[68.7,-81.2],[68.1,-82.0],[67.6,-81.3],[67.1,-81.4],[66.4,-83.3],[66.3,-84.7],[66.6,-85.8],[64.8,-87.3],[64.1,-88.5],[64.0,-89.9],[63.6,-90.7],[63.0,-90.8],[62.8,-91.9],[60.9,-94.2],[60.1,-94.6],[58.9,-94.7],[58.8,-93.2],[57.1,-92.3],[57.3,-90.9],[55.3,-85.0],[55.1,-82.3],[54.3,-82.4],[53.3,-82.1],[52.2,-81.4],[51.2,-79.9],[51.5,-79.1],[52.6,-78.6],[54.1,-79.1],[54.7,-79.8],[55.1,-78.2],[56.5,-76.5],[57.2,-76.6],[58.1,-77.3],[58.8,-78.5],[59.9,-77.3],[62.3,-78.1],[62.6,-77.4],[62.2,-74.7],[62.4,-73.8],[61.5,-71.7],[61.1,-71.4],[61.1,-69.6],[59.0,-69.3],[58.8,-68.4],[58.2,-67.6],[58.8,-66.2],[60.3,-64.6],[57.0,-61.4],[56.3,-61.8],[55.2,-59.6],[54.6,-57.3],[53.8,-56.9],[53.3,-55.8],[52.1,-55.7],[51.4,-57.1],[51.1,-58.8],[50.2,-60.0],[50.2,-66.4],[49.5,-67.2],[49.1,-68.5],[46.8,-71.1],[47.0,-70.3],[48.3,-68.7],[49.1,-66.6],[49.2,-65.1],[48.7,-64.2],[48.1,-65.1],[46.2,-64.5],[45.7,-63.2],[45.9,-61.5],[47.0,-60.5],[46.3,-60.4],[45.9,-59.8],[44.3,-64.2],[43.5,-65.4],[43.6,-66.1],[44.5,-66.2],[45.3,-64.4],[45.1,-67.1],[45.7,-67.8],[47.1,-67.8],[47.4,-69.2],[45.5,-70.7],[45.0,-71.5],[45.0,-74.9],[43.6,-76.8],[43.6,-78.7],[43.5,-79.2],[42.9,-78.9],[41.7,-82.4],[42.0,-83.1],[43.6,-82.1],[45.3,-82.6],[45.8,-83.6],[46.0,-83.5],[46.5,-84.1],[46.4,-84.6],[46.9,-84.9],[48.3,-88.4],[48.0,-89.3],[48.1,-91.6],[48.7,-94.3],[49.4,-94.8],[49.4,-95.2],[49,-95.2],[49,-122.8]],[[62.5,-84.0],[62.9,-83.3],[62.9,-81.9],[62.2,-83.1],[62.5,-84.0]],[[72.8,-79.8],[73.3,-80.9],[73.7,-80.8],[73.8,-80.4],[73.7,-78.1],[73.1,-76.3],[72.8,-76.3],[72.8,-79.8]],[[62.1,-80.3],[62.4,-79.9],[62.2,-79.3],[61.6,-79.7],[62.1,-80.3]],[[75.0,-93.6],[74.6,-94.2],[74.9,-96.8],[75.4,-96.3],[75.6,-94.9],[75.0,-93.6]],[[77.5,-93.8],[77.6,-96.2],[77.8,-96.4],[77.8,-94.4],[77.5,-93.8]],[[78.8,-96.8],[78.4,-95.6],[78.1,-95.8],[77.9,-97.3],[78.1,-98.1],[78.9,-98.6],[78.8,-96.8]],[[74.4,-88.2],[74.8,-92.4],[75.9,-92.9],[76.3,-93.9],[76.8,-97.1],[77.2,-96.7],[76.8,-91.6],[76.4,-90.7],[76.1,-91.0],[75.6,-89.2],[75.7,-81.1],[75.3,-80.1],[74.9,-79.8],[74.7,-80.5],[74.4,-88.2]],[[78.2,-111.3],[78.0,-109.9],[77.7,-110.2],[77.4,-112.1],[77.7,-113.5],[78.2,-111.3]],[[78.8,-111.0],[78.6,-109.7],[78.4,-112.5],[78.8,-111.0]],[[51.3,-55.6],[49.8,-56.8],[50.2,-56.1],[49.9,-55.5],[49.6,-55.8],[49.2,-53.5],[48.5,-53.8],[48.7,-53.1],[47.5,-52.6],[46.7,-53.1],[46.8,-54.2],[47.6,-54.0],[47.8,-54.2],[46.9,-55.4],[46.9,-56.0],[47.4,-55.3],[47.6,-56.3],[47.6,-59.3],[47.9,-59.4],[48.3,-58.8],[48.5,-59.2],[49.1,-58.4],[50.7,-57.4],[51.6,-55.9],[51.6,-55.4],[51.3,-55.6]],[[65.1,-83.9],[64.5,-81.6],[64.0,-81.6],[64.1,-80.8],[63.7,-80.1],[63.4,-81.0],[63.7,-82.5],[64.1,-83.1],[63.1,-85.5],[63.6,-85.9],[63.5,-87.2],[64.0,-86.4],[65.7,-85.9],[65.7,-85.2],[65.2,-85.0],[65.4,-84.5],[65.1,-83.9]],[[72.4,-78.8],[72.7,-77.8],[71.8,-74.2],[71.3,-74.1],[71.6,-72.2],[70.9,-71.2],[70.5,-68.8],[69.2,-67.0],[68.7,-68.8],[67.8,-64.9],[66.9,-63.4],[66.9,-61.9],[66.2,-62.2],[65.0,-63.9],[66.4,-66.7],[66.3,-68.0],[65.7,-68.1],[64.4,-65.3],[63.4,-64.7],[62.7,-65.0],[63.7,-68.8],[61.9,-66.2],[62.9,-71.0],[63.4,-72.2],[63.7,-71.9],[64.7,-74.8],[64.4,-74.8],[64.2,-77.7],[64.6,-78.6],[65.3,-77.9],[65.5,-74.0],[65.8,-74.3],[66.3,-73.9],[67.3,-72.7],[68.1,-73.3],[68.9,-76.9],[69.1,-76.2],[69.8,-77.3],[70.2,-79.0],[69.7,-81.3],[70.4,-88.7],[70.8,-89.5],[71.2,-88.5],[71.2,-89.9],[72.2,-90.2],[73.1,-89.4],[73.5,-88.4],[73.8,-85.8],[73.2,-86.6],[72.5,-85.8],[73.3,-84.9],[73.8,-82.3],[72.7,-80.6],[72.1,-80.7],[72.4,-78.8]],[[74.1,-94.5],[73.9,-90.5],[73.0,-92.0],[72.8,-93.2],[72.0,-94.3],[72.1,-95.4],[72.9,-96.0],[73.4,-96.0],[74.1,-94.5]],[[76.1,-122.9],[77.5,-119.1],[77.6,-116.2],[76.9,-116.3],[76.5,-117.1],[75.9,-121.5],[76.1,-122.9]],[[54.0,-132.7],[54.1,-131.7],[53.0,-132.0],[52.2,-131.2],[52.2,-131.6],[53.4,-133.1],[54.2,-133.2],[54.0,-132.7]],[[79.3,-105.5],[78.8,-100.8],[77.9,-99.7],[78.4,-105.2],[78.7,-104.2],[78.9,-105.4],[79.3,-105.5]],[[48.5,-123.5],[48.4,-124.0],[48.8,-125.7],[49.8,-127.0],[50.0,-128.1],[50.8,-128.4],[50.3,-125.8],[48.5,-123.5]],[[74.4,-121.5],[74.2,-117.6],[73.5,-115.5],[72.5,-119.2],[71.8,-120.5],[71.4,-120.5],[70.9,-123.1],[71.3,-123.6],[71.9,-125.9],[73.7,-123.9],[74.3,-124.9],[74.4,-121.5]],[[75.8,-107.8],[76.0,-105.9],[75.5,-105.7],[75.0,-106.3],[74.4,-112.2],[74.4,-113.7],[74.7,-113.9],[75.2,-111.8],[75.2,-117.7],[76.2,-116.3],[76.5,-115.4],[75.5,-109.1],[76.4,-110.5],[76.8,-109.6],[76.7,-108.5],[75.8,-107.8]],[[73.1,-106.5],[72.7,-105.4],[71.0,-104.5],[70.0,-101.0],[69.6,-101.1],[69.5,-102.7],[69.1,-102.1],[68.8,-102.4],[69.2,-106.0],[68.5,-113.3],[69.0,-113.9],[69.2,-116.1],[70.0,-117.3],[70.4,-112.4],[70.5,-117.9],[70.9,-118.4],[71.3,-116.1],[71.6,-119.4],[72.7,-117.9],[73.3,-115.2],[73.1,-114.2],[72.7,-114.7],[73.0,-112.4],[72.5,-111.1],[73.0,-109.9],[72.6,-109.0],[71.7,-108.2],[72.1,-107.7],[73.1,-108.4],[73.1,-106.5]],[[72.7,-100.4],[73.4,-101.5],[73.8,-100.4],[73.8,-97.4],[73.5,-97.1],[73.0,-98.1],[72.6,-96.5],[71.7,-96.7],[71.3,-98.4],[72.5,-102.5],[72.8,-102.5],[72.7,-100.4]],[[73.6,-106.6],[73.4,-104.5],[72.8,-105.4],[73.5,-106.9],[73.6,-106.6]],[[76.7,-98.5],[76.3,-97.7],[75,-98.2],[74.9,-99.8],[75.1,-100.9],[75.6,-100.9],[75.6,-102.5],[76.3,-102.6],[76.7,-98.5]],[[80.6,-96.0],[81.0,-94.3],[81.2,-94.7],[81.3,-92.4],[80.7,-91.1],[80.3,-87.8],[79.7,-87.0],[79.3,-85.8],[78.3,-89.0],[78.3,-92.9],[78.8,-94.0],[79.1,-93.9],[79.4,-93.1],[79.4,-95.0],[80.2,-96.7],[80.6,-96.0]],[[81.9,-91.6],[82.7,-85.5],[82.3,-83.2],[82.9,-82.4],[83.1,-79.3],[83.2,-72.8],[82.6,-61.9],[82.4,-61.9],[81.5,-67.7],[81.5,-65.5],[80.6,-69.5],[79.8,-71.2],[79.3,-76.9],[79.2,-75.5],[79.0,-76.2],[78.5,-75.4],[77.2,-79.8],[77.0,-79.6],[77.0,-77.9],[76.8,-77.9],[76.2,-80.6],[76.5,-89.5],[77.0,-89.6],[77.2,-87.8],[77.9,-88.3],[77.5,-85.0],[78.2,-86.3],[78.4,-88.0],[79.0,-85.4],[79.3,-85.1],[79.7,-86.5],[80.3,-86.9],[80.1,-83.4],[80.5,-81.8],[80.5,-87.6],[80.9,-89.4],[81.6,-91.4],[81.9,-91.6]],[[67.4,-75.2],[67.1,-77.0],[67.6,-77.2],[68.1,-76.8],[68.3,-75.9],[68.0,-75.1],[67.4,-75.2]],[[69.5,-96.3],[69.1,-95.6],[68.8,-96.3],[69.4,-99.8],[70.1,-98.2],[69.5,-96.3]],[[49.9,-64.5],[49.7,-62.9],[49.1,-61.8],[49.4,-63.6],[49.9,-64.5]],[[47.0,-64.0],[46.6,-63.7],[46.4,-62.0],[46.0,-62.9],[46.4,-64.1],[46.7,-64.4],[47.0,-64.0]],[[49,-122.8],[49,-95.2],[49.4,-95.2],[49.4,-94.8],[48.7,-94.3],[48.1,-91.6],[48.0,-89.3],[48.3,-88.4],[46.9,-84.9],[46.4,-84.6],[46.5,-84.1],[46.0,-83.5],[45.8,-83.6],[45.3,-82.6],[43.6,-82.1],[42.1,-83.1],[41.7,-82.7],[42.9,-78.9],[43.5,-79.2],[43.6,-78.7],[43.6,-76.8],[45.0,-74.9],[45.0,-71.5],[45.5,-70.7],[47.4,-69.2],[47.1,-67.8],[45.7,-67.8],[44.8,-67.0],[43.7,-70.1],[42.9,-70.8],[42.3,-70.8],[41.8,-70.5],[41.8,-70.1],[42.1,-70.2],[41.9,-69.9],[41.6,-70.0],[40.9,-73.7],[40.9,-71.9],[40.8,-74.0],[40.5,-74.3],[40.4,-74.0],[39.7,-74.2],[38.9,-74.9],[39.5,-75.5],[38.4,-75.1],[37.2,-75.9],[37.9,-75.7],[38.3,-76.2],[39.1,-76.3],[38.7,-76.5],[38.1,-76.3],[38.2,-77.0],[37.9,-76.3],[35.6,-75.7],[34.8,-76.4],[33.5,-79.1],[31.4,-81.3],[30.0,-81.3],[26.9,-80.1],[25.2,-80.4],[25.2,-81.2],[25.9,-81.7],[27.9,-82.9],[28.6,-82.7],[29.9,-83.7],[30.1,-84.1],[29.6,-85.1],[30.4,-86.4],[30.2,-89.6],[29.3,-89.2],[29.2,-89.4],[29.1,-90.9],[29.7,-91.6],[29.8,-93.2],[29.5,-94.7],[27.8,-97.1],[26.7,-97.4],[25.9,-97.1],[25.8,-97.5],[26.4,-99.0],[27.5,-99.5],[29.4,-101.0],[29.8,-101.7],[29.8,-102.5],[29.0,-103.1],[29.3,-103.9],[29.6,-104.5],[30.6,-105.0],[31.8,-106.5],[31.8,-108.2],[31.3,-108.2],[31.3,-111.0],[32.5,-114.8],[32.7,-114.7],[32.5,-117.1],[33.0,-117.3],[34.0,-118.5],[34.6,-120.6],[35.2,-120.7],[36.2,-121.7],[37.8,-122.5],[39.0,-123.7],[39.8,-123.9],[40.3,-124.4],[42.0,-124.2],[42.8,-124.5],[45.5,-123.9],[46.9,-124.1],[48.2,-124.7],[48.4,-124.6],[48.0,-123.1],[47.1,-122.6],[47.4,-122.3],[49,-122.8]],[[20.1,-155.4],[19.5,-154.8],[18.9,-155.7],[19.7,-156.1],[20.3,-155.9],[20.1,-155.4]],[[20.8,-156.0],[20.6,-156.4],[20.9,-156.7],[20.8,-156.0]],[[21.7,-158.0],[21.3,-157.7],[21.3,-158.1],[21.6,-158.3],[21.7,-158.0]],[[22.2,-159.4],[21.9,-159.5],[22.1,-159.8],[22.2,-159.4]],[[60.4,-166.5],[60.3,-165.7],[59.9,-165.6],[59.8,-166.2],[60.2,-167.5],[60.4,-166.5]],[[58.0,-153.2],[57.6,-152.1],[56.7,-154.0],[57.0,-154.5],[57.5,-154.7],[58.0,-153.2]],[[69.7,-141.0],[60.3,-141.0],[60,-139.0],[58.9,-137.5],[59.8,-135.5],[58.4,-133.4],[56.6,-131.7],[55.9,-130.0],[55.3,-130.0],[54.8,-130.5],[55.5,-132.0],[56.4,-132.3],[57.2,-133.5],[58.1,-134.1],[58.2,-136.6],[59.5,-139.9],[60.1,-142.6],[60.0,-144.0],[60.9,-147.1],[60.7,-148.2],[60.0,-148.0],[59.2,-151.7],[59.7,-151.9],[60.7,-151.4],[61.0,-150.3],[61.3,-150.6],[59.4,-154.0],[58.9,-153.3],[58.1,-154.2],[57.4,-156.3],[57.0,-156.6],[56.5,-158.1],[56.0,-158.4],[54.7,-163.1],[54.6,-164.9],[55.9,-161.8],[56.0,-160.6],[57.0,-158.7],[57.6,-157.7],[58.9,-157.0],[58.8,-158.5],[58.4,-159.1],[58.9,-159.7],[58.6,-160.0],[59.1,-160.4],[58.7,-162.0],[59.6,-161.9],[60.0,-162.5],[59.8,-163.8],[60.5,-165.3],[61.1,-165.4],[61.5,-166.1],[62.1,-165.7],[63.1,-164.6],[63.1,-163.1],[63.5,-162.3],[63.8,-160.8],[64.2,-161.0],[64.4,-161.5],[64.8,-160.8],[64.3,-162.8],[64.4,-165.0],[64.7,-166.4],[65.7,-168.1],[66.6,-164.5],[66.6,-163.7],[66.1,-163.8],[66.1,-161.7],[68.0,-165.4],[68.4,-166.8],[68.9,-166.2],[68.9,-164.4],[69.4,-163.2],[69.9,-162.9],[70.3,-161.9],[70.8,-158.1],[71.4,-156.6],[71.1,-155.1],[70.7,-154.3],[70.8,-152.2],[70.6,-152.3],[70.4,-150.7],[70.0,-144.9],[70.2,-143.6],[69.7,-141.0]],[[63.8,-171.7],[63.3,-168.7],[63.0,-169.5],[63.4,-170.7],[63.3,-171.6],[63.8,-171.7]],[[49.2,87.4],[48.5,86.6],[48.5,85.8],[47.5,85.7],[47.0,85.2],[47.3,83.2],[45.5,82.5],[44.9,80.0],[43.2,80.9],[42.9,80.2],[42.3,80.3],[42.9,79.1],[42.9,75.6],[43.3,74.2],[43.1,73.6],[42.5,73.5],[42.7,71.2],[42.3,71.0],[41.4,69.1],[40.7,68.6],[40.7,68.3],[41.1,68.0],[41.2,66.7],[42.0,66.5],[42.0,66.0],[43.0,66.1],[43.7,64.9],[43.5,62.0],[44.4,61.1],[45.6,58.5],[45.0,55.9],[41.3,56.0],[41.3,55.5],[42.3,54.1],[41.8,52.5],[42.8,52.5],[43.1,51.3],[44.6,50.3],[44.5,51.3],[45.2,51.3],[45.3,53.0],[46.9,53.0],[47.0,51.2],[46.4,49.1],[46.6,48.6],[47.1,48.7],[47.7,48.1],[47.7,47.3],[48.4,46.5],[50.5,47.5],[49.9,48.6],[50.6,48.7],[51.7,50.8],[51.7,52.3],[50.6,55.7],[51.0,56.8],[51.1,58.4],[50.5,59.6],[50.8,59.9],[50.8,61.3],[51.3,61.6],[52.0,60.0],[52.4,60.9],[52.7,60.7],[53.0,61.7],[53.7,61.0],[54.0,61.4],[54.4,65.2],[55.4,69.1],[55.2,70.9],[54.1,71.2],[54.4,72.2],[54.0,73.5],[53.5,73.4],[53.5,74.4],[54.5,76.9],[54.2,76.5],[53.4,77.8],[50.9,80.0],[51.4,80.6],[50.8,81.9],[51.1,83.4],[49.7,85.5],[49.8,86.8],[49.2,87.4]],[[41.3,56.0],[45.0,55.9],[45.6,58.5],[44.4,61.1],[43.5,62.0],[43.7,64.9],[43.0,66.1],[42.0,66.0],[42.0,66.5],[41.2,66.7],[41.1,68.0],[40.7,68.3],[40.7,68.6],[41.4,69.1],[42.3,71.0],[42.2,71.3],[41.5,70.4],[41.1,71.2],[41.4,71.9],[40.9,73.1],[40.1,71.8],[40.2,70.6],[41.0,70.7],[40.7,69.3],[39.5,68.5],[39.6,67.7],[39.1,67.4],[38.9,68.2],[38.2,68.4],[37.1,67.8],[37.4,66.5],[38.0,66.5],[38.9,64.2],[40.1,62.4],[41.1,61.9],[41.2,60.5],[41.4,60.1],[42.2,60.0],[42.8,58.6],[41.8,56.9],[41.3,57.1],[41.3,56.0]],[[-2.6,141.0],[-3.9,144.6],[-4.9,145.8],[-5.5,146.0],[-6.1,147.6],[-6.6,147.9],[-6.7,147.0],[-7.4,147.2],[-8.0,148.1],[-9.1,148.7],[-9.1,149.3],[-9.5,149.3],[-10.3,150.8],[-10.6,150.7],[-10.1,147.9],[-8.9,146.6],[-8.1,146.0],[-7.6,144.7],[-8.2,143.3],[-9.0,143.4],[-9.3,142.6],[-9.1,141.0],[-2.6,141.0]],[[-3.7,152.6],[-4.5,153.1],[-4.8,152.8],[-3.8,152.4],[-2.7,150.7],[-2.5,150.9],[-3.7,152.6]],[[-5.8,151.3],[-6.3,149.7],[-5.7,148.3],[-5.4,148.4],[-5.5,149.8],[-5.0,150.1],[-5.5,150.2],[-5.5,150.8],[-4.8,151.6],[-4.2,151.5],[-4.1,152.1],[-4.9,152.3],[-5.5,152.0],[-5.8,151.3]],[[-5.3,154.8],[-6.5,156.0],[-6.8,155.9],[-6.5,155.2],[-5.9,154.7],[-5.1,154.5],[-5.3,154.8]],[[-2.6,141.0],[-9.1,141.0],[-8.3,140.1],[-8.1,139.1],[-8.4,138.9],[-8.4,137.6],[-7.6,138.0],[-7.3,138.7],[-5.4,137.9],[-4.5,135.2],[-3.5,133.7],[-4.1,133.0],[-3.3,132.8],[-2.8,132.0],[-2.5,133.8],[-2.2,133.7],[-2.2,132.2],[-1.6,131.8],[-1.4,130.9],[-0.9,130.5],[-0.4,132.4],[-0.8,134.0],[-2.8,134.4],[-3.4,135.5],[-2.3,136.3],[-1.7,137.4],[-1.7,138.3],[-2.6,141.0]],[[-8.9,125.0],[-9.4,125.1],[-10.1,124.4],[-10.2,123.5],[-9.3,124.0],[-8.9,125.0]],[[-6.9,134.2],[-6.1,134.1],[-5.4,134.5],[-6.2,134.7],[-6.9,134.2]],[[4.1,117.9],[3.2,117.3],[2.3,118.0],[1.8,117.9],[0.9,119.0],[0.8,117.8],[0.1,117.5],[-0.8,117.5],[-1.5,116.6],[-4.0,116.1],[-3.7,116.0],[-4.1,114.9],[-3.5,114.5],[-3.1,113.3],[-3.5,112.1],[-3.0,111.7],[-2.9,110.2],[-1.6,110.1],[-0.5,109.1],[0.4,109.0],[1.3,109.1],[2.0,109.7],[1.3,109.8],[0.8,110.5],[0.9,111.8],[1.5,112.9],[1.2,113.8],[1.4,114.6],[4.3,115.9],[4.1,117.9]],[[-2.8,129.4],[-3.1,130.5],[-3.9,130.8],[-3.4,130.0],[-3.4,127.9],[-2.8,128.1],[-2.8,129.4]],[[-3.8,126.9],[-3.6,126.2],[-3.2,126.0],[-3.1,127.0],[-3.5,127.2],[-3.8,126.9]],[[2.2,127.9],[1.6,128.0],[1.5,128.6],[1.1,128.7],[0.3,128.6],[0.4,128.1],[-0.3,128.0],[-0.8,128.4],[-0.9,128.1],[1.0,127.4],[2.2,127.9]],[[0.9,122.9],[0.9,124.1],[1.6,125.1],[1.4,125.2],[0.4,124.4],[0.2,120.2],[-0.5,120.0],[-1.4,120.9],[-1.0,121.5],[-0.6,123.3],[-1.1,123.3],[-0.9,122.8],[-1.5,122.4],[-1.9,121.5],[-3.2,122.5],[-3.5,122.3],[-4.7,123.2],[-5.3,123.2],[-5.6,122.6],[-5.3,122.2],[-4.5,122.7],[-4.9,121.7],[-4.6,121.5],[-4.2,121.6],[-3.6,120.9],[-2.6,121.0],[-2.9,120.3],[-5.5,120.4],[-5.7,119.8],[-5.4,119.4],[-4.5,119.7],[-3.5,119.5],[-3.5,119.1],[-2.8,118.8],[0.2,119.8],[1.3,120.9],[0.9,122.9]],[[-10.3,120.3],[-9.6,119.0],[-9.4,119.9],[-10.0,120.8],[-10.2,120.7],[-10.3,120.3]],[[-8.5,121.3],[-8.1,122.9],[-8.6,122.8],[-8.9,121.3],[-8.8,119.9],[-8.4,119.9],[-8.2,120.7],[-8.5,121.3]],[[-8.4,118.3],[-8.3,118.9],[-8.7,119.1],[-9.0,116.7],[-8.5,117.1],[-8.4,117.6],[-8.1,117.9],[-8.4,118.3]],[[-6.4,108.5],[-6.8,108.6],[-6.9,110.5],[-6.5,110.8],[-6.9,112.6],[-7.6,113.0],[-7.8,114.5],[-8.4,115.7],[-8.8,114.6],[-8.3,113.5],[-8.3,111.5],[-7.4,106.5],[-6.9,106.3],[-6.9,105.4],[-5.9,106.1],[-6.4,108.5]],[[-1.1,104.4],[-2.3,104.9],[-2.4,105.6],[-3.1,106.1],[-5.9,105.8],[-5.9,104.7],[-4.2,102.6],[-2.8,101.4],[-0.7,100.1],[0.2,99.3],[1.8,98.6],[5.0,95.4],[5.5,95.3],[5.2,97.5],[2.1,100.6],[2.1,101.7],[1.4,102.5],[0.6,103.1],[0.1,103.8],[-0.7,103.4],[-1.1,104.4]],[[-52.6,-68.6],[-53.9,-67.8],[-54.7,-65.0],[-55.2,-65.5],[-55.2,-66.5],[-54.9,-67.0],[-54.9,-68.6],[-52.6,-68.6]],[[-30.2,-57.6],[-34.4,-58.5],[-35.3,-57.2],[-36.0,-57.4],[-36.4,-56.7],[-36.9,-56.8],[-38.2,-57.7],[-38.7,-59.2],[-38.8,-62.3],[-40.7,-62.1],[-41.0,-62.7],[-41.2,-63.8],[-40.8,-64.7],[-41.1,-65.1],[-42.1,-65.0],[-42.4,-64.3],[-42.0,-63.8],[-42.6,-63.5],[-43.5,-65.2],[-45.0,-65.6],[-45.0,-66.5],[-45.6,-67.3],[-46.3,-67.6],[-47.0,-66.6],[-47.2,-65.6],[-48.1,-66.0],[-48.7,-67.2],[-49.9,-67.8],[-50.7,-69.1],[-51.8,-68.8],[-52.3,-68.1],[-52.0,-71.9],[-51.4,-72.3],[-50.7,-72.3],[-50.7,-73.0],[-50.4,-73.3],[-49.3,-73.4],[-48.9,-72.6],[-48.2,-72.3],[-47.7,-72.4],[-45.6,-71.6],[-45.0,-71.7],[-44.8,-71.2],[-44.2,-71.8],[-43.8,-71.5],[-43.4,-71.9],[-42.3,-72.1],[-42.1,-71.7],[-40.8,-71.9],[-38.9,-71.4],[-38.6,-70.8],[-36.7,-71.1],[-36.0,-70.4],[-35.2,-70.4],[-34.2,-69.8],[-33.3,-69.8],[-31.4,-70.5],[-30.3,-69.9],[-29.4,-70.0],[-28.5,-69.7],[-26.9,-68.3],[-26.5,-68.6],[-24.5,-68.4],[-24.0,-67.3],[-22.7,-67.1],[-21.8,-66.3],[-22.1,-65.0],[-22.8,-64.4],[-22.0,-64.0],[-22.0,-62.8],[-23.9,-60.8],[-25.2,-57.8],[-25.6,-57.6],[-27.1,-58.6],[-27.5,-56.5],[-27.4,-55.7],[-26.6,-54.8],[-25.7,-54.6],[-25.5,-54.1],[-26.1,-53.6],[-26.9,-53.6],[-27.9,-55.2],[-30.2,-57.6]],[[-52.6,-68.6],[-54.9,-68.6],[-54.9,-67.0],[-55.6,-68.1],[-55.1,-71.0],[-54.0,-73.3],[-52.8,-74.7],[-54.1,-71.1],[-52.9,-70.3],[-52.5,-69.3],[-52.6,-68.6]],[[-17.6,-69.6],[-19.0,-69.0],[-19.4,-68.4],[-20.4,-68.8],[-22.9,-67.8],[-22.7,-67.1],[-23.0,-67.0],[-24.0,-67.3],[-24.5,-68.4],[-26.5,-68.6],[-26.9,-68.3],[-28.5,-69.7],[-29.4,-70.0],[-30.3,-69.9],[-31.4,-70.5],[-33.3,-69.8],[-34.2,-69.8],[-35.2,-70.4],[-36.0,-70.4],[-36.7,-71.1],[-38.6,-70.8],[-38.9,-71.4],[-40.8,-71.9],[-42.1,-71.7],[-42.3,-72.1],[-43.4,-71.9],[-43.8,-71.5],[-44.2,-71.8],[-44.8,-71.2],[-45.0,-71.7],[-45.6,-71.6],[-47.7,-72.4],[-48.2,-72.3],[-48.9,-72.6],[-49.3,-73.4],[-50.4,-73.3],[-50.7,-73.0],[-50.7,-72.3],[-51.4,-72.3],[-52.0,-71.9],[-52.3,-68.6],[-52.3,-69.5],[-52.9,-70.8],[-53.8,-71.0],[-53.9,-71.4],[-52.3,-74.9],[-48.7,-75.6],[-47.7,-75.2],[-46.9,-74.1],[-46.6,-75.6],[-45.8,-74.7],[-44.1,-74.4],[-44.5,-73.2],[-42.4,-72.7],[-42.1,-73.4],[-43.4,-73.7],[-43.2,-74.3],[-39.9,-73.7],[-39.3,-73.2],[-37.2,-73.6],[-37.1,-73.2],[-32.4,-71.4],[-30.9,-71.7],[-30.1,-71.4],[-28.9,-71.5],[-27.6,-70.9],[-21.4,-70.1],[-18.3,-70.4],[-17.6,-69.6]],[[-4.5,29.3],[-6.5,29.6],[-7.1,30.2],[-8.3,30.7],[-8.5,28.7],[-9.2,28.4],[-9.6,28.7],[-11.8,28.4],[-12.4,29.3],[-12.2,29.6],[-13.3,29.7],[-13.2,28.9],[-12.3,28.2],[-12.1,27.4],[-11.6,27.2],[-11.9,26.6],[-11.8,25.8],[-11.3,25.4],[-11.3,24.3],[-11.0,24.3],[-11.1,22.2],[-7.3,21.7],[-7.3,20.5],[-6.9,20.6],[-6.9,20.1],[-7.2,19.4],[-8.0,19.0],[-8.1,17.5],[-5.9,16.3],[-6.1,12.3],[-5.8,12.2],[-5.0,12.6],[-4.5,13.6],[-4.5,14.1],[-5.0,14.6],[-3.5,16.0],[-2.7,16.0],[-1.7,16.4],[-0.4,17.6],[4.2,18.5],[5.0,19.5],[4.0,22.4],[4.7,22.8],[4.6,23.3],[5.1,24.4],[4.9,25.1],[5.3,25.7],[5.2,27.4],[4.4,28.0],[4.3,28.4],[4.6,29.7],[3.5,30.8],[2.3,30.8],[2.2,31.2],[0.6,29.9],[-2.8,29.0],[-4.5,29.3]],[[-1.7,41.6],[-0.9,41.0],[2.8,41.0],[4.2,42.1],[4.3,42.8],[5.0,43.7],[5.0,45.0],[9.5,48.9],[11.4,48.9],[12.0,51.1],[10.6,51.0],[9.2,50.6],[5.3,48.6],[2.9,46.6],[0.3,43.1],[-1.7,41.6]],[[-4.7,39.2],[-3.7,37.8],[-3.1,37.7],[-0.9,33.9],[0.1,33.9],[1.9,35.0],[4.2,34.0],[5.5,35.3],[5.3,35.8],[4.8,35.8],[4.4,36.2],[4.4,36.9],[3.6,38.1],[3.4,39.6],[4.3,40.8],[3.9,41.2],[3.9,41.9],[2.8,41.0],[-0.9,41.0],[-1.7,41.6],[-2.6,40.3],[-4.3,39.6],[-4.7,39.2]],[[8.2,24.6],[9.0,23.5],[10.1,23.6],[10.7,23.0],[12.6,22.3],[12.6,21.9],[14.1,22.5],[14.3,22.3],[15.7,23.0],[15.6,23.9],[20,23.9],[20.0,25],[22,25],[22,36.9],[18.6,37.5],[18.0,38.4],[17.0,36.9],[13.6,36.3],[10.9,34.7],[10.6,34.3],[8.7,34.0],[10.3,33.7],[10.7,33.2],[12.2,33.2],[12.2,32.7],[12.0,32.1],[11.1,32.4],[9.8,31.4],[9.7,30.8],[10.3,30.0],[9.4,29.0],[9.5,26.8],[10.4,25.8],[10.3,25.1],[8.9,24.5],[8.6,23.9],[8.2,24.6]],[[19.6,23.8],[15.6,23.9],[15.7,23.0],[14.3,22.3],[14.1,22.5],[12.6,21.9],[12.6,22.3],[11.1,22.9],[10.6,21.7],[9.5,21.0],[9.0,20.1],[9.0,18.8],[8.6,18.9],[7.9,18.0],[7.4,15.3],[7.7,15.4],[8.8,15.0],[9.5,14.0],[10.0,14.2],[10.0,15.5],[10.9,14.9],[13.3,14.6],[13.4,14.0],[14.0,14.0],[14.4,13.5],[15.7,14.0],[16.6,15.2],[20.4,15.9],[21.3,15.1],[22.9,14.9],[23.4,15.9],[19.6,23.8]],[[19.7,-71.7],[18.8,-71.7],[18.6,-71.9],[18.0,-71.7],[18.0,-73.9],[18.3,-74.5],[18.7,-74.4],[18.4,-72.7],[18.7,-72.3],[19.5,-72.8],[19.6,-73.4],[19.9,-73.2],[19.7,-71.7]],[[18.0,-71.7],[18.6,-71.9],[19.9,-71.6],[19.6,-70.0],[19.3,-69.8],[19.3,-69.2],[19.0,-69.3],[18.6,-68.3],[18.2,-68.7],[18.4,-70.0],[18.2,-70.5],[18.4,-70.7],[17.6,-71.4],[18.0,-71.7]],[[71.1,178.7],[71.5,180],[70.8,180],[70.8,178.9],[71.1,178.7]],[[46.4,49.1],[45.8,48.6],[45.6,47.7],[44.6,46.7],[43.7,47.6],[43.0,47.5],[41.8,48.6],[41.2,47.8],[42.1,45.8],[42.5,45.5],[42.6,43.9],[43.2,42.4],[43.4,40.0],[45.2,36.7],[45.4,37.4],[46.2,38.2],[46.6,37.7],[47.0,39.1],[47.3,39.1],[47.1,38.2],[47.5,38.3],[47.9,39.7],[48.8,39.7],[49.6,40.1],[49.9,38.0],[50.4,37.4],[50.2,36.6],[50.6,35.4],[51.2,35.0],[51.3,34.2],[51.8,34.4],[52.3,33.8],[52.1,31.8],[53.1,31.3],[53.4,32.7],[53.8,31.7],[54.8,30.8],[55.6,30.9],[55.7,29.4],[56.2,28.2],[57.2,27.8],[57.5,27.3],[57.8,27.7],[58.7,27.4],[59.3,28.1],[59.5,28.0],[60.0,29.1],[60.5,28.1],[62.4,31.1],[62.9,31.5],[63.6,30.0],[64.2,30.4],[64.9,29.5],[65.8,30.2],[66.9,29.1],[67.7,30.0],[68.4,28.4],[69.1,28.6],[69.9,32.1],[69.3,33.8],[69.1,36.5],[67.5,41.1],[66.8,41.1],[66.0,38.4],[66.8,33.9],[66.6,33.2],[65.9,34.8],[64.4,34.9],[63.8,37.0],[64.3,37.1],[64.8,36.5],[65.1,37.2],[64.5,39.6],[64.8,40.4],[65.5,39.8],[66.5,42.1],[66.1,43.9],[66.8,44.5],[67.4,43.7],[68.0,44.2],[68.6,43.5],[68.2,46.2],[67.7,46.8],[67.6,45.6],[67.0,45.6],[66.7,46.3],[66.9,47.9],[67.5,48.1],[68.9,53.7],[68.8,54.5],[68.2,53.5],[68.1,54.7],[68.4,55.4],[68.5,57.3],[68.9,58.8],[68.3,59.9],[68.9,61.1],[69.5,60.0],[69.8,60.5],[69.5,63.5],[68.1,68.5],[68.6,69.2],[69.4,68.1],[69.5,66.9],[69.9,67.3],[71.0,66.7],[71.9,68.5],[72.8,69.2],[73.0,69.9],[72.8,72.6],[72.2,72.8],[71.4,71.8],[71.1,72.5],[70.4,72.8],[69.0,72.6],[68.4,73.7],[67.7,73.2],[66.3,71.3],[66.2,72.4],[66.8,73.9],[67.3,74.2],[67.8,75.1],[68.3,74.5],[69.0,74.9],[69.1,73.8],[69.6,73.6],[70.6,74.4],[71.4,73.1],[72.1,74.9],[72.8,74.7],[72.9,75.2],[72.3,75.7],[71.3,75.3],[71.2,76.4],[71.9,75.9],[72.3,77.6],[72.3,79.7],[71.8,81.5],[72.6,80.6],[73.6,80.5],[73.9,86.8],[74.5,86.0],[75.1,87.2],[75.8,92.9],[76.0,93.2],[75.9,96.7],[76.4,98.9],[76.4,100.8],[77.3,102.0],[77.7,104.4],[77.4,106.1],[77.1,104.7],[77.0,107.0],[76.5,107.2],[76.7,111.1],[75.8,114.1],[75.3,113.9],[74.2,109.4],[73.8,112.1],[74.0,113.0],[73.3,113.5],[73.8,115.6],[73.6,118.8],[73.1,119.0],[73.0,123.2],[73.7,123.3],[73.6,127.0],[73.0,128.6],[72.4,129.1],[72.0,128.5],[71.2,129.7],[70.8,131.3],[71.8,132.3],[71.4,133.9],[71.7,135.6],[71.3,137.5],[71.6,138.2],[71.5,139.9],[72.4,139.1],[72.8,140.5],[72.2,149.5],[71.6,150.4],[70.8,153.0],[70.9,159.0],[70.5,159.8],[69.7,159.7],[69.4,160.9],[69.6,167.8],[68.7,169.6],[69.0,170.8],[69.7,170.0],[70.1,170.5],[69.9,175.7],[69.0,180],[65.0,180],[64.5,178.7],[64.6,177.4],[63.0,179.4],[62.3,179.2],[62.5,177.4],[61.7,173.7],[60.3,170.7],[59.9,170.3],[60.6,168.9],[59.8,166.3],[60.2,165.8],[59.7,164.9],[59.9,163.5],[59.2,163.2],[58.2,162.0],[57.8,162.1],[57.6,163.2],[56.2,163.1],[56.1,162.1],[55.3,161.7],[54.9,162.1],[54.3,160.4],[53.2,160.0],[53.0,158.5],[51.9,158.2],[51.0,156.8],[55.4,155.4],[56.8,155.9],[57.4,156.8],[57.8,156.8],[58.1,158.4],[60.3,161.9],[61.1,163.7],[62.6,164.5],[62.5,163.3],[61.6,162.7],[60.5,160.1],[61.8,159.3],[61.4,156.7],[59.8,154.2],[59.1,155.0],[58.8,151.3],[59.5,151.3],[59.7,149.8],[59.2,148.5],[59.3,145.5],[59.0,142.2],[54.7,135.1],[54.6,136.7],[54.0,137.2],[53.8,138.2],[54.3,138.8],[54.2,139.9],[53.1,141.3],[52.2,141.4],[51.2,140.6],[48.4,140.1],[46.3,138.2],[43.4,134.9],[42.8,133.5],[42.8,132.9],[43.3,132.3],[42.2,130.8],[42.9,130.6],[42.9,131.1],[44.1,131.3],[45.0,131.0],[45.3,131.9],[45.1,133.1],[48.5,135.0],[47.8,132.5],[47.8,131.0],[48.7,130.6],[49.4,129.4],[49.8,127.7],[52.8,125.9],[53.5,123.6],[53.3,121.0],[52.8,120.2],[52.5,120.7],[52.0,120.7],[50.6,119.3],[50.1,119.3],[49.5,117.9],[49.9,116.7],[49.8,115.5],[50.2,114.4],[49.5,112.9],[49.1,110.7],[49.3,108.5],[50.3,106.9],[50.1,103.7],[50.5,102.3],[51.3,102.1],[52.0,98.9],[51.0,97.8],[50.4,98.2],[49.7,97.3],[50.0,94.8],[50.5,94.1],[50.8,92.2],[49.5,88.8],[49.2,87.4],[49.8,86.8],[49.7,85.5],[51.1,83.4],[50.8,81.9],[51.4,80.6],[50.9,80.0],[53.4,77.8],[54.2,76.5],[54.5,76.9],[53.5,74.4],[53.5,73.4],[54.0,73.5],[54.4,72.2],[54.1,71.2],[55.2,70.9],[55.4,69.1],[54.4,65.2],[54.0,61.4],[53.7,61.0],[53.0,61.7],[52.7,60.7],[52.4,60.9],[52.0,60.0],[51.3,61.6],[50.8,61.3],[50.8,59.9],[50.5,59.6],[51.1,58.4],[51.0,56.8],[50.6,55.7],[51.7,52.3],[51.7,50.8],[50.6,48.7],[49.9,48.6],[50.5,47.5],[48.4,46.5],[47.7,47.3],[47.7,48.1],[47.1,48.7],[46.6,48.6],[46.4,49.1]],[[81.0,93.8],[81.3,95.9],[79.8,100.2],[78.9,99.9],[79.0,95.0],[79.4,93.3],[80.1,92.5],[80.3,91.2],[81.0,93.8]],[[79.3,102.8],[78.7,105.4],[78.3,105.1],[77.9,99.4],[79.2,101.3],[79.3,102.8]],[[76.1,138.8],[75.6,145.1],[74.8,144.3],[74.6,139.0],[75.3,137.0],[75.9,137.5],[76.1,138.8]],[[75.3,148.2],[75.1,150.7],[74.7,149.6],[74.8,148.0],[75.2,146.1],[75.5,146.4],[75.3,148.2]],[[73.4,139.9],[73.9,142.1],[73.2,143.6],[73.4,139.9]],[[80.6,44.8],[80.8,48.3],[80.5,48.5],[80.9,50.0],[80.7,51.5],[80.0,47.6],[80.2,46.5],[80.6,47.1],[80.6,44.8]],[[54.3,22.7],[54.4,19.7],[54.9,19.9],[55.2,21.3],[54.9,22.8],[54.3,22.7]],[[73.7,53.5],[74.6,55.9],[75.1,55.6],[76.3,61.2],[76.9,68.2],[76.5,68.9],[75.3,61.6],[74.3,58.5],[72.4,55.4],[71.5,55.6],[70.7,57.5],[70.8,53.7],[71.2,53.4],[71.5,51.6],[72.0,51.5],[72.2,52.5],[72.8,52.4],[73.6,54.4],[73.7,53.5]],[[53.7,142.9],[51.8,143.2],[49.0,144.7],[49.3,143.2],[47.9,142.6],[46.8,143.5],[46.1,143.5],[46.7,142.7],[46.0,142.1],[48.9,141.9],[51.0,142.2],[51.9,141.6],[53.3,141.7],[53.8,142.6],[54.2,142.2],[54.4,142.7],[53.7,142.9]],[[67.2,-174.9],[66.6,-175.0],[66.3,-174.3],[67.1,-174.6],[66.9,-171.9],[66.0,-169.9],[65.5,-170.9],[65.4,-172.5],[64.5,-172.6],[64.3,-173.0],[64.9,-176.0],[65.4,-176.2],[65.4,-178.4],[65.7,-178.9],[66.1,-178.7],[65.9,-179.9],[65.4,-179.4],[65.0,-180],[69.0,-180],[67.2,-174.9]],[[70.9,-178.7],[70.8,-180],[71.5,-180],[71.3,-177.6],[70.9,-178.7]],[[46.0,33.4],[46.2,33.7],[45.4,35.5],[45.5,36.5],[45.1,36.3],[44.4,33.9],[44.6,33.3],[45.0,33.5],[45.3,32.5],[46.0,33.4]],[[26.8,-79.0],[26.8,-77.8],[26.6,-77.8],[26.4,-78.9],[26.8,-79.0]],[[27.0,-77.8],[26.6,-77],[25.9,-77.2],[27.0,-77.8]],[[25.2,-78.2],[25.2,-77.9],[23.8,-77.5],[23.7,-77.8],[24.6,-78.4],[25.2,-78.2]],[[-51.9,-61.2],[-51.2,-60],[-51.5,-59.1],[-51.1,-58.5],[-51.5,-57.8],[-51.9,-58.0],[-52.2,-59.4],[-51.9,-59.9],[-52.3,-60.7],[-51.9,-61.2]],[[79.7,15.1],[80.0,15.5],[80.1,17.0],[79.0,21.5],[78.6,19.0],[77.8,18.5],[77.6,17.6],[76.8,17.1],[76.8,15.9],[77.4,13.8],[77.7,14.7],[78.9,11.2],[79.7,10.4],[80.0,13.2],[79.7,13.7],[79.7,15.1]],[[69.6,31.1],[69.1,28.6],[69.8,29.0],[70.2,27.7],[69.8,26.2],[69.1,25.7],[68.6,24.7],[68.8,22.4],[69.4,21.2],[69.1,20.0],[68.4,19.9],[68.6,18.0],[68.0,17.7],[68.0,16.8],[64.8,13.6],[64.4,13.9],[64.0,13.6],[64.1,12.6],[63.1,11.9],[61.8,12.0],[61.3,12.6],[60.1,12.3],[58.9,11.0],[59.5,10.4],[58.3,8.4],[58.1,7.0],[58.6,5.7],[62.0,5.0],[62.6,5.9],[63.5,8.6],[64.5,10.5],[67.8,14.8],[69.8,19.2],[70.3,21.4],[70.2,23.0],[71.0,24.5],[71.2,28.2],[70.5,31.3],[70.2,30.0],[69.6,31.1]],[[80.1,27.4],[79.5,25.9],[79.4,23.0],[79.6,20.1],[79.8,19.9],[79.9,18.5],[80.3,17.4],[80.6,20.5],[80.4,21.9],[80.7,22.9],[80.1,27.4]],[[77.9,24.7],[77.4,22.5],[77.7,20.7],[77.9,21.4],[78.3,20.8],[78.5,22.9],[78.1,23.3],[77.9,24.7]],[[82.6,-46.8],[83.2,-43.4],[83.2,-39.9],[83.5,-38.6],[83.5,-27.1],[82.7,-20.8],[82.3,-22.7],[82.0,-31.4],[82.1,-27.9],[81.8,-24.8],[82.1,-22.9],[81.7,-22.1],[81.2,-23.2],[81.9,-15.8],[81.7,-12.8],[81.3,-12.2],[80.3,-16.9],[80.2,-20.0],[80.1,-17.7],[78.8,-19.7],[77.6,-19.7],[77.0,-18.5],[76.6,-21.7],[76.1,-19.8],[75.2,-19.6],[75.2,-20.7],[74.3,-19.4],[74.2,-21.6],[73.8,-20.4],[73.5,-20.8],[73.3,-23.6],[72.6,-22.3],[72.2,-22.3],[72.6,-24.3],[72.3,-24.8],[71.5,-22.1],[70.7,-21.8],[70.5,-23.5],[71.4,-25.5],[70.8,-25.2],[70.2,-26.4],[70.1,-22.3],[68.5,-27.7],[68.1,-31.8],[66.7,-34.2],[66.0,-36.4],[65.5,-39.8],[64.8,-40.7],[64.1,-40.7],[63.5,-41.2],[62.7,-42.8],[61.9,-42.4],[60.1,-43.4],[60.0,-44.8],[60.9,-46.3],[60.9,-48.3],[63.6,-51.6],[64.3,-52.1],[65.2,-52.3],[66.1,-53.7],[66.8,-53.3],[67.2,-54.0],[68.4,-53.0],[68.7,-51.5],[69.9,-50.9],[69.3,-53.5],[69.6,-54.7],[70.3,-54.8],[70.8,-54.4],[70.6,-51.4],[71.5,-54.0],[71.7,-55.8],[72.6,-54.7],[74.7,-57.3],[75.1,-58.6],[75.5,-58.6],[76.1,-61.3],[76.1,-68.5],[77.0,-71.4],[77.4,-66.8],[78.0,-73.3],[78.4,-73.2],[79.4,-65.7],[79.8,-65.3],[80.1,-68.0],[80.5,-67.2],[81.3,-62.2],[81.8,-62.7],[82.2,-57.2],[82.2,-54.1],[81.9,-53.0],[82.4,-50.4],[81.7,-44.5],[82.2,-46.9],[82.6,-46.8]],[[-48.6,68.9],[-49.3,70.6],[-49.7,70.3],[-49.8,68.7],[-48.6,68.9]],[[-8.9,125.0],[-8.4,125.9],[-8.4,127.3],[-9.4,125.1],[-8.9,125.0]],[[-28.6,16.3],[-28.1,16.8],[-28.8,17.4],[-29.0,18.5],[-28.5,19.9],[-24.8,19.9],[-25.9,20.8],[-26.8,20.9],[-26.7,21.6],[-25.3,23.3],[-25.7,24.2],[-25.5,25.7],[-24.7,25.9],[-24.6,26.5],[-23.6,27.1],[-22.1,29.4],[-22.3,31.2],[-24.4,31.9],[-25.8,31.8],[-25.7,31.0],[-26.7,30.7],[-27.3,31.3],[-27.2,31.9],[-26.7,32.1],[-26.7,32.8],[-28.8,32.2],[-32.8,28.2],[-33.9,25.8],[-33.9,22.6],[-34.8,20.1],[-34.1,18.4],[-32.6,17.9],[-32.4,18.2],[-31.7,18.2],[-28.6,16.3]],[[-29.0,29.0],[-28.6,28.5],[-28.9,28.1],[-29.9,27.0],[-30.6,27.7],[-30.5,28.1],[-30.1,28.8],[-29.3,29.3],[-29.0,29.0]],[[-29.0,29.0],[-29.3,29.3],[-30.1,28.8],[-30.5,28.1],[-30.6,27.7],[-29.9,27.0],[-28.9,28.1],[-28.6,28.5],[-29.0,29.0]],[[32.5,-117.1],[32.7,-114.7],[32.5,-114.8],[31.3,-111.0],[31.3,-108.2],[31.8,-108.2],[31.8,-106.5],[30.6,-105.0],[29.6,-104.5],[29.3,-103.9],[29.0,-103.1],[29.8,-102.5],[29.8,-101.7],[29.4,-101.0],[27.5,-99.5],[26.4,-99.0],[25.9,-97.1],[24.3,-97.7],[22.4,-97.9],[20.6,-97.2],[18.8,-95.9],[18.6,-94.8],[18.1,-94.4],[18.9,-91.4],[19.3,-90.8],[21.0,-90.3],[21.5,-87.1],[20.8,-86.8],[19.6,-87.6],[19.5,-87.4],[18.3,-87.8],[18.5,-88.5],[17.9,-88.8],[17.8,-91.0],[17.3,-91.0],[17.3,-91.5],[16.4,-90.4],[16.1,-90.5],[16.1,-91.7],[15.3,-92.2],[14.5,-92.2],[15.9,-93.9],[16.2,-94.7],[15.7,-96.6],[17.2,-100.8],[17.9,-101.9],[18.3,-103.5],[19.9,-105.5],[20.4,-105.7],[20.5,-105.4],[21.4,-105.3],[22.8,-106.0],[25.2,-108.4],[25.6,-109.3],[26.4,-109.3],[27.2,-110.4],[27.9,-110.6],[27.9,-111.2],[29.0,-112.2],[31.2,-113.1],[31.8,-114.8],[30.2,-114.7],[26.7,-111.6],[24.3,-110.7],[24.3,-110.2],[23.4,-109.4],[22.8,-110.0],[23.4,-110.3],[24.7,-112.2],[26.0,-112.3],[27.7,-115.1],[27.7,-114.6],[28.6,-114.2],[29.6,-115.5],[32.5,-117.1]],[[-30.2,-57.6],[-30.1,-57.0],[-32.0,-53.8],[-32.7,-53.2],[-33.2,-53.7],[-33.8,-53.4],[-34.4,-53.8],[-35.0,-54.9],[-34.9,-56.2],[-34.5,-57.8],[-33.9,-58.4],[-30.2,-57.6]],[[-33.8,-53.4],[-33.2,-53.7],[-32.7,-53.2],[-32.0,-53.8],[-30.1,-57.0],[-30.2,-57.6],[-27.9,-55.2],[-26.9,-53.6],[-26.1,-53.6],[-25.5,-54.1],[-25.7,-54.6],[-24.0,-54.3],[-24.0,-55.4],[-22.4,-55.8],[-22.1,-57.9],[-20.7,-57.9],[-20.2,-58.2],[-20.0,-57.9],[-19.4,-57.9],[-18.2,-57.5],[-17.6,-57.7],[-17.3,-58.3],[-16.3,-58.2],[-16.3,-60.2],[-15.1,-60.5],[-15.1,-60.3],[-13.8,-60.5],[-13.5,-61.7],[-12.6,-63.2],[-12.5,-64.3],[-11.6,-65.4],[-9.8,-65.3],[-9.9,-66.6],[-11.0,-68.3],[-11.0,-70.5],[-9.5,-70.5],[-10.1,-71.3],[-10.1,-72.2],[-9.5,-72.6],[-9.5,-73.2],[-9.0,-73.0],[-7.5,-74.0],[-6.9,-73.7],[-6.6,-73.1],[-5.3,-72.9],[-4.3,-70.8],[-4.3,-69.9],[-1.1,-69.4],[-0.2,-70.0],[0.5,-70.0],[0.6,-69.3],[1.0,-69.2],[1.1,-69.8],[1.7,-69.8],[1.7,-67.9],[2.0,-67.5],[1.1,-67.1],[0.7,-66.3],[0.8,-65.5],[2.2,-63.4],[2.5,-64.3],[3.8,-64.4],[4.1,-64.8],[3.8,-63.1],[4.5,-61.0],[4.9,-60.6],[5.2,-60.7],[5.0,-60.0],[4.6,-60.1],[4.0,-59.5],[2.8,-60.0],[1.8,-59.6],[1.3,-59.0],[1.3,-58.5],[1.9,-57.3],[1.8,-56.0],[2.5,-56.0],[2.1,-52.9],[4.2,-51.7],[4.2,-51.3],[1.9,-50.5],[1.7,-50.0],[1.0,-49.9],[0.2,-50.7],[-0.1,-50.4],[-0.2,-48.6],[-1.2,-48.6],[-0.6,-47.8],[-1.6,-44.9],[-2.1,-44.4],[-2.7,-44.6],[-2.4,-43.4],[-2.9,-41.5],[-2.9,-40.0],[-4.8,-37.2],[-5.1,-35.6],[-5.5,-35.2],[-7.3,-34.7],[-9.0,-35.1],[-13.1,-38.7],[-17.9,-39.3],[-19.6,-39.8],[-20.9,-40.8],[-21.9,-40.9],[-22.4,-41.8],[-23.0,-42.0],[-23.4,-44.6],[-24.9,-47.6],[-25.9,-48.5],[-27.2,-48.5],[-28.7,-48.9],[-33.8,-53.4]],[[-11.0,-69.5],[-11.0,-68.3],[-9.9,-66.6],[-9.8,-65.3],[-11.6,-65.4],[-12.5,-64.3],[-12.6,-63.2],[-13.5,-61.7],[-13.8,-60.5],[-15.1,-60.3],[-15.1,-60.5],[-16.3,-60.2],[-16.3,-58.2],[-17.3,-58.3],[-17.6,-57.7],[-18.2,-57.5],[-19.4,-57.9],[-20.0,-57.9],[-20.2,-58.2],[-19.9,-58.2],[-19.4,-59.1],[-19.6,-61.8],[-22.2,-62.7],[-22.0,-64.0],[-22.8,-64.4],[-22.1,-65.0],[-21.8,-66.3],[-22.7,-67.1],[-22.9,-67.8],[-20.4,-68.8],[-19.4,-68.4],[-19.0,-69.0],[-17.6,-69.6],[-16.5,-69.0],[-15.7,-69.4],[-15.3,-69.2],[-15.0,-69.3],[-14.5,-68.9],[-12.6,-68.7],[-11.0,-69.5]],[[-4.3,-69.9],[-4.3,-70.8],[-5.3,-72.9],[-6.6,-73.1],[-6.9,-73.7],[-7.5,-74.0],[-9.0,-73.0],[-9.5,-73.2],[-9.5,-72.6],[-10.1,-72.2],[-10.1,-71.3],[-9.5,-70.5],[-11.0,-70.5],[-11.0,-69.5],[-12.6,-68.7],[-14.5,-68.9],[-15.0,-69.3],[-15.3,-69.2],[-15.7,-69.4],[-16.5,-69.0],[-18.1,-69.9],[-18.3,-70.4],[-17.8,-71.4],[-17.4,-71.5],[-14.6,-76.0],[-13.8,-76.4],[-13.5,-76.3],[-7.2,-79.8],[-6.1,-81.2],[-5.7,-80.9],[-4.7,-81.4],[-4.0,-81.1],[-3.4,-80.3],[-4.4,-80.4],[-4.5,-79.6],[-5.0,-79.2],[-4.5,-78.6],[-3.0,-77.8],[-2.6,-76.6],[-1.6,-75.5],[-0.9,-75.2],[-0.2,-75.4],[-0.1,-75.1],[-1.3,-73.7],[-2.3,-73.1],[-2.3,-70.8],[-2.7,-70.0],[-3.7,-70.7],[-4.3,-69.9]],[[1.3,-66.9],[1.1,-67.1],[2.0,-67.5],[1.7,-67.9],[1.7,-69.8],[1.1,-69.8],[1.0,-69.2],[0.6,-69.3],[0.5,-70.0],[-0.2,-70.0],[-1.1,-69.4],[-4.3,-69.9],[-3.7,-70.7],[-2.7,-70.0],[-2.3,-70.8],[-2.3,-73.1],[-1.3,-73.7],[-0.1,-75.1],[0.4,-76.3],[0.4,-77.4],[1.7,-79.0],[1.8,-78.6],[2.6,-78.4],[2.7,-77.9],[3.8,-77.1],[4.1,-77.5],[5.8,-77.3],[7.2,-77.9],[7.7,-77.8],[7.9,-77.2],[8.5,-77.5],[9.4,-75.7],[10.6,-75.5],[11.1,-74.9],[11.2,-73.4],[12.4,-71.8],[12.4,-71.4],[12.1,-71.1],[11.8,-71.3],[11.6,-72.0],[10.5,-72.9],[9.2,-73.3],[9.1,-72.8],[8.4,-72.4],[7.4,-72.4],[7.0,-72.0],[7.0,-70.1],[6.1,-69.4],[6.1,-67.3],[4.5,-67.8],[3.3,-67.3],[2.8,-67.8],[2.3,-67.2],[1.3,-66.9]],[[8.7,-77.4],[7.9,-77.2],[7.7,-77.8],[7.2,-77.9],[8.1,-78.4],[8.3,-78.2],[9.0,-79.1],[8.3,-80.4],[7.5,-80.0],[7.2,-80.9],[7.8,-81.1],[7.7,-81.5],[8.1,-81.7],[8.3,-82.8],[8.1,-82.9],[9.5,-82.9],[9.6,-82.5],[9.0,-82.2],[8.8,-81.4],[9.6,-79.6],[9.6,-79.0],[8.7,-77.4]],[[9.6,-82.5],[9.5,-82.9],[8.9,-82.7],[8.2,-83.0],[8.4,-83.5],[9.1,-83.6],[10.1,-85.0],[9.6,-85.1],[9.9,-85.7],[10.8,-85.7],[10.9,-85.9],[11.2,-85.6],[10.7,-83.9],[10.9,-83.7],[9.6,-82.5]],[[10.9,-83.7],[10.7,-83.9],[11.1,-85.7],[12.9,-87.7],[13.3,-86.7],[13.8,-86.8],[14.0,-86.1],[13.8,-85.8],[14.8,-84.9],[14.6,-84.4],[15.0,-83.1],[11.4,-83.9],[10.9,-83.7]],[[15.0,-83.1],[14.6,-84.4],[14.8,-84.9],[13.8,-85.8],[14.0,-86.1],[13.8,-86.8],[13.3,-86.7],[13.0,-87.3],[13.4,-87.8],[13.9,-87.9],[13.8,-88.5],[14.4,-89.4],[15.1,-89.2],[15.9,-87.9],[16.0,-85.0],[15.0,-83.1]],[[14.4,-89.4],[13.8,-88.5],[13.8,-87.7],[13.1,-87.9],[13.7,-90.1],[14.4,-89.4]],[[14.5,-92.2],[15.3,-92.2],[16.1,-91.7],[16.1,-90.5],[16.4,-90.4],[17.3,-91.5],[17.3,-91.0],[17.8,-91.0],[17.8,-89.1],[15.9,-89.2],[15.7,-88.2],[15.1,-89.2],[14.4,-89.4],[13.7,-90.1],[13.9,-91.2],[14.5,-92.2]],[[17.8,-89.1],[18.5,-88.5],[18.3,-88.1],[16.5,-88.4],[15.9,-88.9],[15.9,-89.2],[17.8,-89.1]],[[5.2,-60.7],[4.9,-60.6],[4.5,-61.0],[3.8,-63.1],[4.1,-64.8],[3.8,-64.4],[2.5,-64.3],[2.2,-63.4],[0.8,-65.5],[0.7,-66.3],[2.8,-67.8],[3.3,-67.3],[4.5,-67.8],[6.1,-67.3],[6.1,-69.4],[7.0,-70.1],[7.0,-72.0],[7.4,-72.4],[8.4,-72.4],[9.1,-72.8],[9.2,-73.3],[10.5,-72.9],[11.6,-72.0],[11.8,-71.3],[11.4,-71.9],[10.4,-71.6],[9.9,-72.1],[9.1,-71.7],[9.1,-71.3],[9.9,-71.0],[11.0,-71.4],[11.4,-70.2],[11.8,-70.3],[12.2,-69.9],[11.5,-69.6],[11.4,-68.9],[10.6,-68.2],[10.6,-66.2],[10.1,-64.9],[10.6,-64.3],[10.7,-61.9],[10.4,-62.7],[9.9,-62.4],[9.9,-61.6],[9.4,-60.8],[8.6,-60.7],[8.4,-59.8],[7.8,-60.6],[7.4,-60.6],[7.0,-60.3],[6.7,-61.2],[6.0,-61.4],[5.2,-60.7]],[[1.9,-56.5],[1.9,-57.3],[1.3,-58.5],[1.8,-59.6],[2.8,-60.0],[4.0,-59.5],[4.6,-60.1],[5.0,-60.0],[5.2,-60.7],[6.0,-61.4],[6.7,-61.2],[7.0,-60.3],[7.4,-60.6],[7.8,-60.6],[8.4,-59.8],[7.3,-58.5],[6.8,-58.5],[6.0,-57.1],[5.1,-57.3],[4.8,-57.9],[4.1,-58.0],[3.3,-57.6],[3.3,-57.3],[1.9,-56.5]],[[2.3,-54.5],[2.5,-56.0],[1.8,-56.0],[1.9,-56.5],[3.3,-57.3],[3.3,-57.6],[4.1,-58.0],[4.8,-57.9],[5.1,-57.3],[6.0,-57.1],[5.8,-54.0],[4.9,-54.5],[3.6,-54.0],[2.3,-54.5]],[[4.2,-51.7],[2.1,-52.9],[2.3,-54.5],[3.6,-54.0],[4.9,-54.5],[5.8,-54.0],[5.4,-52.9],[4.2,-51.7]],[[49.5,6.2],[49.0,8.1],[47.6,7.5],[47.5,6.7],[46.7,6.0],[46.3,6.0],[46.4,6.5],[46.0,6.8],[45.3,7.1],[45.0,6.7],[44.3,7.0],[44.1,7.5],[43.7,7.4],[43.1,6.5],[43.4,4.6],[43.1,3.1],[42.5,3.0],[42.3,1.8],[42.8,0.7],[42.6,0.3],[43.0,-1.5],[43.4,-1.9],[44.0,-1.4],[46.0,-1.2],[47.6,-3.0],[48.0,-4.5],[48.7,-4.6],[48.9,-3.3],[48.6,-1.6],[49.8,-1.9],[49.3,-1.0],[50.1,1.3],[50.9,1.6],[51.1,2.5],[50.8,2.7],[50.8,3.1],[49.9,4.3],[49.5,6.2]],[[42.6,8.7],[43.0,9.4],[42.2,9.6],[41.4,9.2],[41.6,8.8],[42.3,8.5],[42.6,8.7]],[[-0.2,-75.4],[-0.9,-75.2],[-1.6,-75.5],[-2.6,-76.6],[-3.0,-77.8],[-4.5,-78.6],[-5.0,-79.2],[-4.5,-79.6],[-4.4,-80.4],[-3.4,-80.3],[-2.7,-79.8],[-2.2,-80.0],[-2.7,-80.4],[-2.2,-81.0],[-1.1,-80.9],[-0.9,-80.6],[0.8,-80.1],[1.4,-78.9],[0.8,-77.7],[0.4,-77.4],[0.4,-76.3],[-0.2,-75.4]],[[18.5,-66.3],[18.2,-65.6],[18.0,-65.8],[17.9,-67.2],[18.5,-67.1],[18.5,-66.3]],[[18.5,-77.6],[17.9,-76.2],[17.9,-77.8],[18.2,-78.3],[18.5,-77.6]],[[23.2,-82.3],[23.1,-80.6],[22.4,-79.3],[22.5,-78.3],[21.2,-76.5],[21.0,-75.6],[20.7,-75.7],[20.3,-74.2],[19.9,-75.0],[19.9,-77.8],[20.4,-77.1],[20.7,-78.1],[21.6,-78.7],[22.2,-81.8],[22.4,-82.2],[22.6,-81.8],[22.7,-82.8],[21.9,-84.1],[21.9,-85.0],[22.8,-83.8],[23.2,-82.3]],[[-22.3,31.2],[-22.1,29.4],[-21.5,28.0],[-20.5,27.7],[-19.3,26.2],[-17.7,25.3],[-17.9,27.0],[-16.0,28.9],[-15.5,30.3],[-15.9,30.3],[-15.9,31.2],[-16.7,32.8],[-20.3,32.7],[-22.3,31.2]],[[-22.1,29.4],[-23.6,27.1],[-24.6,26.5],[-24.7,25.9],[-25.5,25.7],[-25.7,24.2],[-25.3,23.3],[-26.7,21.6],[-26.8,20.9],[-25.9,20.8],[-24.8,19.9],[-21.8,19.9],[-21.8,20.9],[-18.3,20.9],[-17.9,23.2],[-18.3,23.6],[-17.7,25.3],[-19.3,26.2],[-20.5,27.7],[-21.5,28.0],[-22.1,29.4]],[[-24.8,19.9],[-28.5,19.9],[-29.0,18.5],[-28.8,17.4],[-28.1,16.8],[-28.6,16.3],[-27.1,15.2],[-22.1,14.3],[-18.1,11.8],[-17.3,11.7],[-17.0,13.5],[-17.4,14.1],[-17.3,18.3],[-17.8,19.0],[-17.9,21.4],[-17.3,24.0],[-17.6,25.1],[-18.3,23.6],[-17.9,23.2],[-18.3,20.9],[-21.8,20.9],[-21.8,19.9],[-24.8,19.9]],[[13.6,-16.7],[14.7,-17.6],[14.9,-17.2],[16.5,-16.1],[16.6,-14.6],[16.0,-13.4],[14.6,-12.2],[12.4,-11.5],[12.6,-15.5],[12.4,-16.7],[13.2,-16.8],[13.5,-13.8],[13.8,-14.0],[13.6,-14.7],[13.9,-15.1],[13.6,-16.7]],[[12.4,-11.5],[14.6,-12.2],[15.4,-11.7],[15.1,-10.7],[15.5,-9.6],[15.5,-5.5],[16.2,-5.3],[25.0,-6.5],[25.0,-4.9],[20.6,1.8],[20.1,2.1],[19.7,3.1],[19.1,3.2],[19.2,4.3],[16.9,4.3],[15.6,3.6],[15.3,1.4],[15.0,1.0],[15.0,-1.1],[13.5,-3.1],[13.5,-4.0],[11.7,-5.2],[10.4,-5.4],[10.1,-6.1],[10.5,-6.2],[10.1,-6.9],[10.2,-8.0],[10.8,-8.3],[10.8,-8.6],[11.4,-8.4],[12.3,-9.1],[11.8,-10.2],[12.2,-11.0],[12.1,-11.5],[12.4,-11.5]],[[21.0,-17.1],[21.3,-16.8],[21.3,-12.9],[22.8,-13.1],[23.3,-12.9],[23.4,-11.9],[25.9,-12.0],[25.9,-8.7],[27.4,-8.7],[25.0,-4.9],[25.0,-6.5],[16.2,-5.3],[15.5,-5.5],[15.5,-9.6],[15.1,-10.7],[15.4,-11.7],[14.6,-12.2],[16.0,-13.4],[16.6,-14.6],[16.5,-16.1],[16.1,-16.5],[18.1,-16.1],[20.1,-16.3],[21.0,-17.1]],[[6.3,2.7],[6.1,1.9],[9.1,1.7],[10.5,0.8],[11.5,1.4],[12.2,2.8],[11.7,3.6],[10.7,3.8],[10.1,3.7],[8.5,2.7],[6.3,2.7]],[[22.9,14.9],[21.3,15.1],[20.4,15.9],[16.6,15.2],[15.7,14.0],[14.4,13.5],[14.0,14.0],[13.4,14.0],[13.3,14.6],[12.5,14.2],[13.6,13.1],[13.0,12.3],[13.4,11.0],[12.8,9.0],[13.3,7.8],[13.1,6.8],[13.9,5.4],[13.5,4.1],[11.7,3.6],[12.2,2.8],[11.9,2.2],[12.6,2.2],[12.9,1.0],[14.0,0.4],[14.9,0.4],[15.6,3.6],[16.9,4.3],[19.2,4.3],[19.6,5.7],[23.5,12.0],[23.0,13.6],[22.5,14.1],[22.9,14.9]],[[6.3,2.7],[8.5,2.7],[10.1,3.7],[12.6,3.7],[13.7,4.4],[13.9,5.4],[13.1,6.8],[13.3,7.8],[12.8,9.0],[13.4,11.0],[13.0,12.3],[13.6,13.1],[12.1,14.6],[10.8,13.6],[7.0,11.7],[6.6,11.1],[7.0,10.1],[6.4,9.2],[4.8,8.5],[4.3,5.9],[6.3,4.3],[6.3,2.7]],[[12.9,14.5],[12.2,14.9],[10.9,14.9],[10.0,15.5],[10.0,14.2],[9.5,14.0],[8.8,15.0],[7.7,15.4],[6.2,14.5],[4.7,14.5],[3.0,15.9],[1.7,15.9],[2.2,14.3],[2.3,9.6],[3.1,9.8],[4.5,8.5],[5.5,8.8],[6.4,9.2],[7.0,10.1],[6.6,11.1],[7.0,11.7],[10.8,13.6],[11.6,14.4],[12.1,14.6],[12.5,14.2],[12.9,14.5]],[[11.0,0.9],[10.5,0.8],[9.1,1.7],[6.1,1.9],[5.9,1.1],[6.9,0.6],[8.3,0.7],[10.2,0.4],[10.7,-0.0],[11.0,0.0],[11.0,0.9]],[[11.0,0.0],[8.3,0.7],[6.9,0.6],[5.9,1.1],[4.7,-2.0],[5.0,-2.9],[6.3,-3.2],[8.2,-2.6],[11.0,-2.9],[11.0,0.0]],[[10.2,-8.0],[10.1,-6.9],[10.5,-6.2],[10.1,-6.1],[10.4,-5.4],[9.6,-4.3],[9.9,-3.5],[9.6,-2.8],[8.2,-2.6],[6.3,-3.2],[5.0,-2.9],[5.2,-4.6],[4.4,-7.7],[5.7,-7.6],[6.5,-8.6],[8.3,-8.3],[8.6,-7.8],[9.8,-8.3],[10.2,-8.0]],[[12.6,-13.7],[12.4,-11.5],[12.1,-11.5],[12.2,-11.0],[11.8,-10.2],[12.3,-9.1],[11.4,-8.4],[10.8,-8.6],[10.8,-8.3],[10.2,-8.0],[9.8,-8.3],[8.6,-7.8],[8.3,-8.3],[7.7,-8.3],[7.3,-9.2],[8.5,-9.8],[8.3,-10.5],[9.3,-10.6],[10.0,-11.1],[9.8,-12.4],[8.9,-13.2],[11.0,-15.1],[11.5,-14.7],[11.8,-13.7],[12.6,-13.7]],[[12.4,-16.7],[12.6,-13.7],[11.8,-13.7],[11.5,-14.7],[11.0,-15.1],[11.5,-16.1],[12.4,-16.7]],[[7.7,-8.4],[6.5,-8.6],[5.7,-7.6],[4.4,-7.7],[4.8,-9.0],[6.8,-11.4],[8.4,-10.2],[8.5,-9.8],[7.3,-9.2],[7.7,-8.4]],[[8.9,-13.2],[9.8,-12.4],[10.0,-11.1],[9.3,-10.6],[8.3,-10.5],[8.4,-10.2],[6.8,-11.4],[7.8,-12.9],[8.9,-13.2]],[[10.4,-5.4],[11.7,-5.2],[12.5,-4.4],[13.2,-4.3],[13.5,-3.1],[15.0,-1.1],[14.9,0.4],[14.0,0.4],[12.9,1.0],[12.6,2.2],[11.6,1.9],[11.0,0.9],[11.0,-2.9],[9.6,-2.8],[9.9,-3.5],[9.6,-4.3],[10.4,-5.4]],[[5.2,27.4],[5.3,25.7],[4.9,24.8],[5.1,24.4],[4.6,23.3],[4.7,22.8],[4.0,22.4],[5.0,19.5],[4.2,18.5],[3.5,18.5],[3.7,17.1],[2.3,16.0],[3.0,15.9],[4.7,14.5],[5.5,14.5],[6.2,14.5],[7.4,15.3],[7.9,18.0],[8.6,18.9],[9.0,18.8],[9.0,20.1],[9.5,21.0],[10.6,21.7],[11.1,22.9],[10.1,23.6],[9.0,23.5],[7.8,25.1],[5.9,26.5],[5.2,27.4]],[[3.5,18.5],[-0.4,17.6],[-1.7,16.4],[-2.7,16.0],[-3.5,16.0],[-5.0,14.6],[-4.5,14.1],[-4.5,13.6],[-4.9,13.3],[-4.4,12.6],[-5.0,11.9],[-4.0,11.1],[-3.4,11.9],[-2.8,11.5],[-2.4,12.5],[-1.9,12.6],[-2.4,13.1],[-2.5,14.0],[-1.3,14.4],[-0.6,14.3],[0.0,13.8],[1.2,14.3],[1.3,13.3],[2.3,13.1],[1.7,15.9],[3.2,16.5],[3.7,17.1],[3.5,18.5]],[[2.3,11.3],[2.3,13.0],[1.3,13.3],[1.2,14.3],[0.0,13.8],[-0.6,14.3],[-1.3,14.4],[-2.5,14.0],[-2.4,13.1],[-1.9,12.6],[-2.4,12.5],[-2.8,11.5],[-3.4,11.9],[-4.0,11.1],[-1.1,8.8],[1.0,9.5],[1.1,11.3],[2.3,11.3]],[[2.3,9.6],[2.3,11.3],[1.1,11.3],[1.0,9.5],[1.2,9.3],[2.3,9.6]],[[-8.3,30.7],[-9.7,33.2],[-10.5,33.5],[-11.6,33.1],[-12.4,33.3],[-13.7,32.7],[-14.0,33.2],[-14.8,30.2],[-15.5,30.3],[-16.0,28.9],[-17.9,27.0],[-17.7,25.3],[-17.4,24.7],[-17.5,23.2],[-16.1,21.9],[-12.9,21.9],[-12.9,24.0],[-10.9,23.9],[-11.0,24.3],[-11.3,24.3],[-11.3,25.4],[-11.8,25.8],[-11.9,26.6],[-11.6,27.2],[-12.1,27.4],[-12.3,28.2],[-13.2,28.9],[-13.3,29.7],[-12.2,29.6],[-12.4,29.3],[-11.8,28.4],[-9.6,28.7],[-9.2,28.4],[-8.4,29.0],[-8.3,30.7]],[[-9.2,32.8],[-9.4,33.7],[-10.2,34.3],[-13.6,34.6],[-13.9,35.3],[-14.6,35.7],[-15.9,35.8],[-16.1,35.3],[-16.8,35.0],[-16.2,34.4],[-14.6,34.5],[-13.7,32.7],[-12.4,33.3],[-11.6,33.1],[-10.5,33.5],[-9.2,32.8]],[[-11.5,34.6],[-11.6,37.5],[-10.9,39.5],[-10.3,40.3],[-14.7,40.8],[-16.7,39.5],[-17.6,37.4],[-19.8,34.8],[-20.5,34.7],[-22.1,35.6],[-24.1,35.5],[-25.4,33.0],[-25.7,32.6],[-26.2,32.9],[-26.7,32.8],[-26.7,32.1],[-25.5,31.8],[-24.4,31.9],[-22.3,31.2],[-20.3,32.7],[-16.7,32.8],[-15.9,31.2],[-15.9,30.3],[-14.8,30.2],[-14.0,33.2],[-14.6,34.5],[-16.2,34.4],[-16.8,35.0],[-16.1,35.3],[-15.9,35.8],[-14.6,35.7],[-13.9,35.3],[-13.6,34.6],[-12.3,34.3],[-11.5,34.6]],[[-26.7,32.1],[-27.2,31.9],[-27.3,31.3],[-26.7,30.7],[-25.7,31.0],[-25.8,31.8],[-26.7,32.1]],[[-4.8,13.0],[-5.8,12.2],[-5.0,11.9],[-4.4,12.6],[-4.8,13.0]],[[-6.1,12.3],[-5.9,16.3],[-8.1,17.5],[-8.0,19.0],[-7.2,19.4],[-6.9,20.1],[-6.9,20.6],[-7.3,20.5],[-7.3,21.7],[-11.1,22.2],[-10.9,23.5],[-10.9,23.9],[-11.2,24.0],[-12.9,24.0],[-12.9,21.9],[-16.1,21.9],[-17.5,23.2],[-17.9,21.4],[-17.8,19.0],[-17.3,18.3],[-17.4,14.1],[-17.0,13.5],[-17.3,11.7],[-14.4,12.2],[-12.0,13.6],[-11.3,13.7],[-9.2,12.9],[-8.6,13.2],[-6.1,12.3]],[[-2.4,30.5],[-3.4,30.8],[-4.5,29.8],[-4.5,29.3],[-2.8,29.0],[-2.9,29.6],[-2.3,29.9],[-2.4,30.5]],[[32.7,35.7],[32.4,35.5],[32.5,35.2],[31.9,35.0],[31.8,35.2],[31.4,34.9],[31.5,35.4],[31.1,35.4],[29.5,34.9],[31.2,34.3],[33.1,35.1],[33.3,35.8],[32.7,35.7]],[[33.3,35.8],[33.1,35.1],[33.9,35.5],[34.6,36.0],[34.6,36.4],[34.2,36.6],[33.3,35.8]],[[-12.5,49.5],[-13.6,50.1],[-15.7,50.4],[-16.0,50.2],[-15.4,49.9],[-15.7,49.7],[-16.9,49.8],[-24.9,47.1],[-25.6,45.4],[-25.0,44.0],[-22.8,43.3],[-21.3,43.4],[-21.2,43.9],[-19.4,44.5],[-17.4,44.0],[-16.2,44.4],[-15.8,46.3],[-14.6,47.7],[-14.1,48.0],[-13.7,47.9],[-13.8,48.3],[-12.0,49.2],[-12.5,49.5]],[[31.5,35.4],[31.4,34.9],[31.8,35.2],[31.9,35.0],[32.5,35.2],[32.4,35.5],[31.5,35.4]],[[13.6,-16.7],[13.9,-15.1],[13.6,-14.7],[13.8,-14.0],[13.5,-13.8],[13.2,-16.8],[13.6,-16.7]],[[30.3,9.5],[32.1,9.1],[33.3,7.6],[34.1,7.5],[34.7,8.1],[36.9,8.4],[37.3,9.5],[37.2,10.2],[36.7,10.2],[37.1,11.0],[36.4,10.6],[35.9,10.6],[35.7,10.9],[34.8,10.8],[34.3,10.1],[33.8,10.3],[33.8,10.9],[33.1,11.5],[32.4,11.4],[31.4,10.0],[30.5,10.0],[30.3,9.5]],[[27.4,-8.7],[28.8,-8.7],[30.0,-5.2],[30.5,-4.9],[30.9,-3.7],[31.6,-3.6],[32.3,-1.3],[32.7,-1.1],[35.2,-2.2],[35.7,-1.2],[36.6,1.5],[36.7,5.3],[37.1,6.3],[36.9,8.4],[34.7,8.1],[34.1,7.5],[33.3,7.6],[32.1,9.1],[29.4,9.8],[26.5,9.7],[26.1,9.3],[24.4,10.3],[24.6,10.8],[23.5,12.0],[19.6,5.7],[19.1,3.2],[19.7,3.1],[20.1,2.1],[20.6,1.8],[27.4,-8.7]],[[32.4,35.5],[32.7,35.7],[32.3,36.8],[33.4,38.8],[32.2,39.2],[31.5,37.0],[30.5,38.0],[29.2,36.1],[29.5,34.9],[32.4,35.5]],[[24.2,51.6],[24.0,51.8],[24.1,54.0],[26.1,56.1],[25.7,56.3],[24.9,56.4],[24.9,55.9],[24.1,56.0],[23.9,55.5],[22.5,55.0],[23.0,52.0],[24.2,51.6]],[[24.8,50.8],[25.5,50.7],[26.1,51.3],[25.2,51.6],[24.6,51.4],[24.8,50.8]],[[30.0,48.0],[28.6,48.4],[28.5,47.7],[29.0,47.5],[29.1,46.6],[30.1,47.3],[30.0,48.0]],[[32.2,39.2],[33.4,38.8],[34.4,41.0],[36.4,41.3],[37.4,42.8],[37.0,44.3],[37.2,44.8],[36.0,45.4],[35.7,46.1],[35.1,46.2],[34.7,45.6],[34.0,45.4],[33.0,46.1],[32.5,47.3],[31.7,47.8],[31.0,47.7],[31.0,48.0],[30.5,48.0],[29.9,48.6],[30.1,47.3],[29.1,46.6],[29.2,44.7],[31.2,41.9],[32.2,39.2]],[[22.7,55.2],[23.9,55.5],[24.1,56.0],[24.9,55.9],[24.9,56.4],[23.9,57.4],[23.6,58.7],[22.3,59.8],[20.4,58.5],[20.2,57.8],[18.9,57.7],[18.6,56.6],[17.9,56.3],[17.9,55.7],[17.0,54.8],[16.7,53.1],[19.0,52.0],[20.0,55.0],[22.0,55.7],[22.7,55.2]],[[25.7,56.3],[26.1,56.1],[26.4,56.4],[25.7,56.3]],[[-15.9,167.2],[-16.5,167.8],[-16.6,167.5],[-15.9,167.2]],[[-15.7,166.8],[-14.6,166.6],[-14.9,167.1],[-15.7,167.3],[-15.7,166.8]],[[12.2,102.6],[13.4,102.3],[14.2,103.0],[14.4,104.3],[13.9,106.0],[14.6,106.5],[14.2,107.4],[13.5,107.6],[12.3,107.5],[11.6,105.8],[11.0,106.2],[10.5,104.3],[10.6,103.5],[12.2,102.6]],[[14.3,105.2],[14.2,103.0],[13.4,102.3],[12.2,102.6],[12.6,101.7],[12.6,100.8],[13.4,101.0],[13.4,100.1],[12.3,100.0],[10.0,99.2],[9.2,99.2],[9.2,99.9],[7.4,100.5],[6.2,102.1],[5.8,101.8],[5.7,101.2],[6.2,101.1],[6.6,100.3],[6.5,100.1],[8.4,98.5],[7.8,98.3],[8.4,98.2],[9.9,98.6],[11.9,99.6],[13.8,99.1],[15.1,98.2],[16.2,98.9],[18.4,97.4],[18.6,97.8],[19.7,98.3],[19.8,99.0],[20.4,100.1],[20.1,100.5],[19.5,100.6],[19.5,101.3],[17.5,101.1],[18.1,102.1],[18.0,103.0],[18.3,103.2],[18.2,104.0],[17.4,104.7],[16.4,104.8],[15.6,105.6],[14.3,105.2]],[[14.2,107.4],[14.6,106.5],[13.9,106.0],[14.3,105.2],[15.6,105.6],[16.4,104.8],[17.4,104.7],[18.2,104.0],[18.3,103.2],[18.0,103.0],[18.1,102.1],[17.5,101.1],[19.5,101.3],[19.5,100.6],[20.1,100.5],[20.4,100.1],[21.4,101.2],[21.2,101.8],[22.3,101.7],[22.5,102.2],[20.8,103.2],[20.8,104.4],[19.9,104.8],[19.3,103.9],[18.7,105.1],[15.9,107.3],[15.2,107.6],[14.2,107.4]],[[20.4,100.1],[19.8,99.0],[19.7,98.3],[18.6,97.8],[18.4,97.4],[16.2,98.9],[15.1,98.2],[13.8,99.1],[11.9,99.6],[9.9,98.6],[11.4,98.8],[12.0,98.4],[13.1,98.5],[13.6,98.1],[16.9,97.2],[15.7,95.4],[16.0,94.2],[17.3,94.5],[18.2,94.3],[19.4,93.5],[19.7,93.7],[19.9,93.1],[20.7,92.4],[21.5,92.3],[21.3,92.7],[22.0,92.7],[22.3,93.2],[24.1,93.3],[23.9,94.1],[26.0,95.2],[26.6,95.1],[27.3,96.4],[27.1,97.1],[28.3,97.3],[28.3,97.9],[27.5,98.7],[25.9,98.7],[25.1,97.7],[23.9,97.6],[24.1,98.7],[23.1,98.9],[22.9,99.5],[22.1,99.2],[21.6,100.4],[21.8,101.2],[21.4,101.2],[20.4,100.1]],[[10.5,104.3],[11.0,106.2],[11.6,105.8],[12.3,107.5],[15.2,107.6],[15.9,107.3],[18.7,105.1],[19.3,103.9],[19.9,104.8],[20.8,104.4],[20.8,103.2],[22.5,102.2],[22.8,104.5],[23.4,105.3],[22.8,106.7],[22.2,106.6],[21.8,107.0],[21.6,108.1],[20.7,106.7],[19.1,105.7],[16.7,107.4],[15.3,108.9],[13.4,109.3],[11.7,109.2],[8.6,105.2],[9.2,104.8],[9.9,105.1],[10.5,104.3]],[[42.4,130.6],[42.2,130.8],[42.3,130.4],[41.6,129.7],[40.9,129.7],[39.8,127.5],[39.2,127.4],[38.6,128.3],[38.4,128.2],[37.7,125.3],[38.1,124.7],[39.4,125.4],[39.9,124.3],[40.6,125.1],[41.8,126.9],[41.5,128.2],[42.0,128.1],[42.4,129.6],[43.0,130.0],[42.4,130.6]],[[37.7,126.2],[38.6,128.3],[36.8,129.5],[35.6,129.5],[35.1,129.1],[34.4,126.5],[35.7,126.6],[36.7,126.1],[36.9,126.9],[37.7,126.2]],[[49.3,87.8],[50.8,92.2],[50.5,94.1],[50.0,94.8],[49.7,97.3],[50.4,98.2],[51.0,97.8],[52.0,98.9],[51.3,102.1],[50.5,102.3],[50.1,103.7],[50.3,106.9],[49.3,108.5],[49.1,110.7],[49.5,112.9],[50.2,114.4],[49.8,115.5],[49.9,116.7],[48.1,115.5],[47.7,115.7],[47.7,117.3],[48.1,118.1],[47.0,119.8],[46.7,119.7],[46.7,117.4],[45.7,116.0],[44.8,113.5],[45.1,111.9],[44.5,111.3],[43.7,111.8],[42.9,110.4],[42.1,106.1],[41.6,105.0],[42.7,100.8],[42.7,96.3],[44.2,95.3],[45.0,93.5],[45.3,90.9],[45.7,90.6],[46.9,91.0],[47.7,90.3],[48.6,88.0],[49.3,87.8]],[[28.3,97.3],[27.1,97.1],[27.3,96.4],[26.6,95.1],[26.0,95.2],[23.9,94.1],[24.1,93.3],[22.3,93.2],[22.0,92.7],[23.6,92.1],[23.6,91.9],[23.0,91.7],[23.5,91.2],[25.0,92.4],[25.3,89.9],[26.0,89.8],[26.4,88.6],[25.8,88.2],[25.2,88.9],[24.5,88.1],[24.2,88.7],[23.6,88.5],[22.1,89.0],[21.7,88.9],[21.5,87.0],[20.7,87.0],[20.2,86.5],[19.5,85.1],[17.0,82.2],[16.6,82.2],[15.9,80.3],[15.1,80.0],[13.0,80.3],[12.1,79.9],[10.4,79.9],[10.3,79.3],[9.5,78.9],[9.2,79.2],[8.9,78.3],[8.0,77.5],[8.9,76.6],[11.3,75.7],[12.7,74.9],[14.6,74.4],[16.0,73.5],[21.4,72.6],[20.8,71.2],[20.9,70.5],[22.1,69.2],[22.5,69.6],[22.8,69.3],[23.7,68.2],[24.4,68.8],[24.4,71.0],[26.5,70.2],[26.9,69.5],[28.0,70.6],[27.9,71.8],[31.0,74.4],[31.7,74.4],[32.3,75.3],[32.8,74.5],[34.3,73.7],[34.7,74.2],[34.7,76.9],[35.5,77.8],[34.3,78.9],[33.5,78.8],[33.0,79.2],[32.5,79.2],[32.6,78.5],[31.5,78.7],[30.2,81.1],[29.7,80.5],[28.8,80.1],[27.4,83.3],[27.2,84.7],[26.7,85.3],[26.4,88.1],[27.9,88.1],[28.1,88.7],[27.1,88.8],[26.7,89.7],[26.8,92.0],[27.5,92.1],[27.8,91.7],[27.9,92.5],[29.3,94.6],[29.0,95.4],[29.5,96.1],[28.8,96.6],[28.4,96.2],[28.3,97.3]],[[22.0,92.7],[21.3,92.7],[21.5,92.3],[20.7,92.4],[22.8,91.4],[22.8,90.5],[21.8,90.3],[22.1,89.0],[23.6,88.5],[24.2,88.7],[24.5,88.1],[25.2,88.9],[25.8,88.2],[26.4,88.6],[26.0,89.8],[25.3,89.9],[25.0,92.4],[23.5,91.2],[23.0,91.7],[23.6,91.9],[23.6,92.1],[22.0,92.7]],[[27.8,91.7],[27.5,92.1],[26.8,92.0],[26.7,89.7],[27.1,88.8],[28.0,89.5],[28.3,90.0],[27.8,91.7]],[[27.9,88.1],[26.4,88.1],[26.4,87.2],[26.7,85.3],[27.2,84.7],[27.4,83.3],[28.8,80.1],[29.7,80.5],[30.4,81.5],[28.2,85.8],[27.9,88.1]],[[35.5,77.8],[34.7,76.9],[34.7,74.2],[34.3,73.7],[32.8,74.5],[32.3,75.3],[31.7,74.4],[31.0,74.4],[27.9,71.8],[28.0,70.6],[26.9,69.5],[26.5,70.2],[24.4,71.0],[24.4,68.8],[23.7,68.2],[23.9,67.4],[25.4,66.4],[25.1,61.5],[26.2,61.9],[26.8,63.3],[27.2,63.2],[27.4,62.8],[28.3,62.7],[28.7,61.8],[29.8,60.9],[29.3,62.5],[29.5,65.0],[29.9,66.3],[30.7,66.4],[31.3,66.9],[31.9,69.3],[32.5,69.3],[33.1,69.7],[33.4,70.3],[34.0,69.9],[34.0,70.9],[35.2,71.6],[36.1,71.3],[36.5,71.8],[37.1,75.2],[36.7,75.9],[35.9,76.2],[35.5,77.8]],[[37.4,66.5],[37.0,68.1],[37.3,68.9],[37.2,69.2],[37.6,69.5],[37.6,70.1],[38.5,70.8],[38.3,71.3],[37.1,71.4],[36.7,71.8],[37.5,73.3],[37.4,75.0],[37.1,75.2],[36.5,71.8],[36.1,71.3],[35.2,71.6],[34.0,70.9],[34.0,69.9],[33.4,70.3],[33.1,69.7],[32.5,69.3],[31.9,69.3],[31.3,66.9],[30.7,66.4],[29.9,66.3],[29.5,65.0],[29.3,62.5],[29.8,60.9],[30.7,61.8],[31.4,61.7],[31.5,60.9],[33.0,60.5],[33.5,61.0],[33.7,60.5],[35.7,61.2],[35.3,62.2],[35.4,63.0],[35.9,63.2],[36.3,64.5],[37.1,64.7],[37.3,65.6],[37.7,65.7],[37.4,66.5]],[[37.1,67.8],[38.2,68.4],[38.9,68.2],[39.1,67.4],[39.6,67.7],[39.5,68.5],[40.7,69.3],[41.0,70.7],[40.5,70.5],[40.2,71.0],[39.9,70.6],[40.1,69.6],[39.5,69.5],[39.4,73.7],[38.5,73.9],[38.4,74.9],[37.4,75.0],[37.5,73.3],[36.7,71.8],[37.1,71.4],[38.3,71.3],[38.5,70.8],[37.6,70.1],[37.6,69.5],[37.2,69.2],[37.1,67.8]],[[42.3,71.0],[42.7,71.2],[42.8,71.8],[42.5,73.5],[43.1,73.6],[43.3,74.2],[42.9,75.6],[42.9,79.1],[42.3,80.3],[41.2,78.2],[41.1,76.9],[40.4,76.5],[40.6,75.5],[39.9,73.8],[39.7,74.0],[39.4,73.7],[39.3,71.8],[39.5,69.5],[40.1,69.6],[40.1,71.8],[40.9,73.1],[41.4,71.9],[41.1,71.2],[41.5,70.4],[42.2,71.3],[42.3,71.0]],[[41.8,52.5],[42.3,54.1],[41.3,55.5],[41.3,57.1],[41.8,56.9],[42.8,58.6],[42.2,60.0],[41.4,60.1],[41.2,60.5],[41.1,61.9],[40.1,62.4],[38.9,64.2],[38.0,66.5],[37.4,66.5],[37.7,65.7],[37.3,65.6],[37.1,64.7],[36.3,64.5],[35.3,62.2],[35.7,61.2],[36.5,61.1],[36.5,60.4],[37.4,59.2],[38.0,57.3],[38.0,55.5],[37.4,54.8],[37.2,53.9],[39.0,53.9],[39.3,53.1],[40.0,53.4],[40.0,52.7],[40.9,52.9],[40.6,53.9],[41.0,54.7],[42.1,53.7],[41.9,52.9],[41.1,52.8],[41.8,52.5]],[[29.9,48.6],[30.5,48.0],[31.0,48.0],[31.0,47.7],[31.7,47.8],[32.5,47.3],[33.0,46.1],[34.0,45.4],[34.7,45.6],[35.1,46.2],[35.7,46.1],[36.0,45.4],[38.0,44.2],[38.3,44.4],[39.4,44.1],[39.7,44.8],[38.9,45.5],[38.7,46.1],[39.6,48.1],[39.3,48.4],[38.8,48.0],[38.3,48.9],[37.6,49.2],[36.9,50.8],[36.7,52.3],[37.0,53.8],[38.0,55.5],[38.0,57.3],[37.4,59.2],[36.5,60.4],[36.5,61.1],[35.7,61.2],[33.7,60.5],[33.5,61.0],[33.0,60.5],[31.5,60.9],[31.4,61.7],[30.7,61.8],[29.8,60.9],[28.7,61.8],[28.3,62.7],[27.4,62.8],[27.2,63.2],[26.8,63.3],[26.2,61.9],[25.1,61.5],[25.7,57.4],[27.0,57.0],[27.1,56.5],[26.5,54.7],[26.8,53.5],[27.6,52.5],[27.9,51.5],[30.1,50.1],[30.0,49.6],[30.3,48.9],[29.9,48.6]],[[32.7,35.7],[33.8,36.1],[34.2,36.6],[34.6,36.4],[34.6,36.0],[35.4,35.9],[36.3,36.7],[36.8,36.7],[36.7,39.5],[37.2,42.3],[36.4,41.3],[34.4,41.0],[32.3,36.8],[32.7,35.7]],[[38.8,46.5],[38.7,46.1],[39.5,45.7],[40.3,43.7],[41.1,43.6],[41.2,45.0],[40.8,45.6],[40.6,45.4],[40.2,45.9],[39.9,45.6],[39.5,46.5],[38.8,46.5]],[[58.9,11.0],[60.1,12.3],[61.3,12.6],[61.8,12.0],[63.1,11.9],[64.1,12.6],[64.0,13.6],[64.4,13.9],[64.8,13.6],[68.0,16.8],[68.0,17.7],[68.6,18.0],[68.4,19.9],[69.1,20.0],[69.1,20.6],[67.9,23.5],[66.4,23.6],[66.0,23.9],[65.7,22.2],[65.0,21.2],[64.4,21.4],[62.7,17.8],[61.3,17.1],[60.1,18.8],[59.0,17.9],[58.7,16.8],[57.0,16.4],[56.1,15.9],[56.2,14.7],[55.4,14.1],[55.4,12.9],[58.9,11.0]],[[56.2,28.2],[55.7,29.4],[55.6,30.9],[54.8,30.8],[53.8,31.7],[53.4,32.7],[53.1,31.3],[52.1,31.8],[52.0,30.9],[51.3,30.6],[51.9,25.3],[51.6,23.5],[52.5,23.2],[52.7,23.8],[53.9,23.5],[54.3,25.5],[54.8,25.8],[55.2,26.6],[55.6,26.5],[56.2,28.2]],[[52.1,31.8],[52.3,33.8],[51.8,34.4],[51.3,34.2],[51.2,35.0],[50.6,35.4],[50.2,36.6],[50.4,37.4],[49.9,38.0],[49.6,40.1],[48.8,39.7],[47.9,39.7],[47.8,38.8],[47.5,38.3],[47.1,38.2],[46.3,35.0],[45.7,35.0],[46.2,33.7],[46.0,33.4],[46.3,31.7],[46.7,31.7],[46.6,30.7],[45.3,29.6],[45.3,28.7],[45.5,28.2],[46.4,28.9],[46.4,30.0],[48.1,28.7],[48.5,27.5],[47.7,24.9],[48.1,23.1],[47.9,22.7],[48.4,22.1],[49.0,22.8],[49.5,22.5],[50.4,23.9],[51.6,23.5],[51.9,25.3],[51.3,30.6],[52.0,30.9],[52.1,31.8]],[[53.9,23.5],[52.7,23.8],[52.5,23.2],[50.7,24.0],[49.5,22.5],[49.0,22.8],[49.5,21.6],[49.2,19.8],[49.6,19.3],[49.4,18.9],[50.0,18.4],[50.0,17.6],[50.4,17.6],[50.4,16.2],[50.7,16.2],[51.1,15.0],[53.0,14.1],[53.2,14.4],[53.8,14.1],[54.9,17.6],[54.7,18.6],[54.4,18.7],[54.3,22.7],[53.9,23.5]],[[48.1,17.0],[47.7,16.9],[47.7,16.3],[47.5,16.5],[46.7,16.0],[46.4,14.6],[46.8,12.4],[47.1,12.2],[46.8,11.0],[47.1,9.5],[47.6,9.9],[47.3,10.4],[47.6,10.5],[47.7,12.1],[47.5,12.9],[48.3,12.9],[48.9,13.6],[48.6,14.3],[49.0,15.3],[48.8,16.5],[48.6,17.0],[48.1,17.0]],[[48.4,22.1],[47.9,22.7],[47.7,22.1],[46.3,21.0],[45.8,18.5],[46.9,16.2],[47.5,16.5],[47.7,16.3],[47.7,16.9],[48.1,17.0],[47.8,17.9],[48.6,20.8],[48.4,22.1]],[[48.2,26.6],[48.5,27.5],[48.1,28.7],[46.4,30.0],[46.4,28.9],[45.5,28.2],[46.8,28.1],[48.2,26.6]],[[45.5,28.2],[45.3,29.6],[45.0,29.6],[44.9,28.8],[43.7,28.6],[44.2,27.2],[43.7,25.6],[43.8,22.9],[44.4,22.5],[44.6,22.7],[44.8,21.6],[45.2,21.5],[46.1,20.2],[46.3,21.0],[47.7,22.1],[48.1,23.1],[47.7,24.9],[48.2,26.6],[46.8,28.1],[45.5,28.2]],[[55.6,26.5],[55.2,26.6],[54.8,25.8],[54.3,25.5],[53.9,23.5],[54.3,22.7],[54.9,22.8],[55.2,21.3],[56.0,21.1],[56.3,22.2],[56.4,24.9],[55.6,26.5]],[[57.5,27.3],[57.2,27.8],[56.2,28.2],[55.6,26.5],[56.4,24.9],[56.3,22.2],[56.0,21.1],[56.8,21.1],[57.4,21.6],[57.8,22.5],[57.0,23.3],[57.0,24.1],[57.8,24.3],[58.0,25.2],[57.5,27.3]],[[59.5,28.0],[59.3,28.1],[58.7,27.4],[57.8,27.7],[57.5,27.3],[58.0,25.2],[57.8,24.3],[58.4,24.4],[58.3,24.1],[58.6,23.4],[59.2,23.3],[59.6,25.9],[59.5,28.0]],[[53.8,14.1],[53.2,14.4],[53.0,14.1],[51.1,15.0],[51.1,14.3],[50.3,12.2],[49.5,12.5],[48.9,13.6],[48.3,12.9],[47.5,12.9],[47.7,12.1],[47.6,10.5],[47.3,10.4],[47.8,8.5],[47.6,7.5],[49.0,8.1],[49.2,6.7],[49.5,6.2],[50.1,6.0],[51.9,6.0],[51.9,6.6],[52.2,6.8],[53.7,7.1],[53.5,8.1],[54.0,8.8],[55.0,8.5],[55.0,9.9],[54.6,9.9],[54.4,11.0],[54.0,10.9],[54.5,12.5],[53.8,14.1]],[[44.2,22.7],[43.8,22.9],[43.7,25.6],[44.2,27.2],[43.7,28.6],[42.6,27.7],[42.0,28.0],[42.1,27.1],[41.8,26.1],[41.3,26.1],[41.2,25.2],[41.6,24.5],[41.3,23.0],[42.0,22.9],[42.3,22.4],[43.2,23.0],[43.6,22.5],[44.2,22.7]],[[35.3,26.3],[35.0,26.2],[34.9,24.7],[35.3,23.5],[35.7,23.7],[35.4,24.2],[35.3,26.3]],[[41.3,23.0],[41.6,24.5],[41.2,25.2],[41.3,26.1],[41.8,26.1],[41.6,26.6],[40.8,26.1],[40.7,23.7],[40.1,24.4],[40.0,23.3],[40.5,22.8],[40.3,22.6],[39.2,23.4],[39.0,23.0],[38.2,24.0],[37.7,24.0],[37.9,23.1],[37.4,23.4],[37.3,22.8],[36.4,23.2],[36.4,22.5],[36.8,21.7],[38.3,21.1],[39.6,20.2],[40.8,21.0],[41.3,23.0]],[[37.2,44.8],[37.0,44.3],[37.4,42.8],[36.7,39.5],[36.8,36.7],[36.3,36.7],[35.8,36.1],[36.3,35.8],[36.7,36.2],[36.8,34.7],[36.2,34.0],[36.1,32.5],[36.6,31.7],[36.7,30.6],[36.3,30.4],[36.1,29.7],[36.7,28.7],[36.7,27.6],[38.2,26.3],[39.0,26.8],[39.5,26.2],[40.4,27.3],[40.5,28.8],[41.2,29.2],[41.1,31.1],[42.0,33.5],[42.0,35.2],[40.9,38.3],[41.0,40.4],[41.5,41.6],[41.6,42.6],[41.1,43.6],[40.3,43.7],[39.7,44.8],[39.4,44.1],[38.3,44.4],[38.0,44.2],[37.2,44.8]],[[41.8,26.1],[42.1,27.1],[42.0,28.0],[41.6,28.1],[41.3,29.0],[41.1,28.8],[41.0,27.6],[40.2,26.4],[40.8,26.1],[41.6,26.6],[41.8,26.1]],[[40.8,21.0],[39.6,20.2],[40.3,19.4],[41.7,19.5],[42.2,19.3],[42.7,19.7],[42.2,20.5],[41.1,20.6],[40.8,21.0]],[[46.5,16.6],[46.0,17.6],[45.9,18.8],[45.2,19.4],[44.9,19.0],[45.2,16.0],[44.8,15.8],[43.0,17.7],[42.6,18.6],[42.5,18.5],[43.5,16.0],[44.2,15.2],[44.3,15.4],[45.1,14.9],[45.2,14.3],[44.8,14.0],[45.1,13.7],[45.5,13.7],[45.5,15.3],[46.2,15.8],[46.5,16.6]],[[47.5,9.6],[47.1,9.5],[46.9,10.4],[46.5,10.4],[46.3,9.9],[46.4,9.2],[46.0,9.0],[46.2,8.3],[45.8,7.3],[46.4,6.5],[46.3,6.0],[46.7,6.0],[47.5,6.7],[47.8,8.5],[47.5,9.6]],[[50.1,6.0],[49.5,6.2],[49.5,5.7],[50.1,5.8],[50.1,6.0]],[[50.8,6.2],[49.5,5.7],[50.0,4.8],[49.9,4.3],[50.8,3.1],[50.8,2.7],[51.1,2.5],[51.5,5.0],[50.8,6.2]],[[53.5,6.9],[53.1,7.1],[52.2,6.8],[51.9,6.6],[51.9,6.0],[50.8,6.2],[51.5,5.0],[51.3,3.3],[51.6,3.8],[53.1,4.7],[53.5,6.9]],[[41.9,-9.0],[42.3,-8.3],[41.8,-8.0],[41.9,-6.7],[41.4,-6.4],[41.1,-6.9],[39.7,-7.1],[39.6,-7.5],[39.0,-7.1],[38.4,-7.4],[38.1,-7.0],[36.8,-7.9],[36.9,-8.9],[38.3,-8.8],[38.7,-9.5],[40.8,-8.8],[41.9,-9.0]],[[37.1,-7.5],[37.4,-7.5],[38.1,-7.0],[38.4,-7.4],[39.0,-7.1],[39.6,-7.5],[39.7,-7.1],[41.1,-6.9],[41.4,-6.4],[41.9,-6.7],[41.8,-8.0],[42.3,-8.3],[41.9,-9.0],[42.6,-9.0],[43.0,-9.4],[43.7,-8.0],[43.4,-1.9],[43.0,-1.5],[42.6,0.3],[42.8,0.7],[42.3,1.8],[42.5,3.0],[41.9,3.0],[41.2,2.1],[41.0,0.8],[39.3,-0.3],[38.7,0.1],[38.3,-0.5],[37.6,-0.7],[37.4,-1.4],[36.7,-2.1],[36.7,-4.4],[35.9,-5.4],[36.0,-5.9],[36.9,-6.5],[37.1,-7.5]],[[53.9,-6.2],[53.2,-6.0],[52.3,-6.8],[51.7,-8.6],[51.8,-10.0],[52.9,-9.2],[53.9,-9.7],[55.1,-7.6],[54.6,-7.4],[54.1,-7.6],[53.9,-6.2]],[[-21.1,165.8],[-22.2,167.1],[-22.4,166.7],[-22.1,166.2],[-21.1,164.8],[-20.1,164.0],[-21.1,165.8]],[[-10.5,162.1],[-10.8,162.4],[-10.8,161.7],[-10.2,161.3],[-10.5,162.1]],[[-9.6,161.7],[-9.8,161.5],[-8.3,160.6],[-8.3,160.9],[-9.6,161.7]],[[-9.9,160.9],[-9.8,159.8],[-9.2,159.7],[-9.9,160.9]],[[-8.0,159.6],[-8.5,159.9],[-7.4,158.2],[-8.0,159.6]],[[-7.0,157.1],[-7.3,157.5],[-7.2,156.9],[-6.6,156.5],[-7.0,157.1]],[[-40.1,176.9],[-41.3,176.0],[-41.7,175.2],[-41.3,174.7],[-40.5,175.2],[-39.9,174.9],[-39.5,173.8],[-39.1,173.9],[-38.8,174.6],[-37.4,174.7],[-34.5,172.6],[-34.5,173.0],[-35.3,174.3],[-37.2,175.3],[-36.5,175.4],[-36.8,175.8],[-37.6,176.0],[-38.0,177.4],[-37.6,178.0],[-37.7,178.5],[-39.2,178.0],[-39.1,177.2],[-40.1,176.9]],[[-43.6,169.7],[-42.5,171.1],[-41.0,172.1],[-40.5,172.8],[-41.3,173.2],[-40.9,174.0],[-41.3,174.2],[-41.8,174.2],[-43.4,172.7],[-43.9,173.1],[-44.2,171.5],[-45.9,170.6],[-46.6,169.3],[-46.2,166.7],[-45.9,166.5],[-44.1,168.3],[-43.6,169.7]],[[-40.8,147.7],[-40.9,148.3],[-42.1,148.4],[-43.2,147.9],[-42.9,147.6],[-43.6,146.9],[-43.5,146.0],[-41.2,144.7],[-40.7,144.7],[-41.1,146.4],[-40.8,147.7]],[[-32.2,126.1],[-33.0,124.2],[-33.9,123.7],[-34.0,119.9],[-35.1,118.0],[-35.0,116.6],[-34.2,115.0],[-33.6,115.0],[-33.3,115.7],[-32.2,115.8],[-29.5,115.0],[-26.1,113.3],[-26.5,113.8],[-25.6,113.4],[-26.3,114.2],[-24.4,113.4],[-23.1,113.8],[-22.5,113.7],[-21.8,114.1],[-22.5,114.2],[-21.8,114.6],[-20.7,116.7],[-20.7,117.4],[-20.0,119.3],[-19.7,120.9],[-18.2,122.2],[-17.3,122.3],[-16.4,123.0],[-17.3,123.4],[-17.1,123.9],[-16.6,123.5],[-16.1,123.8],[-16.3,124.3],[-15.6,124.4],[-14.2,125.7],[-14.3,126.1],[-14.1,126.1],[-13.8,127.1],[-14.9,128.4],[-15.0,129.6],[-14.4,129.4],[-13.4,130.3],[-13.1,130.2],[-12.5,130.6],[-12.2,131.2],[-12.1,132.6],[-11.6,132.6],[-11.3,131.8],[-11.1,132.4],[-12.2,135.3],[-11.9,136.5],[-12.4,137.0],[-13.3,136.3],[-13.3,136.0],[-13.7,136.1],[-15.0,135.5],[-17.7,140.2],[-17.4,140.9],[-16.4,141.3],[-15.0,141.7],[-12.4,141.7],[-10.7,142.5],[-12.8,143.5],[-14.5,143.9],[-14.2,144.6],[-15.0,145.4],[-16.3,145.5],[-19.0,146.4],[-20.4,148.8],[-20.6,148.7],[-22.3,149.7],[-22.1,150.1],[-22.6,150.5],[-22.4,150.7],[-23.5,150.9],[-25.3,152.9],[-27.3,153.1],[-28.1,153.6],[-31.6,152.9],[-32.6,152.5],[-33.0,151.7],[-35.7,150.3],[-37.4,150.0],[-37.8,149.4],[-37.8,148.3],[-39.0,146.3],[-38.4,144.9],[-37.9,145.0],[-38.8,143.6],[-38.0,140.6],[-37.4,140.0],[-36.1,139.6],[-35.7,139.1],[-35.6,138.1],[-35.1,138.4],[-34.4,138.2],[-35.1,137.7],[-35.3,136.8],[-33.6,137.9],[-32.9,137.8],[-34.1,136.4],[-34.9,136.0],[-34.5,135.2],[-33.9,135.2],[-32.8,134.1],[-32.6,134.3],[-31.5,131.3],[-32.2,126.1]],[[7.5,81.8],[6.5,81.6],[6.0,80.3],[6.8,79.9],[8.2,79.7],[9.8,80.1],[9.3,80.8],[7.5,81.8]],[[18.2,109.5],[18.5,108.7],[19.4,108.6],[19.8,109.1],[20.1,110.8],[19.7,111.0],[18.7,110.3],[18.2,109.5]],[[42.3,80.3],[42.9,80.2],[43.2,80.9],[44.9,80.0],[45.5,82.5],[47.3,83.2],[47.0,85.2],[47.5,85.7],[48.5,85.8],[48.5,86.6],[49.3,87.8],[48.6,88.0],[47.7,90.3],[46.9,91.0],[45.7,90.6],[45.3,90.9],[45.0,93.5],[44.2,95.3],[42.7,96.3],[42.7,100.8],[41.6,105.0],[42.1,106.1],[42.5,109.2],[43.7,111.8],[44.5,111.3],[45.1,111.9],[44.8,113.5],[45.7,116.0],[46.7,117.4],[46.7,119.7],[47.0,119.8],[48.1,118.1],[47.7,117.3],[47.7,115.7],[48.1,115.5],[49.9,116.7],[49.5,117.9],[50.1,119.3],[50.6,119.3],[52.0,120.7],[52.5,120.7],[52.8,120.2],[53.3,121.0],[53.4,122.2],[53.5,123.6],[52.8,125.9],[49.8,127.7],[49.4,129.4],[48.7,130.6],[47.8,131.0],[47.8,132.5],[48.5,135.0],[45.1,133.1],[45.3,131.9],[45.0,131.0],[44.1,131.3],[42.9,131.1],[42.9,130.6],[42.4,130.6],[43.0,130.0],[42.4,129.6],[42.0,128.1],[41.5,128.2],[41.8,126.9],[39.9,124.3],[38.9,121.1],[39.4,121.6],[39.8,121.4],[40.4,122.2],[40.9,121.6],[39.9,119.6],[39.3,119.0],[39.2,118.0],[38.7,117.5],[38.1,118.1],[37.9,118.9],[37.4,118.9],[37.2,119.7],[37.9,120.8],[37.5,122.4],[36.9,122.5],[36.7,121.1],[34.9,119.2],[34.4,120.2],[31.7,121.9],[30.9,121.9],[30.7,121.3],[30.1,121.5],[29.8,122.1],[28.2,121.7],[28.1,121.1],[24.5,118.7],[22.8,115.9],[22.7,114.8],[22.2,114.2],[22.5,113.8],[22.1,113.2],[21.4,110.8],[20.3,110.4],[20.3,109.9],[21.0,109.6],[21.4,109.9],[21.8,107.0],[22.2,106.6],[22.8,106.7],[23.4,105.3],[22.8,104.5],[22.7,102.7],[22.3,101.7],[21.2,101.8],[21.2,101.3],[21.8,101.2],[21.6,100.4],[22.1,99.2],[22.9,99.5],[23.1,98.9],[24.1,98.7],[23.9,97.6],[25.1,97.7],[25.9,98.7],[27.5,98.7],[28.3,97.9],[28.4,96.2],[28.8,96.6],[29.5,96.1],[29.0,95.4],[29.3,94.6],[27.9,92.5],[27.8,91.7],[28.3,90.0],[27.3,88.8],[28.1,88.7],[27.9,88.1],[28.2,85.8],[28.8,84.2],[29.3,83.9],[30.1,82.3],[30.4,81.5],[30.2,81.1],[31.5,78.7],[32.6,78.5],[32.5,79.2],[33.0,79.2],[33.5,78.8],[34.3,78.9],[35.5,77.8],[35.9,76.2],[36.7,75.9],[37.4,75.0],[38.4,74.9],[38.5,73.9],[39.4,73.7],[39.7,74.0],[39.9,73.8],[40.4,74.8],[40.4,76.5],[41.1,76.9],[41.2,78.2],[42.3,80.3]],[[24.4,121.8],[22.0,120.7],[23.6,120.1],[25.3,121.5],[25.0,122.0],[24.4,121.8]],[[46.9,10.4],[46.8,11.0],[47.1,12.2],[46.8,12.4],[46.5,13.8],[45.6,13.9],[45.7,13.1],[45.4,12.3],[44.6,12.3],[44.1,12.6],[43.6,13.5],[42.8,14.0],[42.0,15.1],[42.0,15.9],[41.7,16.2],[41.5,15.9],[40.4,18.4],[39.8,18.3],[40.3,17.7],[40.4,16.9],[39.8,16.4],[39.4,17.2],[38.9,17.1],[37.9,15.7],[39.0,16.1],[40.0,15.4],[42.4,11.2],[42.9,10.5],[43.9,10.2],[44.4,8.9],[43.7,7.4],[44.1,7.5],[44.3,7.0],[45.0,6.7],[45.3,7.1],[46.0,6.8],[45.8,7.3],[46.2,8.3],[46.0,9.0],[46.4,9.2],[46.5,10.4],[46.9,10.4]],[[38.1,14.8],[38.2,15.5],[36.6,15.1],[37.6,12.4],[38.1,12.6],[38.1,14.8]],[[40.9,8.7],[41.2,9.2],[40.5,9.8],[39.2,9.7],[38.9,8.8],[39.2,8.4],[41.0,8.2],[40.9,8.7]],[[55.0,9.9],[55.0,8.5],[55.5,8.1],[56.5,8.1],[57.1,8.5],[57.7,10.6],[56.9,10.2],[56.5,10.9],[55.5,9.6],[55.0,9.9]],[[56.1,12.4],[55.6,12.7],[54.8,12.1],[55.4,11.0],[55.8,10.9],[56.1,12.4]],[[53.9,-6.2],[54.1,-7.6],[54.6,-7.4],[55.1,-7.6],[55.2,-6.7],[54.6,-5.7],[53.9,-6.2]],[[53.4,-3.1],[54.0,-2.9],[54.6,-3.6],[55.1,-5.1],[55.5,-4.7],[55.8,-5.0],[55.3,-5.6],[56.3,-5.6],[56.8,-6.1],[57.8,-5.8],[58.6,-5.0],[58.6,-3.0],[57.6,-4.1],[57.7,-2.0],[56.9,-2.2],[56.0,-3.1],[55.9,-2.1],[54.6,-1.1],[54.5,-0.4],[52.9,0.5],[52.7,1.7],[52.1,1.6],[51.8,1.1],[51.3,1.4],[50.8,0.6],[50.5,-2.5],[50.7,-3.0],[50.2,-3.6],[50.3,-4.5],[50.0,-5.2],[50.2,-5.8],[51.2,-4.3],[51.4,-3.4],[51.6,-5.0],[52.0,-5.3],[52.3,-4.2],[52.8,-4.8],[53.5,-4.6],[53.4,-3.1]],[[66.5,-14.5],[65.8,-14.7],[65.1,-13.6],[64.4,-14.9],[63.5,-18.7],[64.0,-22.8],[64.4,-21.8],[64.9,-24.0],[65.1,-22.2],[65.4,-22.2],[65.6,-24.3],[66.3,-23.7],[66.4,-22.1],[65.7,-20.6],[66.3,-19.1],[66.0,-17.8],[66.5,-16.2],[66.5,-14.5]],[[41.9,46.4],[41.2,47.8],[41.8,48.6],[40.6,49.6],[40.3,50.4],[40.2,49.6],[38.3,48.9],[38.8,48.0],[39.3,48.4],[39.6,48.1],[38.8,46.5],[39.5,46.5],[39.9,45.6],[40.2,45.9],[41.2,45.0],[41.1,46.5],[41.7,46.1],[41.9,46.4]],[[38.7,46.1],[38.9,45.5],[39.7,44.8],[39.5,45.7],[38.7,46.1]],[[43.4,40.0],[43.2,42.4],[42.6,43.9],[42.5,45.5],[41.9,46.4],[41.7,46.1],[41.2,46.6],[41.4,45.2],[41.1,43.6],[41.6,42.6],[41.5,41.6],[42.6,41.5],[43.4,40.0]],[[12.7,120.8],[13.5,120.3],[13.4,121.2],[13.1,121.5],[12.2,121.3],[12.7,120.8]],[[10.0,122.6],[10.9,122.9],[10.9,123.5],[10.3,123.3],[11.2,124.1],[10.3,124.0],[9.0,123.0],[9.7,122.4],[10.0,122.6]],[[8.4,126.4],[7.2,126.5],[6.3,126.2],[7.3,125.8],[6.8,125.4],[6.0,125.7],[5.6,125.4],[6.2,124.2],[6.9,123.9],[7.4,124.2],[7.8,123.6],[6.9,122.1],[7.2,121.9],[8.0,122.3],[8.7,123.5],[8.2,123.8],[8.5,124.6],[9.0,124.8],[9.0,125.5],[9.8,125.4],[9.3,126.2],[8.4,126.4]],[[9.3,118.5],[8.4,117.2],[11.4,119.5],[10.6,119.7],[9.3,118.5]],[[18.2,122.3],[17.8,122.2],[17.1,122.5],[16.3,122.3],[15.9,121.7],[14.3,121.7],[14.3,122.7],[13.8,124.0],[12.5,124.1],[13.6,122.9],[13.2,122.7],[13.8,122.0],[13.9,120.6],[14.5,121.0],[14.8,120.7],[14.4,120.6],[15.4,119.9],[16.4,119.9],[16.0,120.3],[18.5,120.7],[18.2,121.9],[18.5,122.2],[18.2,122.3]],[[11.4,122.0],[11.9,121.9],[11.6,123.1],[11.2,123.1],[10.4,122.0],[11.4,122.0]],[[12.2,125.5],[11.0,125.8],[11.3,125.0],[10.4,125.3],[10.1,124.8],[10.8,124.8],[10.9,124.5],[11.5,124.3],[11.4,124.9],[11.8,124.9],[12.6,124.3],[12.5,125.2],[12.2,125.5]],[[6.5,100.1],[6.6,100.3],[6.2,101.1],[5.7,101.2],[5.8,101.8],[6.2,102.1],[5.5,103.0],[4.9,103.4],[2.8,103.5],[1.3,104.2],[1.2,103.5],[2.8,101.4],[5.3,100.2],[6.5,100.1]],[[4.1,117.9],[4.3,115.9],[1.4,114.6],[1.2,113.8],[1.5,112.9],[0.9,111.8],[0.8,110.5],[1.3,109.8],[2.0,109.7],[1.7,110.4],[1.9,111.2],[2.7,111.4],[3.1,113.0],[4.5,114.2],[4.0,114.7],[4.3,114.9],[4.3,115.3],[5.4,115.5],[6.9,116.7],[6.9,117.1],[6.0,117.7],[5.4,119.2],[5.0,119.1],[5.0,118.4],[4.5,118.6],[4.1,117.9]],[[5.4,115.5],[4.3,115.3],[4.3,114.9],[4.0,114.7],[4.5,114.2],[5.4,115.5]],[[46.5,13.8],[46.9,16.2],[46.5,16.6],[46.2,15.8],[45.5,15.3],[45.5,13.7],[45.6,13.9],[46.5,13.8]],[[69.1,28.6],[68.4,28.4],[67.7,30.0],[66.9,29.1],[65.8,30.2],[64.9,29.5],[64.2,30.4],[63.6,30.0],[62.9,31.5],[62.4,31.1],[60.5,28.1],[59.8,22.9],[60.7,21.3],[61.7,21.5],[62.6,21.1],[63.2,21.5],[65.1,25.4],[65.5,25.3],[66.4,23.6],[67.9,23.5],[69.1,20.6],[69.4,21.2],[68.8,22.4],[68.6,24.7],[69.1,25.7],[69.8,26.2],[70.2,27.7],[69.8,29.0],[69.1,28.6]],[[49.1,22.6],[48.3,21.9],[48.6,20.8],[47.8,17.9],[48.1,17.0],[48.5,16.9],[49.5,18.6],[49.6,19.3],[49.2,19.8],[49.5,21.6],[49.1,22.6]],[[51.1,15.0],[50.7,16.2],[50.4,16.2],[50.2,16.7],[50.5,16.9],[50.4,17.6],[50.0,17.6],[50.0,18.4],[49.5,18.9],[48.6,17.0],[49.0,15.3],[48.6,14.3],[49.5,12.5],[50.3,12.2],[51.1,14.3],[51.1,15.0]],[[14.4,36.4],[17.0,36.9],[18.0,38.4],[15.9,39.3],[12.7,43.1],[12.5,42.4],[14.1,40.9],[14.5,40.0],[14.7,39.1],[14.5,38.5],[15.0,37.9],[14.2,37.6],[14.4,36.4]],[[39.2,141.9],[38.2,141.0],[37.1,141.0],[36.3,140.6],[35.8,140.8],[35.1,140.3],[34.7,139.0],[34.6,137.2],[33.5,135.8],[33.8,135.1],[34.6,135.1],[33.9,131.0],[33.1,132.0],[31.5,131.3],[31.0,130.7],[31.4,130.2],[32.3,130.4],[32.6,129.8],[33.3,129.4],[33.6,130.4],[35.4,132.6],[35.7,134.6],[35.5,135.7],[37.3,136.7],[36.8,137.4],[38.2,139.4],[39.4,140.1],[40.6,139.9],[41.2,140.3],[41.4,141.4],[40.0,141.9],[39.2,141.9]],[[44.0,144.6],[44.4,145.3],[43.3,145.5],[43.0,144.1],[42.0,143.2],[42.7,141.6],[41.6,141.1],[41.6,140.0],[42.6,139.8],[43.3,140.3],[43.4,141.4],[45.6,142.0],[44.5,143.1],[44.0,144.6]],[[33.5,132.4],[34.1,132.9],[33.9,133.5],[34.4,133.9],[34.1,134.6],[33.8,134.8],[33.2,134.2],[33.5,133.8],[33.3,133.3],[32.7,133.0],[33.0,132.4],[33.5,132.4]],[[-20.2,-58.2],[-20.7,-57.9],[-22.1,-57.9],[-22.4,-55.8],[-24.0,-55.4],[-24.0,-54.3],[-26.6,-54.8],[-27.4,-55.7],[-27.5,-56.5],[-27.1,-58.6],[-25.6,-57.6],[-25.2,-57.8],[-23.9,-60.8],[-22.2,-62.7],[-19.6,-61.8],[-19.4,-59.1],[-19.9,-58.2],[-20.2,-58.2]],[[19.0,52.0],[16.7,53.1],[16.4,52.4],[15.6,52.2],[14.7,49.6],[14.0,48.7],[13.3,45.6],[12.7,45.0],[12.6,43.5],[15.2,42.6],[17.6,43.4],[17.3,43.8],[17.3,46.7],[16.9,47.0],[17.1,47.5],[18.2,48.2],[18.6,49.1],[19.0,52.0]],[[29.4,35.0],[29.2,36.1],[29.9,36.7],[30.0,37.5],[30.5,38.0],[31.5,37.0],[32.2,39.2],[31.2,41.9],[29.2,44.7],[29.0,47.5],[28.5,47.7],[28.6,48.4],[27.7,48.8],[26.7,50.2],[25.6,50.2],[24.8,50.8],[24.6,51.4],[23.0,52.0],[22.5,55.0],[22.7,55.2],[22.0,55.7],[20.0,55.0],[19.0,52.0],[18.6,49.1],[18.2,48.2],[17.1,47.5],[16.9,47.0],[17.3,46.7],[17.3,43.8],[17.6,43.4],[16.7,43.2],[16.3,42.8],[19.5,40.9],[20.3,39.8],[21.3,39.1],[22.6,39.1],[23.7,38.5],[24.3,37.5],[25.6,36.9],[28.1,35.1],[28.1,34.6],[29.4,35.0]],[[-78.0,-48.7],[-77.8,-46.7],[-78.5,-43.9],[-80.0,-43.3],[-81.0,-50.5],[-80.6,-54.2],[-80.2,-54.0],[-79.6,-51.0],[-78.0,-48.7]],[[-80.3,-66.3],[-80.4,-61.9],[-79.6,-60.6],[-80.0,-59.6],[-81.0,-60.2],[-80.9,-64.5],[-80.3,-66.3]],[[-71.3,-73.9],[-71.2,-72.1],[-69.5,-71.7],[-69.0,-71.2],[-68.9,-70.3],[-70.5,-68.7],[-71.4,-68.3],[-72.2,-68.8],[-72.5,-72.4],[-72.1,-71.9],[-72.4,-74.2],[-72.1,-75.0],[-71.7,-75.0],[-71.3,-73.9]],[[-71.9,-102.3],[-72.0,-96.8],[-72.5,-96.2],[-72.5,-100.8],[-71.9,-102.3]],[[-73.7,-122.6],[-73.3,-122.4],[-73.7,-119.9],[-73.5,-118.7],[-74.1,-120.2],[-73.7,-122.6]],[[-73.5,-127.3],[-73.2,-126.6],[-73.9,-124.0],[-73.5,-127.3]],[[-78.6,-163.7],[-78.2,-163.1],[-78.4,-161.2],[-79.0,-159.5],[-79.5,-159.2],[-79.6,-161.1],[-78.6,-163.7]],[[-84.7,180],[-90,180],[-90,-180],[-84.7,-180],[-84.1,-179.1],[-84.5,-177.3],[-84.1,-175.8],[-84.5,-174.4],[-84.1,-172.9],[-83.9,-170.0],[-84.6,-167.0],[-85.4,-158.1],[-85.1,-155.2],[-85.6,-148.5],[-85.0,-143.1],[-84.6,-142.9],[-84.3,-150.1],[-83.9,-150.9],[-83.7,-153.6],[-82.5,-152.7],[-82.0,-152.9],[-81.1,-156.8],[-81.0,-152.1],[-81.3,-150.6],[-80.3,-146.4],[-79.9,-146.8],[-79.4,-149.5],[-79.1,-155.3],[-78.0,-158.1],[-76.9,-158.4],[-77.3,-157.0],[-77.1,-153.7],[-77.5,-152.9],[-77.4,-151.3],[-76.5,-146.1],[-75.7,-146.5],[-75.4,-146.2],[-75.2,-144.9],[-75.5,-144.3],[-74.3,-135.2],[-74.5,-119.7],[-74.0,-117.5],[-74.2,-116.2],[-73.7,-113.9],[-74.7,-112.3],[-74.4,-111.3],[-75.2,-107.6],[-74.9,-104.9],[-75.3,-100.6],[-74.9,-100.1],[-74.2,-101.3],[-74.1,-102.5],[-73.7,-103.1],[-72.6,-103.7],[-72.9,-99.1],[-73.6,-97.7],[-73.6,-96.3],[-73.2,-92.4],[-73.3,-90.1],[-72.6,-89.2],[-73.0,-88.4],[-73.1,-86.0],[-73.5,-85.2],[-73.9,-81.5],[-73.1,-80.3],[-74.0,-76.2],[-73.9,-74.9],[-73.0,-68.9],[-72.5,-67.4],[-71.6,-67.3],[-69.7,-68.5],[-68.1,-67.4],[-67.3,-67.7],[-64.9,-63.6],[-63.3,-57.8],[-63.5,-57.2],[-63.9,-57.6],[-64.8,-62.0],[-65.5,-62.6],[-66.2,-62.1],[-66.5,-63.7],[-67.6,-65.5],[-68.0,-65.7],[-68.7,-64.8],[-69.2,-63.2],[-70.7,-61.8],[-73.2,-60.7],[-73.7,-60.8],[-74.4,-62.0],[-74.6,-63.3],[-75.3,-64.4],[-76.2,-69.8],[-76.6,-70.6],[-76.7,-77.2],[-77.1,-76.9],[-77.9,-73.7],[-78.4,-77.9],[-79.2,-78.0],[-80.3,-75.4],[-82.4,-59.7],[-83.2,-58.2],[-81.7,-49.8],[-82.1,-42.8],[-81.4,-40.8],[-80.3,-28.5],[-79.6,-29.7],[-79.3,-29.7],[-79.5,-35.6],[-79.1,-35.9],[-78.3,-35.8],[-78.1,-35.3],[-77.7,-32.2],[-76.7,-28.9],[-76.1,-22.5],[-75.1,-17.5],[-74.5,-15.7],[-74.1,-15.4],[-73.9,-16.5],[-73.1,-15.4],[-72.4,-12.3],[-71.3,-10.3],[-71.7,-7.4],[-70.9,-6.9],[-71.5,-4.3],[-71.2,-0.7],[-71.6,-0.2],[-70.5,6.3],[-69.9,7.7],[-70.1,8.5],[-70.0,9.5],[-70.8,10.8],[-70.0,13.4],[-70.0,14.7],[-70.4,15.1],[-70.0,15.9],[-69.9,19.3],[-70.1,21.5],[-70.7,22.6],[-70.5,27.1],[-69.7,32.0],[-68.5,33.9],[-69.2,36.2],[-69.2,37.2],[-69.8,38.6],[-68.6,42.0],[-67.6,46.5],[-67.7,47.4],[-67.1,49.0],[-66.9,50.8],[-66.5,50.9],[-66.2,51.8],[-65.8,54.5],[-66.0,56.4],[-67.3,58.7],[-68.0,61.4],[-68.0,62.4],[-67.4,64.1],[-67.9,68.9],[-69.2,69.7],[-69.7,69.6],[-70.3,67.8],[-70.7,67.9],[-70.7,69.1],[-71.9,67.9],[-72.3,69.9],[-72.1,71.0],[-69.9,73.9],[-69.5,77.6],[-68.3,79.1],[-67.2,82.8],[-67.2,86.8],[-66.9,87.5],[-66.2,88.0],[-67.0,88.8],[-67.2,89.7],[-67.1,94.2],[-67.4,95.8],[-67.2,99.7],[-65.6,102.8],[-66.9,106.2],[-66.7,110.2],[-65.9,113.6],[-66.7,115.6],[-67.3,119.8],[-66.5,123.2],[-66.8,128.8],[-66.2,134.8],[-65.3,135.1],[-65.6,135.7],[-66.8,136.6],[-67.0,137.5],[-66.9,145.5],[-67.2,146.2],[-67.6,146.0],[-67.9,146.6],[-68.4,148.8],[-68.9,152.5],[-68.9,153.6],[-68.6,154.3],[-69.4,156.8],[-69.6,159.2],[-70.6,161.6],[-70.8,167.3],[-71.7,171.2],[-73.7,169.3],[-74.4,166.1],[-75.5,164.2],[-76.2,163.6],[-77.1,163.5],[-78.2,164.7],[-78.3,166.6],[-78.8,167.0],[-79.2,161.8],[-80.9,159.8],[-82.4,163.7],[-83.3,168.9],[-83.8,169.4],[-84.0,172.3],[-84.4,173.2],[-84.2,176.0],[-84.7,180]],[[35.1,32.7],[35.7,34.6],[35.1,34.0],[35.1,32.7]],[[35.1,32.7],[35.0,34.0],[34.6,33.0],[35.1,32.3],[35.1,32.7]],[[35.2,-2.2],[32.7,-1.1],[32.3,-1.3],[31.6,-3.6],[30.9,-3.7],[30.5,-4.9],[30.0,-5.2],[28.8,-8.7],[27.1,-8.8],[26.9,-11.4],[24.8,-12.5],[23.7,-13.9],[21.5,-14.8],[21.4,-17.0],[23.7,-16.0],[24.5,-15.1],[26.3,-14.4],[26.6,-13.8],[28.0,-12.6],[28.1,-11.7],[29.9,-9.6],[31.2,-9.8],[32.6,-9.3],[33.2,-8.7],[34.1,-6.9],[35.8,-5.9],[35.8,-5.2],[35.3,-4.6],[35.2,-2.2]],[[22,36.9],[22,25],[29.2,25],[30.0,24.7],[31.1,24.8],[31.6,25.2],[31.6,26.5],[30.9,28.9],[31.6,31.0],[31.4,31.7],[30.9,32.0],[31.3,32.2],[31.0,33.8],[31.2,34.3],[29.5,34.9],[27.8,34.2],[27.6,33.9],[28.4,33.1],[29.8,32.3],[26.1,34.1],[23.9,35.7],[23.1,35.5],[22,36.9]],[[22,25],[20.0,25],[20,23.9],[19.6,23.8],[23.4,15.9],[22.5,14.1],[23.0,13.6],[23.5,12.0],[24.6,10.8],[24.4,10.3],[26.1,9.3],[26.5,9.7],[29.0,9.9],[30.3,9.5],[30.5,10.0],[31.4,10.0],[32.4,11.4],[33.1,11.5],[32.3,15.2],[31.4,15.7],[30.3,19.1],[31.0,20.1],[31.8,19.8],[32.7,20.9],[32.6,22.9],[32.2,23.2],[31.9,24.9],[31.6,25.2],[31.1,24.8],[30.0,24.7],[29.2,25],[22,25]],[[8.0,47.8],[5.0,45.0],[5.0,43.7],[3.9,41.9],[3.9,41.2],[4.3,40.8],[3.4,39.6],[3.6,38.1],[4.4,36.9],[4.4,36.2],[4.8,35.8],[5.3,35.8],[5.5,35.3],[6.6,34.7],[7.7,33.6],[7.8,33.0],[8.4,33.3],[8.4,33.8],[10.6,34.3],[12.6,35.9],[14.4,36.4],[14.2,37.6],[15.0,37.9],[14.5,38.5],[14.7,39.1],[14.5,40.0],[13.5,41.6],[12.5,42.4],[11.6,41.7],[11.1,41.8],[10.9,42.8],[10.6,42.6],[9.2,43.7],[8.0,46.9],[8.0,47.8]],[[12.5,42.4],[12.7,43.1],[12.4,43.3],[12.0,43.3],[11.7,42.7],[11.5,43.1],[10.9,42.8],[11.1,41.8],[11.6,41.7],[12.5,42.4]],[[11.4,48.9],[9.5,48.9],[8.0,47.8],[8.0,46.9],[9.2,43.7],[10.6,42.6],[11.5,43.1],[10.4,44.1],[11.4,48.9]],[[-0.9,33.9],[-1.0,30.8],[-1.3,29.6],[0.6,29.9],[2.2,31.2],[2.3,30.8],[3.5,30.8],[3.8,31.2],[3.6,31.9],[3.8,33.4],[4.2,34.0],[3.6,34.5],[1.9,35.0],[0.1,33.9],[-0.9,33.9]],[[-1.1,30.4],[-1.7,30.8],[-2.3,30.8],[-2.3,29.9],[-2.9,29.6],[-2.8,29.0],[-1.6,29.3],[-1.1,30.4]],[[42.6,18.6],[44.0,16.5],[44.8,15.8],[45.2,16.0],[44.9,19.4],[44.4,19.1],[44.0,19.6],[43.6,19.5],[43.2,18.7],[42.6,18.6]],[[42.3,22.4],[42.0,22.9],[41.3,23.0],[40.8,21.0],[41.1,20.6],[41.5,20.5],[42.1,20.8],[42.3,22.4]],[[45.9,18.8],[46.1,20.2],[45.2,21.5],[44.8,21.6],[44.6,22.7],[44.0,22.4],[43.2,23.0],[42.5,22.5],[42.2,21.6],[42.7,21.8],[43.3,20.8],[42.8,20.3],[43.5,19.2],[44.0,19.6],[44.4,19.1],[44.9,19.4],[44.9,19.0],[45.2,19.4],[45.9,18.8]],[[42.6,20.1],[42.7,19.7],[41.9,19.4],[42.5,18.5],[43.2,18.7],[43.5,19.2],[42.9,20.3],[42.6,20.1]],[[41.9,20.6],[42.6,20.1],[43.2,20.6],[42.7,21.8],[42.2,21.6],[41.9,20.6]],[[10.8,-61.7],[10.9,-60.9],[10.1,-60.9],[10.1,-62.0],[10.8,-61.7]],[[3.5,30.8],[4.6,29.7],[4.4,28.0],[5.6,27.2],[5.9,26.5],[6.5,26.2],[7.5,25.1],[7.8,25.1],[8.6,23.9],[8.9,24.5],[10.3,25.1],[10.4,25.8],[9.5,26.8],[9.4,29.0],[10.3,30.0],[9.7,30.8],[9.8,31.4],[11.1,32.4],[12.0,32.1],[12.2,33.2],[10.7,33.2],[10.3,33.7],[8.7,34.0],[8.4,33.8],[8.4,33.3],[7.8,33.0],[7.7,33.6],[7.2,34.1],[5.5,35.3],[3.8,33.4],[3.6,31.9],[3.8,31.2],[3.5,30.8]]];let BORD3=null;
+function earthFrame(lat0,lon0,tilt){const cy=Math.cos(-lon0*D2R),sy=Math.sin(-lon0*D2R),tl=(tilt==null?lat0:tilt)*D2R,cx=Math.cos(tl),sx=Math.sin(tl);
+  return p=>{const x1=p[0]*cy+p[2]*sy,z1=-p[0]*sy+p[2]*cy,y1=p[1];return[x1,y1*cx-z1*sx,y1*sx+z1*cx]}}
+const ll=(lat,lon,r)=>{const f=lat*D2R,l=lon*D2R;return[r*Math.cos(f)*Math.sin(l),r*Math.sin(f),r*Math.cos(f)*Math.cos(l)]};
+const face=p=>dot(norm(p),norm(sub(CAM.eye,p)));
+function earth(F,a=1){const v=norm(CAM.eye),u=norm(cross(v,[0,1,0])),w=cross(u,v);
+  const n=64;for(let i=0;i<n;i++){const t0=i/n*Math.PI*2,t1=(i+1)/n*Math.PI*2;Dr.tri([0,0,0],add(mul(u,Math.cos(t0)*R),mul(w,Math.sin(t0)*R)),add(mul(u,Math.cos(t1)*R),mul(w,Math.sin(t1)*R)),[1,1,1],.6*a)}
+  for(let lat=-60;lat<=60;lat+=30){const pts=[];for(let i=0;i<=96;i++)pts.push(F(ll(lat,i*3.75,R)));for(let i=0;i<96;i++){if(face(pts[i])>0)Dr.seg(pts[i],pts[i+1],C.mid,a*.45,.8)}}
+  for(let lon=0;lon<360;lon+=30){const pts=[];for(let i=0;i<=60;i++)pts.push(F(ll(-90+i*3,lon,R)));for(let i=0;i<60;i++){if(face(pts[i])>0)Dr.seg(pts[i],pts[i+1],C.mid,a*.38,.8)}}
+  if(!BORD3)BORD3=BORDERS.map(r=>r.map(([la,lo])=>ll(la,lo,R*1.002)));
+  for(const r of BORD3){let p0=F(r[0]),f0=face(p0);for(let i=1;i<r.length;i++){const p1=F(r[i]),f1=face(p1);if(f0>0&&f1>0)Dr.seg(p0,p1,C.navy,a*(.3+.5*Math.min(f0,f1)),1);p0=p1;f0=f1}}
+  for(const q4 of SPHERE){const p=F(q4),f=face(p);if(f>0)Dr.pt(p,C.navy,a*(.04+.18*Math.pow(f,1.5)),2.2)}
+  Dr.circle([0,0,0],R*1.003,u,w,C.navy,a*.8,1.6,140)}
+function marker(F,lat,lon,c,a,tt,key,html,o={}){const p=F(ll(lat,lon,R*1.003)),vis=face(p)>0?1:.15;
+  Dr.pt(p,c,a*vis,12);const n=norm(p),v=norm(sub(CAM.eye,p)),u=norm(cross(n,v)),w=cross(n,u),ph=RM?.5:(tt*.7)%1;
+  Dr.circle(p,.3+.35*ph,u,w,c,a*vis*(1-ph),1.4,40);if(key)label(key,add(p,mul(n,.4)),html,Object.assign({earth:true,a},o));return p}
+function gcArc(A,B,n,alt){const a=norm(A),b=norm(B),om=Math.acos(Math.max(-1,Math.min(1,dot(a,b)))),out=[];
+  for(let i=0;i<=n;i++){const t=i/n,k1=Math.sin((1-t)*om)/Math.sin(om),k2=Math.sin(t*om)/Math.sin(om);out.push(mul(norm(add(mul(a,k1),mul(b,k2))),R+alt(t)))}return out}
+function floorGrid(y,x0,x1,z0,z1,st,a){for(let x=x0;x<=x1+1e-6;x+=st)Dr.seg([x,y,z0],[x,y,z1],C.pale,a,.7);for(let z=z0;z<=z1+1e-6;z+=st)Dr.seg([x0,y,z],[x1,y,z],C.pale,a,.7)}
+/* a game node: haloed dot with an optional label */
+function node(p,c,a,sz,key,html,o={}){if(a<=.003)return;Dr.pt(p,C.surf,a,sz+7);Dr.pt(p,c,a,sz);if(key)label(key,p,html,Object.assign({a,dy:-sz*.6-4},o))}
+function dashed(p,q,c,a,px,n=16){for(let i=0;i<n;i++)if(i%2===0)Dr.seg(lerp3(p,q,i/n),lerp3(p,q,(i+1)/n),c,a,px)}
+function arrow(p,q,c,a,px=1.8,head=.35){Dr.bold([p,q],c,a,px);const d=norm(sub(q,p)),v=norm(sub(CAM.eye,q));let sd=norm(cross(d,v));
+  const b=sub(q,mul(d,head));Dr.tri(q,add(b,mul(sd,head*.55)),sub(b,mul(sd,head*.55)),c,a)}
+/* growing branch: draws p→q up to fraction k */
+function branch(p,q,c,k,px=2){if(k<=0)return;Dr.bold([p,lerp3(p,q,k)],c,1,px)}
+/* vertical ribbon under a curve (3D area chart) */
+function ribbon(pts,base,c,a,fa=.16,px=2.4){for(let i=0;i<pts.length-1;i++){const p=pts[i],qq=pts[i+1];Dr.quad([p[0],base,p[2]],[qq[0],base,qq[2]],qq,p,c,a*fa)}Dr.bold(pts,c,a,px)}
+/* filled column standing on y = 0 */
+function column(x,z,h,w,d,c,a,fill=.5){if(a<=.003)return;h=Math.max(h,.02);Dr.box([x,h/2,z],[w,h,d],c,a*.9,1,fill*a)}
+/* surface from P(u,v)->{p,c,a}; filled cells and a sparse wireframe */
+function surface(nu,nv,P,wire=3,wa=.35){const G=[];for(let i=0;i<=nu;i++){G[i]=[];for(let j=0;j<=nv;j++)G[i][j]=P(i/nu,j/nv)}
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const g=G[i][j];Dr.quad(g.p,G[i+1][j].p,G[i+1][j+1].p,G[i][j+1].p,g.c,g.a)}
+  if(wire){for(let i=0;i<=nu;i+=wire)for(let j=0;j<nv;j++)Dr.seg(G[i][j].p,G[i][j+1].p,G[i][j].lc||G[i][j].c,wa,.6);
+    for(let j=0;j<=nv;j+=wire)for(let i=0;i<nu;i++)Dr.seg(G[i][j].p,G[i+1][j].p,G[i][j].lc||G[i][j].c,wa,.6)}return G}
+const courseC=c=>c==='show'?C.navy:c==='hide'?C.red:C.olive;
+const courseL=c=>c==='show'?C.navyL:c==='hide'?C.redL:C.oliveL;
+const courseCSS=c=>c==='show'?CSS.navy:c==='hide'?CSS.red:CSS.olive;
+const ease=(st,key,target,rate=.12)=>{st[key]=st[key]==null?target:mix(st[key],target,RM?1:rate);return st[key]};
+
+/* ---------- earth frame for slide 2 ---------- */
+const F_117=earthFrame(40,-20,44);
+const LOC={moscow:[55.76,37.62],panama:[8.98,-79.52],baghdad:[33.31,44.37]};
+
+/* ---------- views: keys per beat [eye xyz, target xyz, fov] ---------- */
+const VIEWS={
+ /* 1 · title: the chapter's sequence as a rail in depth */
+ title:{keys:[[0,3.2,17,0,.3,0,12]],draw(c){floorGrid(0,-10,10,-3,3,1,.32);
+   const xs=[-7.65,-1.76,4.12,8.35],cols=[C.navy,C.red,C.olive,C.ink],L=['Acquire','Stage 1 · R₁','Stage 2 · R₂','Crisis'],lc=[CSS.navy,CSS.red,CSS.olive,CSS.ink];
+   Dr.bold([[-10,0,0],[10,0,0]],C.ink,1,1.6);
+   xs.forEach((x,i)=>{const k=c.k(0,.8+i*.35);Dr.seg([x,0,0],[x,1.1,0],cols[i],.55*k,1);node([x,0,0],cols[i],k,18,'n'+i,L[i],{cls:'big',color:lc[i],dy:-70})});
+   const ph=RM?.3:(c.t*.05)%1,x=mix(-7.65,8.35,E.io(ph));Dr.pt([x,.02,0],C.red,.85,11);Dr.circle([x,0,0],.45,[1,0,0],[0,0,1],C.red,.5,1.2,40)}},
+
+ /* 2 · F-117: built against Soviet air defenses, first used against Panama and Iraq */
+ f117:{keys:[[0,1,21,0,.2,0,38],[-1,.8,20.5,0,.1,0,38],[0,1.2,20,0,.3,0,38],[0,1.2,20,0,.3,0,38]],draw(c){const F=F_117;earth(F);
+   const k0=c.k(0),k1=c.k(1),k2=c.k(2);
+   const M=marker(F,...LOC.moscow,C.ussr,k0,c.t,'su','Soviet air defenses',{cls:'big',color:'#6A4C93',dy:-14});
+   if(k1>0){const Pa=marker(F,...LOC.panama,C.pan,k1,c.t+.4,'pa','Panama, 1989',{cls:'big',color:'#8A5A12'});const Iq=marker(F,...LOC.baghdad,C.irq,k1,c.t+.8,'iq','Iraq, 1991',{cls:'big',color:'#13646A',dy:44});
+     if(k2>0){const u=RM?1:E.out3(sat(c.since(2)/2.6));
+       [[Pa,2.2],[Iq,.9]].forEach(([A,h],j)=>{const arc=gcArc(A,M,90,s2=>h*Math.sin(Math.PI*s2));const n=Math.max(2,Math.round(arc.length*u));
+         for(let i=0;i<n-1;i++)if(i%4<2)Dr.seg(arc[i],arc[i+1],C.olive,k2,1.8);if(u<1)Dr.pt(arc[n-1],C.olive,k2,9)});
+       const mid=gcArc(Pa,M,90,s2=>2.2*Math.sin(Math.PI*s2))[45];label('lesson',mid,'every use teaches the main rival',{a:k2*sat(c.since(2)-1.4),color:'#4B5320',earth:true})}}}},
+
+ /* 3 · one receiver vs two in sequence: a single stock of secrecy */
+ why:{keys:[[-1.5,3,8.5,-1.5,.9,0,38],[.5,3.4,10.5,.5,.9,0,38]],draw(c){floorGrid(0,-6,8,-3,3,1,.3);
+   const S=[-4.5,0,0],R1=[.5,0,0],R2=[5.5,0,0],k1=c.k(1);
+   const u=c.beat>=1?(RM?1:E.io3(sat(c.since(1)/1.8))):0;
+   for(let i=0;i<8;i++){const base=[S[0],.35+i*.32,0],spend=i>=5,tgt=[R1[0]-1.6,.35+(i-5)*.32,0];const p=spend?lerp3(base,tgt,u):base;
+     Dr.box(p,[1.1,.24,1.1],spend&&u>0?C.red:C.navy,.85,1,.4)}
+   node(S,C.ink,1,16,'s','<i>S</i>',{cls:'big',dy:26,ay:'0%'});
+   Dr.bold([S,R1],C.ink,.7,1.4);node(R1,C.ink,1,16,'r1','<i>R</i><sub>1</sub>',{cls:'big',dy:26,ay:'0%'});
+   if(c.beat===0)label('stock2',[S[0],2.75,0],'one stock of secrecy',{color:'#1F3A5F'});
+   if(k1>0){dashed(R1,R2,C.red,k1,1.6,14);node(R2,C.ink,k1,16,'r2','<i>R</i><sub>2</sub>',{cls:'big',dy:26,ay:'0%'});
+     label('sp',[R1[0]-1.6,1.4,0],'spend now',{a:k1*u,color:'#B3261E'});label('hd',[S[0],2.75,0],'hold',{a:k1*u,color:'#1F3A5F'});
+     label('lt',lerp3(R1,R2,.5),'what R₁ learns, R₂ learns',{a:k1,dy:-10,color:'#B3261E'})}}},
+
+ /* 4 · players and Nature's two draws */
+ players:{keys:[[0,4,15.5,0,1.9,0,26],[0,4.4,15.5,0,2.2,0,26],[0,4.4,15.5,0,2.2,0,26]],draw(c){floorGrid(0,-10,10,-3,3,1,.28);
+   const S=[0,0,1.5],R1=[-7,0,0],R2=[7,0,0],k1=c.k(1),k2=c.k(2);
+   arrow(S,lerp3(S,R1,.86),C.ink,.75,1.4);arrow(S,lerp3(S,R2,.86),C.ink,.75,1.4);
+   label('st1',lerp3(S,R1,.5),'stage 1',{dy:34,ay:'0%',color:'#4A5158'});label('st2',lerp3(S,R2,.5),'stage 2',{dy:34,ay:'0%',color:'#4A5158'});
+   node(S,C.ink,1,18,'s','<i>S</i>',{cls:'big',dy:30,ay:'0%'});node(R1,C.ink,1,18,'r1','<i>R</i><sub>1</sub>',{cls:'big'});node(R2,C.ink,1,18,'r2','<i>R</i><sub>2</sub>',{cls:'big'});
+   if(k1>0){const N=[0,4.4,1.5];node(N,C.muted,k1,16,'n','Nature',{color:'#4A5158'});
+     const A=[-2.2,2.4,1.5],Un=[2.2,2.4,1.5];branch(N,A,C.navy,k1,1.8);branch(N,Un,C.muted,k1,1.4);
+     node(A,C.navy,k1,12,'ar','armed · <i>ϕ</i>',{color:'#1F3A5F',ax:'100%',dx:-12,dy:10});node(Un,C.muted,k1,12,'un','unarmed · 1 − <i>ϕ</i>',{color:'#4A5158',ax:'0%',dx:12,dy:10});
+     dashed(A,S,C.navy,k1*.6,1.1,10);dashed(Un,S,C.muted,k1*.6,1.1,10);
+     label('only',N,'only <i>S</i> sees its type',{a:k1,ax:'0%',dx:24,dy:8,color:'#4A5158'})}
+   if(k2>0){const b0=[-9.6,2.9,0],b1=[-5.6,2.9,0],bm=lerp3(b0,b1,.42);Dr.bold([b0,b1],C.muted,k2,2);Dr.seg(b0,add(b0,[0,.3,0]),C.muted,k2,1.4);Dr.seg(b1,add(b1,[0,.3,0]),C.muted,k2,1.4);
+     label('b0',b0,'0',{a:k2,dy:10,ay:'0%',cls:'sm'});label('b1',b1,'<i>Δ</i><sub>h</sub><sup>1</sup>',{a:k2,dy:10,ay:'0%',cls:'sm'});
+     node(bm,C.navy,k2,14,'bk','bark <i>Δ</i><sub>s</sub><sup>1</sup> ~ <i>F</i>',{color:'#1F3A5F'});
+     Dr.seg(R1,bm,C.navy,k2*.7,1.2);Dr.seg(S,bm,C.navy,k2*.7,1.2);dashed(R2,bm,C.red,k2*.5,1.2,22);
+     const x=lerp3(R2,bm,.12);label('ns',x,'<i>R</i><sub>2</sub> does not see it',{a:k2,color:'#B3261E',dy:-14})}}},
+
+ /* 5 · the stage game tree, grown one move per beat */
+ tree:{keys:[[-7,3,7,-5.5,0,0,42],[-5,4.2,9,-3.5,0,0,42],[-3,5,11,-1.8,0,0,42],[-1,5.4,12,-.4,.1,0,42],[0,5.6,12.6,.2,-.1,.4,42]],draw(c){
+   const k=[0,1,2,3,4].map(b=>c.k(b,1.1));
+   const Rt=[-6,0,0],Ss=[-3,0,-2.6],Sc=[-3,0,2.6],R1s=[.4,0,-2.6],R1c=[.4,0,2.6],As=[3.6,1.8,-2.6],Ws=[3.6,-1.8,-2.6],Ac=[3.6,1.8,2.6],Sw=[3.2,-1.8,2.6],Use=[6,-1.8,1.4],Wh=[6,-1.8,3.8];
+   floorGrid(-2.6,-7,7,-4,5,1,.22);
+   const lb=(key,p,h,col,a,o={})=>label(key,p,h,Object.assign({a,color:col},o));
+   node(Rt,C.ink,k[0],22,'rt','<i>S</i>',{cls:'big',dy:-16});lb('arm',Rt,'armed',CSS.muted,k[0],{dy:34,ay:'0%'});
+   branch(Rt,Ss,C.navy,k[1]);branch(Rt,Sc,C.red,k[1]);
+   if(k[1]>0){lb('sh',lerp3(Rt,Ss,.5),'show',CSS.navy,k[1],{cls:'big',dy:-10});lb('co',lerp3(Rt,Sc,.5),'conceal',CSS.red,k[1],{cls:'big',dy:30,ay:'0%'});
+     node(Ss,C.ink,sat(k[1]*2-1),18,'ss','<i>S</i>',{dy:-14});node(Sc,C.ink,sat(k[1]*2-1),18,'sc','<i>S</i>',{dy:-14})}
+   branch(Ss,R1s,C.ink,k[2],1.6);branch(Sc,R1c,C.ink,k[2],1.6);
+   if(k[2]>0){lb('ox1',lerp3(Ss,R1s,.5),'offer <i>X</i>',CSS.ink,k[2]);lb('ox2',lerp3(Sc,R1c,.5),'offer <i>X</i>',CSS.ink,k[2]);
+     node(R1s,C.ink,sat(k[2]*2-1),18,'r1s','<i>R</i><sub>1</sub>',{dy:-14});node(R1c,C.ink,sat(k[2]*2-1),18,'r1c','<i>R</i><sub>1</sub>',{dy:-14})}
+   branch(R1s,As,C.ink,k[3],1.6);branch(R1s,Ws,C.red,k[3],1.6);branch(R1c,Ac,C.ink,k[3],1.6);branch(R1c,Sw,C.red,k[3],1.6);
+   if(k[3]>0){lb('a1',As,'accept',CSS.ink,k[3],{ax:'0%',dx:10,dy:12});lb('w1',Ws,'war',CSS.red,k[3],{ax:'0%',dx:10,dy:12});lb('a2',Ac,'accept',CSS.ink,k[3],{ax:'0%',dx:10,dy:12});
+     lb('w2',lerp3(R1c,Sw,.55),'war',CSS.red,k[3],{dy:30,ay:'0%'});Dr.pt(As,C.ink,k[3],9);Dr.pt(Ws,C.red,k[3],9);Dr.pt(Ac,C.ink,k[3],9)}
+   if(k[4]>0){node(Sw,C.ink,k[4],18,'sw','<i>S</i>',{dy:-14});branch(Sw,Use,C.red,k[4]);branch(Sw,Wh,C.olive,k[4]);
+     lb('us',Use,'use',CSS.red,k[4],{cls:'big',ax:'0%',dx:12,dy:12});lb('wh',Wh,'withhold',CSS.olive,k[4],{cls:'big',ax:'0%',dx:12,dy:12})}
+   const pulse=RM?.5:(c.t*.35)%1;if(c.beat>=1)Dr.pt(lerp3(Rt,c.beat>=4?Sc:Ss,pulse),C.red,.6,10)}},
+
+ /* 6 · win probability: σ_t, plus the bark if seen or the bite if unseen (example: 0.4, 0.06, 0.12) */
+ pay:{keys:[[-3,5,22,0,.6,0,13],[-2,4.6,21,.3,.7,0,13],[-1,4.4,20,.6,.9,0,13],[-2,4.8,21.5,.2,.7,0,13]],draw(c){
+   const X=v=>-10+20*v;floorGrid(0,-10,10,-2,2,1,.3);
+   Dr.bold([[X(0),0,1.2],[X(1),0,1.2]],C.ink,1,1.6);[0,1].forEach(v=>{Dr.seg([X(v),0,1.2],[X(v),-.3,1.2],C.ink,1,1.4);label('tk'+v,[X(v),-.3,1.2],String(v),{dy:8,ay:'0%',cls:'sm'})});
+   const sg=P.s,k1=c.k(1),k2=c.k(2);
+   Dr.box([X(sg/2),.5,0],[20*sg,1,1.8],C.navy,.55,1,.28);label('sg',[X(sg/2),1.1,0],'<i>σ</i><sub>t</sub>',{cls:'big'});
+   if(k1>0){const w=20*P.Ds1;Dr.box([X(sg)+w/2,.5*k1,0],[w,1*k1,1.8],C.navy,k1,1.2,.85*k1);label('bk',[X(sg)+w/2,0,1.2],'+ bark <i>Δ</i><sub>s</sub>',{a:k1,cls:'big',dy:34,ay:'0%'})}
+   if(k2>0){const w=20*P.Dh1,y=mix(3.4,1.55,k2);Dr.box([X(sg)+w/2,y,0],[w,1,1.8],C.red,k2,1.2,.75*k2);
+     label('bt',[X(sg)+w,y+.4,0],'+ bite <i>Δ</i><sub>h</sub> (unseen capability)',{a:k2,cls:'big',color:'#B3261E',ax:'0%',dx:14,dy:10})}}},
+
+ /* 7 · what carries from stage 1 to stage 2 */
+ expo:{keys:[[0,9,13.5,0,.1,.5,22],[0,9,13.5,0,.1,.5,22]],draw(c){
+   const plate=(x0,x1,key,html)=>{const P4=[[x0,0,-3],[x1,0,-3],[x1,0,3],[x0,0,3]];Dr.quad(...P4,C.navyL,.35);Dr.poly(P4,C.rule,1,1.2,true);label(key,[x0+.2,0,-3],html,{ax:'0%',cls:'big',color:'#16191C',dy:-8})};
+   plate(-10,-1.6,'p1','Stage 1 · against <i>R</i><sub>1</sub>');plate(1.6,10,'p2','Stage 2 · against <i>R</i><sub>2</sub>');
+   const rows=[['Shown to R₁','exposed → R₂ can counter',C.navy,'#1F3A5F',C.navyL],['Hidden, war, used','exposed → R₂ can counter',C.red,'#B3261E',C.redL],['Hidden & accepted, or saved','unexposed → R₂ belief 0 < μ < 1',C.olive,'#4B5320',C.oliveL]];
+   rows.forEach(([a,b,col,css,lt],i)=>{const k=c.k(i+1),z=-1.6+i*1.8;if(k<=0)return;
+     Dr.box([-5.8,.25,z],[7.6,.5,1.1],i===2?C.olive:C.navy,k*.5,1,i===2?.25*k:.18*k);label('a'+i,[-9.4,.5,z],a,{a:k,ax:'0%',dy:12,color:'#16191C'});
+     Dr.box([5.8,.25,z],[7.6,.5,1.1],i===2?C.olive:C.red,k*.5,1,.18*k);label('b'+i,[2.2,.5,z],b,{a:k,ax:'0%',dy:12,color:'#16191C'});
+     const A=[-1.9,.35,z],B=[1.9,.35,z];
+     if(i<2){arrow(A,lerp3(A,B,k),col,k,1.8,.32);if(!RM)for(let j=0;j<3;j++){const ph=(c.t*.5+j/3)%1;Dr.pt(lerp3(A,B,ph),col,k*.9,9)}}
+     else{dashed(A,lerp3(A,B,k*.92),col,k,1.6,12);Dr.tri(B,add(B,[-.3,0,.18]),add(B,[-.3,0,-.18]),col,k)}})}},
+
+ /* 8 · offers on the share line (schematic positions, as in the original figure) */
+ lemma1:{keys:[[-3,2.6,5.6,-2.4,.9,1.3,44],[-3,2.6,5.6,-2.4,.9,1.3,44],[-2.4,3,6.2,-2.3,.9,1.3,44],[-2.4,3,6.2,-2.3,.9,1.3,44]],draw(c){
+   const X=v=>-5+10*v;floorGrid(0,-6,6,-1,4,.5,.25);Dr.bold([[X(0),0,0],[X(1),0,0]],C.ink,1,1.6);
+   label('l0',[X(0),0,0],'0',{dy:10,ay:'0%',cls:'sm'});label('l1',[X(1),0,0],'1',{dy:10,ay:'0%',cls:'sm'});
+   label('ttl',[X(.1),2.9,0],'Share offered to <i>R</i><sub>t</sub>',{ax:'0%',cls:'big',color:'#16191C'});
+   const posts=[[.188,1,C.red,'#B3261E','<i>X</i><sub>H</sub>','1 − σ − Δ<sub>h</sub> − k<sub>R</sub>'],[.25,2.4,C.navy,'#1F3A5F','if shown','1 − σ − Δ<sub>s</sub> − k<sub>R</sub>'],[.309,1,C.olive,'#4B5320','<i>X</i><sub>L</sub>','1 − σ − k<sub>R</sub> (unarmed sender’s offer)']];
+   posts.forEach(([v,h,col,css,top,form],i)=>{const x=X(v),k=c.k(0,1+i*.4);Dr.box([x,h/2*k,0],[.12,h*k,.12],col,k,1.6,.9*k);Dr.pt([x,h*k,0],col,k,12);
+     label('pt'+i,[x,h*k,0],top,{a:k,cls:'big',color:css,dy:-12});const z=.7+i*.6;dashed([x,0,0],[x,0,z],col,k*.7,1,8);label('pf'+i,[x,0,z],form,{a:k,dy:6,ay:'0%',ax:i===2?'-20%':'-50%',cls:'sm'})});
+   const k1=c.k(1);if(k1>0){const x=X(.188),ph=RM?.4:(c.t*.6)%1;Dr.circle([x,.05,0],.35+ph*.6,[1,0,0],[0,0,1],C.red,k1*(1-ph),1.6,48);
+     label('rq',[x-.3,0,.3],'refused with probability <i>q</i><sub>t</sub>',{a:k1,ax:'100%',dy:14,color:'#B3261E'})}}},
+
+ /* 9 · receiver types with small private variation in the cost of war; a share ≈ q₁ refuses */
+ fight:{keys:[[-.8,3,24,-.8,.9,0,7.5],[-.8,3,24,-.8,.9,0,7.5],[-.8,3,24,-.8,.9,0,7.5],[-.8,3.3,24,-.8,1,0,7.5]],draw(c){
+   const n=40,nr=Math.round(n*q1),r=rng(7),H=[];for(let i=0;i<n;i++)H.push(.9+.6*i/n+.12*r());
+   const S=[-11.5,0,0],k1=c.k(1),k2=c.k(2),k3=c.k(3);floorGrid(0,-12,11,-1.5,1.5,1,.25);
+   node(S,C.ink,1,18,'s','<i>S</i>',{cls:'big',dy:-14});
+   if(k2>0){Dr.box([S[0],1.1,0],[.9,.9,.9],C.navy,k2,1.3,.35*k2);label('ex',[S[0],1.7,0],'exists · workings hidden',{a:k2,color:'#1F3A5F',dy:-8})}
+   for(let i=0;i<n;i++){const x=-9+i*.48,ref=i<nr,col=k3>0?(ref?C.red:C.navy):C.muted;Dr.box([x,H[i]/2,0],[.3,H[i],.3],col,.55+.45*k3,.9,.35)}
+   label('ty',[0,2.05,0],'receiver types · private cost of war',{a:1-k3,color:'#4A5158'});
+   if(k1>0){const ph=RM?.6:(c.t*.4)%1;const p=[mix(S[0],9.5,ph),.15,.9];Dr.pt(p,C.red,k1,12);label('xh',p,'demand <i>X</i><sub>H</sub><sup>1</sup>',{a:k1,color:'#B3261E',dy:-10})}
+   if(k3>0){label('rf',[-9+(nr-1)*.24,1.9,0],'refuse · share ≈ <i>q</i><sub>1</sub>',{a:k3,cls:'big',color:'#B3261E'});label('ac',[-9+(nr+n-1)*.24,2.2,0],'accept',{a:k3,cls:'big',color:'#1F3A5F'})}}},
+
+ /* 10 · Ω = max{0, h₂ − Δs²} over the bite and bark against R₂ (k₂ = 0.16, the example) */
+ omega:{keys:[[10,8.5,14,0,.5,.3,14],[9,9,14.5,0,.5,.3,14],[7.5,9.5,15.5,0,.5,.3,14]],draw(c){
+   const X=v=>-6+40*v,Z=v=>3-20*v,Y=v=>18*v,Wf=(dh,ds)=>Math.max(0,hh(dh,k2)-ds),k1=c.k(1),k2b=c.k(2);
+   floorGrid(0,-6,6,-3,3,1,.25);
+   surface(30,30,(u,v)=>{const dh=u*.3,ds=v*.3,w=Wf(dh,ds);const col=k2b>0?(w>0?C.red:C.navy):C.mid;return{p:[X(dh),Y(w),Z(ds)],c:col,a:w>0?.22:.12,lc:col}},3,.4);
+   if(k1>0){const pts=[];for(let i=0;i<=60;i++){const dh=i/60*.3,ds=hh(dh,k2);if(ds<=.3)pts.push([X(dh),0.01,Z(ds)])}Dr.bold(pts,C.ink,k1,2);
+     label('cr',pts[pts.length-1],'Ω = 0 boundary: <i>Δ</i><sub>s</sub><sup>2</sup> = <i>h</i><sub>2</sub>',{a:k1,ax:'0%',dx:10,dy:4,color:'#16191C'})}
+   const ex=[X(P.Dh2),Y(Om),Z(P.Ds2)];Dr.seg([ex[0],0,ex[2]],ex,C.red,.8,1.2);node(ex,C.red,1,14,'ex','example: Ω ≈ 0.167',{color:'#B3261E',cls:'big',ax:'0%',dx:14,dy:10});
+   if(k2b>0){label('pos',[X(.2),Y(.07),Z(.0)],'Ω > 0 · conceal from <i>R</i><sub>2</sub>',{a:k2b,cls:'big',color:'#B3261E',dy:30,ay:'0%'});
+     label('zer',[X(.08),0,Z(.22)],'Ω = 0 · show to <i>R</i><sub>2</sub> anyway',{a:k2b,cls:'big',color:'#1F3A5F'})}
+   label('ax',[X(.3),0,Z(0)],'bite <i>Δ</i><sub>h</sub><sup>2</sup> →',{ax:'0%',dx:8,dy:20,ay:'0%',cls:'sm'});label('az',[X(0),0,Z(.3)],'bark <i>Δ</i><sub>s</sub><sup>2</sup>',{ax:'100%',dx:-8,dy:4,cls:'sm'});
+   label('ky',[X(0),0,Z(0)],'<i>k</i><sub>2</sub> = 0.16 (example)',{ax:'100%',dx:-10,dy:22,ay:'0%',cls:'sm'})}},
+
+ /* 11 · what each course does to the secret on the way to stage 2 (1 − q₁ of hidden secrets survive) */
+ three:{keys:[[0,5.5,15.5,0,0,0,17]],draw(c){
+   const g1=-3.2,g2=7.4,lanes=[['show',-1.7],['hide',0],['save',1.7]];floorGrid(0,-11,10,-3,3,1,.22);
+   [[g1,'stage 1 · <i>R</i><sub>1</sub>'],[g2,'stage 2 · <i>R</i><sub>2</sub>']].forEach(([x,h],j)=>{const P4=[[x,0,-2.6],[x,2,-2.6],[x,2,2.6],[x,0,2.6]];Dr.quad(...P4,C.navyL,.35);Dr.poly(P4,C.rule,1,1.2,true);label('g'+j,[x,2,-2.6],h,{dy:-4,color:'#16191C'})});
+   const tail={show:'exposed in stage 1',hide:'survives with probability 1 − <i>q</i><sub>1</sub>',save:'kept for certain'};
+   lanes.forEach(([nm,z],i)=>{const k=c.k(i+1);if(k<=0)return;const col=courseC(nm);Dr.seg([-10,0,z],[9.5,0,z],col,k*.35,1);
+     label('ln'+i,[-10.6,0,z],nm.toUpperCase(),{a:k,ax:'100%',dx:-8,dy:10,cls:'mono',color:courseCSS(nm)});label('tl'+i,[9.6,0,z],tail[nm],{a:k,ax:'0%',dx:8,dy:10,color:courseCSS(nm)});
+     const n=12;for(let j=0;j<n;j++){const ph=RM?(j+.5)/n:(c.t*.07+j/n)%1,x=mix(-9.2,9.5,ph);
+       const dies=nm==='show'||(nm==='hide'&&((j*0.618034)%1)<q1);
+       if(dies&&x>g1){const e=(x-g1)/2.2;if(e<1){Dr.pt([g1,.25,z],nm==='show'?C.navy:C.red,k*(1-e)*.6,26*(.4+e));}continue}
+       Dr.box([x,.25,z],[.32,.32,.32],col,k,1,.6*k)}})}},
+
+ /* 12 · Proposition 1 (Figure 8.2): regions on the floor, the chosen course's payoff above C as height */
+ p1:{keys:[[-1.5,10.5,12.5,0,.4,-.2,40],[-1,12,10.5,0,.2,-.1,42]],draw(c){
+   const X=v=>-6+60*v,Z=v=>4-66.67*v,Y=v=>16*v,Uc=(b,x)=>{const ch=choice(b,x);return{ch,u:ch==='show'?b:ch==='hide'?h1+(1-q1)*x:x}};
+   surface(50,30,(u,v)=>{const x=u*.2,b=v*.12,r=Uc(b,x);return{p:[X(x),Y(r.u),Z(b)],c:courseC(r.ch),a:.2,lc:courseC(r.ch)}},5,.38);
+   surface(50,30,(u,v)=>{const x=u*.2,b=v*.12;return{p:[X(x),0,Z(b)],c:courseL(choice(b,x)),a:.75}},0);
+   let Tp=[];for(let i=0;i<=200;i++){const x=i/200*.2,T=Math.max(h1+(1-q1)*x,x);if(T>.12)break;Tp.push([X(x),.01,Z(T)])}Dr.bold(Tp,C.ink,1,2.2);
+   dashed([X(P.Dh1),0,Z(0)],[X(P.Dh1),0,Z(.12)],C.ink,1,1.4,18);label('dl',[X(P.Dh1),0,Z(.12)],'δΩ = Δh¹',{ax:'0%',dx:6,dy:-2,cls:'sm',color:'#16191C'});
+   dashed([X(0),0,Z(P.Ds1)],[X(.2),0,Z(P.Ds1)],C.muted,.7,1,30);
+   [0,.05,.1,.15,.2].forEach((v,i)=>label('tx'+i,[X(v),0,Z(0)],v.toFixed(2),{dy:10,ay:'0%',cls:'sm'}));
+   [0,.03,.06,.09,.12].forEach((v,i)=>label('tz'+i,[X(0),0,Z(v)],v.toFixed(2),{ax:'100%',dx:-8,dy:8,cls:'sm'}));
+   label('ax',[X(.1),0,Z(0)],'δΩ, weighted value of secrecy against R₂',{dy:36,ay:'0%',color:'#16191C'});
+   label('az',[X(0),0,Z(.12)],'Bark against R₁ ↑',{ax:'0%',dy:-26,color:'#16191C'});
+   label('LS',[X(.04),0,Z(.105)],'SHOW',{cls:'big mono',color:'#1F3A5F'});label('LH',[X(.06),0,Z(.02)],'HIDE',{cls:'big mono',color:'#B3261E'});label('LV',[X(.165),0,Z(.02)],'SAVE',{cls:'big mono',color:'#4B5320'});
+   const x=ease(c.st,'x',LIVE.p1x,.15),r=Uc(P.Ds1,x),top=[X(x),Y(r.u),Z(P.Ds1)];Dr.seg([X(x),0,Z(P.Ds1)],top,C.ink,1,1.2);node([X(x),0,Z(P.Ds1)],C.ink,1,14);node(top,courseC(r.ch),1,16);
+   label('ht',top,'payoff above <i>C</i>',{a:c.beat===0?1:.0,dy:-14,cls:'sm'});
+   const k1=c.k(1);if(k1>0){label('wr',[X(.075),0,Z(.008)],'war with <i>R</i><sub>1</sub>: <i>ϕq</i><sub>1</sub>, only here',{a:k1,color:'#B3261E',cls:'big',dy:-4})}}},
+
+ /* 13 · Proposition 2: war risk across δ, from the chapter's example */
+ p2:{keys:[[-3,5.5,16.5,.6,1.7,0,36],[-2,5,16.5,.8,1.8,0,36]],draw(c){
+   const X=d=>-6+10*d,Y=v=>12*v;floorGrid(0,-6,6,-2,2,1,.22);
+   [0,.1,.2,.3,.4].forEach((v,i)=>{Dr.seg([X(0),Y(v),-2],[X(1.2),Y(v),-2],C.pale,.7,.7);label('ty'+i,[X(0),Y(v),-2],v.toFixed(1),{ax:'100%',dx:-8,dy:8,cls:'sm'})});
+   Dr.seg([X(0),0,-2],[X(0),Y(.45),-2],C.ink,.8,1.2);
+   [0,.2,.4,.6,.8,1,1.2].forEach((v,i)=>label('tx'+i,[X(v),0,2],v.toFixed(1),{dy:10,ay:'0%',cls:'sm'}));
+   label('ax',[X(.6),0,2],'δ, weight on the later contest',{dy:36,ay:'0%',color:'#16191C'});
+   const N=240;let prev=null,start=0;for(let i=0;i<=N;i++){const d=i/N*1.2,ch=war(d).c;if(ch!==prev||i===N){if(prev){const a=X(start),b=X(d);Dr.quad([a,0,-2],[b,0,-2],[b,0,2],[a,0,2],courseL(prev),.8)}prev=ch;start=d}}
+   const A=[],B=[];for(let i=0;i<=N;i++){const d=i/N*1.2,w=war(d);A.push([X(d),Y(w.r1),.9]);B.push([X(d),Y(w.all),-.9])}
+   ribbon(B,0,C.ink,1,.12,1.8);ribbon(A,0,C.red,1,.22,2.6);
+   label('lb',[X(1.0),Y(.3125),-.9],'war in either stage',{dy:-10,color:'#16191C'});label('la',[X(.35),Y(P.phi*q1),.9],'war with <i>R</i><sub>1</sub>',{dy:-10,cls:'big',color:'#B3261E'});
+   const d=ease(c.st,'d',LIVE.d,.15),x=X(d),P4=[[x,0,-2],[x,Y(.45),-2],[x,Y(.45),2],[x,0,2]];Dr.quad(...P4,C.navy,.08);Dr.poly(P4,C.navy,.8,1.2,true);
+   const w=war(d);node([x,Y(w.r1),.9],C.red,1,13);node([x,Y(w.all),-.9],C.ink,1,11);
+   label('cv',[x,Y(.45),2],courseNm(w.c),{dy:-6,cls:'mono',color:courseCSS(w.c)});
+   const k1=c.k(1);if(k1>0){const a=X(.09),b=X(.72);Dr.poly([[a,.02,-2],[b,.02,-2],[b,.02,2],[a,.02,2]],C.red,k1,2.2,true)}}},
+
+ /* 14 · the example's numbers as columns: parameters and results, then the δ map */
+ example:{keys:[[-6.6,4,14,-6.6,1.1,0,9],[-6.6,4,14,-6.6,1.1,0,9],[0,5,22,0,1,0,13]],draw(c){
+   const Yv=v=>8*v;floorGrid(0,-11.5,11.5,-1.6,1.6,1,.22);const k0=c.k(0),k1=c.k(1),k2=c.k(2);
+   const grp=(x0,title,items,key)=>{label(key,[x0+1,0,1.5],title,{dy:40,ay:'0%',cls:'big',color:'#16191C'});
+     items.forEach(([v,col,txt,kk],i)=>{const x=x0+i*1.45,h=Yv(v)*E.out3(kk);column(x,0,h,.7,.7,col,kk,.55);label(key+i,[x,h,0],txt,{a:kk,dy:-8,cls:'sm',color:'#16191C'})})};
+   grp(-10.3,'against <i>R</i><sub>1</sub>',[[P.Dh1,C.red,'bite 0.12',k0],[P.Ds1,C.navy,'bark 0.06',k0],[h1,C.muted,'<i>h</i><sub>1</sub> ≈ 0.051',k1]],'r1');
+   grp(-5.2,'against <i>R</i><sub>2</sub>',[[P.Dh2,C.red,'bite 0.267',k0],[P.Ds2,C.navy,'bark 0',k0],[Om,C.muted,'<i>h</i><sub>2</sub> = Ω ≈ 0.167',k1]],'r2');
+   if(k1>0){label('qq',[-2.4,0,1.5],'<i>q</i><sub>1</sub> / <i>q</i><sub>2</sub> ≈ 0.43 / 0.63',{a:k1,dy:40,ay:'0%',ax:'0%',color:'#4A5158'})}
+   if(k2>0){const X=d=>1.4+8.3*d;[[0,.09,'show'],[.09,.72,'hide'],[.72,1.2,'save']].forEach(([a,b,nm],i)=>{Dr.quad([X(a),0,-1.4],[X(b),0,-1.4],[X(b),0,1.4],[X(a),0,1.4],courseL(nm),.9*k2);
+       label('z'+i,[X((a+b)/2),0,1.4],nm.toUpperCase(),{a:k2,dy:10,ay:'0%',cls:'mono',color:courseCSS(nm)})});
+     [.09,.72].forEach((v,i)=>label('cut'+i,[X(v),0,-1.4],'δ ≈ '+v.toFixed(2),{a:k2,dy:-4,cls:'sm',color:'#16191C'}));
+     const cols=[[.25,0,.21,C.red,'with <i>R</i><sub>1</sub> ≈ 0.21'],[.55,0,.39,C.ink,'either stage ≈ 0.39'],[.96,0,.31,C.ink,'either stage ≈ 0.31']];
+     cols.forEach(([d,z,v,col,txt],i)=>{const kk=sat(k2*1.4-i*.2),h=Yv(v)*E.out3(kk);column(X(d),z,h,.7,.7,col,kk,.5);label('w'+i,[X(d),h,z],'war '+txt,{a:kk,dy:-8,cls:'sm',color:col===C.red?'#B3261E':'#16191C'})})}}},
+
+ /* 15 · T = max{h₁ + δ(1 − q₁)Ω, δΩ} over δ and Ω (example h₁, q₁); course read against the example bark 0.06 */
+ impl:{keys:[[-12,7.5,14,.4,1.4,0,34],[-12,7.5,14,.4,1.4,0,34],[-11,8.5,14.5,.4,1.5,0,34],[-9.5,9,15,.4,1.5,0,34],[-9.5,9,15,.4,1.6,0,34]],draw(c){
+   const X=d=>-5+d/1.2*10,Z=o=>3-30*o,Y=v=>14*v,T=(d,o)=>Math.max(h1+d*(1-q1)*o,d*o),k1=c.k(1),k2=c.k(2),k3=c.k(3),k4=c.k(4);
+   floorGrid(0,-5,5,-3,3,1,.25);
+   surface(30,24,(u,v)=>{const d=u*1.2,o=v*.2,tv=T(d,o),ch=choice(P.Ds1,d*o);let col=C.mid;if(k2>0&&ch!=='save')col=courseC(ch);if(k3>0&&ch==='save')col=C.olive;return{p:[X(d),Y(tv),Z(o)],c:col,a:.2,lc:col}},3,.4);
+   const bp=[[X(0),Y(P.Ds1),Z(0)],[X(1.2),Y(P.Ds1),Z(0)],[X(1.2),Y(P.Ds1),Z(.2)],[X(0),Y(P.Ds1),Z(.2)]];Dr.quad(...bp,C.navy,.06);Dr.poly(bp,C.navy,.5,1,true);
+   label('bp',bp[2],'bark Δs¹ = 0.06 (example)',{ax:'100%',dx:-8,dy:-6,cls:'sm',color:'#1F3A5F'});
+   label('tx',[X(1.2),0,Z(0)],'δ →',{ax:'0%',dx:8,dy:16,ay:'0%',cls:'sm'});label('tz',[X(0),0,Z(.2)],'Ω',{ax:'100%',dx:-8,dy:6,cls:'sm'});label('ty',[X(0),Y(.24),Z(.2)],'<i>T</i>',{ax:'100%',dx:-8,cls:'big'});
+   Dr.seg([X(0),0,Z(.2)],[X(0),Y(.24),Z(.2)],C.ink,.7,1);
+   if(k1>0){Dr.bold([[X(0),Y(h1),Z(0)],[X(1.2),Y(h1),Z(0)]],C.ink,k1,2.4);label('b1',[X(.6),Y(h1),Z(0)],'B1 · Ω = 0: <i>T</i> = <i>h</i><sub>1</sub>, the one-receiver rule',{a:k1,dy:44,ay:'0%',color:'#16191C'})}
+   if(k2>0)label('b2',[X(1.2),Y(T(1.2,.2)),Z(.2)],'B2 · <i>T</i> rises with δ and Ω',{a:k2,ax:'100%',dx:-10,color:'#B3261E',cls:'big'});
+   if(k3>0)label('b3',[X(1),Y(T(1,.17)),Z(.17)],'B3 · save when δΩ > Δ<sub>h</sub><sup>1</sup>: no war',{a:k3,dy:-34,color:'#4B5320',cls:'big'});
+   if(k4>0)label('b4',[X(.15),Y(.2),Z(.1)],'B4 · <i>ϕ</i> appears nowhere in <i>T</i>',{a:k4,color:'#16191C',cls:'big'})}},
+
+ /* 16 · one rival at two moments: a reveal starts its counter clock */
+ same:{keys:[[0,3.2,17,0,.9,0,12],[0,3.6,17,0,.9,0,12],[0,3.6,17,0,.9,0,12]],draw(c){
+   floorGrid(0,-10,10,-2,2,1,.24);const T0=-5.5,T1=5.5,k1=c.k(1),k2=c.k(2);
+   Dr.bold([[-10,0,0],[10,0,0]],C.ink,.8,1.2);
+   const Sx=[T0-1.8,0,0],Rt=[T0+1.8,0,0],Rl=[T1,0,0];node(Sx,C.ink,1,16,'s','<i>S</i>',{cls:'big',dy:-14});node(Rt,C.ink,1,16,'r0','rival, today',{dy:-14});node(Rl,C.ink,1,16,'r1','same rival, years later',{dy:-16});
+   const fill=RM?.5:(c.t*.12)%1,om=1-fill;
+   Dr.circle([Rl[0],.02,0],1.1,[1,0,0],[0,0,1],C.rule,.6,1.2,64);Dr.circle([Rl[0],.02,0],1.1,[1,0,0],[0,0,1],C.red,.9,2.4,64,-Math.PI/2,-Math.PI/2+fill*Math.PI*2);
+   label('ck',[Rl[0]+1.2,0,0],'counter clock',{ax:'0%',dx:8,dy:16,ay:'0%',cls:'sm',color:'#B3261E'});
+   column(T1+3.2,0,2.4*om,.6,.6,C.olive,1,.55);label('om',[T1+3.2,2.4*om,0],'Ω',{dy:-8,cls:'big',color:'#4B5320'});
+   const ph=fill;Dr.pt([mix(T0,T1,ph),.1,0],C.red,.7,9);label('rv',[T0,0,0],'reveal today',{dy:-40,color:'#4A5158'});
+   if(k1>0){const eye=[Rl[0],1.6,0],tg=[T0,.4,0];dashed(eye,tg,C.navy,k1*.8,1.2,22);label('w',lerp3(eye,tg,.5),'watches the stage 1 bargaining',{a:k1,dy:-8,color:'#1F3A5F'})}
+   if(k2>0){const p=RM?.5:(c.t*.8)%1;Dr.circle([Rt[0],.02,0],.4+p*.8,[1,0,0],[0,0,1],C.red,k2*(1-p),1.6,40);
+     label('wr',[T0,0,0],'at <i>X</i><sub>H</sub><sup>1</sup> it prefers war: war exposes the capability',{a:k2,dy:26,ay:'0%',color:'#B3261E'})}}},
+
+ /* 17 · f(L) = βL + Δ∞ + Ge^{−λL} as stacked layers (Figure 8.4 values, λ = 0.25 as in the original) */
+ clock:{keys:[[-3.5,4,14.5,0,2.3,0,36]],draw(c){
+   const X=L=>-6+L,Y=v=>40*v,zf=.7,zb=-.7;floorGrid(0,-6,6,-2,2,1,.22);
+   [0,.04,.08,.12,.16].forEach((v,i)=>{Dr.seg([X(0),Y(v),zb],[X(12),Y(v),zb],C.pale,.7,.7);label('ty'+i,[X(0),Y(v),zb],v.toFixed(2),{ax:'100%',dx:-8,dy:8,cls:'sm'})});
+   [0,2,4,6,8,10,12].forEach((v,i)=>label('tx'+i,[X(v),0,zf],String(v),{dy:10,ay:'0%',cls:'sm'}));
+   label('ax',[X(6),0,zf],'lead time L before the crisis',{dy:36,ay:'0%',color:'#16191C'});
+   const H=ease(c.st,'H',LIVE.H,.12),n=120;
+   const lay=[[L=>0,L=>CK.Dinf,C.rule],[L=>CK.Dinf,L=>CK.Dinf+CK.G*Math.exp(-CK.lam*L),C.navy],[L=>CK.Dinf+CK.G*Math.exp(-CK.lam*L),L=>fL(L),C.mid]];
+   lay.forEach(([lo,hi,col],li)=>{for(let i=0;i<n;i++){const L0=i/n*12,L1=(i+1)/n*12,on=L1<=H+1e-6?1:.25;
+     Dr.quad([X(L0),Y(lo(L0)),zf],[X(L1),Y(lo(L1)),zf],[X(L1),Y(hi(L1)),zf],[X(L0),Y(hi(L0)),zf],col,.32*on);
+     Dr.quad([X(L0),Y(hi(L0)),zf],[X(L1),Y(hi(L1)),zf],[X(L1),Y(hi(L1)),zb],[X(L0),Y(hi(L0)),zb],col,.14*on)}});
+   const top=[];for(let i=0;i<=n;i++){const L=i/n*12;top.push([X(L),Y(fL(L)),zf])}Dr.poly(top,C.rule,1,1.4);
+   const cur=top.filter(p=>p[0]<=X(H)+1e-6);if(cur.length>1)Dr.bold(cur,C.navy,1,2.6);
+   label('l1',[X(6),Y(CK.Dinf/2),zf],'Δ∞',{dy:10,cls:'sm',color:'#16191C'});label('l2',[X(2.2),Y(CK.Dinf+CK.G*Math.exp(-CK.lam*1.2)*.5),zf],'Ge<sup>−λL</sup>',{dy:10,cls:'sm',color:'#1F3A5F'});
+   label('l3',[X(10.5),Y(CK.Dinf+CK.b*10.5*.5+CK.G*Math.exp(-CK.lam*10.5)),zf],'βL',{dy:10,cls:'sm',color:'#16191C'});
+   const hp=[[X(0),Y(.1),-1.6],[X(12),Y(.1),-1.6],[X(12),Y(.1),1.6],[X(0),Y(.1),1.6]];Dr.quad(...hp,C.olive,.1);Dr.poly(hp,C.olive,.8,1.6,true);
+   label('hold',[X(5),Y(.1),-1.6],'hold until the crisis: max{Δ₀, h} = 0.10',{dy:-6,color:'#4B5320',cls:'big'});
+   node([X(0),Y(fL(0)),zf],C.navy,1,12);const pH=[X(H),Y(fL(H)),zf];Dr.seg([X(H),0,zf],[X(H),Y(.16),zf],C.red,.6,1);node(pH,C.red,1,15,'hh','H = '+LIVE.H,{cls:'big',color:'#B3261E',dy:-14})}},
+
+ /* 18 · early-reveal margin f(H) − 0.10 over λ and H; its zero contour is H*(λ) (Figure 8.4 values) */
+ hstar:{keys:[[-10.5,8.5,12,0,.2,0,40],[-9.5,9.5,11,0,0,0,42]],draw(c){
+   const X=l=>-6+4*l,Z=H=>4-.8*H,Y=v=>40*v;floorGrid(-1,-6,6,-4,4,1,.2);
+   surface(36,30,(u,v)=>{const l=u*3,H=v*10,m=fL(H,l)-CK.h,col=m>=0?C.navy:C.red;return{p:[X(l),Y(m),Z(H)],c:col,a:.2,lc:col}},3,.42);
+   const zp=[[X(0),0,Z(0)],[X(3),0,Z(0)],[X(3),0,Z(10)],[X(0),0,Z(10)]];Dr.quad(...zp,C.ink,.05);Dr.poly(zp,C.muted,.6,1,true);
+   const hp=[];for(let i=1;i<=120;i++){const l=i/120*3;hp.push([X(l),.02,Z(Hstar(l))])}Dr.bold(hp,C.navy,1,2.6);
+   dashed([X(0),.02,Z(8)],[X(3),.02,Z(8)],C.red,.9,1.6,30);label('lim',[X(3),0,Z(8)],'limit (h − Δ∞)/β = 8',{ax:'0%',dx:10,dy:6,color:'#B3261E'});
+   [0,1,2,3].forEach((v,i)=>label('tl'+i,[X(v),0,Z(0)],String(v),{dy:10,ay:'0%',cls:'sm'}));[0,2,4,6,8,10].forEach((v,i)=>label('th'+i,[X(0),0,Z(v)],String(v),{ax:'100%',dx:-8,dy:8,cls:'sm'}));
+   label('axl',[X(1.5),0,Z(0)],'λ, the rival’s counter rate',{dy:36,ay:'0%',color:'#16191C'});label('axh',[X(0),0,Z(10)],'required lead H*',{ax:'100%',dx:-30,dy:-6,color:'#16191C'});
+   label('up',[X(2.2),Y(.05),Z(9.5)],'reveal early above the curve',{color:'#1F3A5F',cls:'big'});label('dn',[X(2.2),Y(-.015),Z(3)],'hold, and hide at the crisis, below',{color:'#B3261E',cls:'big',dy:34,ay:'0%'});
+   label('my',[X(0),Y(.08),Z(10)],'margin f(H) − 0.10',{ax:'100%',dx:-6,cls:'sm'});
+   const l=ease(c.st,'l',LIVE.lam,.15),p=[X(l),.02,Z(Hstar(l))];Dr.seg(p,[X(l),.02,Z(0)],C.red,.6,1);node(p,C.red,1,15);
+   const k1=c.k(1);if(k1>0){const p2=[X(2.6),.02,Z(Hstar(2.6))];Dr.circle(p2,.5,[1,0,0],[0,0,1],C.red,k1*.8,1.6,40)}}},
+
+ /* 19 · B8: δεΩ against the bite for each ε step (δ = 1, as in the original illustration) */
+ b8:{keys:[[0,3.8,16,0,1.4,0,12],[0,4.2,16,0,1.4,0,12]],draw(c){
+   const X=e=>-6+(e-.1)/.9*12,Y=v=>16*v;floorGrid(0,-7,7,-1.5,1.5,1,.22);
+   const pl=[[X(.1)-.8,Y(P.Dh1),-1.3],[X(1)+.8,Y(P.Dh1),-1.3],[X(1)+.8,Y(P.Dh1),1.3],[X(.1)-.8,Y(P.Dh1),1.3]];Dr.quad(...pl,C.ink,.06);Dr.poly(pl,C.ink,.7,1.4,true);
+   label('pl',pl[0],'bite <i>Δ</i><sub>h</sub><sup>1</sup> = 0.12',{ax:'100%',dx:-10,dy:8,color:'#16191C',cls:'big'});
+   const e=ease(c.st,'e',LIVE.eps,.15);
+   for(let i=1;i<=10;i++){const ev=i/10,v=ev*Om,ch=v>P.Dh1?'save':'hide',on=Math.abs(ev-LIVE.eps)<.01?1:.4;column(X(ev),0,Y(v),.7,.7,courseC(ch),on,.6);
+     label('e'+i,[X(ev),0,.6],ev.toFixed(1),{dy:10,ay:'0%',cls:'sm'})}
+   label('ax',[X(.55),0,.6],'ε, chance a war exposes the capability to R₂',{dy:36,ay:'0%',color:'#16191C'});
+   const v=e*Om,ch=v>P.Dh1?'save':'hide';label('cur',[X(e),Y(v),0],'δεΩ = '+(LIVE.eps*Om).toFixed(3)+' · '+(LIVE.eps*Om>P.Dh1?'save':'hide'),{dy:-12,cls:'mono',color:courseCSS(ch)});
+   const k1=c.k(1);if(k1>0)label('fall',[X(.3),Y(.11),0],'as ε falls, saving shrinks and hiding grows',{a:k1,color:'#B3261E'})}},
+
+ /* 20 · B9 demonstration and B10 watching (q̃₁ from the formula; war shifts from the notes) */
+ b9:{keys:[[-6,3.6,13,-5.5,.8,0,18],[-4,4,15,-3,1,0,18],[0,4.6,18,0,1.2,0,18],[2,4.6,17,2.6,1.2,0,18]],draw(c){
+   floorGrid(0,-11,11,-3,2,1,.2);const S=[-10,0,.6],R1=[-5,0,.6],R2=[-7.5,0,-2.6],k1=c.k(1),k2=c.k(2),k3=c.k(3);
+   node(S,C.ink,1,16,'s','<i>S</i>',{cls:'big',dy:-14});node(R1,C.ink,1,16,'r1','<i>R</i><sub>1</sub>',{cls:'big',dy:-14});node(R2,C.ink,1,16,'r2','<i>R</i><sub>2</sub>',{cls:'big',dy:-14});
+   arrow(S,lerp3(S,R1,.9),C.red,1,2,.35);const ph=RM?.5:(c.t*.5)%1;Dr.pt(lerp3(S,R1,ph),C.red,.8,10);label('use',lerp3(S,R1,.5),'shown or used against <i>R</i><sub>1</sub>',{dy:30,ay:'0%',color:'#B3261E'});
+   const mid=lerp3(S,R1,.5);for(let i=0;i<5;i++){const tg=add(mid,[(i-2)*.7,0,0]);dashed(R2,tg,C.navy,.45,1,14)}label('sees',R2,'<i>R</i><sub>2</sub> credits what it sees',{dy:-26,color:'#1F3A5F'});
+   if(k1>0){for(let i=0;i<3;i++)dashed(R2,lerp3(S,R1,i/2),C.navy,k1*.5,1,14)}
+   const Yv=v=>5*v;
+   if(k2>0){[[q1,C.navy,'<i>q</i><sub>1</sub> ≈ '+q1.toFixed(2)],[qtil,C.red,'<i>q̃</i><sub>1</sub> ≈ '+qtil.toFixed(2)+' (δ = 0.5)']].forEach(([v,col,txt],i)=>{const x=-1.6+i*1.4,h=Yv(v)*E.out3(k2);column(x,0,h,.8,.8,col,k2,.55);label('q'+i,[x,h,0],txt,{a:k2,dy:-8,cls:'sm',color:i?'#B3261E':'#1F3A5F'})});
+     label('qt',[-.9,0,0],'refusal by <i>R</i><sub>1</sub>',{a:k2,dy:40,ay:'0%',color:'#16191C'})}
+   if(k3>0){[[.21,.31,'war with <i>R</i><sub>1</sub>',3.4],[.39,.31,'war in either stage, after hiding',8.6]].forEach(([a,b,txt,x0],i)=>{const ha=Yv(a)*E.out3(k3),hb=Yv(b)*E.out3(k3);
+       column(x0,0,ha,.8,.8,C.navy,k3,.45);column(x0+1.2,0,hb,.8,.8,C.red,k3,.55);label('wa'+i,[x0,ha,0],'≈ '+a.toFixed(2),{a:k3,dy:-8,cls:'sm'});label('wb'+i,[x0+1.2,hb,0],'≈ '+b.toFixed(2),{a:k3,dy:-8,cls:'sm',color:'#B3261E'});
+       label('wl'+i,[x0+.6,0,0],txt,{a:k3,dy:40,ay:'0%',color:'#16191C'})});
+     label('lg',[10.4,0,0],'not watched / watched (δ = 0.5)',{a:k3,ax:'100%',dy:40,ay:'0%',cls:'sm'})}}},
+
+ /* 23 · conclusion: allocation, war, timing in miniature */
+ concl:{keys:[[0,4.6,24,0,.9,0,12]],draw(c){
+   const k0=c.k(0),k1=c.k(1),k2=c.k(2);floorGrid(0,-13,13,-2,2,1,.18);
+   if(k0>0){[['show',-1.2],['hide',0],['save',1.2]].forEach(([nm,z],i)=>{const col=courseC(nm);Dr.seg([-12,0,z],[-4,0,z],col,k0*.4,1);
+       for(let j=0;j<6;j++){const ph=RM?(j+.5)/6:(c.t*.08+j/6)%1,x=mix(-12,-4,ph);const dies=nm==='show'||(nm==='hide'&&((j*.618034)%1)<q1);if(dies&&x>-8.5)continue;Dr.box([x,.2,z],[.28,.28,.28],col,k0,1,.6*k0)}});
+     const gp=[[-8.5,0,-1.8],[-8.5,1.5,-1.8],[-8.5,1.5,1.8],[-8.5,0,1.8]];Dr.quad(...gp,C.navyL,.3*k0);Dr.poly(gp,C.rule,k0,1,true)}
+   if(k1>0){const X=d=>-3.6+6/1.2*d,A=[];for(let i=0;i<=240;i++){const d=i/240*1.2;A.push([X(d),12*war(d).r1*E.out3(k1),0])}ribbon(A,0,C.red,k1,.22,2.4);label('wr',[X(.4),12*P.phi*q1,0],'war with <i>R</i><sub>1</sub> across δ',{a:k1,dy:-10,color:'#B3261E'})}
+   if(k2>0){const X=L=>4.4+L*.6,Y=v=>16*v,pts=[];for(let i=0;i<=80;i++){const L=i/80*12;pts.push([X(L),Y(fL(L)),0])}Dr.bold(pts,C.navy,k2,2.2);
+     dashed([X(0),Y(.1),0],[X(12),Y(.1),0],C.olive,k2,1.4,24);node(pts[0],C.navy,k2,13,'n0','now',{color:'#1F3A5F',dy:-12});node(pts[80],C.red,k2,13,'n1','eve of the crisis',{color:'#B3261E',dy:-12,ax:'80%'})}}},
+};
+function courseNm(c){return c.toUpperCase()}
+
+/* ---------- deck state ---------- */
+const stageEl=$('#stage'),SL=$$('.slide'),N=SL.length;
+const maxB=i=>+(SL[i].dataset.beats||0);
+let si=0,bi=0,beatTimes=[],slideT0=0,camFrom=0,camTo=0,camT0=0,viewState={},hookIdx=-1,startClock=null;
+const now=()=>performance.now()/1000;
+function applyBeats(){$$('.beat',SL[si]).forEach(e=>e.classList.toggle('off',+e.dataset.b>bi))}
+function show(i,b=0){i=Math.max(0,Math.min(N-1,i|0));b=Math.max(0,Math.min(maxB(i),b|0));
+  SL.forEach((x,j)=>x.classList.toggle('active',j===i));si=i;bi=b;const tt=now();slideT0=tt;beatTimes=[];for(let j=0;j<=b;j++)beatTimes[j]=j<b?tt-60:tt;
+  camFrom=camTo=b;camT0=tt-10;viewState={};FADE=RM?1:0;applyBeats();
+  if(hookIdx!==i){stopAuto();const h=HOOK[SL[i].id];if(h)h();hookIdx=i}
+  try{if(location.hash!=='#slide-'+(i+1))history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+  const pg=$('#prog');if(pg)pg.style.width=((i+1)/N*100)+'%';if(notesEl)fillNotes();if(overEl)markOver();measure()}
+function next(){if(!startClock)startClock=now();if(bi<maxB(si)){bi++;beatTimes[bi]=now();camFrom=camPos();camTo=bi;camT0=now();applyBeats();if(notesEl)fillNotes()}else if(si<N-1)show(si+1,0)}
+function back(){if(bi>0){beatTimes[bi]=null;bi--;camFrom=camPos();camTo=bi;camT0=now();applyBeats();if(notesEl)fillNotes()}else if(si>0)show(si-1,maxB(si-1))}
+function camPos(){const k=RM?1:E.io3(sat((now()-camT0)/2.2));return mix(camFrom,camTo,k)}
+
+/* ---------- layout scale + viz rects ---------- */
+let SC=1,K=1,regions=[];
+function fit(){SC=Math.min(innerWidth/1920,innerHeight/1080);stageEl.style.transform=`translate(-50%,-50%) scale(${SC})`;
+  const dpr=Math.min(devicePixelRatio||1,2);K=Math.max(.5,Math.min(SC*dpr,2));canvas.width=Math.round(1920*K);canvas.height=Math.round(1080*K);measure()}
+function rectOf(el){let x=0,y=0,e=el;while(e&&e!==stageEl){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}}
+function measure(){regions=SL[si]?[...SL[si].querySelectorAll('.viz')].map(el=>({el,view:el.dataset.view,r:rectOf(el)})):[]}
+addEventListener('resize',fit);
+
+/* ---------- frame loop: only the visible slide's views run ---------- */
+let rafId=0;
+function frame(){rafId=requestAnimationFrame(frame);const tt=now();FADE=RM?1:sat((tt-slideT0)/.8);
+  if(gl){gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(prog);gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(U.uK,K);gl.uniform1f(U.uFade,FADE)}
+  const u=camPos();
+  regions.forEach((g,ri)=>{const V=VIEWS[g.view];if(!V||!g.r.w||!g.r.h)return;const r=g.r;const bh=g.el.closest('.beat');if(bh&&+getComputedStyle(bh).opacity<.02)return;
+    const key=spline(V.keys,Math.min(u,V.keys.length-1));let eye=[key[0],key[1],key[2]],ta=[key[3],key[4],key[5]];
+    if(!RM){const a=.1;eye=add(eye,[Math.sin(tt*.31+ri)*a*1.5,Math.sin(tt*.23+1.3)*a,Math.sin(tt*.19+.5)*a])}
+    CAM.eye=eye;CAM.rect=r;CAM.pw=Math.tan(key[6]*D2R/2)/r.h;CAM.vp=mm(persp(key[6],r.w/r.h,.1,800),lookAt(eye,ta,[0,1,0]));
+    BP.n=BR.n=BT.n=0;labPrefix=si+'_'+ri+'_';const st=viewState[ri]||(viewState[ri]={});
+    const ctx={t:tt-slideT0,beat:bi,st,since:b=>beatTimes[b]==null?-1:tt-beatTimes[b],k:(b,d=1.2)=>{const x=beatTimes[b]==null?-1:tt-beatTimes[b];return x<0?0:(RM?1:E.out3(sat(x/d)))}};
+    try{V.draw(ctx)}catch(e){console.error(e)}
+    if(gl){gl.enable(gl.SCISSOR_TEST);const X=Math.round(r.x*K),Y=Math.round((1080-r.y-r.h)*K),W=Math.round(r.w*K),H=Math.round(r.h*K);gl.viewport(X,Y,W,H);gl.scissor(X,Y,W,H);
+      gl.uniformMatrix4fv(U.uVP,false,CAM.vp);for(const[B,mode,prim]of[[BT,0,gl.TRIANGLES],[BR,2,gl.TRIANGLES],[BP,1,gl.POINTS]]){if(!B.n)continue;gl.bufferData(gl.ARRAY_BUFFER,B.a.subarray(0,B.n),gl.DYNAMIC_DRAW);gl.uniform1i(U.uMode,mode);gl.drawArrays(prim,0,B.n/8)}}});
+  labelsEnd();if(notesEl)updateMeta()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAuto();hookIdx=-1;cancelAnimationFrame(rafId);rafId=0}else{show(si,bi);if(!rafId)rafId=requestAnimationFrame(frame)}});
+
+/* ---------- notes, overview, help (original deck's UI) ---------- */
+const ui=$('#ui');let notesEl=null,overEl=null,helpEl=null;
+function el(cls,h){const d=document.createElement('div');d.className=cls;d.innerHTML=h;return d}
+function fillNotes(){notesEl.innerHTML='';const p=document.createElement('p');p.textContent=NOTES[si]||'';const m=document.createElement('div');m.className='meta';notesEl.append(p,m);updateMeta()}
+function updateMeta(){const m=notesEl.querySelector('.meta');if(!m)return;const sec=startClock?Math.floor(now()-startClock):0;const nx=TITLES[si+1];
+  const txt=`${si+1} / ${N} · step ${bi+1} of ${maxB(si)+1}${nx?' · next: '+nx:''} · ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;if(m.textContent!==txt)m.textContent=txt}
+function tNotes(){if(notesEl){notesEl.remove();notesEl=null;return}notesEl=el('notes','');ui.append(notesEl);fillNotes()}
+function markOver(){$$('button',overEl).forEach((b,i)=>b.setAttribute('aria-current',String(i===si)))}
+function tOver(){if(overEl){overEl.remove();overEl=null;return}overEl=el('over','');TITLES.forEach((T,i)=>{const b=document.createElement('button');b.type='button';
+  b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b></b>`;b.querySelector('b').textContent=T;b.onclick=e=>{e.stopPropagation();tOver();show(i,0)};overEl.append(b)});ui.append(overEl);markOver();const cur=$('[aria-current=true]',overEl);cur&&cur.focus()}
+function tHelp(){if(helpEl){helpEl.remove();helpEl=null;return}helpEl=el('help',[['Next','→ ↓ PageDown space click'],['Back','← ↑ PageUp Backspace'],['First / last','Home / End'],['Full screen','F'],['Speaker notes','N'],['All slides','O'],['Black screen','. or B'],['This help','?'],['Link to a slide','#slide-N']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(helpEl)}
+let toastEl=null,toastTm=0;function toast(m){if(!toastEl){toastEl=document.createElement('div');toastEl.className='toast';document.body.append(toastEl)}toastEl.textContent=m;toastEl.style.opacity=1;clearTimeout(toastTm);toastTm=setTimeout(()=>toastEl.style.opacity=0,RM?4000:2600)}
+const blackEl=$('#black');function tBlack(){blackEl.style.display=blackEl.style.display==='block'?'none':'block'}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(overEl&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(blackEl.style.display==='block'){tBlack();return}if(!e.repeat)next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(blackEl.style.display==='block'){tBlack();return}if(!e.repeat)back()}
+  else if(k==='Home')show(0,0);else if(k==='End')show(N-1,maxB(N-1));
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>toast('Full screen is not available here'))}}
+  else if(k==='n'||k==='N')tNotes();else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')tBlack();else if(k==='Escape'){overEl&&tOver();helpEl&&tHelp()}});
+blackEl.addEventListener('click',tBlack);
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('a,button'))return;next()});
+$('#wrap').addEventListener('contextmenu',e=>{e.preventDefault();back()});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():back()}},{passive:true});
+function fromHash(){const m=/^#slide-(\d+)$/.exec(location.hash);if(m){const n=Math.min(N,Math.max(1,+m[1]));if(n-1!==si)show(n-1,0)}}
+addEventListener('hashchange',fromHash);
+
+fit();show(0,0);fromHash();
+if(!gl)setTimeout(()=>toast('3D views need WebGL 2. Slides, text and notes still work.'),400);
+window.__deck={next,back,show,get idx(){return si},get beat(){return bi},get state(){return{si,bi,n:maxB(si)+1,slides:N,notes:NOTES.length,titles:TITLES.length}}};
+rafId=requestAnimationFrame(frame);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+})();
+
+</script>
+
+</body>
+</html>

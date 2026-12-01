@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VF96JQ0P19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VF96JQ0P19');</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Do Markets Listen to Anonymous Bets? (3D)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 1920x1080 "trade ticket" surface on warm paper. Large order = vermilion, comparison order = slate, earlier-window = vermilion, nearest-in-time = navy, null/twins = ochre, wrong bets = plum. */
+:root{
+  --bg:#F4F0E6; --bg2:#EBE5D6; --panel:#FBF8F1; --ink:#15202E; --ink2:#465364; --dim:#7A8493; --rule:#D3CBB8; --grid:#E2DBCB;
+  --big:#C8431C; --small:#5D7286; --near:#1F4E79; --null:#B8860B; --wrong:#7B3F8C; --ok:#2E7D5B;
+  --f-head:"Fraunces",Georgia,"Times New Roman",serif; --f-body:"Inter Tight","Helvetica Neue",Arial,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#1A1F26;color:var(--ink);font-family:var(--f-body)}
+#wrap{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--bg);overflow:hidden}
+#bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.slide{position:absolute;inset:0;padding:72px 100px 108px;box-sizing:border-box;display:none;flex-direction:column;gap:22px;z-index:2}
+.slide.active{display:flex}
+.kick{font:500 20px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);display:flex;gap:16px;align-items:center}
+.kick b{color:var(--big);font-weight:600}
+.kick .sw{display:inline-block;width:40px;height:2px;background:var(--big)}
+h1{font:600 116px/1.0 var(--f-head);letter-spacing:-.02em;margin:0}
+h2{font:600 60px/1.06 var(--f-head);letter-spacing:-.012em;margin:0;text-wrap:balance;max-width:1720px}
+h3{font:600 21px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--ink2)}
+p,li{font:400 29px/1.4 var(--f-body);margin:0;color:var(--ink)}
+.small{font-size:23px;line-height:1.42;color:var(--ink2)}
+.mono{font-family:var(--f-mono)}
+.row{display:flex;gap:40px;min-height:0;flex:1}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--big);padding:22px 28px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card.nv{border-top-color:var(--near)} .card.sl{border-top-color:var(--small)} .card.oc{border-top-color:var(--null)} .card.pl{border-top-color:var(--wrong)} .card.gr{border-top-color:var(--ok)} .card.nt{border-top-color:var(--dim)}
+.take{margin-top:auto;border-top:2px solid var(--ink);padding-top:16px;font:600 31px/1.3 var(--f-body)}
+.take span{font:600 18px/1 var(--f-mono);letter-spacing:.12em;color:var(--big);margin-right:16px;vertical-align:4px}
+.foot{position:absolute;left:100px;right:100px;bottom:44px;display:flex;justify-content:space-between;font:500 16px/1 var(--f-mono);color:var(--dim);letter-spacing:.1em;z-index:6}
+.bg_{color:var(--big)} .nv{color:var(--near)} .sl{color:var(--small)} .oc{color:var(--null)} .pl{color:var(--wrong)} .gr{color:var(--ok)}
+.card.nv,.card.sl,.card.oc,.card.pl,.card.gr,.card.nt{color:var(--ink)}
+.tag{display:inline-block;font:600 16px/1 var(--f-mono);padding:7px 11px;border:1.5px dashed var(--null);color:#8A6508;letter-spacing:.1em;text-transform:uppercase}
+[data-b]{transition:opacity .5s ease, transform .5s ease}
+[data-b]:not(.on){opacity:0;transform:translateY(10px)}
+svg [data-b]:not(.on){transform:none}
+.dimmed{opacity:.2!important}
+svg text{font-family:var(--f-mono)}
+.stat{display:flex;flex-direction:column;gap:8px}
+.stat .n{font:600 92px/.95 var(--f-head);letter-spacing:-.02em}
+.stat .l{font:500 20px/1.38 var(--f-mono);color:var(--ink2)}
+.eq{font:500 30px/1.4 var(--f-mono);background:var(--panel);border:1px solid var(--rule);padding:16px 24px;color:var(--ink)}
+ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+ul.clean li{padding-left:30px;position:relative;font-size:27px}
+ul.clean li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:12px;background:var(--big)}
+/* chart animation classes, toggled by JS (class .in) */
+.grow{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.growd{transform-box:fill-box;transform-origin:50% 0%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.growx{transform-box:fill-box;transform-origin:0% 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.growxr{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.grow.in,.growd.in,.growx.in,.growxr.in{transform:none}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease}
+.draw.in{stroke-dashoffset:0}
+.pop{opacity:0;transition:opacity .5s ease}
+.pop.in{opacity:1}
+.noanim,.noanim *{transition:none!important}
+table.t{border-collapse:collapse;font:500 22px/1.2 var(--f-mono);width:100%}
+table.t th{font:600 16px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:right;padding:9px 12px;border-bottom:2px solid var(--ink)}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:260px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:14px}
+.grid2 .hd{font:600 20px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);align-self:end;padding:0 6px}
+.grid2 .cell{background:var(--panel);border:1px solid var(--rule);padding:22px 26px;display:flex;flex-direction:column;gap:8px;transition:background .5s,border-color .5s,opacity .5s}
+.grid2 .cell b{font:600 32px/1.15 var(--f-head)}
+.grid2 .cell p{font-size:24px;color:var(--ink2)}
+.grid2 .cell.hi{background:#FBE9E1;border:2px solid var(--big)}
+/* UI layer */
+#ui{position:fixed;inset:0;pointer-events:none;z-index:20}
+#ui>*{pointer-events:auto}
+.notes{position:absolute;left:0;right:0;bottom:0;background:rgba(18,24,32,.97);color:#EEF1F4;border-top:1px solid #34404E;
+  padding-block:16px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;max-height:42vh;overflow:auto;box-sizing:border-box}
+.notes p{color:#EEF1F4;font:400 17px/1.55 var(--f-body);max-width:80ch;white-space:pre-line;flex:1 1 320px;min-width:0}
+.notes .meta{font:500 13px/1.5 var(--f-mono);color:#A9B4C0;white-space:nowrap;text-align:right}
+.over{position:absolute;inset:0;background:rgba(18,24,32,.97);overflow:auto;box-sizing:border-box;
+  padding-block:calc(28px + env(safe-area-inset-top,0px)) 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:6px;padding:16px;border:1px solid #34404E;color:#EEF1F4;min-width:0}
+.over button:hover,.over button:focus-visible,.over button[aria-current=true]{border-color:#E8734A}
+.over b{font:600 19px/1.25 var(--f-head)} .over span{font:500 12px/1.4 var(--f-mono);color:#A9B4C0}
+.help{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(18,24,32,.97);color:#EEF1F4;border:1px solid #34404E;padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font:15px/1.4 var(--f-body);max-width:calc(100vw - 32px);box-sizing:border-box}
+.help span{font-family:var(--f-mono);color:#A9B4C0;font-size:13px}
+#black{position:fixed;inset:0;background:#000;z-index:30}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--big);z-index:7;transition:width .3s}
+@media (prefers-reduced-motion:reduce){[data-b],#prog,.grow,.growd,.growx,.growxr,.draw,.pop{transition:none} [data-b]:not(.on){transform:none}}
+/* 3D layer: one WebGL2 canvas over the stage; charts marked svg.v3 are redrawn in 3D, labels are HTML */
+#gl{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:4;pointer-events:none}
+#labels{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;font:500 17px/1.2 var(--f-mono);color:var(--ink2);white-space:nowrap;transition:opacity .2s;
+  text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg)}
+.lab.big{font:600 20px/1.2 var(--f-body);color:var(--ink)}
+.lab.sm{font-size:15px;color:var(--ink2)}
+.lab.mono{font:600 19px/1.2 var(--f-mono)}
+.gl3 svg.v3{visibility:hidden}
+</style>
+
+<div id="wrap"><div id="stage" aria-live="polite">
+<svg id="bg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
+<canvas id="gl" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-id="title" data-title="Do Markets Listen to Anonymous Bets?" data-beats="0">
+  <svg id="titlesvg" style="position:absolute;right:70px;top:120px;width:760px;height:720px" viewBox="0 0 760 720" aria-hidden="true"></svg>
+  <div style="margin-top:150px;display:flex;flex-direction:column;gap:36px;max-width:1000px;position:relative">
+    <h1>Do Markets Listen to Anonymous Bets?</h1>
+    <p style="font:500 36px/1.28 var(--f-body);color:var(--ink2);max-width:960px">A Design-Based Test of the Credibility Condition for Signaling Through Prediction Markets</p>
+  </div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;max-width:1000px;position:relative">
+    <p style="font:600 36px/1.3 var(--f-body)">Jonathan Walberg</p>
+    <p class="small">University of Virginia</p>
+  </div>
+  
+</section>
+
+<!-- 2 PUZZLE -->
+<section class="slide" data-id="puzzle" data-title="A costly signal without a sender" data-beats="2">
+  <div class="kick"><b>01</b><span class="sw"></span><span>The puzzle</span></div>
+  <h2>Costly signals assume the receiver knows who sent them. An anonymous bet does not.</h2>
+  <div class="row" style="gap:40px;flex:0 0 auto;margin-top:16px">
+    <div class="card nv col" style="flex:1"><h3>Tying hands · sinking costs</h3><p>Fearon; Schelling. Both assume the receiver knows the sender. Secret threats and covert action (Kurizaki; Carson and Yarhi-Milo) still need the receiver to know the source.</p></div>
+    <div class="card col" style="flex:1" data-b="1"><h3>An anonymous bet</h3><p>A government buys a large position on its own threatened action. The cost is real: it loses the stake if it does not act. Who made the bet is hidden.</p></div>
+    <div class="card oc col" style="flex:1" data-b="2"><h3>Why it could persuade</h3><p>The bettor might be an insider. Leaks appear to occur, and markets have a reputation for aggregating information. A bluffer can borrow that reputation.</p></div>
+  </div>
+  <div style="margin-top:auto;display:flex;gap:60px;align-items:flex-end">
+    <div class="stat"><span class="n bg_">≈ $134M</span><span class="l">taker trades under $100 alone, Iran–Israel markets, in the data used here</span></div>
+    <p class="small" style="max-width:820px">Trades on Polymarket are public and pseudonymous: every trade is on-chain, tied to an address, not a name, which gives effective anonymity.</p>
+  </div>
+  
+</section>
+
+<!-- 3 HOW THE MARKET WORKS / LISTEN -->
+<section class="slide" data-id="primer" data-title="What listening would look like" data-beats="3">
+  <div class="kick"><b>01</b><span class="sw"></span><span>Prediction markets in one slide</span></div>
+  <h2>A large taker order moves the price. Does the market keep the move?</h2>
+  <div class="row" style="gap:48px">
+    <div class="col" style="flex:0 0 520px;gap:20px">
+      <div class="card sl"><h3>The contract</h3><p>Each market is a yes-or-no question. The Yes contract pays <b>$1</b> if the event happens. A price of 30 cents reads as a 30% chance.</p></div>
+      <div class="card sl" data-b="1"><h3>Taker vs maker</h3><p style="font-size:26px">A <b>taker</b> accepts the posted price and moves it at once. A maker posts and waits. I study takers, and measure the price of the side each one buys.</p></div>
+    </div>
+    <div style="flex:1;position:relative">
+      <svg id="primersvg" viewBox="0 0 1100 640" style="width:1100px;height:640px" role="img" aria-label="Schematic: a large order lifts the price; the move either persists or reverts"></svg>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 4 THEORY: SURVIVAL -->
+<section class="slide" data-id="rho" data-title="Survival: a decayed move says nothing" data-beats="1">
+  <div class="kick"><b>02</b><span class="sw"></span><span>Anonymous costly signals</span></div>
+  <h2>If the move decays before the receiver looks, the bet carries no information</h2>
+  <div class="row" style="gap:48px">
+    <div class="col" style="flex:0 0 1040px;gap:10px">
+      <svg id="rhosvg" viewBox="0 0 1040 560" style="width:1040px;height:560px" role="img" aria-label="Schematic: price-change distributions for resolved and unresolved senders converge as persistence rho falls to zero"></svg>
+    </div>
+    <div class="col" style="flex:1;gap:20px;justify-content:center">
+      <span class="tag" style="align-self:flex-start">Schematic · illustrative parameters</span>
+      <div class="card nv"><h3>Persistence ρ(τ)</h3><p style="font-size:26px">Share of a large order's initial impact still there τ hours later, net of expected drift.</p>
+        <p class="mono" id="rhoread" style="font-size:30px;color:var(--big)">ρ = 1.00</p></div>
+      <div class="card" data-b="1"><h3>Survival is necessary</h3><p style="font-size:26px">As ρ → 0 the likelihood ratio between the two types tends to one, under any continuous noise. The same holds for the leak route if leaks decay too.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 5 CREDIBILITY CONDITION + HYPOTHESES -->
+<section class="slide" data-id="hyp" data-title="The credibility condition and the tests" data-beats="3">
+  <div class="kick"><b>02</b><span class="sw"></span><span>Two requirements, three hypotheses, one supporting test</span></div>
+  <h2>The credibility condition: impact, persistence, and no discount for wrong bets</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;min-height:0">
+    <div class="card col"><h3>H1 · Listen</h3><p style="font-size:27px">After a large anonymous order, the price of the side bought rises and stays higher than after a matched small order: ρ(τ) &gt; 0.</p>
+      <p class="small" style="font-size:20px;margin-top:auto">First hour = primary test, a designation made after the estimates were seen. Later horizons secondary.</p></div>
+    <div class="card pl col" data-b="1"><h3>H2 · Listen without knowing</h3><p style="font-size:27px">Indistinguishability: the market does not discount large orders on the side that eventually loses. For a bluffer, ρ<sub>wrong</sub> ≥ ρ<sub>right</sub> is what matters.</p></div>
+    <div class="card nv col" data-b="2"><h3>H3 · Thin markets</h3><p style="font-size:27px">Price impact per dollar is larger in markets with less trading volume.</p></div>
+    <div class="card oc col" data-b="3"><h3>Edge · supporting</h3><p style="font-size:27px">Do large bettors know more? Large orders earn more than the price they paid, by more than small orders at the same price.</p></div>
+  </div>
+  
+</section>
+
+<!-- 6 READINGS 2x2 -->
+<section class="slide" data-id="readings" data-title="Reading Listen and Edge together" data-beats="2">
+  <div class="kick"><b>02</b><span class="sw"></span><span>Reading the two tests together</span></div>
+  <h2>Listen says whether the market is credulous. Edge says whether that is warranted.</h2>
+  <div class="grid2" style="flex:1;min-height:0">
+    <div></div><div class="hd bg_">Large orders beat the price</div><div class="hd">Large orders do not beat the price</div>
+    <div class="hd" style="align-self:center">Market keeps their impact</div>
+    <div class="cell" id="c11"><b>Credible and warranted</b><p>Insiders are present and the market follows them. Bluffers compete with real leaks.</p></div>
+    <div class="cell" id="c12"><b>Credible, warrant not detected</b><p>The market extends belief that large orders have not shown they earn. Bluffers borrow credibility.</p></div>
+    <div class="hd" style="align-self:center">Market trades their impact away</div>
+    <div class="cell" id="c21"><b>Insiders ignored</b><p>Insiders exist but the market ignores them: the signal dies before anyone reads it.</p></div>
+    <div class="cell" id="c22"><b>No channel</b><p>Large orders neither carry information nor create it.</p></div>
+  </div>
+  
+</section>
+
+<!-- 7 DATA -->
+<section class="slide" data-id="data" data-title="Data: every taker trade" data-beats="2">
+  <div class="kick"><b>03</b><span class="sw"></span><span>Data</span></div>
+  <h2>Every taker trade in cleanly resolved Polymarket conflict markets, five groups</h2>
+  <div class="row" style="gap:52px">
+    <div class="col" style="flex:0 0 980px;gap:8px">
+      <h3>Matched pairs of large and small orders, by theater</h3>
+      <svg id="datasvg" viewBox="0 0 980 520" style="width:980px;height:520px" role="img" aria-label="Pairs: Iran-Israel 9,557; Russia-Ukraine 2,039; Israel-Gaza 386; Venezuela 420; China-Taiwan 154; economic-policy placebo 5,686"></svg>
+    </div>
+    <div class="col" style="flex:1;gap:18px">
+      <div class="card"><h3>Order</h3><p style="font-size:25px">All trades in one market from one blockchain transaction, one account, one side. <b>Large</b> = $10,000 or more (also $5,000 and $25,000). Median large order <span class="mono">$16,744</span>; 58% are buys.</p></div>
+      <div class="card nt" data-b="1"><h3>Exclusions</h3><p style="font-size:24px">Side price outside [0.03, 0.97] · within 24 hours of close · horizon prices with no trade in the previous 30 minutes.</p></div>
+      <div class="card sl" data-b="2"><h3>Episodes</h3><p style="font-size:24px">Theater-month: markets closing in the same month are often resolved by the same news. Clustered by episode throughout.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 8 MEASURES -->
+<section class="slide" data-id="measures" data-title="Measures: windows and the paired difference" data-beats="2">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Research design · measures</span></div>
+  <h2>Every price is a median over a short window, in the price of the side bought</h2>
+  <svg id="meassvg" viewBox="0 0 1720 540" style="width:1720px;height:540px" role="img" aria-label="Timeline: five-minute pre-order window, thirty-minute post-order window, thirty-minute window ending at the horizon"></svg>
+  <div class="row" style="gap:36px;flex:0 0 auto">
+    <div class="eq" style="flex:1;font-size:26px" data-b="1">D<sub>i</sub>(h) = p<sub>i</sub>(t<sub>i</sub>+h) − p<sub>i</sub><sup>pre</sup> &nbsp;·&nbsp; impact = D<sub>i</sub>(post)</div>
+    <div class="eq" style="flex:1;font-size:26px" data-b="2">Δ<sub>k</sub>(h) = D<sub>large</sub>(h) − D<sub>small</sub>(h)</div>
+  </div>
+  
+</section>
+
+<!-- 9 ESTIMAND -->
+<section class="slide" data-id="estimand" data-title="The estimand and its assumptions" data-beats="3">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Research design · estimand</span></div>
+  <h2>The paired difference identifies the effect of a large order under two assumptions</h2>
+  <div class="eq" style="font-size:32px">θ(h) = E[ Y<sub>i</sub>(h;1) − Y<sub>i</sub>(h;0) | i is a matched large order ] &nbsp;&nbsp;·&nbsp;&nbsp; ρ(h) = θ(h) / θ(post)</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1;min-height:0;align-items:start;margin-top:12px">
+    <div class="card col" data-b="1"><h3>A1 · Equal drift</h3><p style="font-size:26px">Absent the large order, its side's price would have changed by as much, on average, as the comparison order's side did over its own window.</p></div>
+    <div class="card nv col" data-b="2"><h3>A2 · No interference</h3><p style="font-size:26px">The comparison order's price path is unaffected by the large order.</p>
+      <p class="small" style="font-size:21px;margin-top:auto">A small order does not itself move the price (−0.01 points at thirty minutes), but its window can contain the large order's effect.</p></div>
+    <div class="card oc col" data-b="3"><h3>A3 · Shared bias (calibration)</h3><p style="font-size:26px">Real large orders and their no-effect twins share the procedure's bias.</p>
+      <p class="small" style="font-size:21px;margin-top:auto">Not testable on features unobserved in both groups, such as news just after the order.</p></div>
+  </div>
+  
+</section>
+
+<!-- 10 TWO DESIGNS -->
+<section class="slide" data-id="designs" data-title="Two designs with opposite biases" data-beats="3">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Research design · matching</span></div>
+  <h2>No single matching rule satisfies both assumptions, so I use two that fail in opposite directions</h2>
+  <svg id="dessvg" viewBox="0 0 1720 400" style="width:1720px;height:400px" role="img" aria-label="Timeline of the nearest-in-time and earlier-window comparison orders relative to a large order"></svg>
+  <div class="row" style="gap:36px;flex:0 0 auto">
+    <div class="card nv col" style="flex:1" data-b="1"><h3>Nearest in time · close to A1</h3><p style="font-size:24px">Median pair about 90 minutes apart; 81.5% of large orders matched. In 46% the small order comes first, so its window absorbs the large order's impact: <b>biased toward zero</b>, more so at longer horizons.</p></div>
+    <div class="card col" style="flex:1" data-b="2"><h3>Earlier window · satisfies A2</h3><p style="font-size:24px">Comparison window ends before the large order's pre-window. Matched 88.5 / 86.5 / 81.9% at 1 h / 6 h / 1 day; median 2.8 / 7.6 / 26.2 hours earlier. About three quarters of large orders are on the winning side: <b>biased upward</b>, growing with horizon.</p></div>
+  </div>
+  
+</section>
+
+<!-- 11 PLACEBO -->
+<section class="slide" data-id="placebo" data-title="Placebo correction" data-beats="2">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Research design · placebo correction</span></div>
+  <h2>Run the same matching where there is no large order, and subtract</h2>
+  <div class="row" style="gap:52px">
+    <div class="col" style="flex:0 0 900px;gap:12px">
+      <svg id="placsvg" viewBox="0 0 900 520" style="width:900px;height:520px" role="img" aria-label="Share of pairs on the eventually winning side: real pairs about three quarters; placebo pairs about half; placebo reweighted to 0.76 to 0.78"></svg>
+    </div>
+    <div class="col" style="flex:1;gap:20px">
+      <div class="card sl"><h3>Placebo pairs</h3><p style="font-size:25px">For each order of $5,000+, draw a small order from the same market, treat it as "large", and match it by exactly the same rules.</p></div>
+      <div class="card" data-b="1"><h3>Reweight by outcome</h3><p style="font-size:25px">The earlier-window bias runs through the outcome, so placebo pairs are reweighted to the real pairs' winner share w<sub>h</sub> (0.76 to 0.78) before subtracting.</p></div>
+      <div class="card nt" data-b="2"><h3>What it does not fix</h3><p style="font-size:24px">Placebo orders come from quiet times; large orders come in busy ones. That remaining bias needs the calibration.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 12 CALIBRATION -->
+<section class="slide" data-id="calib" data-title="Calibration against no-effect twins" data-beats="2">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Research design · calibration</span></div>
+  <h2>A null of no-effect twins, placed where real large orders occur</h2>
+  <div class="row" style="gap:48px">
+    <div class="col" style="flex:0 0 860px;gap:16px">
+      <h3>Each real large order gets a twin: a small taker trade, same market, same side, matched on</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div class="card oc"><p style="font-size:24px"><b>Distance</b> to the nearest other real order of $5,000+ (5 min, 15 min, 1, 6, 24 h bins)</p></div>
+        <div class="card oc"><p style="font-size:24px"><b>Price move</b> in the prior hour (±0.5, ±2 cent bins)</p></div>
+        <div class="card oc"><p style="font-size:24px"><b>Price move</b> in the prior six hours (same bins)</p></div>
+        <div class="card oc"><p style="font-size:24px"><b>Price band</b> (width 0.2)</p></div>
+      </div>
+      <p class="small">96% of 15,413 real large orders have a twin matching on all four. Each twin is resized to $15,000, which does not change the price. Ten random placements form the null.</p>
+    </div>
+    <div class="col" style="flex:1;gap:20px">
+      <div class="eq" data-b="1" style="font-size:34px;text-align:center">θ̃(h) = θ̂(h) − b̂(h)</div>
+      <p class="small" data-b="1">b̂(h): the mean null estimate. Because twins follow the same price runs, it also absorbs the drift of whatever news large orders react to, as far as those runs capture it.</p>
+      <div class="card gr" data-b="2"><h3>Balance (A3, where testable)</h3><p style="font-size:25px">Largest standardized difference between real orders and twins on any feature, matched or not: <span class="mono" style="font-size:30px">0.06</span></p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 13 MONTE CARLO -->
+<section class="slide" data-id="mc" data-title="Monte Carlo over episodes" data-beats="2">
+  <div class="kick"><b>04</b><span class="sw"></span><span>Research design · Monte Carlo</span></div>
+  <h2>Without calibration, a true zero is rejected in up to 98% of replicates</h2>
+  <div class="row" style="gap:44px">
+    <div class="col" style="flex:0 0 900px;gap:8px">
+      <h3>No effect: % of replicates whose interval excludes zero*</h3>
+      <svg id="mcsvg" viewBox="0 0 900 590" style="width:900px;height:590px" role="img" aria-label="Rejection rates uncalibrated versus calibrated by design and horizon"></svg>
+    </div>
+    <div class="col" style="flex:1;gap:8px" data-b="2">
+      <h3>Planted one-point effect: calibrated mean vs truth</h3>
+      <svg id="mc2svg" viewBox="0 0 780 560" style="width:780px;height:560px" role="img" aria-label="Truth 1.00, 1.00, 0.52, 0.30; earlier window recovers 1.00, 1.00, 0.51, 0.30; nearest in time 1.02, 1.05, 0.43, 0.38"></svg>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 14 PRE-TREND -->
+<section class="slide" data-id="pretrend" data-title="Caveat: the pre-trend" data-beats="2">
+  <div class="kick"><b>05</b><span class="sw"></span><span>Checks · the paper's own caveat</span></div>
+  <h2>Parallel pre-trends do not hold: large orders arrive on a run</h2>
+  <div class="row" style="gap:48px">
+    <svg id="ptsvg" viewBox="0 0 1100 600" style="flex:0 0 1100px;height:600px" role="img" aria-label="Uncalibrated gap between large and comparison orders, net of placebo: about minus 0.5 one hour before; about 1.0 to 1.1 in the first hour after"></svg>
+    <div class="col" style="flex:1;gap:20px;justify-content:center">
+      <div class="card oc"><h3>One hour before</h3><p style="font-size:26px">The large order's side had already risen about <b>half a point</b> more than the comparison's (0.52 and 0.54).</p></div>
+      <div class="card" data-b="1"><h3>Response</h3><p style="font-size:26px">Twins are matched on that run. The post-order gap of about a point is roughly <b>twice</b> the run-up.</p></div>
+      <div class="card nt" data-b="2"><h3>Not independent</h3><p style="font-size:24px">Since twins share the pre-order runs, the pre-trend test is no longer an independent check of A3.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 15 HEADLINE -->
+<section class="slide" data-id="listen" data-title="Listen: the first hour" data-beats="3">
+  <div class="kick"><b>06</b><span class="sw"></span><span>Results · H1 Listen</span></div>
+  <h2>A large order is followed by a rise of about one point in its side's price, and the market keeps it for an hour</h2>
+  <div class="row" style="gap:44px">
+    <svg id="h1svg" viewBox="0 0 1120 620" style="flex:0 0 1120px;height:620px" role="img" aria-label="Calibrated effect by horizon: earlier window 0.94, 0.97, 0.48, 0.43; nearest in time 0.90, 0.89, 0.35, 0.34"></svg>
+    <div class="col" style="flex:1;gap:22px;justify-content:center">
+      <div class="stat"><span class="n bg_">0.94</span><span class="l">points at 30 minutes, earlier window · 95% [0.70, 1.18]</span></div>
+      <div class="stat" data-b="1"><span class="n" style="font-size:72px">1.03</span><span class="l">ratio, one hour to thirty minutes · [0.89, 1.15]</span></div>
+      <div class="card nt" data-b="2" style="padding:16px 22px"><p style="font-size:22px">All four first-hour estimates: Holm-adjusted <b>p &lt; 0.001</b>; family chosen after the estimates were seen. Null bias 0.09 to 0.22 points.</p><p style="font-size:20px;color:var(--ink2)">A persistent price response, not a proven causal effect: equal counterfactual paths cannot be tested.</p></div>
+      <div class="card oc" data-b="3" style="padding:16px 22px"><p style="font-size:23px">6 h and 1 day: <b>secondary, exploratory</b>. Nearest-in-time valid for the first hour only.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 16 ROBUSTNESS + BOUND -->
+<section class="slide" data-id="robust" data-title="How much could missed bias erase?" data-beats="1">
+  <div class="kick"><b>06</b><span class="sw"></span><span>Results · robustness and a sensitivity bound</span></div>
+  <h2>The first hour survives a missed bias three times the largest correction observed</h2>
+  <div class="row" style="gap:48px">
+    <div class="col" style="flex:0 0 820px;gap:8px">
+      <h3>First-hour estimates under alternatives (earlier window)</h3>
+      <svg id="robsvg" viewBox="0 0 820 560" style="width:820px;height:560px" role="img" aria-label="Alternative first-hour estimates between 0.78 and 1.06"></svg>
+    </div>
+    <div class="col" style="flex:1;gap:8px" data-b="1">
+      <h3>Widen each interval by k × B(h) on both sides</h3>
+      <svg id="ksvg" viewBox="0 0 860 470" style="width:860px;height:470px" role="img" aria-label="Six-hour earlier-window interval 0.16 to 0.71 widened by k times 0.17 reaches zero at k about 0.9"></svg>
+      <p class="small" style="font-size:21px">B(h): the largest of three corrections the data show, chosen after the estimates were seen. B = 0.16 to 0.22 in the first hour; 0.17 at six hours (earlier window).</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 17 AFTER FIRST HOUR -->
+<section class="slide" data-id="later" data-title="After the first hour" data-beats="2">
+  <div class="kick"><b>06</b><span class="sw"></span><span>Results · after the first hour (secondary)</span></div>
+  <h2>Provisionally, about half remains at six hours; the day is inconclusive</h2>
+  <div class="row" style="gap:48px">
+    <div class="col" style="flex:0 0 940px;gap:8px">
+      <h3>Calibrated path, earlier window</h3>
+      <svg id="latsvg" viewBox="0 0 940 560" style="width:940px;height:560px" role="img" aria-label="Fixed set of 9,822 orders: 0.94, 0.95, 0.43, 0.36. Without same-account follow-on buying: 0.86, 0.86, 0.38, 0.25"></svg>
+    </div>
+    <div class="col" style="flex:1;gap:8px" data-b="2">
+      <h3>Is the move big enough to read?</h3>
+      <svg id="detsvg" viewBox="0 0 700 420" style="width:700px;height:420px" role="img" aria-label="Calibrated effect larger than 58 percent of price changes at 30 minutes, 48 percent at 1 hour, 19 percent at 6 hours, 10 percent at a day"></svg>
+      <p class="small" style="font-size:22px">Share of price changes after a random small order that the calibrated effect exceeds. Past about an hour, only a larger position would stand out.</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 18 MODULATORS -->
+<section class="slide" data-id="mods" data-title="Size, price, depth" data-beats="2">
+  <div class="kick"><b>06</b><span class="sw"></span><span>Results · what the response depends on</span></div>
+  <h2>Not bigger with size, largest in contested markets, larger in thin ones</h2>
+  <div class="row" style="gap:40px">
+    <div class="col card sl" style="flex:1;gap:6px"><h3>By order size · 30 min</h3>
+      <svg id="sizesvg" viewBox="0 0 500 420" style="width:100%;height:420px" role="img" aria-label="1.06, 1.08, 0.88, 0.98 points by size bin"></svg>
+      <p class="small" style="font-size:20px">Uncalibrated, earlier window. Fits selection or news as well as price pressure.</p></div>
+    <div class="col card" style="flex:1;gap:6px" data-b="1"><h3>By price band · 30 min</h3>
+      <svg id="bandsvg" viewBox="0 0 500 420" style="width:100%;height:420px" role="img" aria-label="1.31, 2.46, 2.54, 1.39, 0.72 points by price band"></svg>
+      <p class="small" style="font-size:20px">Uncalibrated, earlier window. Two thirds of pairs sit above 0.8, partly with less room to move.</p></div>
+    <div class="col card nv" style="flex:1;gap:14px" data-b="2"><h3>H3 · Thin markets</h3>
+      <p style="font-size:25px">Per extra unit of log weekly volume (a factor of 2.7), the impact of a $10,000 order is lower by</p>
+      <span style="font:600 88px/1 var(--f-head);color:var(--near)">−0.15</span>
+      <p class="mono" style="font-size:21px;color:var(--ink2)">[−0.20, −0.11] points</p>
+      <p style="font-size:22px;margin-top:auto">Paired difference: −0.18 (theater FE), −0.26 (market FE). Supported for immediate impact; whether thin markets keep more is not tested.</p></div>
+  </div>
+  
+</section>
+
+<!-- 19 H2 -->
+<section class="slide" data-id="h2" data-title="H2: wrong bets are not discounted" data-beats="2">
+  <div class="kick"><b>07</b><span class="sw"></span><span>Results · H2 listen without knowing</span></div>
+  <h2>The market does not discount bets by their outcome</h2>
+  <div class="row" style="gap:44px">
+    <svg id="h2svg" viewBox="0 0 1000 620" style="flex:0 0 1000px;height:620px" role="img" aria-label="Calibrated effects, earlier window: right bets 0.83, 0.87, 0.37, 0.36; wrong bets 1.33, 1.29, 0.80, 0.64"></svg>
+    <div class="col" style="flex:1;gap:18px;justify-content:center">
+      <div class="card pl"><h3>H2(a) · not traded away</h3><p style="font-size:24px">Wrong bets at six hours: 0.80 [0.06, 1.60], one-sided p = 0.02. Holds at an hour; provisionally at six, given the A3 bound. Day: 0.64 (p = 0.25).</p></div>
+      <div class="card nt" data-b="1"><h3>Why wrong bets start higher</h3><p style="font-size:24px">Placed at lower prices in thinner markets. Reweighted to right bets' price band and volume: 0.93 vs 0.83 at 30 minutes.</p></div>
+      <div class="card oc" data-b="2"><h3>H2(b) · not established</h3><p style="font-size:23px">ρ<sub>wrong</sub> − ρ<sub>right</sub>/√2: 0.23 [−0.09, 0.41] at 1 h; 0.28 [−0.21, 0.76] at 6 h. Exploratory; little power. The uncalibrated −5.99 day gap is an artifact (null −6.27).</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 20 EDGE -->
+<section class="slide" data-id="edge" data-title="Edge: do large bettors know more?" data-beats="2">
+  <div class="kick"><b>08</b><span class="sw"></span><span>Results · Edge (supporting)</span></div>
+  <h2>Do large bettors know more? No detectable edge, but only very large edges are ruled out</h2>
+  <div class="row" style="gap:44px">
+    <svg id="edgesvg" viewBox="0 0 1160 600" style="flex:0 0 1160px;height:600px" role="img" aria-label="Excess return over small-order benchmark: all conflict minus 1.42; at pre-order price 0.02; Iran-Israel minus 1.97; Russia-Ukraine minus 0.38; economic-policy placebo 3.24"></svg>
+    <div class="col" style="flex:1;gap:20px;justify-content:center">
+      <div class="card oc"><h3>Largest edge ruled out</h3><p style="font-size:25px">Wild-bootstrap upper end <b class="mono">4.19</b> points. 80% power to detect 6.3. Widened by 1.5: bound <b class="mono">7.0</b>.</p></div>
+      <div class="card nt" data-b="1"><h3>Why so imprecise</h3><p style="font-size:24px">Each market resolves once and outcomes cluster, so the effective sample is near the number of episodes, not 15,000 orders.</p></div>
+      <div class="card nv" data-b="2"><h3>Economic-policy markets</h3><p style="font-size:24px">Edge of 3.24 [1.64, 4.85]. An edge that large in conflict markets cannot be ruled out.</p></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 21 MEANING -->
+<section class="slide" data-id="meaning" data-title="What the results mean" data-beats="2">
+  <div class="kick"><b>09</b><span class="sw"></span><span>What the results mean</span></div>
+  <h2>Conflict markets sit in the upper row: credible; whether warranted, the data cannot say</h2>
+  <div class="grid2" style="flex:0 0 440px;grid-template-columns:240px 1fr 1fr">
+    <div></div><div class="hd">Large orders beat the price</div><div class="hd">Large orders do not beat the price</div>
+    <div class="hd" style="align-self:center">Market keeps their impact</div>
+    <div class="cell hi" id="m11"><b>Credible and warranted</b><p>Bluffers compete with real leaks.</p></div>
+    <div class="cell hi" id="m12"><b>Credible, warrant not detected</b><p>Bluffers borrow credibility.</p></div>
+    <div class="hd" style="align-self:center">Market trades it away</div>
+    <div class="cell" style="opacity:.35"><b>Insiders ignored</b></div>
+    <div class="cell" style="opacity:.35"><b>No channel</b></div>
+  </div>
+  <div class="row" style="gap:32px;flex:0 0 auto">
+    <div class="card col" style="flex:1" data-b="1"><h3>For anonymous signaling</h3><p style="font-size:24px">A necessary condition, not that states signal this way. Best suited to decisions within hours: an expiring ultimatum, the night of an expected strike.</p></div>
+    <div class="card nv col" style="flex:1" data-b="2"><h3>Market structure, not conflict</h3><p style="font-size:24px">Economic-policy markets show a similar first-hour response (0.89 and 0.87, uncalibrated). Listening reflects how these markets work.</p></div>
+  </div>
+  
+</section>
+
+<!-- 22 LIMITS + CLOSE -->
+<section class="slide" data-id="end" data-title="Limits and conclusion" data-beats="2">
+  <div class="kick"><b>10</b><span class="sw"></span><span>Limits and conclusion</span></div>
+  <h2 style="font-size:56px">A method for measuring whether a market lets an anonymous signal stand</h2>
+  <div class="row" style="gap:48px;flex:0 0 auto">
+    <ul class="clean" style="flex:1">
+      <li>No instances of states placing bets are identified.</li>
+      <li>The market is not the receiver the theory posits.</li>
+      <li>News is unobserved; the null follows price runs, not news.</li>
+      <li>One platform, one period; three quarters of pairs concern Iran and Israel.</li>
+    </ul>
+    <ul class="clean" style="flex:1" data-b="1">
+      <li>Edge is imprecise for ongoing conflicts.</li>
+      <li>Day-long estimates are imprecise.</li>
+      <li>Calibration cannot remove bias from features twins lack (bounded above).</li>
+      <li>Disputed or ambiguously resolved markets are excluded.</li>
+    </ul>
+  </div>
+  <p class="take" data-b="2" style="font-size:34px"><span>BOTTOM LINE</span>A five-figure bet was followed by a one-point move, lasting at least an hour, in the public odds of a war.</p>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <p class="small">Jonathan Walberg · University of Virginia</p>
+    <p class="mono" style="font:500 22px/1.3 var(--f-mono);color:var(--ink2)">Questions and comments welcome</p>
+  </div>
+  
+</section>
+
+<div class="foot"><span id="footl">DO MARKETS LISTEN TO ANONYMOUS BETS? · WALBERG</span><span id="footr"></span></div>
+<div id="prog"></div>
+</div></div>
+<div id="ui"></div>
+<div id="black" hidden></div>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={ink:'#15202E',ink2:'#465364',dim:'#7A8493',rule:'#D3CBB8',grid:'#E2DBCB',bg:'#F4F0E6',panel:'#FBF8F1',
+  big:'#C8431C',small:'#5D7286',near:'#1F4E79',null:'#B8860B',wrong:'#7B3F8C',ok:'#2E7D5B',pale:'#E9DFCB'};
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,t,a={}){const e=s('text',Object.assign({x,y,fill:C.ink,'font-size':20},a),parent);e.textContent=t;return e}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+const f2=v=>(v<0?'−':'')+Math.abs(v).toFixed(2);
+const HZ=[0.5,1,6,24],HL=['30 min','1 h','6 h','24 h'];
+function hx(L,R){const a=Math.log(0.5),b=Math.log(24);return h=>L+40+(Math.log(h)-a)/(b-a)*(R-L-130)}
+function yAxis(g,L,R,y,ticks,fmt=v=>v.toFixed(1)){ticks.forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:v===0?C.ink2:C.grid,'stroke-width':v===0?1.6:1},g);txt(g,L-12,y(v)+6,fmt(v).replace('-','−'),{'text-anchor':'end','font-size':16,fill:C.dim})})}
+function ci(g,x,lo,hi,y,col,cls='growd',w=3){const l=s('line',{x1:x,y1:y(hi),x2:x,y2:y(lo),stroke:col,'stroke-width':w,class:'anim '+cls},g);s('line',{x1:x-8,y1:y(hi),x2:x+8,y2:y(hi),stroke:col,'stroke-width':w,class:'anim pop'},g);s('line',{x1:x-8,y1:y(lo),x2:x+8,y2:y(lo),stroke:col,'stroke-width':w,class:'anim pop'},g);return l}
+
+/* ---------- background: faint ledger rules ---------- */
+(()=>{const g=$('#bg');for(let y=36;y<1080;y+=36)s('line',{x1:0,y1:y,x2:1920,y2:y,stroke:'#ECE6D8','stroke-width':1},g);
+  s('line',{x1:60,y1:0,x2:60,y2:1080,stroke:'#E8CFC4','stroke-width':1.5},g)})();
+
+/* ---------- 1 title: schematic step ---------- */
+(()=>{const g=$('#titlesvg');const L=40,R=740,T=60,B=600;const x=lin(-60,180,L,R),y=lin(40,52,B,T);
+  for(let v=40;v<=52;v+=2)s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:C.grid},g);
+  let d='',v=44.2;const pts=[];for(let t=-60;t<=180;t+=3){if(t<0)v=44.2+0.5*Math.sin(t/7)+0.25*Math.sin(t/2.3)+(t>-25?(t+25)*0.02:0);else v=48+0.45*Math.sin(t/6)+0.2*Math.sin(t/2.1);pts.push([x(t),y(v)])}
+  pts.forEach(([a,b],i)=>d+=(i?'L':'M')+a.toFixed(1)+','+b.toFixed(1));
+  s('path',{d,fill:'none',stroke:C.ink,'stroke-width':3.2},g);
+  s('line',{x1:x(0),y1:T-10,x2:x(0),y2:B,stroke:C.big,'stroke-width':2,'stroke-dasharray':'6 6'},g);
+  s('rect',{x:x(0)-11,y:y(48)-11,width:22,height:22,fill:C.big},g);
+  txt(g,x(0)+18,T+10,'$10,000+ order',{'font-size':20,fill:C.big,'font-weight':600});
+  s('rect',{x:x(60),y:y(48.9),width:x(180)-x(60),height:y(47.1)-y(48.9),fill:'rgba(200,67,28,.08)'},g);
+  txt(g,R,B+36,'SCHEMATIC · not data',{'text-anchor':'end','font-size':15,fill:C.dim,'letter-spacing':'.14em'});
+  txt(g,L,B+36,'price of the side bought',{'font-size':15,fill:C.dim});
+})();
+
+/* ---------- 3 primer schematic ---------- */
+(()=>{const g=$('#primersvg');const L=90,R=1070,T=40,B=540;const x=lin(-60,240,L,R),y=lin(28,36,B,T);
+  [28,30,32,34,36].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:C.grid},g);txt(g,L-12,y(v)+6,v+'¢',{'text-anchor':'end','font-size':17,fill:C.dim})});
+  txt(g,L,T-14,'Yes price (¢ = % chance) · SCHEMATIC',{'font-size':16,fill:C.dim});
+  const P=f=>{let d='';for(let t=-60;t<=240;t+=2){d+=(t===-60?'M':'L')+x(t).toFixed(1)+','+y(f(t)).toFixed(1)}return d};
+  const pre=t=>30+0.25*Math.sin(t/6)+0.12*Math.sin(t/2.2);
+  s('path',{d:P(t=>t<0?pre(t):NaN).replace(/L[^L]*NaN[^L]*/g,''),fill:'none',stroke:C.ink,'stroke-width':3},g);
+  let d='';for(let t=-60;t<0;t+=2)d+=(t===-60?'M':'L')+x(t).toFixed(1)+','+y(pre(t)).toFixed(1);
+  const base=s('path',{d,fill:'none',stroke:C.ink,'stroke-width':3},g);
+  // jump
+  const j=s('g',{},g);s('line',{x1:x(0),y1:y(pre(0)),x2:x(0),y2:y(33),stroke:C.big,'stroke-width':4},j);
+  s('rect',{x:x(0)-10,y:y(33)-10,width:20,height:20,fill:C.big},j);
+  txt(j,x(0)+18,y(31.4),'large taker order',{'font-size':19,fill:C.big,'font-weight':600});
+  txt(j,x(0),B+32,'order',{'text-anchor':'middle','font-size':16,fill:C.ink2});
+  // persist
+  const pg=s('g',{'data-b':'2'},g);let dp='';for(let t=0;t<=240;t+=2)dp+=(t?'L':'M')+x(t).toFixed(1)+','+y(33+0.22*Math.sin(t/7)+0.1*Math.sin(t/2.6)).toFixed(1);
+  s('path',{d:dp,fill:'none',stroke:C.big,'stroke-width':4,pathLength:1,class:'anim draw'},pg);txt(pg,x(240),y(33)-20,'persists: the market listens',{'text-anchor':'end','font-size':20,'font-weight':600,fill:C.big});
+  const rg=s('g',{'data-b':'3'},g);let dr='';for(let t=0;t<=240;t+=2)dr+=(t?'L':'M')+x(t).toFixed(1)+','+y(30+3*Math.exp(-t/25)+0.2*Math.sin(t/7)).toFixed(1);
+  s('path',{d:dr,fill:'none',stroke:C.small,'stroke-width':4,'stroke-dasharray':'10 7'},rg);txt(rg,x(240),y(30)+40,'reverts: traded away',{'text-anchor':'end','font-size':20,'font-weight':600,fill:C.small});
+  txt(g,R,B+32,'time →',{'text-anchor':'end','font-size':16,fill:C.dim});
+})();
+
+/* ---------- 4 rho slider ---------- */
+const RHO={};
+(()=>{const g=$('#rhosvg');const L=60,R=1000,T=40,B=420;const x=lin(-3,7,L,R),y=lin(0,0.45,B,T);
+  s('line',{x1:L,y1:B,x2:R,y2:B,stroke:C.ink2,'stroke-width':1.5},g);
+  for(let v=-2;v<=6;v+=2)txt(g,x(v),B+28,v,{'text-anchor':'middle','font-size':16,fill:C.dim});
+  txt(g,(L+R)/2,B+56,'price change m seen by the receiver (illustrative units)',{'text-anchor':'middle','font-size':16,fill:C.ink2});
+  RHO.pH=s('path',{fill:'rgba(200,67,28,.18)',stroke:C.big,'stroke-width':3},g);
+  RHO.pL=s('path',{fill:'rgba(31,78,121,.15)',stroke:C.near,'stroke-width':3},g);
+  RHO.lH=txt(g,0,0,'resolved type (β_H)',{'font-size':18,'font-weight':600,fill:C.big,'text-anchor':'middle'});
+  RHO.lL=txt(g,0,0,'unresolved type (β_L)',{'font-size':18,'font-weight':600,fill:C.near,'text-anchor':'middle'});
+  // slider
+  const sy=500;s('line',{x1:L+120,y1:sy,x2:R-120,y2:sy,stroke:C.rule,'stroke-width':6,'stroke-linecap':'round'},g);
+  txt(g,L+100,sy+6,'ρ = 0',{'text-anchor':'end','font-size':18,fill:C.ink2});txt(g,R-100,sy+6,'ρ = 1',{'font-size':18,fill:C.ink2});
+  RHO.th=s('circle',{cy:sy,r:15,fill:C.big,stroke:C.panel,'stroke-width':3},g);RHO.sx=lin(0,1,L+120,R-120);
+  RHO.draw=rho=>{const k=1,bH=3,bL=1,sig=1;const dens=(mu)=>{let d=`M${x(-3)},${B}`;for(let m=-3;m<=7;m+=.05){const v=Math.exp(-((m-mu)**2)/(2*sig*sig))/(sig*Math.sqrt(2*Math.PI));d+=`L${x(m).toFixed(1)},${y(v).toFixed(1)}`}return d+`L${x(7)},${B}Z`};
+    const mH=rho*k*bH,mL=rho*k*bL;RHO.pH.setAttribute('d',dens(mH));RHO.pL.setAttribute('d',dens(mL));
+    RHO.lH.setAttribute('x',x(mH)+(rho>.15?60:70));RHO.lH.setAttribute('y',y(0.42)-6);RHO.lL.setAttribute('x',x(mL)-(rho>.15?60:70));RHO.lL.setAttribute('y',y(0.42)+20);
+    RHO.th.setAttribute('cx',RHO.sx(rho));RHO.cur=rho;window.__rho=rho;
+    const kl=(rho*k*(bH-bL))**2/(2*sig*sig);$('#rhoread').textContent='ρ = '+rho.toFixed(2)+' · E[log LR] ≈ '+kl.toFixed(2)};
+  RHO.draw(1);
+})();
+
+/* ---------- 7 data bars ---------- */
+(()=>{const g=$('#datasvg');const rows=[['Iran–Israel',9557,583,29],['Russia–Ukraine',2039,147,26],['Venezuela',420,38,11],['Israel–Gaza',386,40,17],['China–Taiwan',154,11,7]];
+  const L=230,R=820,x=lin(0,10000,L,R);
+  rows.forEach(([n,p,m,e],i)=>{const yy=20+i*72;txt(g,L-16,yy+32,n,{'text-anchor':'end','font-size':21,'font-weight':600,'font-family':'Inter Tight, sans-serif'});
+    s('rect',{x:L,y:yy+6,width:Math.max(4,x(p)-L),height:40,fill:i?C.small:C.big,class:'anim growx',style:`transition-delay:${i*.12}s`},g);
+    txt(g,x(p)+12,yy+34,p.toLocaleString('en-US'),{'font-size':21,'font-weight':600});
+    txt(g,L+4,yy+64,`${m} markets · ${e} episodes`,{'font-size':14,fill:C.dim})});
+  const tg=s('g',{},g);s('line',{x1:30,y1:390,x2:960,y2:390,stroke:C.ink,'stroke-width':1.5},tg);
+  txt(tg,L-16,428,'All conflict',{'text-anchor':'end','font-size':22,'font-weight':700,'font-family':'Inter Tight, sans-serif'});
+  txt(tg,L,428,'12,556 pairs · 819 markets · 90 episodes',{'font-size':22,'font-weight':600,fill:C.big});
+  txt(tg,L-16,476,'Econ. placebo',{'text-anchor':'end','font-size':20,'font-weight':600,'font-family':'Inter Tight, sans-serif',fill:C.near});
+  txt(tg,L,476,'5,686 pairs · 201 markets · 24 episodes',{'font-size':20,fill:C.near});
+  txt(tg,L,508,'trades Oct 8, 2023 to Oct 6, 2026 · nearest-in-time pairs',{'font-size':15,fill:C.dim});
+})();
+
+/* ---------- 8 measures timeline ---------- */
+(()=>{const g=$('#meassvg');const L=60,R=1680,ax=250;
+  // non-linear schematic axis
+  s('line',{x1:L,y1:ax,x2:R,y2:ax,stroke:C.ink,'stroke-width':2.5},g);
+  const xo=420;
+  const box=(x0,x1,yb,col,lab,sub,b)=>{const gg=s('g',b!=null?{'data-b':String(b)}:{},g);s('rect',{x:x0,y:yb,width:x1-x0,height:60,fill:col,opacity:.18,stroke:col,'stroke-width':2},gg);
+    txt(gg,(x0+x1)/2,yb+38,lab,{'text-anchor':'middle','font-size':21,'font-weight':600,fill:col});txt(gg,(x0+x1)/2,yb-12,sub,{'text-anchor':'middle','font-size':16,fill:C.ink2});return gg};
+  box(xo-150,xo-6,ax-110,C.near,'p pre','median, 5 min before');
+  box(xo+6,xo+430,ax-110,C.big,'p post','median, 30 min after (order excluded)');
+  box(1280,1640,ax-110,C.small,'p(t+h)','median, 30 min up to t + h',0);
+  s('rect',{x:xo-9,y:ax-30,width:18,height:60,fill:C.big},g);txt(g,xo,ax+60,'large order at t',{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.big});
+  s('line',{x1:1640,y1:ax-14,x2:1640,y2:ax+14,stroke:C.ink,'stroke-width':2.5},g);txt(g,1640,ax+60,'t + h',{'text-anchor':'middle','font-size':19,'font-weight':600});
+  txt(g,1050,ax+6,'· · ·',{'text-anchor':'middle','font-size':26,fill:C.dim});
+  txt(g,1660,ax+92,'h = 30 min, 1 h, 6 h, 24 h',{'text-anchor':'end','font-size':16,fill:C.dim});
+  const im=s('g',{'data-b':'1'},g);s('path',{d:`M${xo-78},${ax+120} V${ax+150} H${xo+218} V${ax+120}`,fill:'none',stroke:C.big,'stroke-width':2.5},im);
+  txt(im,xo+70,ax+180,'impact = D(post)',{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.big});
+  s('path',{d:`M${xo-78},${ax+200} V${ax+230} H${1460} V${ax+200}`,fill:'none',stroke:C.small,'stroke-width':2.5},im);
+  txt(im,950,ax+180+80,'D(h): change at horizon h',{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.small});
+  txt(g,R,30,'schematic time axis · not to scale',{'text-anchor':'end','font-size':15,fill:C.dim});
+})();
+
+/* ---------- 10 designs timeline ---------- */
+(()=>{const g=$('#dessvg');const L=60,R=1680;const tL=1200;
+  const lane=(y,lab,col)=>{s('line',{x1:L+260,y1:y,x2:R,y2:y,stroke:C.rule,'stroke-width':2},g);txt(g,L,y+7,lab,{'font-size':20,'font-weight':600,fill:col,'font-family':'Inter Tight, sans-serif'})};
+  lane(80,'Large order',C.big);
+  s('rect',{x:tL-60,y:62,width:52,height:36,fill:'rgba(31,78,121,.15)',stroke:C.near},g);txt(g,tL-34,50,'pre 5 min',{'text-anchor':'middle','font-size':18,fill:C.ink2});
+  s('rect',{x:tL-10,y:58,width:20,height:44,fill:C.big},g);
+  s('rect',{x:tL+10,y:66,width:360,height:28,fill:'rgba(200,67,28,.16)',stroke:C.big},g);txt(g,tL+190,86,'window to t + h',{'text-anchor':'middle','font-size':18,fill:C.big});
+  // nearest
+  const n=s('g',{'data-b':'1'},g);s('line',{x1:L+260,y1:200,x2:R,y2:200,stroke:C.rule,'stroke-width':2},n);txt(n,L,207,'Nearest in time',{'font-size':20,'font-weight':600,fill:C.near,'font-family':'Inter Tight, sans-serif'});
+  const sn=tL-190;s('circle',{cx:sn,cy:200,r:11,fill:C.near},n);s('rect',{x:sn+10,y:188,width:360,height:24,fill:'rgba(31,78,121,.13)',stroke:C.near},n);
+  s('rect',{x:tL,y:186,width:sn+370-tL,height:28,fill:'rgba(200,67,28,.35)'},n);
+  txt(n,sn,240,'small order (46% come first)',{'text-anchor':'middle','font-size':18,fill:C.near});
+  txt(n,(tL+sn+370)/2,176,'overlap: large order\'s impact in the window',{'text-anchor':'middle','font-size':18,fill:C.big});
+  txt(n,L+260,250,'← about 90 min apart (median) →',{'font-size':18,fill:C.dim});
+  // earlier window
+  const e=s('g',{'data-b':'2'},g);s('line',{x1:L+260,y1:320,x2:R,y2:320,stroke:C.rule,'stroke-width':2},e);txt(e,L,327,'Earlier window',{'font-size':20,'font-weight':600,fill:C.big,'font-family':'Inter Tight, sans-serif'});
+  const se=tL-60-370-14;s('circle',{cx:se,cy:320,r:11,fill:C.small},e);s('rect',{x:se+10,y:308,width:360,height:24,fill:'rgba(93,114,134,.15)',stroke:C.small},e);
+  s('line',{x1:tL-62,y1:290,x2:tL-62,y2:350,stroke:C.ink,'stroke-width':2,'stroke-dasharray':'4 4'},e);
+  txt(e,se,360,'latest small order whose window ends before the pre-window',{'font-size':18,fill:C.ink2});
+  // bias arrows
+  const b3=s('g',{'data-b':'3'},g);
+  txt(b3,R,207,'bias → toward 0',{'text-anchor':'end','font-size':19,'font-weight':700,fill:C.near});
+  txt(b3,R,327,'bias → upward',{'text-anchor':'end','font-size':19,'font-weight':700,fill:C.big});
+  txt(g,R,28,'schematic · same market, same side, within 5¢, ≥1 h from any $5,000+ order',{'text-anchor':'end','font-size':18,fill:C.dim});
+})();
+
+/* ---------- 11 placebo share bars ---------- */
+(()=>{const g=$('#placsvg');const L=100,R=880,T=40,B=430;const y=lin(0,1,B,T);
+  yAxis(g,L,R,y,[0,.25,.5,.75,1],v=>v.toFixed(2));
+  txt(g,L,T-16,'share of pairs on the eventually winning side',{'font-size':16,fill:C.dim});
+  const bars=[['Real pairs',0.75,C.big,'about 3/4',null],['Placebo, raw',0.5,C.small,'about 1/2',null],['Placebo, reweighted',0.77,C.null,'w_h = 0.76–0.78','1']];
+  bars.forEach(([n,v,c,l,b],i)=>{const gg=s('g',b?{'data-b':b}:{},g);const x=L+50+i*250,w=170;
+    s('rect',{x,y:y(v),width:w,height:B-y(v),fill:c,class:'anim grow',style:`transition-delay:${i*.15}s`},gg);
+    txt(gg,x+w/2,y(v)-14,l,{'text-anchor':'middle','font-size':21,'font-weight':600,fill:c});
+    txt(gg,x+w/2,B+32,n,{'text-anchor':'middle','font-size':18,fill:C.ink2})});
+  txt(g,L,B+76,'"about 3/4" and "about 1/2" as stated in the paper; drawn at those values',{'font-size':14,fill:C.dim});
+})();
+
+/* ---------- 13 Monte Carlo ---------- */
+const MCROWS=[['Near 30m',76,2],['Near 1h',98,2],['Near 6h',37,2],['Near 24h',23,8],['Earlier 30m',46,1],['Earlier 1h',46,1],['Earlier 6h',27,0],['Earlier 24h',21,0]];
+const MC={};
+(()=>{const g=$('#mcsvg');const L=180,R=880,T=20,x=lin(0,100,L,R);
+  [0,25,50,75,100].forEach(v=>{s('line',{x1:x(v),y1:T,x2:x(v),y2:T+8*60,stroke:C.grid},g);txt(g,x(v),T+8*60+26,v+'%',{'text-anchor':'middle','font-size':15,fill:C.dim})});
+  s('line',{x1:x(5),y1:T,x2:x(5),y2:T+8*60,stroke:C.ok,'stroke-width':2,'stroke-dasharray':'5 4'},g);txt(g,x(5)+6,T+8*60+50,'5% nominal',{'font-size':14,fill:C.ok});
+  MC.u=[];MC.c=[];
+  MCROWS.forEach(([n,u,c],i)=>{const yy=T+i*60;txt(g,L-14,yy+34,n,{'text-anchor':'end','font-size':18,'font-weight':600,fill:i<4?C.near:C.big});
+    const ub=s('g',{},g);s('rect',{x:L,y:yy+12,width:x(u)-L,height:20,fill:C.small,class:'anim growx',style:`transition-delay:${i*.07}s`},ub);txt(ub,x(u)+8,yy+29,u,{'font-size':16,fill:C.small,'font-weight':600,class:'anim pop'});MC.u.push(ub);
+    const cb=s('g',{'data-b':'1'},g);s('rect',{x:L,y:yy+34,width:Math.max(3,x(c)-L),height:20,fill:C.ok},cb);txt(cb,x(c)+8,yy+51,c,{'font-size':16,fill:C.ok,'font-weight':600});MC.c.push(cb)});
+  txt(g,0,T+8*60+76,'* clustered interval with null SE in quadrature, not the inference interval (sizes in Table B7)',{'font-size':13,fill:C.dim});
+  const lg=s('g',{transform:`translate(${L},${T+8*60+50})`},g);s('rect',{x:120,y:-14,width:16,height:16,fill:C.small},lg);txt(lg,142,0,'uncalibrated',{'font-size':15,fill:C.ink2});
+  const lg2=s('g',{'data-b':'1',transform:`translate(${L},${T+8*60+50})`},g);s('rect',{x:280,y:-14,width:16,height:16,fill:C.ok},lg2);txt(lg2,302,0,'calibrated',{'font-size':15,fill:C.ink2});
+})();
+(()=>{const g=$('#mc2svg');const L=80,R=760,T=30,B=470;const y=lin(0,1.2,B,T),X=hx(L,R);
+  yAxis(g,L,R,y,[0,.2,.4,.6,.8,1,1.2]);HZ.forEach((h,i)=>txt(g,X(h),B+30,HL[i],{'text-anchor':'middle','font-size':16,fill:C.ink2}));
+  const truth=[1,1,.52,.30],ew=[1,1,.51,.30],nt=[1.02,1.05,.43,.38];
+  const line=(v,col,w,dash,cls)=>{let d='';v.forEach((a,i)=>d+=(i?'L':'M')+X(HZ[i])+','+y(a));s('path',{d,fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':dash||'none'},g);v.forEach((a,i)=>s('circle',{cx:X(HZ[i]),cy:y(a),r:cls||8,fill:col},g))};
+  line(truth,C.rule,16,null,13);line(nt,C.near,3,'8 6',7);line(ew,C.big,3,null,7);
+  [['truth (planted)',C.ink2],['earlier window',C.big],['nearest in time',C.near]].forEach(([t,c],i)=>{s('rect',{x:R-230,y:T+10+i*30,width:16,height:16,fill:i?c:C.rule},g);txt(g,R-206,T+24+i*30,t,{'font-size':15,fill:C.ink2})});
+  txt(g,X(6),y(.43)+34,'0.43 vs 0.52',{'text-anchor':'middle','font-size':15,fill:C.near,'font-weight':600});
+  txt(g,X(24),y(.38)-22,'0.38 vs 0.30',{'text-anchor':'middle','font-size':15,fill:C.near,'font-weight':600});
+  txt(g,L,B+60,'points · mean of calibrated estimate across 1,000 replicates',{'font-size':14,fill:C.dim});
+})();
+
+/* ---------- 14 pre-trend ---------- */
+(()=>{const g=$('#ptsvg');const L=90,R=1080,T=40,B=500;const y=lin(-1.2,1.4,B,T);
+  const XS=[['−1 h',0],['+30 min',2],['+1 h',3],['+6 h',4],['+24 h',5]];const x=i=>L+70+i*(R-L-120)/5;
+  yAxis(g,L,R,y,[-1,-.5,0,.5,1]);XS.forEach(([l,i])=>txt(g,x(i),B+32,l,{'text-anchor':'middle','font-size':16,fill:C.ink2}));
+  s('line',{x1:x(1),y1:T,x2:x(1),y2:B,stroke:C.ink2,'stroke-dasharray':'5 5'},g);txt(g,x(1),T+4,'order',{'text-anchor':'middle','font-size':15,fill:C.ink2});
+  txt(g,L,T-14,'large minus comparison, net of placebo (points, uncalibrated)',{'font-size':15,fill:C.dim});
+  const EW={pre:-0.52,post:[[1.03,.89,1.18],[1.14,1.01,1.27],[.34,-.14,.82],[.09,-1.07,1.24]]},NT={pre:-0.54,post:[[1.02,.88,1.15],[1.11,.99,1.23],[.46,.28,.63],[.34,.15,.52]]};
+  const draw=(D,col,off,b,lab)=>{const gg=s('g',b!=null?{'data-b':String(b)}:{},g);
+    const pts=[[x(0)+off,D.pre]].concat(D.post.map((p,i)=>[x(i+2)+off,p[0]]));
+    let d='';pts.forEach(([a,v],i)=>d+=(i?'L':'M')+a+','+y(v));s('path',{d,fill:'none',stroke:col,'stroke-width':3,pathLength:1,class:'anim draw'},gg);
+    D.post.forEach((p,i)=>{if(i<4){ci(gg,x(i+2)+off,Math.max(p[1],-1.2),Math.min(p[2],1.4),y,col,'growd',2.5)}});
+    pts.forEach(([a,v])=>s('circle',{cx:a,cy:y(v),r:8,fill:col},gg));
+    txt(gg,x(0)+off+(off<0?-14:14),y(D.pre)+(off<0?-14:26),f2(D.pre),{'text-anchor':off<0?'end':'start','font-size':17,'font-weight':600,fill:col});
+    return gg};
+  draw(EW,C.big,-12,null);draw(NT,C.near,12,null);
+  const br=s('g',{'data-b':'1'},g);s('path',{d:`M${x(0)-40},${y(-0.53)} H${x(0)-60} V${y(0)} H${x(0)-40}`,fill:'none',stroke:C.null,'stroke-width':3},br);
+  txt(br,x(0)+30,y(-0.95),'run-up ≈ 0.5 pt',{'text-anchor':'start','font-size':16,'font-weight':600,fill:C.null});
+  txt(br,x(2),y(1.25),'≈ 1 pt after',{'text-anchor':'middle','font-size':17,'font-weight':600,fill:C.big});
+  [['earlier window',C.big],['nearest in time',C.near]].forEach(([t,c],i)=>{s('rect',{x:R-220,y:T+6+i*28,width:16,height:16,fill:c},g);txt(g,R-196,T+20+i*28,t,{'font-size':15,fill:C.ink2})});
+  txt(g,L,B+66,'post-order: Table 5 corrected, CR1 95% CIs (Table B4) · −1 h: text and Fig. 1 · −6 h omitted',{'font-size':14,fill:C.dim});
+})();
+
+/* ---------- 15 headline Listen chart ---------- */
+(()=>{const g=$('#h1svg');const L=90,R=1100,T=40,B=520;const y=lin(-0.2,1.3,B,T),X=hx(L,R);
+  yAxis(g,L,R,y,[-.2,0,.2,.4,.6,.8,1,1.2]);HZ.forEach((h,i)=>txt(g,X(h),B+32,HL[i],{'text-anchor':'middle','font-size':17,fill:C.ink2}));
+  txt(g,L,T-16,'calibrated effect on the price of the side bought (points) · horizontal axis logarithmic',{'font-size':15,fill:C.dim});
+  s('rect',{x:X(3),y:T,width:R-X(3),height:B-T,fill:'rgba(122,132,147,.08)'},g);
+  const ex=s('g',{'data-b':'3'},g);s('rect',{x:X(3),y:T,width:R-X(3),height:B-T,fill:'rgba(184,134,11,.10)'},ex);txt(ex,X(3)+14,T+24,'exploratory',{'font-size':16,'font-weight':600,fill:'#8A6508'});
+  const EW=[[.94,.70,1.18],[.97,.76,1.17],[.48,.16,.71],[.43,-.14,.97]],NT=[[.90,.68,1.11],[.89,.69,1.10],[.35,.15,.53],[.34,.15,.53]];
+  const series=(D,col,off,dash)=>{const a=s('g',{},g),b2=s('g',{'data-b':'3'},g);
+    D.forEach((p,i)=>{const gg=i<2?a:b2;ci(gg,X(HZ[i])+off,p[1],p[2],y,col,'growd',3);s('circle',{cx:X(HZ[i])+off,cy:y(p[0]),r:9,fill:col,stroke:C.bg,'stroke-width':2},gg);
+      txt(gg,X(HZ[i])+off+20,y(p[0])+(off<0?-14:26),p[0].toFixed(2),{'text-anchor':'start','font-size':18,'font-weight':600,fill:col})});
+    let d1='';D.slice(0,2).forEach((p,i)=>d1+=(i?'L':'M')+(X(HZ[i])+off)+','+y(p[0]));s('path',{d:d1,fill:'none',stroke:col,'stroke-width':3,'stroke-dasharray':dash||'none'},a);
+    let d2='';D.slice(1).forEach((p,i)=>d2+=(i?'L':'M')+(X(HZ[i+1])+off)+','+y(p[0]));s('path',{d:d2,fill:'none',stroke:col,'stroke-width':3,opacity:dash?.5:1,'stroke-dasharray':dash||'none'},b2)};
+  series(NT,C.near,14,'8 6');series(EW,C.big,-14);
+  [['earlier window',C.big],['nearest in time (valid first hour only)',C.near]].forEach(([t,c],i)=>{s('rect',{x:L+20,y:B+52+i*0,width:16,height:16,fill:c,transform:`translate(${i*260},0)`},g);txt(g,L+44+i*260,B+66,t,{'font-size':15,fill:C.ink2})});
+  txt(g,R,B+66,'95% intervals widened for coverage',{'text-anchor':'end','font-size':14,fill:C.dim});
+})();
+
+/* ---------- 16 robustness strip + k slider ---------- */
+(()=>{const g=$('#robsvg');const L=330,R=800,T=30;const x=lin(0.6,1.2,L,R);
+  const rows=[['Calibrated, primary null',.94,.97,null,C.big],['Prior-hour null',.96,1.01,null,C.ink2],['Winsorized 1% / 99%',.87,.89,null,C.ink2],['Quiet hour before order',.78,.82,null,C.null],['Leave one episode out',.92,1.06,'range',C.ink2],['Controls + market FE (uncal.)',.90,1.00,null,C.near]];
+  [.6,.7,.8,.9,1,1.1,1.2].forEach(v=>{s('line',{x1:x(v),y1:T,x2:x(v),y2:T+rows.length*72,stroke:C.grid},g);txt(g,x(v),T+rows.length*72+26,v.toFixed(1),{'text-anchor':'middle','font-size':15,fill:C.dim})});
+  s('rect',{x:x(.70),y:T,width:x(1.18)-x(.70),height:rows.length*72,fill:'rgba(200,67,28,.07)'},g);
+  txt(g,x(.70)+6,T+rows.length*72+50,'shaded: primary 30-min interval [0.70, 1.18]',{'font-size':14,fill:C.big});
+  rows.forEach(([n,a,b,kind,col],i)=>{const yy=T+30+i*72;txt(g,L-16,yy+6,n,{'text-anchor':'end','font-size':18,'font-weight':600,fill:col,'font-family':'Inter Tight, sans-serif'});
+    if(kind==='range'){s('line',{x1:x(a),y1:yy,x2:x(b),y2:yy,stroke:col,'stroke-width':8,'stroke-linecap':'round',class:'anim growx'},g);txt(g,x(b)+12,yy+6,'0.92–1.06',{'font-size':15,fill:col})}
+    else{s('line',{x1:x(a),y1:yy,x2:x(b),y2:yy,stroke:col,'stroke-width':2,opacity:.5},g);s('circle',{cx:x(a),cy:yy,r:9,fill:C.panel,stroke:col,'stroke-width':3,class:'anim pop'},g);s('circle',{cx:x(b),cy:yy,r:9,fill:col,class:'anim pop'},g);
+      txt(g,x(b)+14,yy+6,a.toFixed(2)+' / '+b.toFixed(2),{'font-size':15,fill:col})}});
+  txt(g,L,T-12,'○ 30 min   ● 1 hour · rows 2–5 use the prior-hour null',{'font-size':15,fill:C.ink2});
+})();
+const KS={};
+(()=>{const g=$('#ksvg');const L=40,R=840;const x=lin(-0.6,1.4,L,R);
+  [-.5,0,.5,1].forEach(v=>{s('line',{x1:x(v),y1:30,x2:x(v),y2:230,stroke:v===0?C.ink:C.grid,'stroke-width':v===0?2:1},g);txt(g,x(v),256,f2(v).replace('.00',''),{'text-anchor':'middle','font-size':15,fill:C.dim})});
+  txt(g,L,22,'earlier window, 6 hours: 0.48 [0.16, 0.71], B = 0.17',{'font-size':16,fill:C.ink2});
+  KS.bar=s('line',{y1:110,y2:110,stroke:C.null,'stroke-width':12,'stroke-linecap':'round'},g);
+  KS.core=s('line',{x1:x(.16),x2:x(.71),y1:110,y2:110,stroke:C.big,'stroke-width':12,'stroke-linecap':'round'},g);
+  s('circle',{cx:x(.48),cy:110,r:12,fill:C.panel,stroke:C.big,'stroke-width':4},g);
+  KS.lab=txt(g,x(.48),170,'',{'text-anchor':'middle','font-size':20,'font-weight':600,fill:C.ink});
+  // slider for k
+  const sy=320;KS.sx=lin(0,2,L+80,R-80);s('line',{x1:KS.sx(0),y1:sy,x2:KS.sx(2),y2:sy,stroke:C.rule,'stroke-width':6,'stroke-linecap':'round'},g);
+  [0,0.5,1,1.5,2].forEach(k=>txt(g,KS.sx(k),sy+34,'k = '+k,{'text-anchor':'middle','font-size':14,fill:C.dim}));
+  s('line',{x1:KS.sx(0.94),y1:sy-22,x2:KS.sx(0.94),y2:sy+12,stroke:C.big,'stroke-width':2.5},g);txt(g,KS.sx(0.94),sy-30,'reaches 0 at k ≈ 0.9',{'text-anchor':'middle','font-size':15,'font-weight':600,fill:C.big});
+  KS.th=s('circle',{cy:sy,r:14,fill:C.null,stroke:C.panel,'stroke-width':3},g);
+  txt(g,L,410,'First hour: intervals exclude zero up to k = 3.1–4.2.',{'font-size':18,'font-weight':600,fill:C.ink});txt(g,L,440,'One day: the interval already contains zero.',{'font-size':18,'font-weight':600,fill:C.ink});
+  KS.draw=k=>{const lo=.16-.17*k,hi=.71+.17*k;KS.bar.setAttribute('x1',x(Math.max(lo,-.6)));KS.bar.setAttribute('x2',x(Math.min(hi,1.4)));KS.th.setAttribute('cx',KS.sx(k));
+    KS.lab.textContent=`k = ${k.toFixed(2)} → [${f2(lo)}, ${f2(hi)}]`;KS.lab.setAttribute('fill',lo<=0?C.big:C.ink)};
+  KS.draw(0);
+})();
+
+/* ---------- 17 later horizons ---------- */
+(()=>{const g=$('#latsvg');const L=80,R=920,T=30,B=470;const y=lin(-0.2,1.1,B,T),X=hx(L,R);
+  yAxis(g,L,R,y,[-.2,0,.2,.4,.6,.8,1]);HZ.forEach((h,i)=>txt(g,X(h),B+30,HL[i],{'text-anchor':'middle','font-size':16,fill:C.ink2}));
+  // primary with CIs at 6h, 24h
+  const P=[[.94,.70,1.18],[.97,.76,1.17],[.48,.16,.71],[.43,-.14,.97]];
+  P.forEach((p,i)=>{ci(g,X(HZ[i])-16,p[1],p[2],y,C.rule,'growd',4)});
+  const fx=[.94,.95,.43,.36],ns=[.86,.86,.38,.25];
+  const line=(v,col,dash,b,off)=>{const gg=s('g',b!=null?{'data-b':String(b)}:{},g);let d='';v.forEach((a,i)=>d+=(i?'L':'M')+(X(HZ[i])+off)+','+y(a));s('path',Object.assign({d,fill:'none',stroke:col,'stroke-width':3.5,'stroke-dasharray':dash||'none'},dash?{}:{pathLength:1,class:'anim draw'}),gg);
+    v.forEach((a,i)=>{s('circle',{cx:X(HZ[i])+off,cy:y(a),r:8,fill:col},gg);txt(gg,X(HZ[i])+off+(off>0?14:-14),y(a)+(off>0?26:-14),a.toFixed(2),{'font-size':16,'font-weight':600,fill:col})});return gg};
+  P.forEach((p,i)=>{s('circle',{cx:X(HZ[i])-16,cy:y(p[0]),r:7,fill:C.panel,stroke:C.ink2,'stroke-width':2.5},g)});
+  line(fx,C.big,null,null,0);line(ns,C.near,'8 6',1,10);
+  [['all horizons, primary · 95% CI',C.ink2,'○'],['fixed set of 9,822 orders',C.big,'●'],['no same-account buying within a day',C.near,'●']].forEach(([t,c,m],i)=>{const gg=s('g',i===2?{'data-b':'1'}:{},g);txt(gg,L+20,y(.22)+i*28,m+' '+t,{'font-size':15,fill:c,'font-weight':600})});
+  txt(g,L,B+60,'6 h: 0.48 [0.16, 0.71] · 24 h: 0.43 [−0.14, 0.97] · ratios 0.51 and 0.45',{'font-size':15,fill:C.dim});
+})();
+(()=>{const g=$('#detsvg');const L=40,R=680,B=340;const y=lin(0,100,B,40);
+  [0,50,100].forEach(v=>{s('line',{x1:L,y1:y(v),x2:R,y2:y(v),stroke:v===50?C.ink2:C.grid,'stroke-dasharray':v===50?'5 4':'none'},g);txt(g,R,y(v)-6,v+'%',{'text-anchor':'end','font-size':14,fill:C.dim})});
+  [['30 min',58],['1 h',48],['6 h',19],['24 h',10]].forEach(([l,v],i)=>{const x=L+20+i*150,w=100;s('rect',{x,y:y(v),width:w,height:B-y(v),fill:i<2?C.big:C.small,class:'anim grow',style:`transition-delay:${i*.15}s`},g);
+    txt(g,x+w/2,y(v)-12,v+'%',{'text-anchor':'middle','font-size':24,'font-weight':600,fill:i<2?C.big:C.small});txt(g,x+w/2,B+30,l,{'text-anchor':'middle','font-size':16,fill:C.ink2})});
+})();
+
+/* ---------- 18 size & band ---------- */
+function minibars(id,data,maxv,col){const g=$('#'+id);const L=20,R=480,T=40,B=330;const y=lin(0,maxv,B,T);const n=data.length,bw=(R-L)/n;
+  s('line',{x1:L,y1:B,x2:R,y2:B,stroke:C.ink2,'stroke-width':1.5},g);
+  data.forEach(([l,v,hi],i)=>{const x=L+i*bw+10,w=bw-20;s('rect',{x,y:y(v),width:w,height:B-y(v),fill:hi?C.big:col,class:'anim grow',style:`transition-delay:${i*.1}s`},g);
+    txt(g,x+w/2,y(v)-10,v.toFixed(2),{'text-anchor':'middle','font-size':19,'font-weight':600,fill:hi?C.big:C.ink});
+    l.split('|').forEach((t,j)=>txt(g,x+w/2,B+26+j*20,t,{'text-anchor':'middle','font-size':14,fill:C.ink2}))})}
+minibars('sizesvg',[['$5–10k',1.06],['$10–25k',1.08],['$25–100k',.88],['$100k+',.98]],2.8,C.small);
+minibars('bandsvg',[['0.03–|0.2',1.31],['0.2–|0.4',2.46,1],['0.4–|0.6',2.54,1],['0.6–|0.8',1.39],['0.8–|0.97',.72]],2.8,C.small);
+
+/* ---------- 19 H2 ---------- */
+(()=>{const g=$('#h2svg');const L=90,R=980,T=40,B=500;const y=lin(-1,3,B,T),X=hx(L,R);
+  yAxis(g,L,R,y,[-1,-.5,0,.5,1,1.5,2,2.5,3]);HZ.forEach((h,i)=>txt(g,X(h),B+32,HL[i],{'text-anchor':'middle','font-size':17,fill:C.ink2}));
+  txt(g,L,T-16,'calibrated effect, earlier-window design (points) · log horizon',{'font-size':15,fill:C.dim});
+  const RB=[[.83,.64,1.03],[.87,.66,1.12],[.37,.09,.61],[.36,-.21,1.00]],WB=[[1.33,.82,2.05],[1.29,.73,1.89],[.80,.06,1.60],[.64,-.79,2.88]];
+  const ser=(D,col,off)=>{let d='';D.forEach((p,i)=>d+=(i?'L':'M')+(X(HZ[i])+off)+','+y(p[0]));s('path',{d,fill:'none',stroke:col,'stroke-width':3,pathLength:1,class:'anim draw'},g);
+    D.forEach((p,i)=>{ci(g,X(HZ[i])+off,p[1],p[2],y,col,'growd',3);s('circle',{cx:X(HZ[i])+off,cy:y(p[0]),r:9,fill:col,stroke:C.bg,'stroke-width':2},g);
+      txt(g,X(HZ[i])+off+(off<0?-20:20),y(p[0])+(off<0?24:-12),p[0].toFixed(2),{'text-anchor':off<0?'end':'start','font-size':17,'font-weight':600,fill:col})})};
+  ser(RB,C.near,-14);ser(WB,C.wrong,14);
+  [['eventually right',C.near],['eventually wrong',C.wrong]].forEach(([t,c],i)=>{s('rect',{x:R-250,y:T+6+i*28,width:16,height:16,fill:c},g);txt(g,R-226,T+20+i*28,t,{'font-size':15,fill:C.ink2})});
+  const rw=s('g',{'data-b':'1'},g);s('circle',{cx:X(.5)+14,cy:y(.93),r:9,fill:C.panel,stroke:C.wrong,'stroke-width':3},rw);
+  txt(rw,R-250,T+76,'○ wrong, reweighted: 0.93',{'font-size':15,'font-weight':600,fill:C.wrong});
+  txt(g,L,B+66,'95% intervals widened for coverage · 3,022 pairs at an hour from 54 episodes',{'font-size':14,fill:C.dim});
+})();
+
+/* ---------- 20 Edge forest ---------- */
+(()=>{const g=$('#edgesvg');const L=380,R=1130,T=40;const x=lin(-10,10,L,R);
+  const rows=[['All conflict markets',-1.42,-5.86,3.02,'15,413',C.big,null],['… measured at pre-order price',.02,-4.44,4.48,'15,413',C.ink2,null],['Iran–Israel',-1.97,-7.51,3.57,'12,130',C.ink2,null],['Russia–Ukraine',-.38,-8.88,8.13,'2,243',C.ink2,null],['Economic-policy placebo',3.24,1.64,4.85,'6,531',C.near,'2']];
+  [-10,-5,0,5,10].forEach(v=>{s('line',{x1:x(v),y1:T,x2:x(v),y2:T+rows.length*92,stroke:v===0?C.ink:C.grid,'stroke-width':v===0?2:1},g);txt(g,x(v),T+rows.length*92+28,(v>0?'+':'')+String(v).replace('-','−'),{'text-anchor':'middle','font-size':16,fill:C.dim})});
+  txt(g,(L+R)/2,T+rows.length*92+58,'excess return over small-order benchmark (points per dollar of payout) · 95% CI',{'text-anchor':'middle','font-size':15,fill:C.ink2});
+  rows.forEach(([n,v,lo,hi,N,col,b],i)=>{const gg=s('g',b?{'data-b':b}:{},g);const yy=T+46+i*92;
+    txt(gg,L-20,yy+6,n,{'text-anchor':'end','font-size':20,'font-weight':600,fill:col,'font-family':'Inter Tight, sans-serif'});txt(gg,L-20,yy+30,N+' orders',{'text-anchor':'end','font-size':14,fill:C.dim});
+    s('line',{x1:x(lo),y1:yy,x2:x(hi),y2:yy,stroke:col,'stroke-width':5,'stroke-linecap':'round',class:'anim growx'},gg);
+    s('circle',{cx:x(v),cy:yy,r:11,fill:col,stroke:C.bg,'stroke-width':3},gg);txt(gg,x(v),yy-20,f2(v),{'text-anchor':'middle','font-size':17,'font-weight':600,fill:col})});
+  const yy=T+46;s('line',{x1:x(4.19),y1:yy-26,x2:x(4.19),y2:yy+26,stroke:C.null,'stroke-width':3.5},g);txt(g,x(4.19)+8,yy+40,'wild upper 4.19',{'font-size':14,'font-weight':600,fill:'#8A6508'});
+})();
+
+/* ---------- deck engine ---------- */
+const slides=$$('.slide');const N=slides.length;let idx=0,beat=0,lastIdx=-1;
+const AUTO={stops:[],paused:false};const stopAuto=()=>{AUTO.stops.forEach(f=>f());AUTO.stops=[]};
+function every(ms,fn){const id=setInterval(fn,RM?Math.max(ms,3000):ms);AUTO.stops.push(()=>clearInterval(id))}
+/* eased looping sweep 0->1->0: ~12 s per sweep, 1.5 s pause at each end; reduced motion = discrete steps every 3 s */
+function sweep(fn){if(RM){const steps=[0,.25,.5,.75,1,.75,.5,.25];let i=0;fn(steps[0]);every(3000,()=>{i=(i+1)%steps.length;fn(steps[i])});return}
+  const run=12000,pause=1500,cyc=2*(run+pause);const t0=performance.now();let raf;
+  const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  const tick=now=>{const t=(now-t0)%cyc;let v;if(t<pause)v=0;else if(t<pause+run)v=ease((t-pause)/run);else if(t<2*pause+run)v=1;else v=1-ease((t-2*pause-run)/run);fn(v);raf=requestAnimationFrame(tick)};
+  raf=requestAnimationFrame(tick);AUTO.stops.push(()=>cancelAnimationFrame(raf))}
+const maxB=sl=>+(sl.dataset.beats||0);
+const HOOK={
+  rho(){sweep(v=>RHO.draw(1-v))},
+  robust(b){KS.draw(0);if(b>=1)sweep(v=>KS.draw(v*2))},
+  readings(b){const cells={c11:[0,1,2],c12:[0,1,2],c21:[0,1,2],c22:[0,1,2]};
+    $$('#c11,#c12,#c21,#c22').forEach(c=>{c.classList.remove('hi');c.style.opacity=''});
+    if(b===1){$('#c11').classList.add('hi');$('#c12').classList.add('hi');$('#c21').style.opacity=.35;$('#c22').style.opacity=.35}
+    if(b===2){$('#c11').classList.add('hi');$('#c21').classList.add('hi');$('#c12').style.opacity=.35;$('#c22').style.opacity=.35}},
+  mc(b){MC.u.forEach(g=>g.classList.toggle('dimmed',b>=1))},
+};
+function syncAnim(sl,fresh){const els=$$('.anim',sl);
+  if(fresh){sl.classList.add('noanim');els.forEach(e=>e.classList.remove('in'));void sl.offsetWidth;sl.classList.remove('noanim');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(e=>e.classList.toggle('in',!e.closest('[data-b]:not(.on)')))));}
+  else els.forEach(e=>e.classList.toggle('in',!e.closest('[data-b]:not(.on)')))}
+function render(){const sl=slides[idx];const fresh=lastIdx!==idx;stopAuto();
+  slides.forEach((x,i)=>x.classList.toggle('active',i===idx));
+  $$('[data-b]',sl).forEach(e=>e.classList.toggle('on',+e.dataset.b<=beat));
+  syncAnim(sl,fresh);
+  const h=HOOK[sl.dataset.id];if(h)h(beat,fresh);
+  $('#footr').textContent=String(idx+1).padStart(2,'0')+' / '+N;$('#prog').style.width=((idx+(maxB(sl)?beat/(maxB(sl)+1):0))/(N-1)*100)+'%';
+  if(location.hash!=='#slide-'+(idx+1))history.replaceState(null,'','#slide-'+(idx+1));
+  lastIdx=idx;updNotes();updOver();dispatchEvent(new CustomEvent('deck:render',{detail:{idx,beat}}))}
+const next=()=>{if(beat<maxB(slides[idx]))beat++;else if(idx<N-1){idx++;beat=0}render()};
+const back=()=>{if(beat>0)beat--;else if(idx>0){idx--;beat=maxB(slides[idx])}render()};
+const jump=i=>{idx=Math.max(0,Math.min(N-1,i));beat=0;render()};
+/* scale */
+const stage=$('#stage');const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'};addEventListener('resize',fit);fit();
+/* ui */
+const ui=$('#ui');let notes=null,over=null,help=null;
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+function updNotes(){if(!notes)return;const sl=slides[idx];const nx=slides[idx+1];notes.querySelector('p').textContent=$('.sn',sl)?.textContent.trim()||'';
+  notes.querySelector('.meta').innerHTML=`${idx+1} / ${N} · step ${beat}/${maxB(sl)}<br>next: ${nx?nx.dataset.title:'end'}`}
+const tNotes=()=>{if(notes){notes.remove();notes=null;return}notes=el('notes','<p></p><div class="meta"></div>');ui.append(notes);updNotes()};
+function updOver(){if(!over)return;$$('button',over).forEach((b,i)=>b.setAttribute('aria-current',String(i===idx)))}
+const tOver=()=>{if(over){over.remove();over=null;return}over=el('over','');slides.forEach((sl,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><b>${sl.dataset.title}</b>`;b.onclick=()=>{tOver();jump(i)};over.append(b)});ui.append(over);updOver();over.querySelector('[aria-current=true]')?.focus()};
+const tHelp=()=>{if(help){help.remove();help=null;return}help=el('help',[['Next','→  Space  PageDown  click'],['Back','←  PageUp'],['First / last','Home / End'],['Full screen','F'],['All slides','O'],['Black screen','.  or  B'],['Help','?']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join(''));ui.append(help)};
+const black=$('#black');
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(over&&!['Escape','o','O'].includes(k))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(!black.hidden){black.hidden=true;return}if(!e.repeat)next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!e.repeat)back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(N-1);
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+  else if(k==='o'||k==='O')tOver();else if(k==='?'||k==='h'||k==='H')tHelp();
+  else if(k==='.'||k==='b'||k==='B')black.hidden=!black.hidden;else if(k==='Escape'){over&&tOver();help&&tHelp()}});
+$('#wrap').addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;next()});
+black.addEventListener('click',()=>{black.hidden=true});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():back()}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else render()});
+const m=/^#slide-(\d+)$/.exec(location.hash);if(m)idx=Math.max(0,Math.min(N-1,+m[1]-1));
+addEventListener('hashchange',()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==idx)jump(+m[1]-1)});
+window.__deck={get state(){return [idx,beat]}};
+render();
+})();
+</script>
+<script>
+/* ---------- 3D layer: one WebGL2 canvas over the stage; each svg.v3 box becomes a scissored 3D viewport. Without WebGL2 the 2D SVG charts stay. ---------- */
+(()=>{'use strict';
+const canvas=document.getElementById('gl'),LAB=document.getElementById('labels'),stage=document.getElementById('stage');
+let gl=null;try{gl=canvas.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true})}catch(e){gl=null}
+const VIEWED=['titlesvg','primersvg','rhosvg','datasvg','mcsvg','h1svg','h2svg'];
+if(!gl){canvas.remove();return}
+const VS=`#version 300 es
+layout(location=0) in vec3 aP;layout(location=1) in vec4 aC;layout(location=2) in float aS;
+uniform mat4 uVP;uniform float uK;out vec4 vC;out float vS;
+void main(){gl_Position=uVP*vec4(aP,1.);vC=aC;vS=aS;gl_PointSize=clamp(aS*uK,1.,96.);}`;
+const FS=`#version 300 es
+precision highp float;in vec4 vC;in float vS;uniform int uMode;uniform float uFade;out vec4 o;
+void main(){float a=vC.a;vec3 c=vC.rgb;
+ if(uMode==1){vec2 q=gl_PointCoord-.5;float r=length(q)*2.;if(r>1.)discard;a*=1.-smoothstep(.8,1.,r);c*=mix(1.12,.8,smoothstep(0.,1.,length(q+vec2(.18,.18))*1.6));}
+ else if(uMode==2){float e=abs(vS);a*=1.-smoothstep(.6,1.,e);}
+ a*=uFade;o=vec4(c*a,a);}`;
+let prog,vbo,U={};
+function sh(ty,src){const x=gl.createShader(ty);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
+try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
+  for(const n of['uVP','uK','uMode','uFade'])U[n]=gl.getUniformLocation(prog,n);
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,1,gl.FLOAT,false,32,28);
+}catch(e){console.warn('3D layer off:',e.message);canvas.remove();return}
+document.documentElement.classList.add('gl3');
+VIEWED.forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('v3')});
+
+/* ---------- math ---------- */
+const D2R=Math.PI/180,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sat=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out3=t=>1-Math.pow(1-t,3);
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]},lerp3=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
+function persp(fov,asp,n,f){const t=1/Math.tan(fov*D2R/2);return[t/asp,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]}
+function lookAt(e,c,up){const z=norm(sub(e,c)),x=norm(cross(up,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]}
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let v=0;for(let k=0;k<4;k++)v+=a[k*4+r]*b[c*4+k];o[c*4+r]=v}return o}
+const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+const C={ink:hex('#15202E'),ink2:hex('#465364'),dim:hex('#7A8493'),rule:hex('#BDB39C'),grid:hex('#D9D0BC'),bg:hex('#F4F0E6'),panel:hex('#FBF8F1'),
+  big:hex('#C8431C'),small:hex('#5D7286'),near:hex('#1F4E79'),nul:hex('#B8860B'),wrong:hex('#7B3F8C'),ok:hex('#2E7D5B')};
+const CSS={ink:'#15202E',ink2:'#465364',dim:'#7A8493',big:'#C8431C',small:'#5D7286',near:'#1F4E79',nul:'#8A6508',wrong:'#7B3F8C',ok:'#2E7D5B'};
+const LIGHT=norm([-.45,.85,.6]);
+
+/* ---------- batches ---------- */
+class Batch{constructor(){this.a=new Float32Array(1<<16);this.n=0}
+  v(p,c,a,sz){if(this.n+8>this.a.length){const b=new Float32Array(this.a.length*2);b.set(this.a);this.a=b}const A=this.a,i=this.n;A[i]=p[0];A[i+1]=p[1];A[i+2]=p[2];A[i+3]=c[0];A[i+4]=c[1];A[i+5]=c[2];A[i+6]=a;A[i+7]=sz;this.n=i+8}}
+const BO=new Batch(),BT=new Batch(),BR=new Batch(),BP=new Batch();
+const CAM={eye:[0,0,20],vp:null,pw:0,rect:null};
+const shade=(c,n)=>{const k=.62+.38*Math.max(0,dot(norm(n),LIGHT));return[c[0]*k,c[1]*k,c[2]*k]};
+const Dr={
+  tri(p,q,r,c,a,lit=true){if(a<=.003)return;const n=cross(sub(q,p),sub(r,p));let cc=c;if(lit){let nn=n;if(dot(nn,sub(CAM.eye,p))<0)nn=mul(nn,-1);cc=shade(c,nn)}
+    const B=a>=.99?BO:BT;B.v(p,cc,Math.min(1,a),0);B.v(q,cc,Math.min(1,a),0);B.v(r,cc,Math.min(1,a),0)},
+  quad(p,q,r,s,c,a,lit){this.tri(p,q,r,c,a,lit);this.tri(p,r,s,c,a,lit)},
+  box(cen,sz,c,a){const[x,y,z]=cen,[w,h,d]=sz.map(v=>v/2);const P=[[x-w,y-h,z-d],[x+w,y-h,z-d],[x+w,y+h,z-d],[x-w,y+h,z-d],[x-w,y-h,z+d],[x+w,y-h,z+d],[x+w,y+h,z+d],[x-w,y+h,z+d]];
+    [[3,2,6,7],[4,5,6,7],[1,2,6,5],[0,3,7,4],[0,1,2,3],[0,1,5,4]].forEach(f=>this.quad(P[f[0]],P[f[1]],P[f[2]],P[f[3]],c,a))},
+  seg(p,q,c,a,px){if(a<=.003)return;a=Math.min(1,a);const m=lerp3(p,q,.5),d=norm(sub(q,p)),v=norm(sub(CAM.eye,m));let sd=cross(d,v);if(len(sd)<1e-6)sd=[0,1,0];sd=norm(sd);
+    const hw=(px*.5+.6)*len(sub(m,CAM.eye))*CAM.pw*2,o=mul(sd,hw),a0=sub(p,o),a1=add(p,o),b0=sub(q,o),b1=add(q,o);
+    BR.v(a0,c,a,-1);BR.v(a1,c,a,1);BR.v(b1,c,a,1);BR.v(a0,c,a,-1);BR.v(b1,c,a,1);BR.v(b0,c,a,-1)},
+  poly(pts,c,a,px){for(let i=0;i<pts.length-1;i++)this.seg(pts[i],pts[i+1],c,a,px)},
+  dash(pts,c,a,px,on=3){for(let i=0;i<pts.length-1;i++)if(Math.floor(i/on)%2===0)this.seg(pts[i],pts[i+1],c,a,px)},
+  pt(p,c,a,sz){if(a>.003){BP.v(p,C.panel,Math.min(1,a),sz+6);BP.v(p,c,Math.min(1,a),sz)}},
+};
+/* vertical translucent curtain under a polyline, down to y=base */
+function curtain(pts,base,c,a,fa=.14){for(let i=0;i<pts.length-1;i++){const p=pts[i],q=pts[i+1];Dr.quad([p[0],base,p[2]],[q[0],base,q[2]],q,p,c,a*fa,false)}}
+function partial(pts,k){if(k>=1)return pts;const n=pts.length-1,x=k*n,i=Math.floor(x);if(i<1&&x<=0)return[pts[0]];const out=pts.slice(0,i+1);if(i<n)out.push(lerp3(pts[i],pts[i+1],x-i));return out}
+
+/* ---------- labels: HTML anchored to 3D points, in stage px ---------- */
+const labPool=new Map();let labUsed=new Set(),FADE=1;
+function label(key,p,html,o={}){labUsed.add(key);let el=labPool.get(key);if(!el){el=document.createElement('div');LAB.append(el);labPool.set(key,el)}
+  const cls='lab '+(o.cls||'');if(el.className!==cls)el.className=cls;if(el._h!==html){el.innerHTML=html;el._h=html}
+  const v=CAM.vp,x=v[0]*p[0]+v[4]*p[1]+v[8]*p[2]+v[12],y=v[1]*p[0]+v[5]*p[1]+v[9]*p[2]+v[13],w=v[3]*p[0]+v[7]*p[1]+v[11]*p[2]+v[15];
+  let a=(o.a==null?1:o.a)*FADE;if(w<=.1)a=0;
+  const R=CAM.rect,sx=R.x+(x/w*.5+.5)*R.w+(o.dx||0),sy=R.y+(.5-y/w*.5)*R.h+(o.dy==null?-6:o.dy);
+  el.style.opacity=a.toFixed(3);
+  const lw=el.offsetWidth,fx=o.ax==null?.5:o.ax;let lx=sx-fx*lw;lx=Math.max(R.x+2,Math.min(R.x+R.w-lw-2,lx));
+  el.style.transform=`translate(${lx.toFixed(1)}px,${sy.toFixed(1)}px) translate(0,${o.ay==null?'-100%':o.ay})`;el.style.color=o.color||''}
+function flat(key,x,y,html,o={}){/* fixed label at viz-box fraction */const R=CAM.rect;labUsed.add(key);let el=labPool.get(key);if(!el){el=document.createElement('div');LAB.append(el);labPool.set(key,el)}
+  const cls='lab '+(o.cls||'');if(el.className!==cls)el.className=cls;if(el._h!==html){el.innerHTML=html;el._h=html}
+  el.style.opacity=((o.a==null?1:o.a)*FADE).toFixed(3);const lw=el.offsetWidth;let lx=R.x+x*R.w-(o.ax||0)*lw;
+  el.style.transform=`translate(${lx.toFixed(1)}px,${(R.y+y*R.h).toFixed(1)}px)`;el.style.color=o.color||''}
+function labelsEnd(){for(const[k,el]of labPool)if(!labUsed.has(k)){el.remove();labPool.delete(k)}labUsed=new Set()}
+
+/* ---------- timing from the 2D engine ---------- */
+const now=()=>performance.now()/1000;
+let cur={idx:-1,beat:0},slideT0=now(),tOn={};
+/* g(b,dur,delay): 0..1 appear progress of things gated on beat b */
+function g(b,dur=1,delay=0){if(cur.beat<b||tOn[b]==null)return 0;if(RM)return 1;return out3(sat((now()-tOn[b]-delay)/dur))}
+function cam(target,yaw,pitch,dist,fov=30){const t=RM?0:now()-slideT0;return{target,yaw,pitch,dist,fov,t}}
+function setCam(R,c){const y=c.yaw*D2R,p=c.pitch*D2R;const eye=add(c.target,[c.dist*Math.cos(p)*Math.sin(y),c.dist*Math.sin(p),c.dist*Math.cos(p)*Math.cos(y)]);
+  CAM.eye=eye;CAM.vp=mm(persp(c.fov,R.w/R.h,.1,200),lookAt(eye,c.target,[0,1,0]));CAM.pw=Math.tan(c.fov/2*D2R)/R.h;CAM.rect=R}
+const sway=(amp,per=26)=>RM?0:amp*Math.sin((now()-slideT0)*2*Math.PI/per);
+
+/* ---------- shared chart pieces ---------- */
+function floorGrid(x0,x1,z0,z1,y,step,a=.55){for(let x=x0;x<=x1+1e-6;x+=step)Dr.seg([x,y,z0],[x,y,z1],C.grid,a,1);for(let z=z0;z<=z1+1e-6;z+=step)Dr.seg([x0,y,z],[x1,y,z],C.grid,a,1)}
+function bar(x,z,h,w,d,c,a=1){if(h<=.002)return;Dr.box([x,h/2,z],[w,h,d],c,a);Dr.seg([x-w/2,h,z+d/2],[x+w/2,h,z+d/2],C.panel,.5*a,1.2)}
+
+/* horizon chart for H1 / H2: x = log horizon, z = series lane, y = estimate */
+const HZ=[.5,1,6,24],HL=['30 min','1 h','6 h','24 h'];
+const hxw=h=>-4+(Math.log(h)-Math.log(.5))/(Math.log(24)-Math.log(.5))*8;
+function horizonChart(o){const yv=v=>(v-o.ylo)/(o.yhi-o.ylo)*o.H;const y0=yv(0),zb=-1.7;
+  // back wall grid + ticks
+  o.ticks.forEach(v=>{Dr.seg([-4.6,yv(v),zb],[4.6,yv(v),zb],v===0?C.ink2:C.grid,v===0?.9:.7,v===0?1.6:1);label('yt'+v,[-4.75,yv(v),zb],(v<0?'−':'')+Math.abs(v).toFixed(1),{cls:'sm',ax:1,ay:'-50%',dy:0})});
+  Dr.seg([-4.6,0,zb],[-4.6,o.H,zb],C.rule,.8,1.2);
+  // zero plane
+  Dr.quad([-4.6,y0,zb],[4.6,y0,zb],[4.6,y0,1.7],[-4.6,y0,1.7],C.ink2,.07,false);Dr.seg([-4.6,y0,1.7],[4.6,y0,1.7],C.ink2,.6,1.4);
+  HZ.forEach((h,i)=>{Dr.seg([hxw(h),0,zb],[hxw(h),0,1.7],C.grid,.6,1);label('hx'+i,[hxw(h),0,1.7],HL[i],{cls:'sm',ay:'0%',dy:4})});
+  if(o.region){const k=o.region.a;if(k>0){const x0=(hxw(1)+hxw(6))/2;Dr.quad([x0,0,zb],[4.6,0,zb],[4.6,o.H,zb],[x0,o.H,zb],C.nul,.10*k,false);Dr.quad([x0,y0,zb],[4.6,y0,zb],[4.6,y0,1.7],[x0,y0,1.7],C.nul,.10*k,false);
+    label('reg',[x0+.15,o.H,zb],o.region.text,{cls:'sm',ax:0,a:k,color:CSS.nul})}}
+  o.series.forEach((S,si)=>{const z=S.z;const vis=S.vals.map((p,i)=>i<2?g(0,1,.15*i+.2*si):g(o.laterBeat,1,.15*(i-2)+.2*si));
+    const pts=[];S.vals.forEach((p,i)=>{const k=vis[i];if(k<=0)return;const x=hxw(HZ[i]),e=yv(p[0]);
+      // CI slab grows from estimate outward
+      const lo=mix(e,yv(p[1]),k),hi=mix(e,yv(p[2]),k);Dr.box([x,(lo+hi)/2,z],[.16,Math.max(.01,hi-lo),.16],S.col,.3*k);
+      Dr.seg([x-.14,hi,z],[x+.14,hi,z],S.col,k,2.2);Dr.seg([x-.14,lo,z],[x+.14,lo,z],S.col,k,2.2);Dr.seg([x,lo,z],[x,hi,z],S.col,.9*k,2);
+      Dr.pt([x,e,z],S.col,k,17);pts.push([x,e,z]);
+      label(S.key+i,[x,e,z],p[0].toFixed(2),{cls:'mono',a:k,color:S.css,dx:S.ldx||0,ax:S.ldx<0?1:0,dy:S.ldy==null?-12:S.ldy})});
+    if(pts.length>1){curtain(pts,y0,S.col,1,.13);(S.dash?Dr.dash.bind(Dr):Dr.poly.bind(Dr))(pts,S.col,S.dash?.75:1,3)}});
+}
+
+/* ---------- views ---------- */
+const V={
+ titlesvg(){setCam(CAM.rect,cam([0,1.3,0],-28+sway(7,30),22,16,30));
+  const rows=7;floorGrid(-5,5,-3,3,0,1,.5);
+  for(let r=0;r<rows;r++){const z=-3+r;const k=g(0,1.4,.12*(rows-1-r));if(k<=0)continue;const seed=r*1.7;const jump=1.2+.35*Math.sin(r*2.1);
+    const pts=[];for(let t=-5;t<=5.001;t+=.1){const pre=1.1+.18*Math.sin(t*2.2+seed)+.08*Math.sin(t*5.3+seed*2)+(t>-2&&t<0?(t+2)*.08:0);
+      const post=1.1+jump+.16*Math.sin(t*2.1+seed)+.07*Math.sin(t*5.7+seed);pts.push([t,t<0?pre:post,z])}
+    const P=partial(pts,k),front=r===rows-1;const col=front?C.big:(r>=rows-3?C.small:C.rule);
+    curtain(P,0,col,1,front?.18:.08);Dr.poly(P,col,front?1:.75,front?3.2:1.6)}
+  const k0=g(0,1,1);Dr.seg([0,0,-3.2],[0,3.6,-3.2],C.big,.6*k0,1.2);Dr.seg([0,0,3],[0,3.6,3],C.big,.9*k0,1.6);
+  label('t1',[0,3.65,3],'$10,000+ order',{cls:'mono',color:CSS.big,a:k0,ax:0,dx:10});
+  flat('t2',0,1.0,'price of the side bought',{cls:'sm'});flat('t3',1,1.0,'SCHEMATIC · not data',{cls:'sm',ax:1});
+ },
+ primersvg(){setCam(CAM.rect,cam([0,1.9,0],-22+sway(6,28),16,12.5,30));
+  const y=c=>(c-28)/8*4;floorGrid(-5,5,-2,2,0,1,.45);
+  [28,30,32,34,36].forEach(v=>{Dr.seg([-5,y(v),-2],[5,y(v),-2],C.grid,.8,1);label('py'+v,[-5.1,y(v),-2],v+'¢',{cls:'sm',ax:1,ay:'-50%',dy:0})});
+  flat('pt',0,0,'Yes price (¢ = % chance) · SCHEMATIC',{cls:'sm'});
+  const X=t=>-5+(t+60)/300*10;const pre=t=>30+.25*Math.sin(t/6)+.12*Math.sin(t/2.2);
+  const P0=[];for(let t=-60;t<=0;t+=2)P0.push([X(t),y(pre(t)),0]);const k0=g(0,1.2);
+  const p0=partial(P0,k0);curtain(p0,0,C.ink,1,.07);Dr.poly(p0,C.ink,1,2.6);
+  const kj=g(0,.6,1.1);if(kj>0){const top=mix(y(pre(0)),y(33),kj);Dr.box([X(0),(y(pre(0))+top)/2,0],[.12,Math.max(.01,top-y(pre(0))),.12],C.big,1);Dr.pt([X(0),top,0],C.big,1,16);
+    label('pj',[X(0),y(33),0],'large taker order',{cls:'mono',color:CSS.big,a:kj,dy:-18});}
+  label('po',[X(0),0,2],'order',{cls:'sm',ay:'0%',dy:4,a:kj});label('pt2',[5,0,2],'time →',{cls:'sm',ay:'0%',dy:4,ax:1});
+  const kp=g(2,1.4);if(kp>0){const P=[];for(let t=0;t<=240;t+=2)P.push([X(t),y(33+.22*Math.sin(t/7)+.1*Math.sin(t/2.6)),-1.1]);const pp=partial(P,kp);
+    Dr.seg([X(0),y(33),0],[X(0),y(33),-1.1],C.big,kp,2);curtain(pp,0,C.big,1,.16);Dr.poly(pp,C.big,1,3.2);label('pp',[5,y(33.3),-1.1],'persists: the market listens',{cls:'mono',color:CSS.big,a:kp,ax:1,dy:-14})}
+  const kr=g(3,1.4);if(kr>0){const P=[];for(let t=0;t<=240;t+=2)P.push([X(t),y(30+3*Math.exp(-t/25)+.2*Math.sin(t/7)),1.1]);const pp=partial(P,kr);
+    Dr.seg([X(0),y(33),0],[X(0),y(33),1.1],C.small,kr,2);curtain(pp,0,C.small,1,.12);Dr.dash(pp,C.small,1,3,2);label('pr',[5,y(29.6),1.1],'reverts: traded away',{cls:'mono',color:CSS.small,a:kr,ax:1,ay:'0%',dy:8})}
+ },
+ rhosvg(){setCam(CAM.rect,cam([0,.9,-.2],-34+sway(8,30),24,11.5,30));
+  const rho=window.__rho==null?1:window.__rho;const X=m=>-4.5+(m+3)/10*9,Z=r=>2-r*4,Y=d=>d*7;
+  const dens=(m,mu)=>Math.exp(-((m-mu)**2)/2)/Math.sqrt(2*Math.PI);
+  floorGrid(-4.5,4.5,-2,2,0,1,.4);
+  const k=g(0,1.2);
+  // two translucent surfaces over (m, rho)
+  const NM=50,NR=14;[[3,C.big],[1,C.near]].forEach(([b,col])=>{for(let j=0;j<NR;j++){const r0=j/NR,r1=(j+1)/NR;for(let i=0;i<NM;i++){const m0=-3+i/NM*10,m1=-3+(i+1)/NM*10;
+      const P=(m,r)=>[X(m),Y(dens(m,r*b))*k,Z(r)];Dr.quad(P(m0,r0),P(m1,r0),P(m1,r1),P(m0,r1),col,.16,true)}}
+    for(let j=0;j<=NR;j+=2){const r=j/NR,L=[];for(let i=0;i<=NM;i++){const m=-3+i/NM*10;L.push([X(m),Y(dens(m,r*b))*k,Z(r)])}Dr.poly(L,col,.35,1)}});
+  // current slice
+  [[3,C.big,'resolved type (β_H)',CSS.big],[1,C.near,'unresolved type (β_L)',CSS.near]].forEach(([b,col,t,css],q)=>{const L=[];for(let i=0;i<=80;i++){const m=-3+i/80*10;L.push([X(m),Y(dens(m,rho*b))*k,Z(rho)])}
+    curtain(L,0,col,1,.22);Dr.poly(L,col,1,3.4);label('rl'+q,[X(rho*b),Y(dens(0,0))*k,Z(rho)],t,{cls:'mono',color:css,dy:-14,dx:q?-40:40,a:k})});
+  Dr.seg([X(-3),0,Z(rho)],[X(7),0,Z(rho)],C.ink,.9,2);
+  label('r0',[X(7)+.2,0,Z(0)],'ρ = 0',{cls:'sm',ax:0,ay:'-50%',dy:0});label('r1',[X(7)+.2,0,Z(1)],'ρ = 1',{cls:'sm',ax:0,ay:'-50%',dy:0});
+  [-2,0,2,4,6].forEach(m=>label('rm'+m,[X(m),0,Z(0)+.25],String(m).replace('-','−'),{cls:'sm',ay:'0%',dy:4}));
+  flat('rx',.5,.94,'price change m seen by the receiver (illustrative units)',{cls:'sm',ax:.5});
+ },
+ datasvg(){setCam(CAM.rect,cam([0,1.5,0],-14+sway(5,28),18,13.5,30));
+  const rows=[['Iran–Israel',9557,583,29],['Russia–Ukraine',2039,147,26],['Venezuela',420,38,11],['Israel–Gaza',386,40,17],['China–Taiwan',154,11,7]];
+  const H=v=>v/9557*4.2;floorGrid(-5,5,-1.5,1.5,0,1,.5);
+  rows.forEach(([n,p,m,e],i)=>{const x=-4+i*1.75,k=g(0,1.1,.12*i);bar(x,0,H(p)*k,1.0,1.0,i?C.small:C.big,1);
+    label('dn'+i,[x,0,.75],n,{cls:'big',ay:'0%',dy:8,color:i?CSS.ink:CSS.big});label('dm'+i,[x,0,.75],`${m} markets<br>${e} episodes`,{cls:'sm',ay:'0%',dy:34});
+    label('dv'+i,[x,H(p)*k,0],p.toLocaleString('en-US'),{cls:'mono',a:k,dy:-10})});
+  flat('d1',.30,.02,'<b style="color:#15202E">All conflict</b> &nbsp;<span style="color:#C8431C">12,556 pairs · 819 markets · 90 episodes</span>',{cls:'mono'});
+  flat('d2',.30,.075,'<span style="color:#1F4E79">Econ. placebo &nbsp;5,686 pairs · 201 markets · 24 episodes</span>',{cls:'mono'});
+  flat('d3',.30,.13,'trades Oct 8, 2023 to Oct 6, 2026 · nearest-in-time pairs',{cls:'sm'});
+ },
+ mcsvg(){setCam(CAM.rect,cam([0,1.3,0],-12+sway(5,30),22,14.5,30));
+  const R=[['Near 30m',76,2],['Near 1h',98,2],['Near 6h',37,2],['Near 24h',23,8],['Earlier 30m',46,1],['Earlier 1h',46,1],['Earlier 6h',27,0],['Earlier 24h',21,0]];
+  const H=v=>v/100*3.6;floorGrid(-4.8,4.8,-1.6,1.6,0,.8,.45);
+  const kc=g(1,1),dimU=cur.beat>=1?mix(1,.3,kc):1;
+  R.forEach(([n,u,c],i)=>{const x=-4.2+i*1.2,ku=g(0,1,.07*i);bar(x,-.55,H(u)*ku,.7,.7,C.small,dimU);
+    label('mu'+i,[x,H(u)*ku,-.55],String(u),{cls:'mono',a:ku*Math.max(.7,dimU),color:CSS.small,dy:-8});
+    const k2=g(1,1,.07*i);bar(x,.55,Math.max(.03,H(c))*k2,.7,.7,C.ok,k2>0?1:0);if(k2>0)label('mc'+i,[x,H(c)*k2,.55],String(c),{cls:'mono',a:k2,color:CSS.ok,dy:-8});
+    label('mn'+i,[x,0,1.1],n.replace(' ','<br>'),{cls:'sm',ay:'0%',dy:4,color:i<4?CSS.near:CSS.big})});
+  // 5% nominal plane
+  const y5=H(5);Dr.quad([-4.8,y5,-1.6],[4.8,y5,-1.6],[4.8,y5,1.6],[-4.8,y5,1.6],C.ok,.12,false);Dr.seg([-4.8,y5,1.6],[4.8,y5,1.6],C.ok,.9,1.6);
+  label('m5',[4.8,y5,-1.6],'5% nominal',{cls:'sm',color:CSS.ok,ax:0,dx:8,ay:'-50%',dy:0});
+  [0,25,50,75,100].forEach(v=>{Dr.seg([-4.8,H(v),-1.6],[4.8,H(v),-1.6],C.grid,.7,1);label('my'+v,[-4.9,H(v),-1.6],v+'%',{cls:'sm',ax:1,ay:'-50%',dy:0})});
+  flat('mfn',0,.955,'* clustered interval with null SE in quadrature, not the inference interval (sizes in Table B7)',{cls:'sm'});flat('ml1',.62,.02,'<span style="color:#5D7286">■</span> uncalibrated',{cls:'sm'});flat('ml2',.80,.02,'<span style="color:#2E7D5B">■</span> calibrated',{cls:'sm',a:kc});
+ },
+ h1svg(){setCam(CAM.rect,cam([0,2.0,0],-14+sway(5,30),13,14,30));
+  horizonChart({ylo:-.2,yhi:1.3,H:4.2,ticks:[-.2,0,.2,.4,.6,.8,1,1.2],laterBeat:3,region:{a:g(3,1),text:'exploratory'},
+   series:[{key:'ew',z:.6,col:C.big,css:CSS.big,vals:[[.94,.70,1.18],[.97,.76,1.17],[.48,.16,.71],[.43,-.14,.97]],ldx:-22,ldy:-12},
+           {key:'nt',z:-.6,col:C.near,css:CSS.near,dash:1,vals:[[.90,.68,1.11],[.89,.69,1.10],[.35,.15,.53],[.34,.15,.53]],ldx:22,ldy:-12}]});
+  flat('h1a',0,0,'calibrated effect on the price of the side bought (points) · horizontal axis logarithmic',{cls:'sm'});
+  flat('h1b',0,.045,'<span style="color:#C8431C">■</span> earlier window &nbsp; <span style="color:#1F4E79">■</span> nearest in time (valid first hour only)',{cls:'sm'});
+  flat('h1c',1,.045,'95% intervals widened for coverage',{cls:'sm',ax:1});
+ },
+ h2svg(){setCam(CAM.rect,cam([0,2.0,0],-14+sway(5,30),13,14,30));
+  horizonChart({ylo:-1,yhi:3,H:4.2,ticks:[-1,-.5,0,.5,1,1.5,2,2.5,3],laterBeat:0,
+   series:[{key:'rb',z:.6,col:C.near,css:CSS.near,vals:[[.83,.64,1.03],[.87,.66,1.12],[.37,.09,.61],[.36,-.21,1.00]],ldx:-14,ldy:24},
+           {key:'wb',z:-.6,col:C.wrong,css:CSS.wrong,vals:[[1.33,.82,2.05],[1.29,.73,1.89],[.80,.06,1.60],[.64,-.79,2.88]],ldx:14,ldy:-12}]});
+  const kr=g(1,1);if(kr>0){const yv=v=>(v+1)/4*4.2,x=hxw(.5);Dr.pt([x,yv(.93),-.6],C.panel,kr,15);Dr.seg([x-.12,yv(.93),-.6],[x+.12,yv(.93),-.6],C.wrong,kr,2);
+    label('rw',[x,yv(.93),-.6],'○ wrong, reweighted: 0.93',{cls:'mono',color:CSS.wrong,a:kr,ax:0,dx:16,ay:'0%',dy:6})}
+  flat('h2a',0,0,'calibrated effect, earlier-window design (points) · log horizon',{cls:'sm'});
+  flat('h2b',0,.045,'<span style="color:#1F4E79">■</span> eventually right &nbsp; <span style="color:#7B3F8C">■</span> eventually wrong',{cls:'sm'});
+  flat('h2c',0,.09,'95% intervals widened for coverage · 3,022 pairs at an hour from 54 episodes',{cls:'sm'});
+ },
+};
+
+/* ---------- frame loop: runs only while the current slide has a 3D view ---------- */
+let raf=0,RS=1;
+function size(){const sr=stage.getBoundingClientRect();const k=sr.width/1920;RS=Math.min(2,Math.max(.5,k*(devicePixelRatio||1)));
+  const W=Math.round(1920*RS),H=Math.round(1080*RS);if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}return k}
+function views(){const sl=document.querySelector('.slide.active');return sl?[...sl.querySelectorAll('svg.v3')]:[]}
+function frame(){const vs=views();if(!vs.length){raf=0;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);labelsEnd();return}
+  raf=requestAnimationFrame(frame);const k=size();const sr=stage.getBoundingClientRect();
+  FADE=RM?1:sat((now()-slideT0)/.6);
+  gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(prog);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+  for(const el of vs){const fn=V[el.id];if(!fn)continue;const r=el.getBoundingClientRect();
+    const R={x:(r.left-sr.left)/k,y:(r.top-sr.top)/k,w:r.width/k,h:r.height/k};if(R.w<10||R.h<10)continue;CAM.rect=R;
+    BO.n=BT.n=BR.n=BP.n=0;fn();
+    const X=Math.round(R.x*RS),Y=Math.round((1080-R.y-R.h)*RS),W=Math.round(R.w*RS),H=Math.round(R.h*RS);
+    gl.enable(gl.SCISSOR_TEST);gl.viewport(X,Y,W,H);gl.scissor(X,Y,W,H);gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(U.uVP,false,new Float32Array(CAM.vp));gl.uniform1f(U.uK,RS);gl.uniform1f(U.uFade,FADE);
+    const draw=(B,mode,prim,dw)=>{if(!B.n)return;gl.depthMask(dw);gl.uniform1i(U.uMode,mode);gl.bufferData(gl.ARRAY_BUFFER,B.a.subarray(0,B.n),gl.DYNAMIC_DRAW);gl.drawArrays(prim,0,B.n/8)};
+    draw(BO,0,gl.TRIANGLES,true);draw(BT,0,gl.TRIANGLES,false);draw(BR,2,gl.TRIANGLES,false);draw(BP,1,gl.POINTS,false);gl.depthMask(true)}
+  labelsEnd()}
+addEventListener('deck:render',e=>{const {idx,beat}=e.detail;const t=now();
+  if(idx!==cur.idx){slideT0=t;tOn={};for(let b=0;b<=beat;b++)tOn[b]=t}
+  else{if(beat>cur.beat)for(let b=cur.beat+1;b<=beat;b++)tOn[b]=t;else for(const b in tOn)if(+b>beat)delete tOn[b]}
+  cur={idx,beat};if(!raf)raf=requestAnimationFrame(frame)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}});
+addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(frame)});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;canvas.remove();document.documentElement.classList.remove('gl3')});
+if(window.__deck){const [idx,beat]=window.__deck.state;dispatchEvent(new CustomEvent('deck:render',{detail:{idx,beat}}))}
+})();
+</script>
+
+</body>
+</html>

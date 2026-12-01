@@ -62,7 +62,8 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--edge)}
 .row .nm{font-weight:600}
 .row .ad{color:var(--mute);font-size:14px;grid-column:1}
-.row .rt{text-align:right;white-space:nowrap;font-size:14px;grid-row:1/3;grid-column:2;align-self:center}
+.row .rt{text-align:right;white-space:nowrap;font-size:14px;grid-row:1;grid-column:2;align-self:start}
+.row .pr{grid-column:1/3;font-size:14px;font-weight:600}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px}
 .pill.in{background:color-mix(in srgb,var(--grape) 16%,transparent);color:var(--grape)}
 .pill.out{background:color-mix(in srgb,var(--jam) 16%,transparent);color:var(--jam)}
@@ -88,6 +89,7 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
 .best{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:12px;margin-top:18px}
 .bb{border:1px solid var(--edge);border-left:4px solid var(--grape);border-radius:12px;padding:12px 14px;background:var(--panel)}
 .bb.fruit{border-left-color:var(--peanut)}
+@media(max-width:640px){.scrollrow{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}.scrollrow::-webkit-scrollbar{display:none}.scrollrow button{flex:0 0 auto}.legend{grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12px;left:8px;right:8px;bottom:8px;padding:6px 10px}.zoomhint{display:none}.best{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}.best::-webkit-scrollbar{display:none}.bb{flex:0 0 84%;scroll-snap-align:start}.mapbox{height:min(72vh,520px)}}
 .bb small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .bb b{display:block;font-size:17px;line-height:1.25;margin:2px 0}
 .bb span{display:block;font-size:14px;color:var(--mute)}
@@ -116,12 +118,12 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
   <div class="top">
     <div>
       <h1>Where to find PB&amp;J Mixtape</h1>
-      <p class="lede">Xül Beer Co. (Knoxville, TN) sells through <b id="nRet">2,136</b> bars and shops in 14 states. <b id="nConf">80</b> places have PB&amp;J Mixtape now, based on store websites, Total Wine stock counts and recent Untappd purchases. Checked Nov 30, 2026.</p>
+      <p class="lede">Xül Beer Co.'s peanut butter and jelly sour. <b id="nConf">80</b> places have it right now. Tap any store for directions, or call ahead.</p>
     </div>
   </div>
   <div class="best" id="best" aria-label="Best bets"></div>
-  <p class="sub" style="margin-top:18px">Pick an area. It sets the map and both lists.</p>
-  <div class="btns" role="group" aria-label="Area">
+  <p class="sub" style="margin-top:18px">Pick an area to set the map and both lists.</p>
+  <div class="btns scrollrow" role="group" aria-label="Area">
     <button data-r="boston" aria-pressed="true">Boston</button>
     <button data-r="dc" aria-pressed="false">DC</button>
     <button data-r="ne" aria-pressed="false">New England</button>
@@ -155,7 +157,7 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
       <label class="sr" for="q" style="position:absolute;left:-9999px">Filter by town or store</label>
       <input id="q" type="search" placeholder="Filter by town or store" autocomplete="off">
     </div>
-    <div class="tabs btns sm" id="flavBtns" role="group" aria-label="Flavor"></div>
+    <div class="tabs btns sm scrollrow" id="flavBtns" role="group" aria-label="Flavor"></div>
     <div id="confList"></div>
   </section>
   <section class="card alt" aria-labelledby="hNear">
@@ -174,8 +176,8 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
 <div class="band" style="padding-top:0"><div class="wrap">
   <h2>Notes</h2>
   <ul class="notes">
-    <li>Tan dots come from Xül's <a href="https://xulbeer.com/finder/">Beer Finder</a>, which lists stores that carry the brand, not specific beers.</li>
-    <li>Total Wine's own stock counts (checked Nov 30, 2026) are on the map for every store that has it: 4 in Massachusetts, 20 in Virginia, 14 in North Carolina and 2 in Tennessee. Total Wine stores in DC, Maryland, Connecticut, New Jersey, Delaware, New York and the I-80 states don't carry it. "In store only" means the count is too low to order online. The store links show live stock and allow pickup orders.</li>
+    <li>Confirmed places come from store websites and menus, Total Wine's stock counts and recent Untappd purchases. Tan dots are the <b id="nRet">2,136</b> bars and shops in Xül's <a href="https://xulbeer.com/finder/">Beer Finder</a>, which lists stores that carry the brand, not specific beers.</li>
+    <li>Total Wine's own stock counts are on the map for every store that has it: 4 in Massachusetts, 20 in Virginia, 14 in North Carolina and 2 in Tennessee. Total Wine stores in DC, Maryland, Connecticut, New Jersey, Delaware, New York and the I-80 states don't carry it. "In store only" means the count is too low to order online. The store links show live stock and allow pickup orders.</li>
     <li>"Bought here" means an Untappd user logged buying it there in the past few months. It's good evidence the shop stocks it, but call to check. Tavour, a beer delivery app, has also delivered the Raspberry version.</li>
     <li>The fruit flavors rarely leave Tennessee. Outside it, Blueberry has turned up at Dominion Wine and Beer in Falls Church, VA and Earlybird's Bottle Shop in Poquoson, VA. Cherry showed up at Moore Beverage in Philadelphia (Aug 2026) and Strawberry at Binny's in Illinois.</li>
     <li>Xül doesn't ship beer. Its taprooms in Knoxville and Nashville pour it and sell cans to go. Untappd check-ins show eight Mixtape versions bought at the 5th Ave taproom in Knoxville the week of Nov 26, so that is the place for the fruit flavors.</li>
@@ -300,7 +302,7 @@ Promise.all(["states.json","retailers.json","confirmed.json","corridor.json"].ma
     const v=visible(),nin=v.filter(c=>c.status==="in").length;
     document.getElementById("confSub").textContent=`${nin} with ${S.flav==="All"?"PB&J":S.flav} ${REG[S.region].label}${v.length>nin?`, plus ${v.length-nin} sold out`:""}. Stock changes fast, so call first.`;
     confList.innerHTML=v.length?v.map(c=>{const dl=distLabel(c);const pill=c.status!=="in"?"Sold out":c.ev==="seen"?"Bought here":"In stock";
-      return `<div class="row${S.sel===c.i?" sel":""}" id="row${c.i}"><span class="nm"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a></span><span class="ad">${esc(c.addr)}, ${esc(c.city)}, ${esc(c.st)}${dl?" · "+dl:""}</span><span class="mt">${esc(c.flavor)} · ${c.ev==="seen"?esc(c.src):`${/Total Wine/.test(c.src)?"Total Wine stock count":"Store website or menu"}, checked ${esc(c.checked)}`}</span><span class="rt"><span class="pill ${c.status}">${pill}</span><br>${esc(c.price)}</span>${acts(c)}</div>`}).join("")
+      return `<div class="row${S.sel===c.i?" sel":""}" id="row${c.i}"><span class="nm"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a></span><span class="ad">${esc(c.addr)}, ${esc(c.city)}, ${esc(c.st)}${dl?" · "+dl:""}</span><span class="mt">${esc(c.flavor)} · ${c.ev==="seen"?esc(c.src):(/Total Wine/.test(c.src)?"Total Wine stock count":"Store website or menu")}</span><span class="rt"><span class="pill ${c.status}">${pill}</span></span><span class="pr">${esc(c.price)}</span>${acts(c)}</div>`}).join("")
       :`<p class="empty">Nothing confirmed here${S.flav==="All"?"":" for "+esc(S.flav)}. Try All US, or the Xül taprooms in Knoxville and Nashville.</p>`;
     size();
   }

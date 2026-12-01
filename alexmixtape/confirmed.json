@@ -6,10 +6,14 @@
 "st": "MA",
 "lat": 42.39226,
 "lng": -71.5947,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$22.99 4-pack",
-"url": "https://highlandliquor.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://highlandliquor.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Sudbury Wine & Spirits",
@@ -18,10 +22,14 @@
 "st": "MA",
 "lat": 42.36173,
 "lng": -71.42024,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$7.65 single can",
-"url": "https://sudburywine.com/shop/product/xul-beer-co-pb-j-mixtape-sour/68f8f3dc4608981323eb24a1"
+"url": "https://sudburywine.com/shop/product/xul-beer-co-pb-j-mixtape-sour/68f8f3dc4608981323eb24a1",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Colony Liquors & Wine Shop",
@@ -30,10 +38,14 @@
 "st": "MA",
 "lat": 42.1843,
 "lng": -71.85711,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$25.99",
-"url": "https://colonyliquors.com/shop/product/xul-pb-j-mixtape-sour/6450631fea21493497fcd681"
+"url": "https://colonyliquors.com/shop/product/xul-pb-j-mixtape-sour/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Hometown Wine & Liquors",
@@ -42,10 +54,14 @@
 "st": "MA",
 "lat": 42.11088,
 "lng": -71.86502,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$6.95 single can",
-"url": "https://hometownwl.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://hometownwl.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Craft Beer Cellar Westford (CBC Liquors)",
@@ -54,10 +70,14 @@
 "st": "MA",
 "lat": 42.56927,
 "lng": -71.41843,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$24.99 4-pack",
-"url": "https://www.cbcliquors.com/product/pbandj-mixtape-xul/48459622"
+"url": "https://www.cbcliquors.com/product/pbandj-mixtape-xul/48459622",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Austin Liquors (Gold Star)",
@@ -66,10 +86,14 @@
 "st": "MA",
 "lat": 42.29145,
 "lng": -71.80358,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$26.99",
-"url": "https://austinliquors.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://austinliquors.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Julio's Liquors",
@@ -78,10 +102,14 @@
 "st": "MA",
 "lat": 42.2844,
 "lng": -71.60995,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$25.99",
-"url": "https://juliosliquors.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://juliosliquors.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Wardman Wines",
@@ -90,10 +118,14 @@
 "st": "DC",
 "lat": 38.9327,
 "lng": -76.996,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$24.99 4-pack / $6.50 can",
-"url": "https://wardmanwines.com/products/xul-beer-company-pb-j-mixtape-sour"
+"url": "https://wardmanwines.com/products/xul-beer-company-pb-j-mixtape-sour",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Tanczos Beverages",
@@ -102,10 +134,14 @@
 "st": "PA",
 "lat": 40.68977031317,
 "lng": -75.500461507248,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$28.25",
-"url": "https://shop.tanczos.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://shop.tanczos.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Lower Merion Beverage Co.",
@@ -114,10 +150,14 @@
 "st": "PA",
 "lat": 40.008763161132,
 "lng": -75.297059429499,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$25.99 4-pack",
-"url": "https://shop.lowermerionbeverage.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://shop.lowermerionbeverage.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Kennett Beverage",
@@ -126,10 +166,14 @@
 "st": "PA",
 "lat": 39.84507572758,
 "lng": -75.72317932705,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$30.49",
-"url": "https://kennettbeverage.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://kennettbeverage.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Pavlish Beverage Drive-Thru",
@@ -138,10 +182,14 @@
 "st": "PA",
 "lat": 40.652150521484,
 "lng": -75.336241153036,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$28.49 4-pack",
-"url": "https://pavlishbev.com/shop/product/x/688d4c81b857ae62560104fc"
+"url": "https://pavlishbev.com/shop/product/x/688d4c81b857ae62560104fc",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Franklin Beverage",
@@ -150,10 +198,14 @@
 "st": "PA",
 "lat": 39.960404036849,
 "lng": -75.168922138155,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$13.88 2-pack",
-"url": "https://franklinbeverage.com/shop/product/x/690cd5acef057f56aebeaaa4"
+"url": "https://franklinbeverage.com/shop/product/x/690cd5acef057f56aebeaaa4",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Stone's Beer & Beverage Market",
@@ -162,10 +214,14 @@
 "st": "PA",
 "lat": 39.967207644121,
 "lng": -75.165421941947,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$9.99 single",
-"url": "https://www.stonesphilly.com/product/xul-pb-j-mixtape/9773"
+"url": "https://www.stonesphilly.com/product/xul-pb-j-mixtape/9773",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Austin's Beverages",
@@ -174,10 +230,14 @@
 "st": "PA",
 "lat": 40.179502630395,
 "lng": -75.440055047976,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$25.99 4-pack",
-"url": "https://austinsbeverage.com/product/xul-beer-pb-j-mixtape-16oz-1-4pk/"
+"url": "https://austinsbeverage.com/product/xul-beer-pb-j-mixtape-16oz-1-4pk/",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Moore Beverage",
@@ -186,10 +246,14 @@
 "st": "PA",
 "lat": 39.926391115949,
 "lng": -75.155878081264,
-"flavor": "PB&J Mixtape (grape), on store menu",
+"flavor": "Grape, on store menu",
 "status": "in",
 "price": "$25.99 4-pack (menu)",
-"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape"
+"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Garfield's Beverage Warehouse",
@@ -198,10 +262,14 @@
 "st": "IL",
 "lat": 42.161646445421,
 "lng": -88.142362734858,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$22.99",
-"url": "https://garfieldsbeverage.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://garfieldsbeverage.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "SavWay Fine Wine and Spirits",
@@ -210,10 +278,14 @@
 "st": "IL",
 "lat": 41.820053236287,
 "lng": -87.927156902977,
-"flavor": "PB&J Mixtape (grape), on store menu",
+"flavor": "Grape, on store menu",
 "status": "in",
 "price": "$21.99 4-pack (menu)",
-"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape"
+"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Sal's Beverage World",
@@ -222,10 +294,14 @@
 "st": "IL",
 "lat": 41.890276110824,
 "lng": -87.962561689894,
-"flavor": "PB&J Mixtape (grape), on store menu",
+"flavor": "Grape, on store menu",
 "status": "in",
 "price": "$21.99 4-pack (menu)",
-"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape"
+"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Family Wine & Liquors",
@@ -234,10 +310,14 @@
 "st": "IL",
 "lat": 41.549519282206,
 "lng": -87.665032431268,
-"flavor": "PB&J Mixtape (grape), on store menu",
+"flavor": "Grape, on store menu",
 "status": "in",
 "price": "$23.99 4-pack (menu)",
-"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape"
+"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Palm Beach Liquors",
@@ -246,10 +326,14 @@
 "st": "FL",
 "lat": 26.439401090421,
 "lng": -80.119772323882,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$26.24",
-"url": "https://palmbeachliquor.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://palmbeachliquor.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Venice Liquor and Wine",
@@ -258,10 +342,14 @@
 "st": "FL",
 "lat": 27.090939806696,
 "lng": -82.444216718899,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$24.99",
-"url": "https://veniceliquorandwine.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://veniceliquorandwine.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Levee Liquor & Gas",
@@ -270,10 +358,14 @@
 "st": "FL",
 "lat": 28.246061406854,
 "lng": -81.276996212151,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$26.99",
-"url": "https://leveeliquor.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://leveeliquor.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Golden Ox Liquor",
@@ -282,10 +374,14 @@
 "st": "FL",
 "lat": 30.293501089531,
 "lng": -81.779460431035,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$6.99 single",
-"url": "https://goldenoxliquors.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://goldenoxliquors.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Pat's Liquor",
@@ -294,10 +390,14 @@
 "st": "FL",
 "lat": 28.7716,
 "lng": -81.275,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$4.99 single",
-"url": "https://patsliquororlando.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://patsliquororlando.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Legacy Wine & Liquor",
@@ -306,10 +406,14 @@
 "st": "FL",
 "lat": 28.810723994418,
 "lng": -81.273226740744,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$6.50 single",
-"url": "https://legacywineandliquor.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://legacywineandliquor.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Universal Fine Wine & Spirits",
@@ -318,10 +422,14 @@
 "st": "FL",
 "lat": 28.180934096254,
 "lng": -82.740197381798,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$23.99 4-pack",
-"url": "https://www.universalfws.com/product/xul-pb-j-mixtape-sour-ale-4pk/"
+"url": "https://www.universalfws.com/product/xul-pb-j-mixtape-sour-ale-4pk/",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Primo Liquors",
@@ -330,10 +438,14 @@
 "st": "FL",
 "lat": 26.113082731603,
 "lng": -80.136956958704,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$26.99 4-pack",
-"url": "https://primoliquors.com/products/xul-beer-pb-and-j-mixtape-16oz-4-pack-can"
+"url": "https://primoliquors.com/products/xul-beer-pb-and-j-mixtape-16oz-4-pack-can",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Bottles Beverage Superstore",
@@ -342,10 +454,14 @@
 "st": "SC",
 "lat": 34.861152096606,
 "lng": -82.270310661651,
-"flavor": "PB&J Mixtape (grape), on store menu",
+"flavor": "Grape, on store menu",
 "status": "in",
 "price": "$11 crowler fill (draft)",
-"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape"
+"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Bottles Beverage Superstore",
@@ -354,10 +470,14 @@
 "st": "SC",
 "lat": 32.791102686979,
 "lng": -79.873969355626,
-"flavor": "PB&J Mixtape (grape), on store menu",
+"flavor": "Grape, on store menu",
 "status": "in",
 "price": "growler fill (draft)",
-"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape"
+"url": "https://www.beermenus.com/beers/495270-xul-pb-j-mixtape",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Woodland Wine Merchant",
@@ -366,10 +486,14 @@
 "st": "TN",
 "lat": 36.177035282072,
 "lng": -86.751392904534,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "4-pack",
-"url": "https://east.woodlandwinemerchant.com/xul-pb-j-mixtape-4pk.html"
+"url": "https://east.woodlandwinemerchant.com/xul-pb-j-mixtape-4pk.html",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Kappy's Fine Wines & Spirits",
@@ -378,10 +502,14 @@
 "st": "MA",
 "lat": 42.420276119898,
 "lng": -71.099742353935,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$26.99",
-"url": "https://kappys.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://kappys.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Swett's Liquors",
@@ -390,10 +518,14 @@
 "st": "MA",
 "lat": 42.374900036617,
 "lng": -70.987012087858,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$26.00",
-"url": "https://swettsliquors.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://swettsliquors.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Nasty Nonni's Wine & Spirits",
@@ -402,10 +534,14 @@
 "st": "MA",
 "lat": 42.472473648278,
 "lng": -71.035598785822,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$7.20 single can",
-"url": "https://www.nastynonnis.com/product/s-11718/p-26647586/buy-xul-beer-pb-j-mixtape-can"
+"url": "https://www.nastynonnis.com/product/s-11718/p-26647586/buy-xul-beer-pb-j-mixtape-can",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Liquor Junction",
@@ -414,10 +550,14 @@
 "st": "MA",
 "lat": 42.520522205916,
 "lng": -71.096118924923,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$23.99 4-pack",
-"url": "https://www.liquorjunction.com/reading/product/s-10508/p-29112940/buy-xul-pb-j-mixtape-sour-4pk-c-16oz"
+"url": "https://www.liquorjunction.com/reading/product/s-10508/p-29112940/buy-xul-pb-j-mixtape-sour-4pk-c-16oz",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Liquor Hub",
@@ -426,10 +566,14 @@
 "st": "MA",
 "lat": 42.095348093673,
 "lng": -71.220627829094,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$25.99",
-"url": "https://liquorhubma.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://liquorhubma.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Yankee Spirits",
@@ -438,10 +582,14 @@
 "st": "MA",
 "lat": 42.111651110436,
 "lng": -72.091331320287,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$24.99 4-pack",
-"url": "https://www.yankeespirits.com/product/s-12838/p-31688427/buy-xul-beer-company-pb-j-mixtape-16oz-4-pack-can"
+"url": "https://www.yankeespirits.com/product/s-12838/p-31688427/buy-xul-beer-company-pb-j-mixtape-16oz-4-pack-can",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Brookline Wine & Spirits",
@@ -450,10 +598,14 @@
 "st": "MA",
 "lat": 42.333229531487,
 "lng": -71.119509559015,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$26.80",
-"url": "https://brooklinewineandspirits.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://brooklinewineandspirits.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Fenway Beer Shop",
@@ -462,10 +614,14 @@
 "st": "MA",
 "lat": 42.345057947069,
 "lng": -71.099326284477,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$7.95 single can",
-"url": "https://craftbeerfenway.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://craftbeerfenway.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Marty's Fine Wines",
@@ -474,10 +630,14 @@
 "st": "MA",
 "lat": 42.353310577999,
 "lng": -71.200542270987,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$8.25 single can",
-"url": "https://martysfinewine.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://martysfinewine.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Dion's",
@@ -486,10 +646,14 @@
 "st": "MA",
 "lat": 42.369614896261,
 "lng": -71.220242084397,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$25.79",
-"url": "https://drinkdions.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://drinkdions.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Liquor World",
@@ -498,10 +662,14 @@
 "st": "MA",
 "lat": 42.087440796531,
 "lng": -71.412485431883,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$7.29 single can",
-"url": "https://liquorworldma.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://liquorworldma.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Dominion Wine and Beer",
@@ -510,10 +678,14 @@
 "st": "VA",
 "lat": 38.890216054423,
 "lng": -77.183760479474,
-"flavor": "PB&J Mixtape: Blueberry",
+"flavor": "Blueberry",
 "status": "in",
 "price": "$24.99 4-pack (low stock)",
-"url": "https://www.dominionwineandbeerstore.com/product/xul-pb-j-mixtape-blueberry-4-pack/3CYGO3B7F5B4MZPRKB6ETZLR"
+"url": "https://www.dominionwineandbeerstore.com/product/xul-pb-j-mixtape-blueberry-4-pack/3CYGO3B7F5B4MZPRKB6ETZLR",
+"fl": [
+"Blueberry"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Dominion Wine and Beer",
@@ -522,10 +694,14 @@
 "st": "VA",
 "lat": 38.890216054423,
 "lng": -77.183760479474,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$24.99 4-pack",
-"url": "https://www.dominionwineandbeerstore.com/product/x-l-pb-j-mixtape-grape-4-pack/HRBDUX2GBQXM5JA73GUNTUAT"
+"url": "https://www.dominionwineandbeerstore.com/product/x-l-pb-j-mixtape-grape-4-pack/HRBDUX2GBQXM5JA73GUNTUAT",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Aman's Beer + Wine",
@@ -534,10 +710,14 @@
 "st": "WI",
 "lat": 42.829433621978,
 "lng": -88.154190533155,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
 "price": "$21.99",
-"url": "https://amansbeer.com/shop/product/xul-pb-j-mixtape-sour/6450631fea21493497fcd681"
+"url": "https://amansbeer.com/shop/product/xul-pb-j-mixtape-sour/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Topshelf Wine & Spirits",
@@ -546,10 +726,14 @@
 "st": "NV",
 "lat": 36.071811846552,
 "lng": -115.297812554301,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "out",
 "price": "$7.99 single can",
-"url": "https://topshelfwinespiritlv.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681"
+"url": "https://topshelfwinespiritlv.com/shop/product/xul-beer-company-pb-j-mixtape/6450631fea21493497fcd681",
+"fl": [
+"Grape"
+],
+"src": "Store website or menu"
 },
 {
 "name": "Total Wine & More (Danvers)",
@@ -558,10 +742,14 @@
 "st": "MA",
 "lat": 42.55285,
 "lng": -70.94019,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 64 on hand",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1704"
+"price": "$22.99 4-pack · about 64 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1704",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Dedham)",
@@ -570,10 +758,14 @@
 "st": "MA",
 "lat": 42.23073,
 "lng": -71.17839,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 12 on hand, in store only, call first",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1708"
+"price": "$22.99 4-pack · about 12 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1708",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Everett)",
@@ -582,10 +774,14 @@
 "st": "MA",
 "lat": 42.39911,
 "lng": -71.06844,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 8 on hand, in store only, call first",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1702"
+"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1702",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Burlington)",
@@ -594,10 +790,14 @@
 "st": "MA",
 "lat": 42.48405,
 "lng": -71.18698,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 7 on hand, in store only, call first",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1705"
+"price": "$22.99 4-pack · about 7 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1705",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Alexandria)",
@@ -606,10 +806,14 @@
 "st": "VA",
 "lat": 38.83985,
 "lng": -77.05005,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 120 on hand",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=221"
+"price": "$22.99 4-pack · about 120 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=221",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (McLean)",
@@ -618,10 +822,14 @@
 "st": "VA",
 "lat": 38.93142,
 "lng": -77.1792,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 108 on hand",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=205"
+"price": "$22.99 4-pack · about 108 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=205",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Fairfax)",
@@ -630,10 +838,14 @@
 "st": "VA",
 "lat": 38.88013,
 "lng": -77.39836,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 48 on hand",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=201"
+"price": "$22.99 4-pack · about 48 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=201",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Alexandria)",
@@ -642,10 +854,14 @@
 "st": "VA",
 "lat": 38.8201,
 "lng": -77.14148,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 40 on hand",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=203"
+"price": "$22.99 4-pack · about 40 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=203",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Springfield)",
@@ -654,10 +870,14 @@
 "st": "VA",
 "lat": 38.78109,
 "lng": -77.18367,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 36 on hand",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=202"
+"price": "$22.99 4-pack · about 36 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=202",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Sterling)",
@@ -666,10 +886,14 @@
 "st": "VA",
 "lat": 39.02559,
 "lng": -77.39949,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 17 on hand, in store only, call first",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=204"
+"price": "$22.99 4-pack · about 17 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=204",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Fairfax)",
@@ -678,10 +902,14 @@
 "st": "VA",
 "lat": 38.8428,
 "lng": -77.2711,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 13 on hand, in store only, call first",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=214"
+"price": "$22.99 4-pack · about 13 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=214",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Reston)",
@@ -690,10 +918,14 @@
 "st": "VA",
 "lat": 38.95179,
 "lng": -77.34757,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 8 on hand, in store only, call first",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=219"
+"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=219",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Arlington)",
@@ -702,10 +934,14 @@
 "st": "VA",
 "lat": 38.88021,
 "lng": -77.11499,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 4 on hand, in store only, call first",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=216"
+"price": "$22.99 4-pack · about 4 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=216",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Fredericksburg)",
@@ -714,10 +950,14 @@
 "st": "VA",
 "lat": 38.30498,
 "lng": -77.5077,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 76 on hand",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=208"
+"price": "$22.99 4-pack · about 76 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=208",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Knoxville)",
@@ -726,10 +966,14 @@
 "st": "TN",
 "lat": 35.89897,
 "lng": -84.16074,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 1571 on hand",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=2001"
+"price": "$22.99 4-pack · about 1571 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=2001",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
 "name": "Total Wine & More (Brentwood)",
@@ -738,21 +982,503 @@
 "st": "TN",
 "lat": 36.02657,
 "lng": -86.78994,
-"flavor": "PB&J Mixtape (grape)",
+"flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack \u00b7 about 333 on hand",
-"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=2002"
+"price": "$22.99 4-pack · about 333 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=2002",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
 },
 {
-"name": "X\u00fcl Beer Co. taproom (5th Ave)",
+"name": "Xül taproom (5th Ave)",
 "addr": "213 E 5th Ave",
 "city": "Knoxville",
 "st": "TN",
-"lat": 35.9776,
-"lng": -83.9178,
-"flavor": "Grape plus Raspberry, Blackberry, Blueberry, Orange Marmalade, Peach, Cherry, Marshmallow and barrel-aged, all bought here Nov 26",
+"lat": 35.9749,
+"lng": -83.9204,
+"flavor": "Grape, Raspberry, Blackberry, Blueberry, Orange Marmalade, Peach, Cherry, barrel-aged",
 "status": "in",
-"price": "to-go cans, 1 mile off I-40",
-"url": "https://xulbeer.com/"
+"price": "Cans to go, about 1 mile off I-40",
+"url": "https://xulbeer.com/",
+"fl": [
+"Grape",
+"Raspberry",
+"Blackberry",
+"Blueberry",
+"Orange Marmalade",
+"Peach",
+"Cherry",
+"Barrel-aged"
+],
+"src": "Untappd: bought here Nov 26-29"
+},
+{
+"name": "Total Wine & More (Raleigh (Triangle Plaza))",
+"addr": "6105 Capital Blvd",
+"city": "Raleigh",
+"st": "NC",
+"lat": 35.86916,
+"lng": -78.58321,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=608",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Richmond (Robious Hall))",
+"addr": "10036 Robious Road",
+"city": "Richmond",
+"st": "VA",
+"lat": 37.50793,
+"lng": -77.58011,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 22 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=206",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Virginia Beach)",
+"addr": "1744 Laskin Rd.",
+"city": "Virginia Beach",
+"st": "VA",
+"lat": 36.8515,
+"lng": -76.02419,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 84 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=210",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Norfolk)",
+"addr": "536 West 21st Street",
+"city": "Norfolk",
+"st": "VA",
+"lat": 36.86986,
+"lng": -76.29329,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 38 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=213",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Newport News)",
+"addr": "12551 Jefferson Ave, Suite 173",
+"city": "Newport News",
+"st": "VA",
+"lat": 37.13094,
+"lng": -76.51648,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 44 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=217",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Apex)",
+"addr": "1595 Beaver Creek Commons Dr.",
+"city": "Apex",
+"st": "NC",
+"lat": 35.7449765,
+"lng": -78.8884629,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 76 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=616",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Cornelius)",
+"addr": "20615 Torrence Chapel Road, Unit 101",
+"city": "Cornelius",
+"st": "NC",
+"lat": 35.48526,
+"lng": -80.87861,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 26 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=609",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Durham)",
+"addr": "3615 Witherspoon Blvd",
+"city": "Durham",
+"st": "NC",
+"lat": 35.94936,
+"lng": -78.98847,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 40 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=610",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Wilmington)",
+"addr": "943 Military Cutoff Road",
+"city": "Wilmington",
+"st": "NC",
+"lat": 34.24421,
+"lng": -77.8268,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 56 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=615",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Raleigh (Brier Creek))",
+"addr": "8381 Brier Creek Parkway",
+"city": "Raleigh",
+"st": "NC",
+"lat": 35.90423,
+"lng": -78.7859,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 51 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=607",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Winston-Salem)",
+"addr": "551 South Stratford Road",
+"city": "Winston-Salem",
+"st": "NC",
+"lat": 36.08715,
+"lng": -80.28798,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 52 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=604",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Charlotte (Ballantyne))",
+"addr": "5341 Ballantyne Commons Pkwy, Suite 100",
+"city": "Charlotte",
+"st": "NC",
+"lat": 35.06362,
+"lng": -80.77239,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 63 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=613",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Richmond (Westland Plaza))",
+"addr": "8099 West Broad Street",
+"city": "Richmond",
+"st": "VA",
+"lat": 37.62725,
+"lng": -77.53405,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=207",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Cary)",
+"addr": "333 Crossroads Blvd",
+"city": "Cary",
+"st": "NC",
+"lat": 35.76145,
+"lng": -78.73783,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 112 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=606",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Short Pump)",
+"addr": "3500 Pump Road",
+"city": "Henrico",
+"st": "VA",
+"lat": 37.64896,
+"lng": -77.61496,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 91 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=220",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Greensboro (Battleground))",
+"addr": "2976 Battleground Avenue",
+"city": "Greensboro",
+"st": "NC",
+"lat": 36.11562,
+"lng": -79.83521,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 62 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=602",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Raleigh (North Hills))",
+"addr": "4421 Six Forks Road, Suite 111",
+"city": "Raleigh",
+"st": "NC",
+"lat": 35.84004,
+"lng": -78.6436,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 32 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=611",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Charlotte (Rivergate))",
+"addr": "14151 Steele Creek Rd., Suite 200",
+"city": "Charlotte",
+"st": "NC",
+"lat": 35.1012486,
+"lng": -80.9868484,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 12 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=617",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Greensboro (Wendover))",
+"addr": "5408 Sapp Rd",
+"city": "Greensboro",
+"st": "NC",
+"lat": 36.055629,
+"lng": -79.905219,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 10 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=603",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Chesapeake)",
+"addr": "1232 Greenbrier Pkwy",
+"city": "Chesapeake",
+"st": "VA",
+"lat": 36.77027,
+"lng": -76.23175,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=211",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Total Wine & More (Charlotte (Myers Park))",
+"addr": "1600 East Woodlawn Road",
+"city": "Charlotte",
+"st": "NC",
+"lat": 35.17187,
+"lng": -80.84903,
+"flavor": "Grape",
+"status": "in",
+"price": "$22.99 4-pack · about 44 on hand",
+"url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=605",
+"fl": [
+"Grape"
+],
+"src": "Total Wine stock"
+},
+{
+"name": "Xül taproom (Nations)",
+"addr": "5012 Centennial Blvd",
+"city": "Nashville",
+"st": "TN",
+"lat": 36.1625,
+"lng": -86.8481,
+"flavor": "Blackberry, Cherry",
+"status": "in",
+"price": "Cans to go",
+"url": "https://untappd.com/b/xul-beer-company-pb-and-j-mixtape/5197743",
+"fl": [
+"Blackberry",
+"Cherry"
+],
+"src": "Untappd: bought here Sep 7 to Nov 1"
+},
+{
+"name": "Xül taproom (Douglas Ave)",
+"addr": "754 Douglas Ave",
+"city": "Nashville",
+"st": "TN",
+"lat": 36.1933,
+"lng": -86.7543,
+"flavor": "Blueberry, Fluff: Strawberry",
+"status": "in",
+"price": "Cans to go",
+"url": "https://untappd.com/b/xul-beer-company-pb-and-j-mixtape/5197743",
+"fl": [
+"Blueberry",
+"Fluff: Strawberry"
+],
+"src": "Untappd: bought here Nov 27"
+},
+{
+"name": "Xül taproom (Hardin Valley)",
+"addr": "10677 Hardin Valley Rd",
+"city": "Knoxville",
+"st": "TN",
+"lat": 35.9512,
+"lng": -84.1569,
+"flavor": "Fluff: Strawberry, Marshmallow",
+"status": "in",
+"price": "Cans and crowlers to go, about 2 miles off I-40",
+"url": "https://untappd.com/b/xul-beer-company-pb-and-j-mixtape/5197743",
+"fl": [
+"Fluff: Strawberry",
+"Marshmallow"
+],
+"src": "Untappd: bought here Oct 18"
+},
+{
+"name": "Earlybird's Bottle Shop",
+"addr": "494 Wythe Creek Road",
+"city": "Poquoson",
+"st": "VA",
+"lat": 37.1281,
+"lng": -76.3913,
+"flavor": "Blueberry",
+"status": "in",
+"price": "Cans",
+"url": "https://untappd.com/b/xul-beer-company-pb-and-j-mixtape/5197743",
+"fl": [
+"Blueberry"
+],
+"src": "Untappd: bought here Nov 27"
+},
+{
+"name": "The Blue Door Bottleshop & Beer Hall",
+"addr": "146 3rd Ave E",
+"city": "Hendersonville",
+"st": "NC",
+"lat": 35.3158,
+"lng": -82.4589,
+"flavor": "Grape",
+"status": "in",
+"price": "Cans",
+"url": "https://untappd.com/b/xul-beer-company-pb-and-j-mixtape/5197743",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Nov 30"
+},
+{
+"name": "Orange & Brew Bottle Shop",
+"addr": "1027 Burlington Ave",
+"city": "Downers Grove",
+"st": "IL",
+"lat": 41.7949,
+"lng": -88.011,
+"flavor": "Grape",
+"status": "in",
+"price": "Cans",
+"url": "https://untappd.com/b/xul-beer-company-pb-and-j-mixtape/5197743",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Nov 30"
+},
+{
+"name": "Sabatini's Bottleshop & Bar",
+"addr": "1901 Wyoming Ave",
+"city": "Exeter",
+"st": "PA",
+"lat": 41.3002,
+"lng": -75.8565,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft, ask about cans; off I-81",
+"url": "https://untappd.com/b/xul-beer-company-pb-and-j-mixtape/5197743",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Nov 30"
+},
+{
+"name": "Cool Springs Wine & Spirits",
+"addr": "1935 Mallory Ln",
+"city": "Franklin",
+"st": "TN",
+"lat": 35.955,
+"lng": -86.8178,
+"flavor": "Blackberry",
+"status": "in",
+"price": "Crowler fill",
+"url": "https://untappd.com/b/xul-beer-company-pb-and-j-mixtape/5197743",
+"fl": [
+"Blackberry"
+],
+"src": "Untappd: bought here Oct 19"
 }
 ]

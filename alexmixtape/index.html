@@ -59,7 +59,10 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
 .pill.out{background:color-mix(in srgb,var(--jam) 16%,transparent);color:var(--jam)}
 .row a{color:inherit}
 .sub{font-size:14px;color:var(--mute);margin:0 0 6px}
-.tabs{display:flex;gap:8px;margin:4px 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.tabs.sm button{min-height:36px;padding:0 12px;font-size:14px}
+#nearList,#confList{max-height:720px;overflow:auto}
+.conf.hide{display:none}
 .flav{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
 .fl{border:1px solid var(--edge);border-radius:12px;padding:12px;background:var(--panel)}
 .fl i{display:block;width:30px;height:30px;border-radius:50%;margin-bottom:8px;box-shadow:inset 0 -9px 0 var(--peanut)}
@@ -77,12 +80,16 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
   <div class="top">
     <div>
       <h1>Where to find PB&amp;J Mixtape</h1>
-      <p class="lede">Xül Beer Co. (Knoxville, TN) sells through <b id="nRet">2,136</b> bars and shops in 14 states, including Massachusetts. <b id="nConf">25</b> stores list PB&amp;J Mixtape in stock. Purple dots: PB&amp;J Mixtape listed in stock. Tan dots: carries Xül, may not have PB&amp;J. Checked Nov 30, 2026.</p>
+      <p class="lede">Xül Beer Co. (Knoxville, TN) sells through <b id="nRet">2,136</b> bars and shops in 14 states, including Massachusetts. <b id="nConf">25</b> places have PB&amp;J Mixtape now, from store websites, Total Wine stock counts and recent Untappd purchases. Purple dots: confirmed PB&amp;J. Tan dots: carries Xül, may not have PB&amp;J. Checked Nov 30, 2026.</p>
     </div>
     <div class="btns" role="group" aria-label="Zoom to region">
       <button data-r="boston" aria-pressed="true">Boston</button>
       <button data-r="dc" aria-pressed="false">DC</button>
+      <button data-r="ne" aria-pressed="false">New England</button>
+      <button data-r="vdm" aria-pressed="false">VA / DC / MD</button>
+      <button data-r="i80" aria-pressed="false">I-80</button>
       <button data-r="hwy" aria-pressed="false">I-81 / I-40</button>
+      <button data-r="bos" aria-pressed="false">Boston to Springfield</button>
       <button data-r="tn" aria-pressed="false">Tennessee</button>
       <button data-r="us" aria-pressed="false">All US</button>
     </div>
@@ -102,7 +109,8 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
 <div class="band" style="padding-top:0"><div class="wrap cols">
   <section class="card">
     <h2>Confirmed listings</h2>
-    <p class="sub">Stores whose websites or menus list PB&amp;J Mixtape, nearest to Boston or DC first. Stock changes fast, so call first.</p>
+    <p class="sub">Stores whose websites, menus or stock counts list PB&amp;J Mixtape, plus shops where Untappd users logged buying it. Nearest to Boston or DC first. Stock changes fast, so call first. Pick a flavor to filter the list and the map.</p>
+    <div class="tabs btns sm" id="flavBtns" role="group" aria-label="Filter by flavor"></div>
     <div id="confList"></div>
   </section>
   <section class="card alt">
@@ -111,7 +119,11 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
     <div class="tabs btns" role="group" aria-label="Near which city">
       <button data-n="boston" aria-pressed="true">Near Boston</button>
       <button data-n="dc" aria-pressed="false">Near DC</button>
+      <button data-n="ne" aria-pressed="false">New England</button>
+      <button data-n="vdm" aria-pressed="false">VA / DC / MD</button>
+      <button data-n="i80" aria-pressed="false">Off I-80</button>
       <button data-n="hwy" aria-pressed="false">Off I-81 / I-40</button>
+      <button data-n="bos" aria-pressed="false">Boston to Springfield</button>
     </div>
     <div id="nearList"></div>
   </section>
@@ -127,7 +139,8 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
   <h2>Notes</h2>
   <ul class="notes">
     <li>Tan dots come from Xül's <a href="https://xulbeer.com/finder/">Beer Finder</a>, which lists stores that carry the brand, not specific beers.</li>
-    <li>Total Wine's own stock counts (checked Nov 30, 2026) are on the map. Near Boston: Danvers has plenty, and Dedham, Everett and Burlington have a few in store. Near DC: Potomac Yard, McLean, Chantilly, Little River Turnpike and Springfield have the most. The DC and Maryland Total Wines don't carry it. Counts change daily; the store links show live stock and allow pickup orders.</li>
+    <li>Total Wine's own stock counts (checked Nov 30, 2026) are on the map for every store that has it: 4 in Massachusetts, 20 in Virginia, 14 in North Carolina and 2 in Tennessee. Near Boston: Danvers has plenty, and Dedham, Everett and Burlington have a few in store. Near DC: Potomac Yard, McLean, Chantilly, Little River Turnpike and Springfield have the most. Total Wine stores in DC, Maryland, Connecticut, New Jersey, Delaware, New York and the I-80 states don't carry it. Counts change daily; the store links show live stock and allow pickup orders.</li>
+    <li>"Bought here" means an Untappd user logged buying it there in the past few months. It's good evidence the shop stocks it, but call to check. Tavour, a beer delivery app, has also delivered the Raspberry version.</li>
     <li>The fruit flavors rarely leave Tennessee. Right now Blueberry 4-packs are at Dominion Wine and Beer in Falls Church, VA (low stock). Cherry showed up at Moore Beverage in Philadelphia (Aug 2026) and Strawberry at Binny's in Illinois.</li>
     <li>Xül doesn't ship beer. Its taprooms in Knoxville and Nashville pour it and sell cans to go. Untappd check-ins show nine Mixtape versions bought at the 5th Ave taproom in Knoxville the week of Nov 26, so that is the place for the fruit flavors.</li>
   </ul>
@@ -151,7 +164,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 document.getElementById("flav").innerHTML=FLAV.map(f=>`<div class="fl"><i style="background:${f[2]}"></i><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("");
 
 const HOME={boston:[42.3601,-71.0589],dc:[38.9072,-77.0369]};
-const REG={boston:[[42.95,-72.2],[41.75,-70.5]],dc:[[39.25,-77.7],[38.6,-76.8]],hwy:[[41.6,-84.2],[34.1,-75.4]],tn:[[36.7,-90.1],[34.95,-81.6]],us:null};
+const REG={boston:[[42.95,-72.2],[41.75,-70.5]],dc:[[39.25,-77.7],[38.6,-76.8]],ne:[[47.5,-73.8],[40.9,-66.9]],vdm:[[39.75,-83.7],[36.5,-75.2]],i80:[[42.6,-122.6],[37.4,-75.4]],bos:[[42.6,-77.6],[38.6,-70.8]],hwy:[[41.6,-84.2],[34.1,-75.4]],tn:[[36.7,-90.1],[34.95,-81.6]],us:null};
 const miles=(a,b)=>{const R=3958.8,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;const h=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
 const proj=d3.geoAlbersUsa().scale(1300).translate([487.5,305]);
 const svg=d3.select("#map").attr("viewBox","0 0 975 610").attr("preserveAspectRatio","xMidYMid meet");
@@ -163,7 +176,7 @@ Promise.all([fetch("states.json").then(r=>r.json()),fetch("retailers.json").then
   document.getElementById("nRet").textContent=ret.length.toLocaleString();
   document.getElementById("nConf").textContent=conf.filter(c=>c.status==="in").length;
   g.append("g").selectAll("path").data(topojson.feature(us,us.objects.states).features).join("path").attr("class","state").attr("d",d3.geoPath());
-  const roads=g.append("g").selectAll("path").data([cor.I81,cor.I40]).join("path").attr("class","road").attr("d",L=>"M"+L.map(p=>proj([p[1],p[0]])).filter(Boolean).map(q=>q.join(",")).join("L"));
+  const roads=g.append("g").selectAll("path").data([cor.I80,cor.I81,cor.I40,cor.BOS]).join("path").attr("class","road").attr("d",L=>"M"+L.map(p=>proj([p[1],p[0]])).filter(Boolean).map(q=>q.join(",")).join("L"));
   const pts=ret.map(r=>({r,p:proj([r[1],r[0]])})).filter(d=>d.p);
   const dots=g.append("g").selectAll("circle").data(pts).join("circle").attr("class","dot").attr("cx",d=>d.p[0]).attr("cy",d=>d.p[1])
     .on("click",(e,d)=>show(`<b>${esc(d.r[2])}</b>${esc(d.r[3])}, ${esc(d.r[4])}, ${esc(d.r[5])}<br>${d.r[6]==="on"?"Bar / restaurant":"Store"} that carries Xül. Ask about PB&amp;J Mixtape.`));
@@ -187,17 +200,45 @@ Promise.all([fetch("states.json").then(r=>r.json()),fetch("retailers.json").then
 
   const dist=c=>{const b=miles(HOME.boston,[c.lat,c.lng]),d=miles(HOME.dc,[c.lat,c.lng]);return b<=d?[b,"Boston"]:[d,"DC"];};
   const order=[...conf].sort((a,b)=>(a.status==="in"?0:1)-(b.status==="in"?0:1)||dist(a)[0]-dist(b)[0]);
-  document.getElementById("confList").innerHTML=order.map(c=>{const [m,city]=dist(c);const far=m>200?"":` · ${Math.round(m)} mi from ${city}`;
-    return `<div class="row"><span class="nm"><a href="${esc(c.url)}">${esc(c.name)}</a></span><span class="ad">${esc(c.addr)}, ${esc(c.city)}, ${esc(c.st)}${far} · ${esc(c.flavor)}</span><span class="rt"><span class="pill ${c.status}">${c.status==="in"?"In stock":"Sold out"}</span><br>${esc(c.price)}</span></div>`}).join("");
+  const FL=["All"].concat([...new Set(conf.flatMap(c=>c.fl))].sort((a,b)=>a==="Grape"?-1:b==="Grape"?1:a.localeCompare(b)));
+  const fb=document.getElementById("flavBtns");
+  fb.innerHTML=FL.map(f=>`<button data-f="${esc(f)}" aria-pressed="${f==="All"}">${esc(f)}${f==="All"?"":" ("+conf.filter(c=>c.fl.includes(f)).length+")"}</button>`).join("");
+  function flav(f){
+    fb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+    const ok=c=>f==="All"||c.fl.includes(f);
+    cdots.classed("hide",d=>!ok(d.c));
+    document.getElementById("confList").innerHTML=order.filter(ok).map(c=>{const [m,city]=dist(c);const far=m>200?"":` · ${Math.round(m)} mi from ${city}`;
+      const pill=c.status!=="in"?"Sold out":/^Untappd/.test(c.src)?"Bought here":"In stock";
+      return `<div class="row"><span class="nm"><a href="${esc(c.url)}">${esc(c.name)}</a></span><span class="ad">${esc(c.addr)}, ${esc(c.city)}, ${esc(c.st)}${far} · ${esc(c.flavor)} · ${esc(c.src)}</span><span class="rt"><span class="pill ${c.status}">${pill}</span><br>${esc(c.price)}</span></div>`}).join("");
+  }
+  fb.querySelectorAll("button").forEach(b=>b.onclick=()=>flav(b.dataset.f));
+  flav("All");
 
   const confKey=new Set(conf.map(c=>c.addr.toLowerCase().slice(0,8)));
   function near(key){
     document.querySelectorAll("[data-n]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n===key));
-    if(key==="hwy"){
-      const st=cor.stores.filter(s=>s[8]!=="on").sort((a,b)=>a[0].localeCompare(b[0])||b[2]-a[2]);
-      const nbar=cor.stores.length-st.length;
-      document.getElementById("nearList").innerHTML=st.map(s=>`<div class="row"><span class="nm">${esc(s[4])}</span><span class="ad">${esc(s[5])}, ${esc(s[6])}, ${esc(s[7])}</span><span class="rt">${esc(s[0])}<br>${s[1]} mi off</span></div>`).join("")
-        +`<p class="sub" style="margin-top:14px">Stores within 10 miles of I-81 (Virginia to Scranton) or I-40 (Asheville to Wilmington), north to south, plus ${nbar} bars on the map. None of these list PB&amp;J online, so call ahead. Tennessee not listed: most Xül shops there carry it. Closest confirmed stock off I-81: Philadelphia and Lehigh Valley stores.</p>`;
+    const row=(n,a,r)=>`<div class="row"><span class="nm">${esc(n)}</span><span class="ad">${esc(a)}</span><span class="rt">${r}</span></div>`;
+    const RT={i80:[["I-80"],"Stores within 10 miles of I-80, west to east. Xül isn't sold in the states west of Illinois, so the list starts near Chicago and picks up again in Pennsylvania, where I-80 meets I-81."],
+      hwy:[["I-81","I-40"],"Stores within 10 miles of I-81 (Virginia to Scranton) or I-40 (Asheville to Wilmington). Tennessee is not listed: most Xül shops there carry it, and Total Wine Knoxville and the Xül taprooms have it."],
+      bos:[["Boston to Springfield"],"Stores within 10 miles of the drive from Boston to Springfield, VA (I-90, I-84, I-95 and the New Jersey Turnpike), nearest to Boston first."]};
+    if(RT[key]){
+      let st=cor.stores.filter(s=>RT[key][0].includes(s[0])&&s[8]!=="on");
+      if(key==="i80")st.sort((a,b)=>a[3]-b[3]);
+      else if(key==="bos")st.sort((a,b)=>miles(HOME.boston,[a[2],a[3]])-miles(HOME.boston,[b[2],b[3]]));
+      else st.sort((a,b)=>a[0].localeCompare(b[0])||b[2]-a[2]);
+      st=st.filter(s=>!confKey.has(s[5].toLowerCase().slice(0,8)));
+      const nbar=cor.stores.filter(s=>RT[key][0].includes(s[0])&&s[8]==="on").length;
+      document.getElementById("nearList").innerHTML=`<p class="sub">${RT[key][1]} ${st.length} stores, plus ${nbar} bars on the map. Confirmed stores are in the other list.</p>`
+        +st.map(s=>row(s[4],`${s[5]}, ${s[6]}, ${s[7]}`,`${esc(s[0])}<br>${s[1]} mi off`)).join("");
+      return;
+    }
+    const REGST={ne:[["MA","ME","NH","VT","RI","CT"],"boston","Xül sells in Massachusetts and Maine only. Other New England states have no Xül shops."],vdm:[["VA","DC","MD"],"dc","Xül sells in Virginia and DC. Maryland has no Xül shops."]};
+    if(REGST[key]){
+      const [sts,home,txt]=REGST[key];const seen=new Set();
+      const st=ret.filter(r=>sts.includes(r[5])&&r[6]!=="on").filter(r=>{const k=r[2]+"|"+r[4];if(seen.has(k))return false;seen.add(k);return !confKey.has(r[3].toLowerCase().slice(0,8));})
+        .map(r=>({r,m:miles(HOME[home],[r[0],r[1]])})).sort((a,b)=>a.m-b.m);
+      document.getElementById("nearList").innerHTML=`<p class="sub">Every store that carries Xül, not counting confirmed ones, nearest to ${home==="boston"?"Boston":"DC"} first: ${st.length} stores. ${txt}</p>`
+        +st.map(d=>row(d.r[2],`${d.r[3]}, ${d.r[4]}, ${d.r[5]}`,`${Math.round(d.m)} mi`)).join("");
       return;
     }
     const seen=new Set();

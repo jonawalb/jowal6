@@ -5357,5 +5357,43 @@
 "phone": "",
 "ev": "seen",
 "checked": "2026-11-28"
+},
+{
+"name": "Highroller Lobster Co",
+"addr": "104 Exchange St",
+"city": "Portland",
+"st": "ME",
+"lat": 43.6583,
+"lng": -70.2559,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Nov 30",
+"url": "https://untappd.com/venue/4872203",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 30",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-30"
+},
+{
+"name": "Atomic Liquors",
+"addr": "917 Fremont St",
+"city": "Las Vegas",
+"st": "NV",
+"lat": 36.1669,
+"lng": -115.1356,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Nov 29",
+"url": "https://untappd.com/venue/809191",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
 }
 ]

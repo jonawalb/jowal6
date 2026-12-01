@@ -1148,7 +1148,7 @@
 "lng": -84.16074,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 1571 on hand",
+"price": "$22.99 4-pack · about 1567 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=2001",
 "fl": [
 "Grape"
@@ -1402,7 +1402,7 @@
 "lng": -80.28798,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 52 on hand",
+"price": "$22.99 4-pack · about 76 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=604",
 "fl": [
 "Grape"
@@ -1572,8 +1572,8 @@
 "lat": 36.77027,
 "lng": -76.23175,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=211",
 "fl": [
 "Grape"
@@ -1592,7 +1592,7 @@
 "lng": -80.84903,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 44 on hand",
+"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=605",
 "fl": [
 "Grape"
@@ -2814,7 +2814,7 @@
 "lng": -88.12838,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 66 on hand",
+"price": "$22.99 4-pack · about 62 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1901",
 "fl": [
 "Grape"
@@ -2871,7 +2871,7 @@
 "lng": -87.91369,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 90 on hand",
+"price": "$22.99 4-pack · about 86 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1904",
 "fl": [
 "Grape"
@@ -2947,7 +2947,7 @@
 "lng": -82.29541,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 168 on hand",
+"price": "$22.99 4-pack · about 167 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=703",
 "fl": [
 "Grape"
@@ -2966,7 +2966,7 @@
 "lng": -78.913,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 463 on hand",
+"price": "$22.99 4-pack · about 461 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=704",
 "fl": [
 "Grape"
@@ -3118,7 +3118,7 @@
 "lng": -81.52706,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 324 on hand",
+"price": "$22.99 4-pack · about 319 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=907",
 "fl": [
 "Grape"
@@ -3156,7 +3156,7 @@
 "lng": -81.34862,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 280 on hand",
+"price": "$22.99 4-pack · about 276 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=909",
 "fl": [
 "Grape"
@@ -3669,7 +3669,7 @@
 "lng": -87.20706,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 176 on hand",
+"price": "$22.99 4-pack · about 164 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=937",
 "fl": [
 "Grape"
@@ -3783,7 +3783,7 @@
 "lng": -81.30314,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 52 on hand",
+"price": "$22.99 4-pack · about 48 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=944",
 "fl": [
 "Grape"
@@ -3840,7 +3840,7 @@
 "lng": -81.20432,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 322 on hand",
+"price": "$22.99 4-pack · about 317 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=948",
 "fl": [
 "Grape"

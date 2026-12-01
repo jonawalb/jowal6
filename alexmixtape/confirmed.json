@@ -5136,16 +5136,16 @@
 "lng": -82.4408,
 "flavor": "Blueberry, Orange Marmalade",
 "status": "in",
-"price": "On draft as of Nov 7",
+"price": "On draft as of Nov 8",
 "url": "https://untappd.com/venue/11245808",
 "fl": [
 "Blueberry",
 "Orange Marmalade"
 ],
-"src": "Untappd: on draft Nov 7",
+"src": "Untappd: on draft Nov 8",
 "phone": "(864) 689-1182",
 "ev": "tap",
-"checked": "2026-11-07"
+"checked": "2026-11-08"
 },
 {
 "name": "Rebel Taqueria",
@@ -5395,5 +5395,100 @@
 "phone": "",
 "ev": "tap",
 "checked": "2026-11-29"
+},
+{
+"name": "The Grey Stone Fine Food and Spirits",
+"addr": "552 Washington Crossing Rd",
+"city": "Newtown",
+"st": "PA",
+"lat": 40.2557,
+"lng": -74.9167,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Nov 27",
+"url": "https://untappd.com/venue/1071619",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Regal Avenues",
+"addr": "9525 Philips Hwy",
+"city": "Jacksonville",
+"st": "FL",
+"lat": 30.1925,
+"lng": -81.565,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Nov 27",
+"url": "https://untappd.com/venue/1118314",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Regal Dania Pointe",
+"addr": "128 Sunset Dr",
+"city": "Dania Beach",
+"st": "FL",
+"lat": 26.0523,
+"lng": -80.161,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Nov 27",
+"url": "https://untappd.com/venue/11465437",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "The Cavern",
+"addr": "9825 San Jose Blvd, Suite 18",
+"city": "Jacksonville",
+"st": "FL",
+"lat": 30.199,
+"lng": -81.6186,
+"flavor": "Strawberry",
+"status": "in",
+"price": "On draft as of Nov 27",
+"url": "https://untappd.com/venue/12814629",
+"fl": [
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Gravity Taproom",
+"addr": "777 North Orange Avenue, STE D",
+"city": "Orlando",
+"st": "FL",
+"lat": 28.5544,
+"lng": -81.3788,
+"flavor": "Strawberry",
+"status": "in",
+"price": "On draft as of Nov 7",
+"url": "https://untappd.com/venue/12081434",
+"fl": [
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 7",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-07"
 }
 ]

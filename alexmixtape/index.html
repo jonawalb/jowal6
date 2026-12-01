@@ -277,7 +277,7 @@ Promise.all(["states.json","retailers.json","confirmed.json","corridor.json"].ma
   // best bets
   function bestNear(home){const c=conf.filter(c=>c.status==="in"&&c.ev==="stock"&&qtyOf(c)>=20&&!/in store only/.test(c.price)&&miles(HOME[home],ll(c))<=60)
       .sort((a,b)=>miles(HOME[home],ll(a))-miles(HOME[home],ll(b)));return c[0];}
-  const acts=c=>`<div class="acts"><a href="${esc(c.url)}" target="_blank" rel="noopener">${/totalwine/.test(c.url)?"Order pickup":"Store page"}</a><a href="${dirURL(c.name,c.addr,c.city,c.st)}" target="_blank" rel="noopener">Directions</a>${c.phone?`<a href="${telURL(c.phone)}">Call ${esc(c.phone)}</a>`:""}<button data-show="${c.i}">Show on map</button></div>`;
+  const acts=c=>`<div class="acts"><a href="${esc(c.url)}" target="_blank" rel="noopener">${/totalwine/.test(c.url)?"Order pickup":/untappd/.test(c.url)?"Untappd check-ins":"Store page"}</a><a href="${dirURL(c.name,c.addr,c.city,c.st)}" target="_blank" rel="noopener">Directions</a>${c.phone?`<a href="${telURL(c.phone)}">Call ${esc(c.phone)}</a>`:""}<button data-show="${c.i}">Show on map</button></div>`;
   const fruit=[...conf].sort((a,b)=>b.fl.length-a.fl.length)[0];
   const cards=[["Best bet near Boston",bestNear("boston")],["Best bet near DC",bestNear("dc")],["Fruit flavors",fruit]].filter(x=>x[1]);
   document.getElementById("best").innerHTML=cards.map(([t,c])=>`<div class="bb${c===fruit?" fruit":""}"><small>${t}</small><b>${esc(c.name)}</b><span>${esc(c.addr)}, ${esc(c.city)}, ${esc(c.st)}</span><span>${c===fruit?esc(c.fl.length+" versions: "+c.flavor):esc(c.price)}</span>${acts(c)}</div>`).join("");
@@ -303,8 +303,16 @@ Promise.all(["states.json","retailers.json","confirmed.json","corridor.json"].ma
     document.getElementById("confSub").textContent=`${nin} with ${S.flav==="All"?"PB&J":S.flav} ${REG[S.region].label}${v.length>nin?`, plus ${v.length-nin} sold out`:""}. Stock changes fast, so call first.`;
     confList.innerHTML=v.length?v.map(c=>{const dl=distLabel(c);const pill=c.status!=="in"?"Sold out":c.ev==="seen"?"Bought here":"In stock";
       return `<div class="row${S.sel===c.i?" sel":""}" id="row${c.i}"><span class="nm"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a></span><span class="ad">${esc(c.addr)}, ${esc(c.city)}, ${esc(c.st)}${dl?" · "+dl:""}</span><span class="mt">${esc(c.flavor)} · ${c.ev==="seen"?esc(c.src):(/Total Wine/.test(c.src)?"Total Wine stock count":"Store website or menu")}</span><span class="rt"><span class="pill ${c.status}">${pill}</span></span><span class="pr">${esc(c.price)}</span>${acts(c)}</div>`}).join("")
-      :`<p class="empty">Nothing confirmed here${S.flav==="All"?"":" for "+esc(S.flav)}. Try All US, or the Xül taprooms in Knoxville and Nashville.</p>`;
+      :emptyMsg();
     size();
+  }
+  function emptyMsg(){
+    const r=REG[S.region],p=r.anchor?anchorPt(r.anchor):HOME.boston;
+    const pool=conf.filter(c=>c.status==="in"&&(S.flav==="All"||c.fl.includes(S.flav))).sort((a,b)=>miles(p,ll(a))-miles(p,ll(b)));
+    const n=pool[0];
+    if(S.q.trim())return `<p class="empty">No confirmed places match “${esc(S.q.trim())}” here. Clear the filter or pick All US.</p>`;
+    if(!n)return `<p class="empty">Nothing confirmed for ${esc(S.flav)} right now. The Xül taprooms in Knoxville and Nashville are the best bet.</p>`;
+    return `<p class="empty">No ${S.flav==="All"?"PB&amp;J":esc(S.flav)} confirmed ${esc(r.label)}. Closest: <b>${esc(n.name)}</b>, ${esc(n.city)}, ${esc(n.st)} (${Math.round(miles(p,ll(n)))} mi${r.anchor?" from "+NAME[r.anchor]:" from Boston"}).</p>${acts(n)}`;
   }
   document.getElementById("q").oninput=e=>{S.q=e.target.value;renderConf();};
   document.addEventListener("click",e=>{const b=e.target.closest("[data-show]");if(b)select(+b.dataset.show,true);});

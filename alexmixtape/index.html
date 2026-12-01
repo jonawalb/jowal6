@@ -77,7 +77,7 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
   <div class="top">
     <div>
       <h1>Where to find PB&amp;J Mixtape</h1>
-      <p class="lede">Xül Beer Co. (Knoxville, TN) sells through <b id="nRet">2,136</b> bars and shops in 14 states, including Massachusetts. Purple dots: PB&amp;J Mixtape listed in stock. Tan dots: carries Xül, may not have PB&amp;J. Checked Nov 30, 2026.</p>
+      <p class="lede">Xül Beer Co. (Knoxville, TN) sells through <b id="nRet">2,136</b> bars and shops in 14 states, including Massachusetts. <b id="nConf">25</b> stores list PB&amp;J Mixtape in stock. Purple dots: PB&amp;J Mixtape listed in stock. Tan dots: carries Xül, may not have PB&amp;J. Checked Nov 30, 2026.</p>
     </div>
     <div class="btns" role="group" aria-label="Zoom to region">
       <button data-r="boston" aria-pressed="true">Boston</button>
@@ -102,7 +102,7 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
 <div class="band" style="padding-top:0"><div class="wrap cols">
   <section class="card">
     <h2>Confirmed listings</h2>
-    <p class="sub">Stores whose websites list PB&amp;J Mixtape. Stock changes fast, so call first.</p>
+    <p class="sub">Stores whose websites or menus list PB&amp;J Mixtape, nearest to Boston or DC first. Stock changes fast, so call first.</p>
     <div id="confList"></div>
   </section>
   <section class="card alt">
@@ -161,6 +161,7 @@ let K=1;
 
 Promise.all([fetch("states.json").then(r=>r.json()),fetch("retailers.json").then(r=>r.json()),fetch("confirmed.json").then(r=>r.json()),fetch("corridor.json").then(r=>r.json())]).then(([us,ret,conf,cor])=>{
   document.getElementById("nRet").textContent=ret.length.toLocaleString();
+  document.getElementById("nConf").textContent=conf.filter(c=>c.status==="in").length;
   g.append("g").selectAll("path").data(topojson.feature(us,us.objects.states).features).join("path").attr("class","state").attr("d",d3.geoPath());
   const roads=g.append("g").selectAll("path").data([cor.I81,cor.I40]).join("path").attr("class","road").attr("d",L=>"M"+L.map(p=>proj([p[1],p[0]])).filter(Boolean).map(q=>q.join(",")).join("L"));
   const pts=ret.map(r=>({r,p:proj([r[1],r[0]])})).filter(d=>d.p);
@@ -184,9 +185,10 @@ Promise.all([fetch("states.json").then(r=>r.json()),fetch("retailers.json").then
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>go(b.dataset.r,true));
   go("boston",false);size();
 
-  const order=[...conf].sort((a,b)=>(a.status==="in"?0:1)-(b.status==="in"?0:1)||miles(HOME.boston,[a.lat,a.lng])-miles(HOME.boston,[b.lat,b.lng]));
-  document.getElementById("confList").innerHTML=order.map(c=>{const near=c.st==="DC"||c.st==="VA"||c.st==="MD"?"dc":"boston";const m=Math.round(miles(HOME[near],[c.lat,c.lng]));
-    return `<div class="row"><span class="nm"><a href="${esc(c.url)}">${esc(c.name)}</a></span><span class="ad">${esc(c.addr)}, ${esc(c.city)}, ${esc(c.st)} · ${m} mi from ${near==="dc"?"DC":"Boston"} · ${esc(c.flavor)}</span><span class="rt"><span class="pill ${c.status}">${c.status==="in"?"In stock":"Sold out"}</span><br>${esc(c.price)}</span></div>`}).join("");
+  const dist=c=>{const b=miles(HOME.boston,[c.lat,c.lng]),d=miles(HOME.dc,[c.lat,c.lng]);return b<=d?[b,"Boston"]:[d,"DC"];};
+  const order=[...conf].sort((a,b)=>(a.status==="in"?0:1)-(b.status==="in"?0:1)||dist(a)[0]-dist(b)[0]);
+  document.getElementById("confList").innerHTML=order.map(c=>{const [m,city]=dist(c);const far=m>200?"":` · ${Math.round(m)} mi from ${city}`;
+    return `<div class="row"><span class="nm"><a href="${esc(c.url)}">${esc(c.name)}</a></span><span class="ad">${esc(c.addr)}, ${esc(c.city)}, ${esc(c.st)}${far} · ${esc(c.flavor)}</span><span class="rt"><span class="pill ${c.status}">${c.status==="in"?"In stock":"Sold out"}</span><br>${esc(c.price)}</span></div>`}).join("");
 
   const confKey=new Set(conf.map(c=>c.addr.toLowerCase().slice(0,8)));
   function near(key){
@@ -195,7 +197,7 @@ Promise.all([fetch("states.json").then(r=>r.json()),fetch("retailers.json").then
       const st=cor.stores.filter(s=>s[8]!=="on").sort((a,b)=>a[0].localeCompare(b[0])||b[2]-a[2]);
       const nbar=cor.stores.length-st.length;
       document.getElementById("nearList").innerHTML=st.map(s=>`<div class="row"><span class="nm">${esc(s[4])}</span><span class="ad">${esc(s[5])}, ${esc(s[6])}, ${esc(s[7])}</span><span class="rt">${esc(s[0])}<br>${s[1]} mi off</span></div>`).join("")
-        +`<p class="sub" style="margin-top:14px">Stores within 10 miles of I-81 (Virginia to Scranton) or I-40 (Asheville to Wilmington), north to south, plus ${nbar} bars on the map. Tennessee not listed: most Xül shops there carry it.</p>`;
+        +`<p class="sub" style="margin-top:14px">Stores within 10 miles of I-81 (Virginia to Scranton) or I-40 (Asheville to Wilmington), north to south, plus ${nbar} bars on the map. None of these list PB&amp;J online, so call ahead. Tennessee not listed: most Xül shops there carry it. Closest confirmed stock off I-81: Philadelphia and Lehigh Valley stores.</p>`;
       return;
     }
     const seen=new Set();

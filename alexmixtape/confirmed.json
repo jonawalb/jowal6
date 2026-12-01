@@ -3868,5 +3868,1534 @@
 "phone": "(689) 315-1300",
 "ev": "stock",
 "checked": ""
+},
+{
+"name": "Abridged Beer Company: World Headquarters",
+"addr": "320 N Peters Rd Ste 103",
+"city": "Knoxville",
+"st": "TN",
+"lat": 35.9153,
+"lng": -84.0926,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/11681870",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 1",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-01"
+},
+{
+"name": "Aubrey's",
+"addr": "481 S Illinois Ave",
+"city": "Oak Ridge",
+"st": "TN",
+"lat": 36.0035,
+"lng": -84.2459,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/457093",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 1",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-01"
+},
+{
+"name": "Sabatini's Bottleshop & Bar",
+"addr": "1901 Wyoming Ave",
+"city": "Exeter",
+"st": "PA",
+"lat": 41.3002,
+"lng": -75.8565,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/23478",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 30",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-30"
+},
+{
+"name": "Local Goat",
+"addr": "2167 Parkway",
+"city": "Pigeon Forge",
+"st": "TN",
+"lat": 35.8185,
+"lng": -83.577,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/5083445",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 30",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-30"
+},
+{
+"name": "The Rusty Bumblebee",
+"addr": "10950 Club West Parkway #160",
+"city": "Blaine",
+"st": "MN",
+"lat": 45.1692,
+"lng": -93.2297,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/11775361",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 30",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-30"
+},
+{
+"name": "The 320 Market Café",
+"addr": "733 S Chester Rd",
+"city": "Swarthmore",
+"st": "PA",
+"lat": 39.889,
+"lng": -75.3538,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/1027786",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "Red Hand Brewing Co.",
+"addr": "348 Bedford Street",
+"city": "Lakeville",
+"st": "MA",
+"lat": 41.84,
+"lng": -70.9451,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/12989400",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "Forager Brewing Company",
+"addr": "1005 6th St NW",
+"city": "Rochester",
+"st": "MN",
+"lat": 44.0296,
+"lng": -92.4781,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/3492420",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "Lowes Foods #161 - Clemmons",
+"addr": "2501 Lewisville Clemmons Rd",
+"city": "Clemmons",
+"st": "NC",
+"lat": 36.0305,
+"lng": -80.3826,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/1325300",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "Walter's303 Pizzeria - Uptown",
+"addr": "1906 N Pearl St",
+"city": "Denver",
+"st": "CO",
+"lat": 39.7462,
+"lng": -104.9798,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/501352",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "BoomBozz Craft Pizza & Taphouse - East Nashville",
+"addr": "1003 Russell St",
+"city": "Nashville",
+"st": "TN",
+"lat": 36.1764,
+"lng": -86.7513,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/8282801",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "Broadway Brewhouse Downtown",
+"addr": "317 Broadway",
+"city": "Nashville",
+"st": "TN",
+"lat": 36.1609,
+"lng": -86.7764,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/21365",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "The Bottle Department",
+"addr": "46 South Spring Street",
+"city": "Elgin",
+"st": "IL",
+"lat": 42.0363,
+"lng": -88.2826,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/14291612",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "8 Bit Arcade Bar Bloomington",
+"addr": "217 W Jefferson St",
+"city": "Bloomington",
+"st": "IL",
+"lat": 40.4805,
+"lng": -88.9953,
+"flavor": "Grape, Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/13946863",
+"fl": [
+"Grape",
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "Thirsty Moose Taphouse - Merrimack",
+"addr": "360 Daniel Webster Hwy",
+"city": "Merrimack",
+"st": "NH",
+"lat": 42.8501,
+"lng": -71.494,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/8612770",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Tubthumpers Beverage House",
+"addr": "623 Red Banks Road",
+"city": "Greenville",
+"st": "NC",
+"lat": 35.5819,
+"lng": -77.3697,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/13634642",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Cafe 4",
+"addr": "4 Market Sq",
+"city": "Knoxville",
+"st": "TN",
+"lat": 35.9649,
+"lng": -83.9192,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/50493",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "8 Bit Beercade",
+"addr": "100 State St",
+"city": "Peoria",
+"st": "IL",
+"lat": 40.6855,
+"lng": -89.5952,
+"flavor": "Grape, Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/3580004",
+"fl": [
+"Grape",
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Isaac Newton's",
+"addr": "18 S State St",
+"city": "Newtown",
+"st": "PA",
+"lat": 40.2288,
+"lng": -74.9374,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/2584",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Dunedin House of Beer",
+"addr": "927 Broadway",
+"city": "Dunedin",
+"st": "FL",
+"lat": 28.0141,
+"lng": -82.7895,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/16082",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Food+Beer",
+"addr": "11705 W Hillsborough Ave",
+"city": "Tampa",
+"st": "FL",
+"lat": 28.0152,
+"lng": -82.6148,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/14106372",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Barrel Chest Wine & Beer",
+"addr": "2601 Franklin Rd SW",
+"city": "Roanoke",
+"st": "VA",
+"lat": 37.248,
+"lng": -79.9581,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/13786502",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Keg & Coin",
+"addr": "1271 King St",
+"city": "Jacksonville",
+"st": "FL",
+"lat": 30.3111,
+"lng": -81.6938,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/7134321",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Flying Saucer Draught Emporium - Memphis",
+"addr": "130 Peabody Pl",
+"city": "Memphis",
+"st": "TN",
+"lat": 35.1409,
+"lng": -90.0533,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/5521",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Flying Saucer Draught Emporium - Cordova",
+"addr": "1400 N Germantown Pkwy Ste 114",
+"city": "Cordova",
+"st": "TN",
+"lat": 35.1632,
+"lng": -89.7936,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/11040",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Bully's Pub & Grill",
+"addr": "4868 Hwy 17 S",
+"city": "North Myrtle Beach",
+"st": "SC",
+"lat": 33.7995,
+"lng": -78.7374,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/61039",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Level99 @ Disney Springs",
+"addr": "1486 E Buena Vista Dr",
+"city": "Lake Buena Vista",
+"st": "FL",
+"lat": 28.3703,
+"lng": -81.5221,
+"flavor": "Grape, Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/14022923",
+"fl": [
+"Grape",
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "The Bronson Bierhall",
+"addr": "4100 Fairfax Dr",
+"city": "Arlington",
+"st": "VA",
+"lat": 38.882,
+"lng": -77.1098,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/9356830",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Kemp's Upper Tap",
+"addr": "305 West Main Street",
+"city": "Lexington",
+"st": "IL",
+"lat": 40.6416,
+"lng": -88.7836,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/227363",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Tapster Philadelphia",
+"addr": "110 South 16th Street",
+"city": "Philadelphia",
+"st": "PA",
+"lat": 39.9507,
+"lng": -75.1676,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/12151195",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Drunken Duck Brewing Company",
+"addr": "101 2nd St Ste 401",
+"city": "Holly Hill",
+"st": "FL",
+"lat": 29.2304,
+"lng": -81.029,
+"flavor": "Grape, Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/12681355",
+"fl": [
+"Grape",
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Mellow Mushroom St Augustine - Murabella",
+"addr": "5330 FL-16",
+"city": "St. Augustine",
+"st": "FL",
+"lat": 29.9642,
+"lng": -81.4917,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/12463296",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Crown Public House",
+"addr": "333 E Jefferson St",
+"city": "Phoenix",
+"st": "AZ",
+"lat": 33.4461,
+"lng": -112.069,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/8786925",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Ember & Elm at Dollywood's HeartSong Resort",
+"addr": "1210 Dollywood Resorts Blvd",
+"city": "Pigeon Forge",
+"st": "TN",
+"lat": 35.8139,
+"lng": -83.5309,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/12378601",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Grille 3501",
+"addr": "3501 Broadway",
+"city": "Allentown",
+"st": "PA",
+"lat": 40.5868,
+"lng": -75.5298,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/422816",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "South Fork Tap House",
+"addr": "4189 Bluff City Hwy",
+"city": "Bluff City",
+"st": "TN",
+"lat": 36.4754,
+"lng": -82.2638,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/13234916",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Kings Beer & Wine",
+"addr": "2811 N Central Ave",
+"city": "Phoenix",
+"st": "AZ",
+"lat": 33.4792,
+"lng": -112.073,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/3678917",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Community Crafthouse",
+"addr": "1049 Point Hope Parkway, Ste B",
+"city": "Charleston",
+"st": "SC",
+"lat": 32.9206,
+"lng": -79.8688,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/12295366",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Mash & Hops",
+"addr": "168 1st St NE",
+"city": "Cleveland",
+"st": "TN",
+"lat": 35.1589,
+"lng": -84.8741,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/2683411",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Van Beers Bottle & Tap",
+"addr": "701 E New Haven Ave. Unit 101",
+"city": "Melbourne",
+"st": "FL",
+"lat": 28.0781,
+"lng": -80.6093,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/13602841",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Taste of Tops",
+"addr": "403 West University Drive, #104",
+"city": "Tempe",
+"st": "AZ",
+"lat": 33.4217,
+"lng": -111.945,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/2484",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "The Whale South Slope",
+"addr": "21 Buxton Avenue",
+"city": "Asheville",
+"st": "NC",
+"lat": 35.5888,
+"lng": -82.5537,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/12709710",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "The Casual Pint - Virginia Beach",
+"addr": "3380 Princess Anne Rd, Ste 111",
+"city": "Virginia Beach",
+"st": "VA",
+"lat": 36.7758,
+"lng": -76.0888,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/7372913",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Craft 60 Taphouse & Grill",
+"addr": "14346 Warwick Boulevard",
+"city": "Newport News",
+"st": "VA",
+"lat": 37.1283,
+"lng": -76.5335,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/1809869",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Southern Pines Growler Company",
+"addr": "160 West New York Ave, Unit 1",
+"city": "Southern Pines",
+"st": "NC",
+"lat": 35.1737,
+"lng": -79.3944,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/1345020",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Eden Abbey Brewing Community",
+"addr": "405 Highland St",
+"city": "Mt. Dora",
+"st": "FL",
+"lat": 28.7938,
+"lng": -81.6364,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/11406642",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Riverside Taphouse",
+"addr": "635 E Elk Ave",
+"city": "Elizabethton",
+"st": "TN",
+"lat": 36.3484,
+"lng": -82.2134,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/8937756",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Wyrd Sisters Brewing",
+"addr": "4840 Chateau Ave",
+"city": "North Charleston",
+"st": "SC",
+"lat": 32.8827,
+"lng": -79.9766,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/13136447",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Rivertown Taps Gastropub",
+"addr": "226 Bridge Street",
+"city": "Phoenixville",
+"st": "PA",
+"lat": 40.1335,
+"lng": -75.5172,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/11643704",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Village Idiot Pub",
+"addr": "4 Harrison St. Suite 103",
+"city": "Cocoa",
+"st": "FL",
+"lat": 28.355,
+"lng": -80.7243,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/2502056",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "JL Beers - Burnsville",
+"addr": "1230 County Rd 42 W",
+"city": "Burnsville",
+"st": "MN",
+"lat": 44.7476,
+"lng": -93.2941,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/3970921",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Capone's Restaurant",
+"addr": "224 W Germantown Pike",
+"city": "Norristown",
+"st": "PA",
+"lat": 40.1467,
+"lng": -75.3257,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/3767",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Beach & Brew",
+"addr": "10343 E County Highway 30A Bldg F110",
+"city": "Rosemary Beach",
+"st": "FL",
+"lat": 30.2812,
+"lng": -86.0183,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/9058460",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-26"
+},
+{
+"name": "Brewhouse Grille",
+"addr": "2050 State Rd",
+"city": "Camp Hill",
+"st": "PA",
+"lat": 40.2319,
+"lng": -76.9173,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/6540",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-26"
+},
+{
+"name": "Warehouse at Vaughn's Taproom",
+"addr": "109 West Trade Street",
+"city": "Simpsonville",
+"st": "SC",
+"lat": 34.7352,
+"lng": -82.2555,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/14292740",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-26"
+},
+{
+"name": "Apothecurious",
+"addr": "8554 E Broadway Blvd",
+"city": "Tucson",
+"st": "AZ",
+"lat": 32.2199,
+"lng": -110.8094,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/14376505",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-26"
+},
+{
+"name": "Home Plate Bar & Grill",
+"addr": "2571 S Koke Mill Rd",
+"city": "Springfield",
+"st": "IL",
+"lat": 39.7695,
+"lng": -89.716,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/9571029",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-26"
+},
+{
+"name": "The Casual Pint - Sevierville",
+"addr": "705 Winfield Dunn Parkway",
+"city": "Sevierville",
+"st": "TN",
+"lat": 35.8817,
+"lng": -83.5718,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/5726902",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 25",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-25"
+},
+{
+"name": "Tripping Animals",
+"addr": "3555 N Dixie Hwy",
+"city": "Oakland Park",
+"st": "FL",
+"lat": 26.1718,
+"lng": -80.1319,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/13112480",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Nov 21",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-21"
+},
+{
+"name": "Laser Wolf",
+"addr": "901 Progresso Dr",
+"city": "Fort Lauderdale",
+"st": "FL",
+"lat": 26.1347,
+"lng": -80.1412,
+"flavor": "Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/30557",
+"fl": [
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-29"
+},
+{
+"name": "Das Beer Garden",
+"addr": "1203 Town Center Dr #116",
+"city": "Jupiter",
+"st": "FL",
+"lat": 26.8908,
+"lng": -80.1142,
+"flavor": "Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/572285",
+"fl": [
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 20",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-20"
+},
+{
+"name": "Barcade - Philadelphia",
+"addr": "1326 Chestnut Street",
+"city": "Philadelphia",
+"st": "PA",
+"lat": 39.9503,
+"lng": -75.163,
+"flavor": "Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/12435808",
+"fl": [
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 20",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-20"
+},
+{
+"name": "Potent Potables",
+"addr": "115 E Main St",
+"city": "Jamestown",
+"st": "NC",
+"lat": 35.9948,
+"lng": -79.9358,
+"flavor": "Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/396193",
+"fl": [
+"Strawberry"
+],
+"src": "Untappd: on draft Nov 14",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-14"
+},
+{
+"name": "Half Barrel Beer Project",
+"addr": "9650 Universal Blvd, Suite 143",
+"city": "Orlando",
+"st": "FL",
+"lat": 28.4302,
+"lng": -81.4489,
+"flavor": "Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/6641155",
+"fl": [
+"Strawberry"
+],
+"src": "Untappd: on draft Oct 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-10-28"
+},
+{
+"name": "Gravity Taproom",
+"addr": "777 North Orange Avenue, Ste D",
+"city": "Orlando",
+"st": "FL",
+"lat": 28.5544,
+"lng": -81.3788,
+"flavor": "Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/12081434",
+"fl": [
+"Strawberry"
+],
+"src": "Untappd: on draft Oct 23",
+"phone": "",
+"ev": "tap",
+"checked": "2026-10-23"
+},
+{
+"name": "Angry Chair Brewing",
+"addr": "4101 N Florida Ave",
+"city": "Tampa",
+"st": "FL",
+"lat": 27.9826,
+"lng": -82.4587,
+"flavor": "Strawberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/8320233",
+"fl": [
+"Strawberry"
+],
+"src": "Untappd: on draft Oct 17",
+"phone": "",
+"ev": "tap",
+"checked": "2026-10-17"
+},
+{
+"name": "Civil Society Brewing",
+"addr": "1200 Town Center Dr, Suite 101",
+"city": "Jupiter",
+"st": "FL",
+"lat": 26.8895,
+"lng": -80.114,
+"flavor": "Blueberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/3903310",
+"fl": [
+"Blueberry"
+],
+"src": "Untappd: on draft Nov 22",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-22"
+},
+{
+"name": "Civil Society Brewing",
+"addr": "425 Kanuga Dr",
+"city": "West Palm Beach",
+"st": "FL",
+"lat": 26.6973,
+"lng": -80.0553,
+"flavor": "Blueberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/8689040",
+"fl": [
+"Blueberry"
+],
+"src": "Untappd: on draft Nov 21",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-21"
+},
+{
+"name": "Beer 88",
+"addr": "113 Hexham Dr",
+"city": "Lynchburg",
+"st": "VA",
+"lat": 37.3559,
+"lng": -79.2396,
+"flavor": "Blueberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/3372989",
+"fl": [
+"Blueberry"
+],
+"src": "Untappd: on draft Nov 14",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-14"
+},
+{
+"name": "The Community Tap Travelers Rest",
+"addr": "321 South Main Street, Suite B",
+"city": "Travelers Rest",
+"st": "SC",
+"lat": 34.961,
+"lng": -82.4408,
+"flavor": "Blueberry, Orange Marmalade",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/11245808",
+"fl": [
+"Blueberry",
+"Orange Marmalade"
+],
+"src": "Untappd: on draft Nov 7",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-07"
+},
+{
+"name": "Rebel Taqueria",
+"addr": "1809 Reynolds Ave",
+"city": "North Charleston",
+"st": "SC",
+"lat": 32.859,
+"lng": -79.9687,
+"flavor": "Blueberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/6192472",
+"fl": [
+"Blueberry"
+],
+"src": "Untappd: on draft Nov 6",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-06"
+},
+{
+"name": "The Buzz Beer & Wine Co.",
+"addr": "5943 Weddington Monroe Rd, 101",
+"city": "Wesley Chapel",
+"st": "NC",
+"lat": 35.0034,
+"lng": -80.699,
+"flavor": "Blueberry, Orange Marmalade",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/11236563",
+"fl": [
+"Blueberry",
+"Orange Marmalade"
+],
+"src": "Untappd: on draft Oct 30",
+"phone": "",
+"ev": "tap",
+"checked": "2026-10-30"
+},
+{
+"name": "The Whale AVL",
+"addr": "507 Haywood Rd, Suite B",
+"city": "Asheville",
+"st": "NC",
+"lat": 35.5786,
+"lng": -82.5841,
+"flavor": "Blueberry, Orange Marmalade",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/6938434",
+"fl": [
+"Blueberry",
+"Orange Marmalade"
+],
+"src": "Untappd: on draft Nov 11",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-11"
+},
+{
+"name": "The Whale CHS",
+"addr": "1640 Meeting Street",
+"city": "Charleston",
+"st": "SC",
+"lat": 32.822,
+"lng": -79.9515,
+"flavor": "Blueberry, Orange Marmalade",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/10711020",
+"fl": [
+"Blueberry",
+"Orange Marmalade"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "The Whale GVL",
+"addr": "1108 S Main St, Suite 116",
+"city": "Greenville",
+"st": "SC",
+"lat": 34.843,
+"lng": -82.4115,
+"flavor": "Blueberry, Orange Marmalade",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/8945543",
+"fl": [
+"Blueberry",
+"Orange Marmalade"
+],
+"src": "Untappd: on draft Oct 30",
+"phone": "",
+"ev": "tap",
+"checked": "2026-10-30"
+},
+{
+"name": "SerVehZah Craft Beer Bottle Shop & Tap Room",
+"addr": "1301 S Commerce St",
+"city": "Las Vegas",
+"st": "NV",
+"lat": 36.156,
+"lng": -115.155,
+"flavor": "Blueberry",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/10252833",
+"fl": [
+"Blueberry"
+],
+"src": "Untappd: on draft Oct 17",
+"phone": "",
+"ev": "tap",
+"checked": "2026-10-17"
+},
+{
+"name": "The Community Tap",
+"addr": "217 Wade Hampton Blvd",
+"city": "Greenville",
+"st": "SC",
+"lat": 34.8623,
+"lng": -82.3858,
+"flavor": "Orange Marmalade",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/2291",
+"fl": [
+"Orange Marmalade"
+],
+"src": "Untappd: on draft Nov 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-28"
+},
+{
+"name": "Dog and Pony Show Brewing",
+"addr": "14661 W 11 Mile Rd Ste 200",
+"city": "Oak Park",
+"st": "MI",
+"lat": 42.4884,
+"lng": -83.1936,
+"flavor": "Orange Marmalade",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/10500582",
+"fl": [
+"Orange Marmalade"
+],
+"src": "Untappd: on draft Nov 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-27"
+},
+{
+"name": "Shoeless Brewing Company",
+"addr": "104 Mauldin Rd, Ste A",
+"city": "Greenville",
+"st": "SC",
+"lat": 34.8059,
+"lng": -82.3782,
+"flavor": "Orange Marmalade",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/9255630",
+"fl": [
+"Orange Marmalade"
+],
+"src": "Untappd: on draft Nov 21",
+"phone": "",
+"ev": "tap",
+"checked": "2026-11-21"
+},
+{
+"name": "Pour Choice Taphouse",
+"addr": "1225 North Mills Avenue",
+"city": "Orlando",
+"st": "FL",
+"lat": 28.5619,
+"lng": -81.3643,
+"flavor": "Barrel-aged",
+"status": "in",
+"price": "On draft",
+"url": "https://untappd.com/venue/10907650",
+"fl": [
+"Barrel-aged"
+],
+"src": "Untappd: on draft Oct 23",
+"phone": "",
+"ev": "tap",
+"checked": "2026-10-23"
 }
 ]

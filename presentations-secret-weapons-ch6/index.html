@@ -563,7 +563,7 @@ function orbitScene(cv){const g=cv.getContext('2d');let mode=cv.dataset.mode,run
       for(const p of sets[key]){const u=(p.u+(RM?0:sec*p.w))%1,th=-Math.PI/2-span+u*2*span,r=(R+Math.max(150,p.alt))*k;g.fillRect(cx+Math.cos(th)*r-sz/2,cy+Math.sin(th)*r-sz/2,sz,sz)}g.globalAlpha=1}
     if(cv.dataset.labels==='0'){if(running)raf=requestAnimationFrame(draw);return}
     g.textAlign='left';let ly=H*.08;g.font=`700 ${Math.round(H*.07)}px Aptos, Segoe UI, Arial, sans-serif`;
-    for(const key of show){g.fillStyle=key==='cn'?C.blue:C.green;g.fillText(key==='cn'?'China 2007 · ~865 km · >3,000 tracked pieces':'India 2019 · ~280 km',0,ly);ly+=H*.085}
+    for(const key of show){g.fillStyle=key==='cn'?C.blue:C.green;g.fillText(key==='cn'?'China 2007 · ~865 km':'India 2019 · ~280 km',0,ly);ly+=H*.085}
     g.fillStyle=C.grey;g.font=`${Math.round(H*.05)}px Aptos, Segoe UI, Arial, sans-serif`;g.fillText('Altitude to scale · one square ≈ one tracked piece · altitude spread illustrative',0,ly-H*.015);
     if(running)raf=requestAnimationFrame(draw)}
   return{start(){size();if(!running){running=true;raf=requestAnimationFrame(draw)}},stop(){running=false;cancelAnimationFrame(raf)},set(m){mode=m;if(!running){size();draw(performance.now())}},get mode(){return mode}}}

@@ -1,0 +1,134 @@
+{
+  "title": "Secret Weapons: The Conceal-Reveal Dilemma of Military Technology",
+  "updated": "2026-12-04",
+  "advisors": [
+    { "id": "JO", "chair": true },
+    { "id": "AS" },
+    { "id": "TS" },
+    { "id": "JR" }
+  ],
+  "stages": [
+    "Not started",
+    "Outline",
+    "Drafting",
+    "Full draft",
+    "Self-revised",
+    "Sent to committee",
+    "Comments back",
+    "Revised",
+    "Approved"
+  ],
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Introduction",
+      "stage": "Full draft",
+      "history": { "Full draft": "2026-11-17" },
+      "readers": {},
+      "target": null,
+      "words": 4742,
+      "file": "Walberg_Book_Ch1_Introduction_11.17_v2.docx",
+      "notes": "Roadmap needs the 10-chapter order; Truman Potsdam wording check"
+    },
+    {
+      "n": 2,
+      "title": "Theory and Literature",
+      "stage": "Full draft",
+      "history": { "Full draft": "2026-11-17" },
+      "readers": {},
+      "target": null,
+      "words": 9503,
+      "file": "Walberg_Book_Ch2_Theory_11.17_v1.docx",
+      "notes": "Table 2.2 (H5/H7 rows for Hypersonics); §2.9 electoral test"
+    },
+    {
+      "n": 3,
+      "title": "Data and Measurement",
+      "stage": "Not started",
+      "history": {},
+      "readers": {},
+      "target": null,
+      "words": null,
+      "file": null,
+      "notes": "Coding protocol + independent second coding"
+    },
+    {
+      "n": 4,
+      "title": "Large-N Dataset and Tests",
+      "stage": "Not started",
+      "history": {},
+      "readers": {},
+      "target": null,
+      "words": null,
+      "file": null,
+      "notes": null
+    },
+    {
+      "n": 5,
+      "title": "Partial Revelation Model",
+      "stage": "Not started",
+      "history": {},
+      "readers": { "AS": { "plan": "no" }, "JR": { "plan": "yes" } },
+      "target": null,
+      "words": null,
+      "file": null,
+      "notes": "Starting point: prospectus App. A"
+    },
+    {
+      "n": 6,
+      "title": "Multiple Audiences Model",
+      "stage": "Self-revised",
+      "history": { "Full draft": "2026-11-19", "Self-revised": "2026-11-20" },
+      "readers": { "AS": { "plan": "no" }, "JR": { "plan": "yes" } },
+      "target": null,
+      "words": 16893,
+      "file": "MA – Mult Chapter v3.docx",
+      "notes": "Intro \"rest of the book\" line; Joe check"
+    },
+    {
+      "n": 7,
+      "title": "Hypersonics and ASAT",
+      "stage": "Self-revised",
+      "history": { "Full draft": "2026-11-23", "Self-revised": "2026-11-30" },
+      "readers": { "JO": { "plan": "no" }, "AS": { "plan": "yes" }, "TS": { "plan": "yes" } },
+      "target": null,
+      "words": 9613,
+      "file": "Hypersonics Draft v18 (Paired Comparisons).docx",
+      "notes": "Dataset-row [TK]; presented at CGSR"
+    },
+    {
+      "n": 8,
+      "title": "Stealth in the United States",
+      "stage": "Full draft",
+      "history": { "Full draft": "2026-11-20" },
+      "readers": {},
+      "target": null,
+      "words": 13045,
+      "file": "7 — US and Stealth v1.docx",
+      "notes": "Open [VERIFY]s: Nov 11 1988 press, Rich page nos."
+    },
+    {
+      "n": 9,
+      "title": "Strategic Implications and Policy Relevance",
+      "bookOnly": true,
+      "stage": "Not started",
+      "history": {},
+      "readers": {},
+      "target": null,
+      "words": null,
+      "file": null,
+      "notes": null
+    },
+    {
+      "n": 10,
+      "title": "Conclusion and Future Research",
+      "stage": "Not started",
+      "history": {},
+      "readers": {},
+      "target": null,
+      "words": null,
+      "file": null,
+      "notes": null
+    }
+  ]
+}

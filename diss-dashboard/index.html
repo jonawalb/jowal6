@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Dissertation Tracker | Jonathan Walberg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        /* Dissertation tracker: one row per chapter, driven by data.json (edit that file to update). */
+        :root { --mono: 'IBM Plex Mono', ui-monospace, monospace; --amber: #9a6a12; --amber-bg: #fbf1dc; --red: #a33a2a; }
+        body { background: var(--bg); }
+        .wrap { max-width: 1320px; margin: 0 auto; padding: 48px 24px 72px; }
+        .kicker { font: 500 .74rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--green-700); margin: 0 0 10px; }
+        h1 { font: 500 clamp(1.6rem, 3vw, 2.2rem)/1.2 var(--font-serif); color: var(--green-900); margin: 0 0 6px; text-wrap: balance; }
+        .sub { color: var(--text-muted); margin: 0 0 28px; font-size: .95rem; }
+
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 20px; }
+        .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 2px; padding: 14px 16px; }
+        .stat b { display: block; font: 600 1.6rem/1.1 var(--font-sans); color: var(--green-900); font-variant-numeric: tabular-nums; }
+        .stat span { font-size: .82rem; color: var(--text-muted); }
+
+        .holding { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0 0 32px; }
+        .hold { border-left: 3px solid var(--green-300); padding: 4px 0 4px 12px; }
+        .hold h3 { font: 600 .82rem/1.2 var(--mono); margin: 0 0 4px; color: var(--text); }
+        .hold p { margin: 0; font-size: .86rem; color: var(--text-muted); line-height: 1.5; }
+        .hold .out { color: var(--amber); font-weight: 500; }
+
+        .scroller { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 2px; }
+        table { border-collapse: collapse; width: 100%; min-width: 1180px; font-size: .88rem; }
+        th, td { text-align: left; vertical-align: top; padding: 12px 12px; border-bottom: 1px solid var(--border); }
+        thead th { font: 600 .72rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); background: var(--bg-alt); position: sticky; top: 0; }
+        th.adv, td.adv { text-align: center; width: 84px; border-left: 1px solid var(--border); }
+        th.adv { color: var(--green-800); font-size: .8rem; }
+        tbody tr:last-child td { border-bottom: 0; }
+        .n { font: 600 .9rem/1 var(--mono); color: var(--green-800); width: 34px; }
+        .ttl { font: 500 .98rem/1.35 var(--font-serif); color: var(--text); min-width: 190px; }
+        .tag { display: inline-block; font: 600 .66rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 2px; background: var(--bg-alt); color: var(--text-muted); margin-top: 6px; }
+        tr.book td { background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(0,0,0,.018) 8px 16px); }
+        tr.book .ttl { color: var(--text-muted); }
+
+        .stage { min-width: 190px; }
+        .pips { display: flex; gap: 3px; margin: 0 0 7px; }
+        .pip { width: 16px; height: 7px; border-radius: 1px; background: var(--green-100); border: 1px solid var(--green-200); }
+        .pip.on { background: var(--green-600); border-color: var(--green-600); }
+        .pip.on.last { background: var(--green-800); border-color: var(--green-800); }
+        .stage-name { font-weight: 600; color: var(--text); }
+        .stage-date { color: var(--text-muted); font-size: .8rem; }
+        details.hist { margin-top: 4px; font-size: .78rem; color: var(--text-muted); }
+        details.hist summary { cursor: pointer; color: var(--green-700); }
+        details.hist ol { margin: 4px 0 0; padding-left: 16px; }
+
+        .cell { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-size: .78rem; line-height: 1.25; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+        .c-tbd { color: #b5b0a5; }
+        .c-no { color: #a9a49a; }
+        .c-no .dot { background: transparent; border: 1px dashed #bdb8ad; }
+        .c-plan .dot { border: 2px solid var(--green-600); background: transparent; }
+        .c-plan { color: var(--green-700); }
+        .c-sent .dot { background: #d79a2b; }
+        .c-sent { color: var(--amber); font-weight: 500; }
+        .c-back .dot { background: var(--green-600); }
+        .c-back { color: var(--green-800); font-weight: 500; }
+        .small { font-size: .72rem; color: var(--text-muted); font-weight: 400; }
+
+        .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .over { color: var(--red); font-weight: 600; }
+        .file { font: 400 .78rem/1.4 var(--mono); color: var(--text-muted); max-width: 220px; overflow-wrap: anywhere; }
+        .notes { color: var(--text); max-width: 260px; line-height: 1.45; }
+        .dash { color: #c4bfb4; }
+
+        .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0 0; font-size: .8rem; color: var(--text-muted); align-items: center; }
+        .legend .cell { flex-direction: row; gap: 6px; }
+        .foot { margin-top: 28px; font-size: .8rem; color: var(--text-muted); }
+        .err { color: var(--red); }
+        @media (max-width: 640px) { .wrap { padding: 28px 14px 48px; } }
+    </style>
+</head>
+<body>
+<main class="wrap">
+    <p class="kicker">Dissertation tracker</p>
+    <h1 id="title">Dissertation</h1>
+    <p class="sub" id="sub"></p>
+
+    <section class="stats" id="stats" aria-label="Summary"></section>
+    <section class="holding" id="holding" aria-label="Drafts currently with each advisor"></section>
+
+    <div class="scroller">
+        <table>
+            <thead><tr id="head"></tr></thead>
+            <tbody id="rows"><tr><td colspan="12">Loading…</td></tr></tbody>
+        </table>
+    </div>
+
+    <div class="legend" aria-label="Legend">
+        <span class="cell c-tbd"><span>·</span> undecided</span>
+        <span class="cell c-no"><span class="dot"></span> not sending</span>
+        <span class="cell c-plan"><span class="dot"></span> will send</span>
+        <span class="cell c-sent"><span class="dot"></span> sent, waiting</span>
+        <span class="cell c-back"><span class="dot"></span> comments back</span>
+        <span>* chair</span>
+    </div>
+    <p class="foot">Word counts include references. Chapter 9 is planned for the book and is not counted toward the dissertation.</p>
+</main>
+
+<script>
+(async function () {
+    const $ = id => document.getElementById(id);
+    let d;
+    try {
+        const r = await fetch('data.json', { cache: 'no-store' });
+        d = await r.json();
+    } catch (e) {
+        $('rows').innerHTML = '<tr><td colspan="12" class="err">Could not load data.json.</td></tr>';
+        return;
+    }
+
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const parse = s => s ? new Date(s + 'T00:00:00') : null;
+    const fmt = s => s ? parse(s).toLocaleDateString('en-US', { day: 'numeric', month: 'short' }) : '';
+    const fmtY = s => s ? parse(s).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const daysSince = s => Math.round((today - parse(s)) / 864e5);
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const S = d.stages, last = S.length - 1;
+    const advLabel = a => a.id + (a.chair ? '*' : '');
+
+    $('title').textContent = d.title;
+    $('sub').textContent = 'Last updated ' + fmtY(d.updated);
+
+    // Summary (dissertation chapters only; book-only chapters excluded).
+    const diss = d.chapters.filter(c => !c.bookOnly);
+    const idx = c => S.indexOf(c.stage);
+    const approved = diss.filter(c => idx(c) === last).length;
+    const drafted = diss.filter(c => idx(c) >= S.indexOf('Full draft')).length;
+    const out = [];
+    d.chapters.forEach(c => d.advisors.forEach(a => {
+        const r = (c.readers || {})[a.id];
+        if (r && r.sent && !r.back) out.push({ c, a, days: daysSince(r.sent) });
+    }));
+    const words = diss.reduce((t, c) => t + (c.words || 0), 0);
+    $('stats').innerHTML = [
+        [approved + ' / ' + diss.length, 'chapters approved'],
+        [drafted + ' / ' + diss.length, 'at full draft or later'],
+        [out.length, 'drafts out with advisors'],
+        [words.toLocaleString(), 'words drafted (dissertation)']
+    ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+
+    // Who is holding what.
+    $('holding').innerHTML = d.advisors.map(a => {
+        const mine = out.filter(o => o.a.id === a.id);
+        const body = mine.length
+            ? mine.map(o => `Ch ${o.c.n} · <span class="out">${o.days} day${o.days === 1 ? '' : 's'}</span>`).join('<br>')
+            : 'Nothing out';
+        return `<div class="hold"><h3>${advLabel(a)}</h3><p>${body}</p></div>`;
+    }).join('');
+
+    // Table.
+    $('head').innerHTML = '<th>Ch</th><th>Title</th><th>Stage</th>'
+        + d.advisors.map(a => `<th class="adv" scope="col">${advLabel(a)}</th>`).join('')
+        + '<th>Target</th><th>Words</th><th>Current file</th><th>Open items</th>';
+
+    const advCell = (c, a) => {
+        const r = (c.readers || {})[a.id] || {};
+        if (r.back) return `<span class="cell c-back" title="Sent ${fmtY(r.sent)}, back ${fmtY(r.back)}"><span class="dot"></span>Back ${fmt(r.back)}${r.sent ? `<span class="small">sent ${fmt(r.sent)}</span>` : ''}</span>`;
+        if (r.sent) return `<span class="cell c-sent" title="Sent ${fmtY(r.sent)}"><span class="dot"></span>Sent ${fmt(r.sent)}<span class="small">${daysSince(r.sent)}d out</span></span>`;
+        if (r.plan === 'no') return `<span class="cell c-no" title="Not sending"><span class="dot"></span><span class="small">not sending</span></span>`;
+        if (r.plan === 'yes') return `<span class="cell c-plan" title="Will send"><span class="dot"></span><span class="small">will send</span></span>`;
+        return `<span class="cell c-tbd" title="Undecided">·</span>`;
+    };
+
+    $('rows').innerHTML = d.chapters.map(c => {
+        const i = Math.max(0, idx(c));
+        const pips = S.slice(1).map((s, k) => `<span class="pip${k + 1 <= i ? ' on' : ''}${k + 1 === i ? ' last' : ''}" title="${esc(s)}${c.history && c.history[s] ? ' · ' + fmtY(c.history[s]) : ''}"></span>`).join('');
+        const hist = Object.entries(c.history || {});
+        const histHtml = hist.length > 1
+            ? `<details class="hist"><summary>History</summary><ol>${hist.map(([s, dt]) => `<li>${esc(s)} · ${fmtY(dt)}</li>`).join('')}</ol></details>` : '';
+        const stageDate = c.history && c.history[c.stage] ? `<span class="stage-date"> · ${fmt(c.history[c.stage])}</span>` : '';
+        const overdue = c.target && parse(c.target) < today && i < last;
+        const target = c.target ? `<span class="${overdue ? 'over' : ''}">${fmtY(c.target)}${overdue ? ' · overdue' : ''}</span>` : '<span class="dash">—</span>';
+        return `<tr class="${c.bookOnly ? 'book' : ''}">
+            <td class="n">${c.n}</td>
+            <td class="ttl">${esc(c.title)}${c.bookOnly ? '<br><span class="tag">Book only</span>' : ''}</td>
+            <td class="stage"><div class="pips" role="img" aria-label="Stage ${i} of ${last}: ${esc(c.stage)}">${pips}</div><span class="stage-name">${esc(c.stage)}</span>${stageDate}${histHtml}</td>
+            ${d.advisors.map(a => `<td class="adv">${advCell(c, a)}</td>`).join('')}
+            <td class="num">${target}</td>
+            <td class="num">${c.words ? c.words.toLocaleString() : '<span class="dash">—</span>'}</td>
+            <td class="file">${c.file ? esc(c.file) : '<span class="dash">—</span>'}</td>
+            <td class="notes">${c.notes ? esc(c.notes) : '<span class="dash">—</span>'}</td>
+        </tr>`;
+    }).join('');
+})();
+</script>
+</body>
+</html>

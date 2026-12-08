@@ -50,6 +50,8 @@
 .home-side .hero-featured { position: static; align-items: flex-start; text-align: left; padding: 0; gap: 14px; }
 .home-side .hero-featured a { font-size: 14px; }
 .home-side .hero-featured .hf-label { display: block; margin-bottom: 2px; }
+/* Sketch sits under the featured lines so the home page ends with About */
+.home-sketch { display: block; width: 100%; margin-top: 22px; border-radius: 10px; border: 1px solid var(--border); }
 @media (max-width: 900px) { .home-about { grid-template-columns: 1fr; } .home-side { position: static; } }
 </style>
 </head>
@@ -104,32 +106,9 @@
         <a id="hf-tool" href="/deterrence-playground/tools/war-markets/"><span class="hf-label">Try</span> <span class="hf-text">War Markets &mdash; what prediction markets priced for war, and how each bet turned out &rarr;</span></a>
         <a class="hf-scholar" href="https://scholar.google.com/citations?user=JEw_v40AAAAJ" target="_blank" rel="noopener">Google Scholar Page</a>
     </div>
+    <img class="home-sketch" src="/img/sketch.jpg" alt="Artist sketching">
     <script>(function (b) { b.classList.add('hf-wait'); setTimeout(function () { b.classList.remove('hf-wait'); }, 3000); })(document.getElementById('hero-featured'));</script>
 </aside></div>
-        <div class="edu-split" style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
-            <div class="edu-image">
-                <img src="/img/sketch.jpg" alt="Artist sketching" style="width: 100%; border-radius: 10px; border: 1px solid var(--border);">
-            </div>
-            <div class="about-education">
-                <h3>Education</h3>
-                <div class="edu-item">
-                    <span class="edu-degree">Ph.D., Political Science</span>
-                    <span class="edu-meta">University of Virginia &middot; Expected 2028 &middot; Subfields: IR & Research Methods</span>
-                </div>
-                <div class="edu-item">
-                    <span class="edu-degree">M.A., Foreign Affairs</span>
-                    <span class="edu-meta">University of Virginia &middot; Thesis: &ldquo;Affective Neuroscience and the Stickiness of Disinformation: Connecting fMRI outcomes to political narrative success&rdquo;</span>
-                </div>
-                <div class="edu-item">
-                    <span class="edu-degree">M.A., International Security</span>
-                    <span class="edu-meta">George Mason University &middot; Awarded as top ranked graduate</span>
-                </div>
-                <div class="edu-item">
-                    <span class="edu-degree">B.A., Government & International Relations</span>
-                    <span class="edu-meta">George Mason University</span>
-                </div>
-            </div>
-        </div>
     </div>
 </section>
 

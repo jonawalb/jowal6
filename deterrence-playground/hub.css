@@ -214,6 +214,8 @@ a.tool:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; tr
 
 /* Starred (new) tools: a strip above "Live now" and a badge on the card. */
 .star-now { padding-top: 22px; }
+.star-top:empty { display: none; }
+.star-top .tools.featured { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .star-flag { color: #d4a017; }
 .star-now .tools.featured .tool { border-color: #d4a017; border-width: 2px; }
 .star-badge { display: inline-block; padding: 1px 7px; border-radius: 3px; background: #d4a017; color: #1a1a1a; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; vertical-align: 1px; }

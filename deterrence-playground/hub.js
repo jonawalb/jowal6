@@ -223,9 +223,14 @@ function render() {
   }
   // Starred tools (registry `star: true`) get their own strip at the very top when nothing is searched.
   const starred = q ? [] : liveNow.filter(t => t.star);
-  const starSec = starred.length ? `<section class="cat-sec star-now"><div class="cat-h"><h2><span class="star-flag" aria-hidden="true">★</span> New</h2>
+  // Shown above the weekly panel (#star-top) so it is the first thing under the headline.
+  const starTop = document.getElementById('star-top');
+  if (starTop) starTop.innerHTML = starred.length ? `<div class="cat-sec star-now"><div class="cat-h"><h2><span class="star-flag" aria-hidden="true">★</span> New</h2>
       <p>Just added.</p></div>
-      <div class="tools featured">${starred.map(card).join('')}</div></section>` : '';
+      <div class="tools featured">${starred.map(card).join('')}</div></div>` : '';
+  const starSec = starTop ? '' : (starred.length ? `<section class="cat-sec star-now"><div class="cat-h"><h2><span class="star-flag" aria-hidden="true">★</span> New</h2>
+      <p>Just added.</p></div>
+      <div class="tools featured">${starred.map(card).join('')}</div></section>` : '');
   const rest = liveNow.filter(t => !starred.includes(t));
   const featured = starSec + (rest.length ? `<section class="cat-sec live-now"><div class="cat-h"><h2>${q ? 'Matches' : 'Live now'}</h2>
       </div>

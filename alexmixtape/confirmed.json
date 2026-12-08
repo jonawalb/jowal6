@@ -6480,25 +6480,6 @@
 "checked": "2026-12-05"
 },
 {
-"name": "Brew Export UK (Online Shop)",
-"addr": "41 Dundee Road W",
-"city": "Dundee United Kingdom",
-"st": "Dundee City",
-"lat": 56.4686,
-"lng": -2.9103,
-"flavor": "Grape",
-"status": "in",
-"price": "Ask in store",
-"url": "https://untappd.com/venue/13849423",
-"fl": [
-"Grape"
-],
-"src": "Untappd: bought here Dec 3-5",
-"phone": "",
-"ev": "seen",
-"checked": "2026-12-05"
-},
-{
 "name": "Chill Zone Liquor",
 "addr": "801 Park Ave",
 "city": "Beaver Dam",

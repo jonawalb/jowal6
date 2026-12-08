@@ -211,3 +211,9 @@ a.tool:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; tr
 .sealed-form label { font-weight: 600; }
 .sealed-form input { flex: 1 1 180px; font: inherit; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 3px; background: var(--bg); color: var(--ink); }
 .sealed-msg { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+
+/* Starred (new) tools: a strip above "Live now" and a badge on the card. */
+.star-now { padding-top: 22px; }
+.star-flag { color: #d4a017; }
+.star-now .tools.featured .tool { border-color: #d4a017; border-width: 2px; }
+.star-badge { display: inline-block; padding: 1px 7px; border-radius: 3px; background: #d4a017; color: #1a1a1a; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; vertical-align: 1px; }

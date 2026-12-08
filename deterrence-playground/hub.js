@@ -110,7 +110,7 @@ function card(t) {
   const [d, note] = UPDATED[t.slug] || [];
   const upd = soon || !d || note === 'First release' ? '' : `<span class="upd">Updated ${shortDate(d)} · ${esc(note)}</span>`;
   const inner = `<div class="thumb"><img data-thumb="${href}" alt="" width="640" height="400"></div>
-    <div class="card-body"><p class="card-cat">${esc(catName[t.cat] || '')}${isLocked(t) ? LOCK : ''}</p><h3>${esc(t.title)}</h3><p>${esc(t.blurb)}</p>
+    <div class="card-body"><p class="card-cat">${t.star ? '<span class="star-badge">★ New</span> ' : ''}${esc(catName[t.cat] || '')}${isLocked(t) ? LOCK : ''}</p><h3>${esc(t.title)}</h3><p>${esc(t.blurb)}</p>
     ${upd}<span class="go">${soon ? esc(t.soonLabel || 'Coming soon') : 'Open →'}</span></div>`;
   return soon ? `<div class="tool soon" aria-disabled="true">${inner}</div>` : `<a class="tool" href="${href}">${inner}</a>`;
 }
@@ -221,9 +221,15 @@ function render() {
     $('q-status').textContent = '';
     return;
   }
-  const featured = liveNow.length ? `<section class="cat-sec live-now"><div class="cat-h"><h2>${q ? 'Matches' : 'Live now'}</h2>
+  // Starred tools (registry `star: true`) get their own strip at the very top when nothing is searched.
+  const starred = q ? [] : liveNow.filter(t => t.star);
+  const starSec = starred.length ? `<section class="cat-sec star-now"><div class="cat-h"><h2><span class="star-flag" aria-hidden="true">★</span> New</h2>
+      <p>Just added.</p></div>
+      <div class="tools featured">${starred.map(card).join('')}</div></section>` : '';
+  const rest = liveNow.filter(t => !starred.includes(t));
+  const featured = starSec + (rest.length ? `<section class="cat-sec live-now"><div class="cat-h"><h2>${q ? 'Matches' : 'Live now'}</h2>
       </div>
-      <div class="tools featured">${liveNow.map(card).join('')}</div></section>` : '';
+      <div class="tools featured">${rest.map(card).join('')}</div></section>` : '');
   const html = featured + cats.map(c => {
     const list = TOOLS.filter(t => inCat(t, c.id) && match(t) && !(liveNow.includes(t)));
     if (!list.length) return '';

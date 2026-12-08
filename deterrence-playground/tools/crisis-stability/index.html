@@ -28,9 +28,12 @@
 
 <main class="layout">
   <div class="stage" id="stage">
-    <p class="nbanner"><span class="notional">Notional postures</span> The method follows Kent and Thaler (RAND, 1989). Side A and Side B are generic. Launcher counts, alert rates, damage expectancy and damage curves are inputs you set, not estimates of any country's forces.</p>
+    <div class="seg modebar" id="mode" role="group" aria-label="Mode">
+      <button type="button" data-m="calc" aria-pressed="true">Calculator</button><button type="button" data-m="play" aria-pressed="false">Play: posture duel</button>
+    </div>
+    <p class="nbanner calc"><span class="notional">Notional postures</span> The method follows Kent and Thaler (RAND, 1989). Side A and Side B are generic. Launcher counts, alert rates, damage expectancy and damage curves are inputs you set, not estimates of any country's forces.</p>
 
-    <div class="card headcard">
+    <div class="card headcard calc">
       <div class="head-l">
         <svg id="prob" class="prob" role="img" aria-label="Probability domain: the shaded box, where both sides see an advantage in waiting, has an area equal to the stability index."></svg>
         <ul class="legend"><li><i class="sw sa"></i>A's ratio</li><li><i class="sw sb"></i>B's ratio</li></ul>
@@ -54,7 +57,7 @@
       </div>
     </div>
 
-    <div class="card chartcard" id="domaincard">
+    <div class="card chartcard calc" id="domaincard">
       <div class="chart-h">
         <p class="eyebrow">Weapons domain: draw-down curves on lines of constant cost</p>
         <ul class="legend"><li><i class="ln la"></i>A's cost</li><li><i class="ln lb"></i>B's cost</li><li><i class="ln dda"></i>A strikes first</li><li><i class="ln ddb"></i>B strikes first</li></ul>
@@ -63,7 +66,7 @@
       <p class="hover" id="hover" aria-live="polite"></p>
     </div>
 
-    <div class="card chartcard" id="sweepcard">
+    <div class="card chartcard calc" id="sweepcard">
       <div class="chart-h">
         <p class="eyebrow">What moves the index</p>
         <div class="seg" id="sweep-choices" role="group" aria-label="Input to sweep"></div>
@@ -72,25 +75,58 @@
       <svg id="sweep" class="chart" role="img" aria-label="Line chart of the stability index as one input is swept across its range."></svg>
       <p class="fine" id="sweep-note"></p>
     </div>
+
+    <div class="duel" id="duel">
+      <p class="nbanner"><span class="notional">Notional game</span> You run Side A for ten budget years against a computer-run Side B. Budgets, buys, crises, B's types and intelligence noise are game settings. The exchange is the calculator's Kent and Thaler model, run on the postures you build.</p>
+      <div class="card d-top">
+        <div><p class="eyebrow" id="d-year">Year 1 of 10</p><p class="d-score">Score <b id="d-score" class="num">0</b> <span class="fine">Seed <span id="d-seed" class="num"></span></span></p></div>
+        <div class="head-btns"><button type="button" class="btn" id="d-new">New duel</button><button type="button" class="btn" id="d-replay">Replay same duel</button><button type="button" class="btn" id="d-copy">Copy link</button><a class="btn d-jump" href="#d-end">Budget ↓</a></div>
+      </div>
+      <div class="card" id="d-crisis" hidden></div>
+      <div class="card" id="d-debrief" hidden>
+        <p class="eyebrow">Debrief</p>
+        <div id="d-db-text"></div>
+        <div class="tablewrap costwrap"><table>
+          <thead><tr><th scope="col">Final posture</th><th scope="col" class="ca">You</th><th scope="col" class="cb">B, true</th><th scope="col">B, your estimate</th></tr></thead>
+          <tbody id="d-db-post"></tbody>
+        </table></div>
+        <p class="eyebrow mt8">True index against what each side saw</p>
+        <ul class="legend"><li><i class="ln sboth"></i>True index</li><li><i class="ln sa2"></i>As you saw it</li><li><i class="ln sb2"></i>As B saw it</li></ul>
+        <svg id="d-track" class="chart" role="img" aria-label="Line chart by year of the true stability index and the index each side computed from its estimate of the other."></svg>
+        <p class="eyebrow mt8">Closest calls</p>
+        <ul class="d-close" id="d-close"></ul>
+      </div>
+      <div class="card" id="d-postcard">
+        <p class="eyebrow">Your forces and your estimate of B's <span class="notional">notional</span></p>
+        <div class="tablewrap costwrap"><table>
+          <thead><tr><th scope="col">Posture</th><th scope="col" class="ca">You (A)</th><th scope="col" class="cb">B, estimated <small>(90% range)</small></th></tr></thead>
+          <tbody id="d-post"></tbody>
+        </table></div>
+        <p class="idx">Stability index as you see it <b id="d-idx" class="num">–</b></p>
+        <p class="fine" id="d-ratios"></p>
+        <p class="fine" id="d-costs"></p>
+      </div>
+      <div class="card"><p class="eyebrow">Year log</p><ul class="d-log" id="d-log"></ul></div>
+    </div>
   </div>
 
   <aside class="panel" aria-label="Force posture controls">
-    <div class="sec">
+    <div class="sec calc">
       <div class="status" id="status"><b></b><span></span></div>
     </div>
-    <div class="sec">
+    <div class="sec calc">
       <p class="eyebrow">1 · Start from a posture <span class="notional">notional</span></p>
       <div class="choices" id="presets"></div>
       <p class="fine pnote" id="preset-note" hidden></p>
     </div>
-    <div class="sec">
+    <div class="sec calc">
       <p class="eyebrow">2 · Edit a side</p>
       <div class="seg tabs" id="side-tabs" role="group" aria-label="Side to edit">
         <button type="button" data-s="A" class="ta">Side A</button><button type="button" data-s="B" class="tb">Side B</button>
       </div>
       <div id="side-sliders" class="sliders"></div>
     </div>
-    <div class="sec">
+    <div class="sec calc">
       <p class="eyebrow">3 · Exchange assumptions</p>
       <label class="tg"><input type="checkbox" id="prl"><span class="sw"></span><span class="t">Striker expects launch under attack<small>90% of fixed-launcher warheads fly before the strike lands (Kent and Thaler, p. 35)</small></span></label>
       <p class="rule-h">Warheads a striker may aim at one launcher</p>
@@ -98,9 +134,25 @@
         <button type="button" data-v="1">One</button><button type="button" data-v="2">Up to two</button>
       </div>
     </div>
-    <div class="sec">
+    <div class="sec calc">
       <p class="eyebrow">Side A · Side B</p>
       <dl class="readout" id="summary"></dl>
+    </div>
+    <div class="sec duel">
+      <p class="eyebrow">Budget for the year <span class="notional">notional</span></p>
+      <p class="d-left" id="d-left" aria-live="polite"></p>
+      <div id="d-buys" class="d-buys"></div>
+      <button type="button" class="btn solid d-endbtn" id="d-end">End year</button>
+    </div>
+    <div class="sec duel">
+      <p class="eyebrow">How it scores <span class="notional">notional</span></p>
+      <ul class="d-rules">
+        <li>+10 for each year of peace.</li>
+        <li>A crisis that ends in peace: up to ±5 by your share of all warheads, −2 if you stood down.</li>
+        <li>War: 40 × (1 − your cost). Cost runs from 0 to 1.3 on the report's scale, so a bad war scores below zero.</li>
+        <li>Peace through year 10: +20 × (1 − what a first strike by B would cost you).</li>
+      </ul>
+      <p class="fine">B sees your forces only through its own noisy estimate and acts on it. Its type stays hidden until the debrief.</p>
     </div>
   </aside>
 </main>
@@ -120,6 +172,7 @@
     <p><b>Index.</b> Each leader is indifferent between striking and waiting when the chance of an enemy first strike equals C<sub>first</sub> ÷ C<sub>second</sub> (p. 26). The index is (C<sub>1</sub><sup>A</sup> ÷ C<sub>2</sub><sup>A</sup>) × (C<sub>1</sub><sup>B</sup> ÷ C<sub>2</sub><sup>B</sup>), the area of box A in the probability domain (p. 29). The report's worked example: costs of 0.97 and 1.05 for one side and 0.90 and 1.00 for the other give 0.83; costs of 0.50, 1.18, 0.45 and 1.15 give 0.16 (pp. 24, 29). The report states that C<sub>1</sub> is at most C<sub>2</sub>; when a notional posture makes striking first cost more than waiting, the tool caps that ratio at 1.</p>
     <p><b>What is <span class="notional">notional</span>:</b> every force posture, including the presets; alert rates; damage expectancy; the damage-curve setting for each side; the third-country reserve. None describes a real country. <b>What comes from the report:</b> the cost function and its parameters, the stopping rule, the index, the 90 percent availability and launch-under-attack figures, and the structure of the exchange. The tool does not reproduce the report's numerical results, which rest on detailed 1988 force data and hand-drawn curves.</p>
     <p><b>What the model leaves out:</b> missile defenses, warning time, command and control, bomber penetration, reliability, the timing of generation during a crisis, and everything the report calls nonquantifiable, such as the emotions and misinformation of a real crisis (pp. 24–25). The index ranks postures; it is not a probability of war.</p>
+    <p><b>Play mode (posture duel).</b> A game built on the same model, with <span class="notional">notional</span> rules throughout. Each year both sides spend five points on launchers, survivability (alert rate, survivable launchers and hardening, which lowers the other side's kill chance per warhead) or counterforce (damage expectancy and warheads per fixed launcher), plus intelligence. Launchers stop at 450 and warheads per fixed launcher at six. Each side sees the other only through an estimate with random error that shrinks as it buys intelligence. Intelligence also stands for warning: a side with little of it loses part of its alert force to a surprise strike. In a crisis a leader's sense of threat is the crisis severity times how much the other side would gain by striking first (1.3 minus the other side's estimated ratio); a leader strikes when that passes its own estimated ratio, the report's break-even rule (p. 26). War costs come from the model's true costs. Side B's three types, the crisis odds and the scoring are the game's own and stand for no real state.</p>
   </div>
   <div class="col">
     <h2>The wider literature</h2>

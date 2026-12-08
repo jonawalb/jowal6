@@ -260,3 +260,17 @@ body.kl-picking .layout, body.kl-picking .below { display: none; }
 :root[data-skin="trailer"] .cf-gen { font-size: 9.5px; }
 :root[data-skin="trailer"] .cf-cmp th, :root[data-skin="trailer"] .cf-cmp td.num { font-family: var(--body); letter-spacing: 0; text-transform: none; }
 :root[data-skin="trailer"] .cf-cmp td.num { font-family: var(--mono); font-size: 11px; }
+
+/* Blind play and the end-of-game debrief */
+.cf-entry.cf-blind { border-width: 1px; border-color: var(--rule); font-weight: 600; font-size: 14px; }
+.kl-blind .kl-crises-h, .kl-blind #crises { display: none; }
+.kl-pick-blind { margin: 16px 0 0; }
+.cf-debrief { display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--rule); margin-top: 6px; padding-top: 10px; }
+.cf-debrief h3 { margin: 0; font-size: 18px; }
+.cf-debrief p { margin: 0; font-size: 13.5px; }
+.cf-unmask { font: 600 16px/1.35 var(--display); }
+.cf-type { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; }
+.cf-tname { color: var(--accent); }
+.cf-post td.cf-true { font-weight: 700; background: var(--chip); }
+.cf-post td, .cf-post th { white-space: nowrap; padding: 4px 3px; }
+.cf-post thead th { letter-spacing: 0; font-size: 10.5px; }

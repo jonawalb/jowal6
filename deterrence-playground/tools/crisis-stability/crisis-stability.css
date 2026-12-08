@@ -128,3 +128,60 @@
 /* Keep the status card's band colour in the trailer look (the shared trailer sheet paints every status amber). */
 :root[data-skin="trailer"] .status[data-s="good"] { border-color: var(--good); background: color-mix(in srgb, var(--good) 8%, var(--panel)); }
 :root[data-skin="trailer"] .status[data-s="bad"] { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--panel)); }
+
+/* ---- Play mode: posture duel ---- */
+.modebar { margin-bottom: 2px; }
+.modebar button { font-size: 13px; font-weight: 600; padding: 7px 12px; }
+.duel { display: none; }
+.layout.playing .calc, .layout.playing .learn-banner { display: none; }
+.layout.playing .duel { display: flex; flex-direction: column; gap: 12px; }
+.layout.playing .sec.duel { display: block; }
+.d-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 16px; }
+.d-top .eyebrow { margin: 0; }
+.d-score { margin: 2px 0 0; color: var(--muted); }
+.d-score b { font-family: var(--display); font-size: 32px; color: var(--ink); margin: 0 10px 0 4px; font-variant-numeric: tabular-nums; }
+#d-postcard .idx b, #d-postcard .idx { margin-top: 8px; }
+#d-postcard .idx b { font-size: 30px; margin-left: 6px; }
+.costwrap small { color: var(--muted); font-size: 11px; font-weight: 400; }
+.costwrap tr.tot th, .costwrap tr.tot td { font-weight: 600; border-bottom: 0; }
+#d-crisis { border-left: 4px solid var(--warn); display: flex; flex-direction: column; gap: 8px; }
+#d-crisis[hidden], #d-debrief[hidden] { display: none; }
+#d-crisis .eyebrow, #d-crisis p { margin: 0; }
+.d-sev b { font-size: 16px; }
+.d-gauges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.gauge { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+.g-h, .g-f { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+.g-h b { color: var(--ink); }
+.g-bar { position: relative; height: 14px; background: var(--chip); border-radius: 3px; overflow: hidden; }
+.g-fill { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--bad) 55%, transparent); transition: width var(--dur-move) var(--ease-enter); }
+.g-band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--bad) 18%, transparent); }
+.g-mark { position: absolute; top: -2px; bottom: -2px; width: 3px; margin-left: -1px; background: var(--ink); }
+.g-bar.ca .g-mark { background: var(--sa); } .g-bar.cb .g-mark { background: var(--sb); }
+.d-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.d-acts button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; white-space: normal; height: auto; padding: 8px 10px; }
+.d-acts small { font-size: 11.5px; font-weight: 400; opacity: .85; }
+.d-log, .d-close, .d-rules { margin: 0; padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.d-log { max-height: 260px; overflow: auto; }
+.d-left { margin: 4px 0 8px; font-weight: 600; }
+.d-buys { display: flex; flex-direction: column; gap: 10px; }
+.d-buy { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.d-buy-t { display: flex; flex-direction: column; font-size: 13px; min-width: 0; }
+.d-buy-t small { color: var(--muted); font-size: 11.5px; }
+.d-step { display: flex; align-items: center; gap: 6px; flex: none; }
+.d-step .btn { min-width: 34px; padding: 4px 0; justify-content: center; font-size: 16px; }
+.d-step output { min-width: 1.4em; text-align: center; font-size: 16px; font-weight: 600; }
+.d-endbtn { width: 100%; margin-top: 12px; justify-content: center; }
+.mt8 { margin-top: 10px; }
+.chart .tk { fill: none; stroke-width: 2; }
+.chart .tk-true { stroke: var(--ink); stroke-width: 3; } .chart .tkd.tk-true { fill: var(--ink); }
+.chart .tk-a { stroke: var(--sa); } .chart .tkd.tk-a { fill: var(--sa); }
+.chart .tk-b { stroke: var(--sb); stroke-dasharray: 6 4; } .chart .tkd.tk-b { fill: var(--sb); }
+.chart .tkd { stroke: none; }
+.chart .tk-cr { fill: color-mix(in srgb, var(--warn) 16%, transparent); }
+.chart .tk-cr.war { fill: color-mix(in srgb, var(--bad) 28%, transparent); }
+@media (max-width: 640px) {
+  .d-gauges, .d-acts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .g-fill { transition: none; } }
+.d-jump { display: none; text-decoration: none; color: inherit; }
+@media (max-width: 1020px) { .d-jump { display: inline-flex; } }

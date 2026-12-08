@@ -9,6 +9,7 @@ import { lessonSteps, SHEET } from './lesson.js';
 import { learnButton, runLesson } from '../../../shared/js/learn.js';
 import { afterUpdate, afterSweep } from './fx.js';
 import { addExportBar } from '../../../shared/js/export.js';
+import { mountPlay, playSeed } from './play.js';
 
 const $ = id => document.getElementById(id);
 const r0 = v => Math.round(v).toLocaleString();
@@ -20,7 +21,10 @@ let R = null, SW = null;
 
 // ---- Hash ------------------------------------------------------------------------------------
 const KEYS = FIELDS.map(f => f.k);
+const PLAY_SEED = +new URLSearchParams(location.hash.slice(1)).get('play') || null;   // #play=<seed> opens the duel
+const playing = () => document.querySelector('main.layout').classList.contains('playing');
 function writeHash() {
+  if (playing()) { history.replaceState(null, '', '#play=' + playSeed()); return; }
   const q = new URLSearchParams({ p: S.preset || 'custom', a: KEYS.map(k => +(+S.A[k]).toFixed(3)).join('_'),
     b: KEYS.map(k => +(+S.B[k]).toFixed(3)).join('_'), prl: +S.prl, w: S.wpt, sw: S.sweep, e: S.edit });
   history.replaceState(null, '', '#' + q.toString());
@@ -122,6 +126,7 @@ $('copy').onclick = async () => {
 };
 $('reset').onclick = () => { Object.assign(S, DEFAULT()); update(); };
 update();
+mountPlay({ seed: PLAY_SEED, hash: writeHash, onEnter: () => scrollTo({ top: 0 }), onExit: update });
 let rz = null;
 addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { renderDomain(); drawSweep($('sweep'), SW); }, 120); });
 const NOTE = 'Kent & Thaler (RAND R-3765-AF, 1989) method; force postures and damage curves notional.';

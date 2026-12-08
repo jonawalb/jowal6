@@ -7,6 +7,7 @@ import { learnButton, runLesson } from '../../../shared/js/learn.js';
 import { lessonSteps, SHEET } from './lesson.js';
 import { legend } from './ui.js';
 import { afterRender } from './fx.js';
+import { mountPlay } from './playview.js';
 
 const freshCats = () => CATS.map(c => ({ n: c.n }));
 const clonePlan = p => Object.fromEntries(CATS.map(c => [c.id, [...p[c.id]]]));
@@ -33,6 +34,7 @@ function writeHash() {
   for (const k of Object.keys(LIMITS)) if (S.P[k] !== DEFAULTS[k]) q.set(k, String(+S.P[k].toFixed(4)));
   if (S.P.dlDoc) q.set('dl', '1');
   if (S.cats.some((c, i) => c.n !== CATS[i].n)) q.set('n', S.cats.map(c => +c.n.toFixed(2)).join(','));
+  if (mode === 'play' && play.seed()) { q.set('mode', 'play'); q.set('war', String(play.seed())); }
   history.replaceState(null, '', '#' + q.toString());
 }
 
@@ -83,12 +85,14 @@ function changed() {
 }
 
 renderWorld(document.getElementById('world'), cats => {
+  if (mode !== 'plan') setMode('plan');
   S.hi = cats; render();
   document.getElementById('fig-plan').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
 });
 
 // Learn to play: start from the defaults with an empty plan, then run the hands-on lesson.
 const startLesson = () => {
+  if (mode !== 'plan') setMode('plan');
   S.P = { ...DEFAULTS }; S.mit = { ...DEFAULT_MIT }; S.cats = freshCats(); S.hi = null;
   S.plan = Object.fromEntries(CATS.map(c => [c.id, [0, 0, 0, 0]]));
   render(); writeHash();
@@ -96,9 +100,28 @@ const startLesson = () => {
 };
 const banner = learnButton(document.getElementById('learn-slot'), { slug: 'entanglement', minutes: 4, onStart: startLesson, sheet: SHEET });
 
-let lastW = innerWidth;
-addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; changed(); } });
+// Play mode: the same model as a phase-by-phase game against a target with hidden traits (js/play.js).
+let mode = 'plan';
+const play = mountPlay(document.getElementById('pstage'), document.getElementById('ppanel'), () => writeHash());
+const NOTE = { plan: 'Plan freely: see the whole model and its risk number as you build a campaign.',
+  play: 'Play a war: commit one phase at a time against a target you cannot fully see. The risk number stays hidden until the debrief.' };
+function setMode(m, seed) {
+  mode = m;
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  document.getElementById('plan-main').hidden = m !== 'plan';
+  document.getElementById('play-main').hidden = m !== 'play';
+  document.getElementById('mode-note').textContent = NOTE[m];
+  if (m === 'play' && (seed || !play.seed())) play.start(seed);
+  if (m === 'plan') render();
+  writeHash();
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
+let lastW = innerWidth;
+addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; if (mode === 'plan') changed(); else play.redraw(); } });
+
+const q0 = new URLSearchParams(location.hash.slice(1));
 readHash();
 render();
 writeHash();
+if (q0.get('mode') === 'play') { const war = parseInt(q0.get('war'), 10); setMode('play', war > 0 && war < 1e9 ? war : 0); }

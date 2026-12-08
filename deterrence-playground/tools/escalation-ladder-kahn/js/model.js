@@ -29,13 +29,26 @@ export const DEFAULTS = Object.freeze({
       [[0.35, 0.40, 0.15, 0.10], [0.20, 0.45, 0.20, 0.15], [0.15, 0.30, 0.35, 0.20], [0.10, 0.20, 0.35, 0.35]],
       [[0.30, 0.35, 0.20, 0.15], [0.15, 0.40, 0.25, 0.20], [0.10, 0.25, 0.35, 0.30], [0.05, 0.20, 0.35, 0.40]],
     ],
-    shift: [-3, 0, 2, 5],     // rungs moved by your de-escalate / hold / escalate / major escalation
+    shift: [-2, 0, 2, 5],     // rungs moved by your de-escalate / hold / escalate / major escalation
     rshift: [-2, 0, 2, 4],    // rungs moved by the opponent's back down / hold / match / escalate
     settle: [0.45, 0.30, 0.15], // settlement chance per round by band when either side softens
     settleBoth: 0.15,         // added when you de-escalate and the opponent backs down in the same round
     settleBase: 0.03,         // settlement chance per round otherwise
     war: 0.30,                // chance per round, at rung 12 or higher, that fighting locks in as a limited war
     rounds: 6,                // branch length before it is scored as it stands
+    minSettle: 3,             // first round in which the branch can settle, so the opponent's type has time to show
+    // Hidden opponent type, drawn from the seed when the branch starts and revealed at the end. `tilt[move]`
+    // multiplies the response row above (back down / hold / match / escalate) before it is rescaled; `sYou` scales
+    // the settlement chance when only you soften, `sIt` when the opponent backs down; `press` adds rungs when it
+    // answers your de-escalation by matching or escalating (it pockets the concession and pushes). All notional.
+    types: {
+      R: { name: 'resolute', press: 5, sYou: 0, sIt: 1,
+        tilt: [[0.15, 0.5, 1.6, 3.0], [0.2, 2.6, 0.7, 0.4], [0.3, 0.8, 1.7, 1.4], [0.2, 0.7, 1.5, 1.8]] },
+      B: { name: 'bluffing', press: 4, sYou: 0, sIt: 2.5,
+        tilt: [[0.15, 1.2, 1.5, 1.8], [0.2, 0.6, 1.7, 2.5], [5.0, 0.5, 0.3, 0.2], [3.5, 0.6, 0.5, 0.5]] },
+      C: { name: 'cautious', press: 0, sYou: 1.5, sIt: 1.2,
+        tilt: [[3.0, 1.0, 0.3, 0.2], [4.0, 0.7, 0.3, 0.2], [0.6, 0.8, 1.6, 1.6], [0.4, 0.6, 1.6, 2.2]] },
+    },
   },
 });
 

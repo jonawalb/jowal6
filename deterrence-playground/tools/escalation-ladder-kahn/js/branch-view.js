@@ -13,34 +13,43 @@ const pc = x => Math.round(x * 100) + '%';
 /** Label for a branch round's move: the departure option's own label for round 1. */
 export const moveLabel = (id, r, depLabel) => (r.t === 1 ? depLabel : BRANCH[id].opts[r.mv].label);
 
-export function logHTML(id, br, depLabel) {
-  const opp = BRANCH[id].opp;
+/** The opponent's name; in blind play a masked one (M). */
+export const oppName = (id, M = x => x) => M(BRANCH[id].opp);
+
+/**
+ * Round log. While the branch is live the chances stay hidden, because they depend on the opponent's hidden type:
+ * you see its moves and the rolls. When the branch ends, every chance is shown. M masks names in blind play.
+ */
+export function logHTML(id, br, depLabel, M = x => x) {
+  const opp = oppName(id, M), open = !!br.end;
   const cards = br.rounds.map((r, i) => {
     const last = i === br.rounds.length - 1;
-    const resp = r.resp ? `<p><b>${esc(opp)} ${RESP_NAMES[r.resp]}</b> · chance ${pc(r.pResp)} · roll ${roll(r.u1, 0)}
-      <span class="fine">(response table row: ${esc(BAND_NAMES[r.g])}, ${MOVE_NAMES[r.mv].toLowerCase()}: back down ${pc(r.probs[0])}, hold ${pc(r.probs[1])}, match ${pc(r.probs[2])}, escalate ${pc(r.probs[3])})</span> → rung ${r.rr}</p>` : '';
+    const resp = !r.resp ? '' : open ? `<p><b>${esc(opp)} ${RESP_NAMES[r.resp]}</b> · chance ${pc(r.pResp)} · roll ${roll(r.u1, 0)}
+      <span class="fine">(response table row: ${esc(BAND_NAMES[r.g])}, ${MOVE_NAMES[r.mv].toLowerCase()}, tilted by its type: back down ${pc(r.probs[0])}, hold ${pc(r.probs[1])}, match ${pc(r.probs[2])}, escalate ${pc(r.probs[3])})</span>${r.press ? ` It pressed your concession: ${r.press} extra rungs.` : ''} → rung ${r.rr}</p>`
+      : `<p><b>${esc(opp)} ${RESP_NAMES[r.resp]}</b> · roll ${roll(r.u1, 0)} → rung ${r.rr}</p>`;
     let endp = '';
     if (r.u2 !== undefined) {
       const res = r.end === 'S' ? 'settlement' : r.end === 'W' && r.why.startsWith('end roll') ? 'the fighting locks in as a limited war' : 'the crisis goes on';
-      endp = `<p>End roll ${roll(r.u2, r.pS + r.pW)} against settlement ${pc(r.pS)}${r.pW ? ` then war lock-in ${pc(r.pW)} (band ${pc(r.pS)}–${pc(r.pS + r.pW)})` : ''}: <b>${res}</b></p>`;
+      endp = open ? `<p>End roll ${roll(r.u2, r.pS + r.pW)} against settlement ${pc(r.pS)}${r.pW ? ` then war lock-in ${pc(r.pW)} (band ${pc(r.pS)}–${pc(r.pS + r.pW)})` : ''}: <b>${res}</b></p>`
+        : `<p>End roll ${roll(r.u2, r.pS + r.pW)}: <b>${res}</b></p>`;
     }
     const fin = r.end ? `<p class="cf-fin">Branch ends: <b>${OUT[r.end].name}</b> (${esc(r.why)}).</p>` : '';
     return `<li class="${last ? 'now' : ''}"><p class="d">Round ${r.t} ${BR_TAG}</p>
-      <p>You: <b>${esc(moveLabel(id, r, depLabel))}</b> <span class="fine">(${MOVE_NAMES[r.mv].toLowerCase()})</span> → rung ${r.pr}</p>
+      <p>You: <b>${esc(M(moveLabel(id, r, depLabel)))}</b> <span class="fine">(${MOVE_NAMES[r.mv].toLowerCase()})</span> → rung ${r.pr}</p>
       ${resp}${endp}${fin}
       <p class="fine">Now at rung ${r.rr ?? r.pr}: “${esc(RUNGS[r.rr ?? r.pr])}”</p></li>`;
   }).join('');
   return `<ol class="cf-log" aria-label="Branch log">${cards}</ol>`;
 }
 
-export function movesHTML(id, br, srcLinks, maxRounds) {
-  const B = BRANCH[id], t = br.rounds.length + 1;
-  const src = MOVES.filter(m => B.opts[m].src).map(m => `<li>“${esc(B.opts[m].label)}” was recorded as considered at the time: ${srcLinks(B.opts[m].src)}</li>`).join('');
+export function movesHTML(id, br, srcLinks, maxRounds, M = null) {
+  const B = BRANCH[id], t = br.rounds.length + 1, opp = oppName(id, M || undefined), L = m => (M ? M(B.opts[m].label) : B.opts[m].label);
+  const src = M ? '' : MOVES.filter(m => B.opts[m].src).map(m => `<li>“${esc(B.opts[m].label)}” was recorded as considered at the time: ${srcLinks(B.opts[m].src)}</li>`).join('');
   return `<div class="cf-dec cf-branch">
     <p class="d">Round ${t} of up to ${maxRounds} ${BR_TAG}</p>
     <h3>Your move</h3>
-    <p class="fine">The options below are a generic, illustrative set of four moves worded for the period. The model, not the record, decides what ${esc(B.opp)} does next.</p>
-    <div class="cf-opts">${MOVES.map(m => `<button type="button" class="cf-opt gen" data-move="${m}"><small>${MOVE_NAMES[m]}</small>${esc(B.opts[m].label)}</button>`).join('')}</div>
+    <p class="fine">The options below are a generic, illustrative set of four moves worded for the period. The model, not the record, decides what ${esc(opp)} does next. Its type (resolute, bluffing or cautious) is hidden: read it from how it answers.</p>
+    <div class="cf-opts">${MOVES.map(m => `<button type="button" class="cf-opt gen" data-move="${m}"><small>${MOVE_NAMES[m]}</small>${esc(L(m))}</button>`).join('')}</div>
     ${src ? `<ul class="cf-srcs">${src}</ul>` : ''}
   </div>`;
 }
@@ -62,7 +71,7 @@ export function mcHTML(pol, mc, drv, seed) {
   }
   return `<section class="cf-mc" aria-labelledby="mc-h">
     <h3 id="mc-h">Run ${RUNS.toLocaleString('en-US')} futures</h3>
-    <p class="fine">Replays the branch ${RUNS.toLocaleString('en-US')} times from the moment you left the record, with your departure fixed and fresh dice each time (batch seed ${seed}). Pick the policy the U.S. or allied side follows in later rounds.</p>
+    <p class="fine">Replays the branch ${RUNS.toLocaleString('en-US')} times from the moment you left the record, with your departure fixed and fresh dice each time (batch seed ${seed}); each future draws its own opponent type. Pick the policy your side follows in later rounds.</p>
     <div class="choices cf-pols" role="group" aria-label="Policy">${buttons}</div>
     <button type="button" class="btn solid cf-go" data-mc>Run ${RUNS.toLocaleString('en-US')} futures</button>
     <div aria-live="polite">${res}</div>

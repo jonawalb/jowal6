@@ -30,9 +30,20 @@
   <p class="lede">Many of the satellites, radars, command links, missiles and bases a state would strike in a conventional war also serve its adversary’s nuclear forces. Choose what to hit and when, and watch the pressure to use nuclear weapons build. Notional model, not a prediction.</p>
 </div>
 
-<main class="layout">
+<div class="mode-bar" role="group" aria-label="Mode">
+  <button type="button" class="btn" data-mode="plan" aria-pressed="true">Plan freely</button>
+  <button type="button" class="btn" data-mode="play" aria-pressed="false">Play a war</button>
+  <span class="fine" id="mode-note">Plan freely: see the whole model and its risk number as you build a campaign.</span>
+</div>
+
+<main class="layout" id="plan-main">
   <div class="stage" id="stage" aria-live="off"></div>
   <aside class="panel" id="panel" aria-label="Escalation readout, mitigation levers and model parameters"></aside>
+</main>
+
+<main class="layout" id="play-main" hidden>
+  <div class="stage" id="pstage"></div>
+  <aside class="panel" id="ppanel" aria-label="War status, briefing and war controls"></aside>
 </main>
 
 <section class="cases-wrap" id="world" aria-label="Real-world examples of entanglement"></section>
@@ -48,6 +59,7 @@
       <li>The <b>big number</b> in the side panel is the chance that the target uses nuclear weapons by the end of phase 4. <b>Conventional effect</b> (0 to 100) scores the military value of the damage you did: what you gain. <b>Use-or-lose pressure</b> is how hard the losses push the target to use its nuclear weapons before it loses them, and <b>fog of war</b> how much of its warning, command and surveillance picture is gone.</li>
       <li>The <b>levers</b> in the side panel apply mitigation measures from the literature, each with its source, and show what they buy and what they cost in conventional effect.</li>
       <li>The address bar stores the plan, levers and every parameter, so a link reproduces the setup.</li>
+      <li><b>Play a war</b> turns the same model into a game. You commit strikes one phase at a time against a target whose traits are hidden: how confident it is in its second strike, its doctrine and alert posture, and how much of each category really serves its nuclear forces. You see estimates and noisy indicators, never the risk number. The target reacts by raising its alert, dispersing or pre-delegating launch authority, and at the end of each phase the game rolls for nuclear use. The debrief reveals everything. The war number in the address bar replays the same war.</li>
     </ul>
     <h2 class="mt">Questions to try</h2>
     <ol class="howto">
@@ -81,6 +93,7 @@
     <p><b>Every number is <span class="notional">notional</span></b>: nuclear roles, damage rates, channel weights, baseline hazard, lever strengths and the resulting probabilities. They were set so that the model’s ordering matches the arguments in the sources, not fitted to data. No data set exists from which such numbers could be estimated. The model shows which way risk moves and why, not how likely nuclear war is.</p>
     <p><b>What it leaves out.</b> Cyber operations, which Acton treats separately; the attacker’s own entangled assets and the target’s strikes on them; bargaining and war termination; the target’s conventional options short of nuclear use; and learning over the campaign. Acton’s damage-limitation window concerns a state that holds its opponent’s nuclear forces at risk; here it applies to the target only when you switch that doctrine on.</p>
     <p>All the real-world examples below the model come from public, sourced reporting and official documents.</p>
+    <p><b>Play mode.</b> Each phase runs the planner’s model with the target’s hidden traits. Every game number is <span class="notional">notional</span> and set for play: a target that doubts its second strike gets more fog pessimism and larger channel scales; alerts raise the baseline hazard and fog pessimism; pre-delegation multiplies the channel scales; dispersal raises second-strike confidence. Exclusions apply only to damage done after you declare them: that damage spares 70% of the nuclear-serving share and gives up 70% of that share’s conventional value, while earlier damage counts in full. A confident target tolerates heavy strikes; a doubtful one does not, so the game adds a stretch objective worth one point more. Indicators and the target’s reactions are drawn from a seeded generator, so a war number replays exactly. The game logic is in js/play.js; scripts/balance.mjs plays 1,000 wars per simple strategy to check that no fixed plan beats reading the indicators.</p>
   </div>
 </section>
 

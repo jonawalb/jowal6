@@ -7,6 +7,7 @@ import { learnButton, runLesson } from '../../../shared/js/learn.js';
 import { lessonSteps, SHEET, LESSON_START } from './lesson.js';
 import { legend } from './ui.js';
 import { afterRender } from './fx.js';
+import { mountPlay } from './play.js';
 
 const cloneCosts = () => JSON.parse(JSON.stringify(COSTS));
 const S = { P: { ...DEFAULTS }, costs: cloneCosts() };
@@ -25,6 +26,7 @@ function readHash() {
   if (q.has('low')) S.P.lowCap = q.get('low') === '1' ? 1 : 0;
   const c = (q.get('c') || '').split(',').map(Number);
   if (c.length === 12 && c.every(x => Number.isFinite(x) && x >= 0 && x <= 5000)) AK.forEach((a, i) => CK.forEach((k, j) => { S.costs[a][k] = c[i * 4 + j]; }));
+  play.fromHash(q);
 }
 function writeHash() {
   const q = new URLSearchParams();
@@ -32,6 +34,7 @@ function writeHash() {
   for (const k of Object.keys(LIMITS)) q.set(k, String(+(+S.P[k]).toFixed(3)));
   const flat = AK.flatMap(a => CK.map(k => S.costs[a][k]));
   if (flat.some((v, i) => v !== COSTS[AK[Math.floor(i / 4)]][CK[i % 4]])) q.set('c', flat.join(','));
+  for (const [k, v] of Object.entries(play.hash())) q.set(k, v);
   history.replaceState(null, '', '#' + q.toString());
 }
 
@@ -59,6 +62,9 @@ const panel = buildPanel(document.getElementById('panel'), S, what => {
   if (what === 'reset') { S.P = Object.assign(S.P, DEFAULTS); S.costs = Object.assign(S.costs, cloneCosts()); }
   changed();
 });
+
+// Play mode: a watch shift on the same model (js/play.js, js/shift.js). The seed and mode ride in the hash.
+const play = mountPlay(document.getElementById('play'), { onState: () => writeHash(), onMode: m => { if (m === 'explore') changed(); } });
 
 let mapF = null;
 const mapSvg = stage.querySelector('#wa-map');

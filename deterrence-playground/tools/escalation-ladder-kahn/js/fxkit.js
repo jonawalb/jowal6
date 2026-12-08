@@ -50,14 +50,16 @@ export function replay(el, cls, delayMs = 0) {
   el.addEventListener('animationend', function done(e) { if (e.target === el) { el.classList.remove(cls); el.removeEventListener('animationend', done); } });
 }
 
-/** Dice roll: count the two-decimal roll up from 0 over ms, then settle on the element's real text.
- *  (It used to flicker random digits about 20 times a second, past the 3-flashes-a-second limit.) */
-export function tumble(el, ms = 450) {
+/** Dice roll: count the two-decimal roll up from 0 over ms (after delay), then settle on the element's real text.
+ *  (It used to flicker random digits about 20 times a second, past the 3-flashes-a-second limit. The roll is set
+ *  to 0.00 on the first frame, so it never shows its real value and then drops back to zero.) */
+export function tumble(el, ms = 450, delay = 0) {
   if (!el || reduced()) return;
-  const real = el.textContent, v = num(real), t0 = performance.now();
+  const real = el.textContent, v = num(real), t0 = performance.now() + delay;
   if (!Number.isFinite(v)) return;
+  el.textContent = (0).toFixed(2);
   const step = now => {
-    const u = Math.min(1, (now - t0) / ms);
+    const u = Math.max(0, Math.min(1, (now - t0) / ms));
     if (u >= 1 || !el.isConnected) { el.textContent = real; el.classList.remove('fx-tumbling'); return; }
     el.textContent = (v * (1 - Math.pow(1 - u, 3))).toFixed(2);
     requestAnimationFrame(step);

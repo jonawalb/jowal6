@@ -13,7 +13,13 @@ import { afterRender } from './fx.js';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byId = id => CRISES.find(c => c.id === id);
 const SEED = 163;   // default dice seed for model branches
-const state = { c: CRISES[0].id, s: 0, vs: '', rung: 0, m: '', p: [], b: [], seed: SEED };
+const state = { c: CRISES[0].id, s: 0, vs: '', rung: 0, m: '', p: [], b: [], seed: SEED, blind: false };
+// Blind play keeps the crisis out of the address bar: x = seed * 16 + (crisis index + a hash of the seed) mod 16, in
+// base 36, so the link replays but the crisis cannot be read off it at a glance.
+const PLAYABLE = Object.keys(CF);
+const sh = seed => Math.imul(seed, 2654435761) >>> 28;   // 0..15
+const blindCode = () => (state.seed * 16 + (PLAYABLE.indexOf(state.c) + sh(state.seed)) % 16).toString(36);
+const blindCrisis = x => { const n = parseInt(x, 36); return Number.isFinite(n) ? PLAYABLE[((n % 16) - sh(Math.floor(n / 16)) + 16) % 16] : undefined; };
 const peak = c => Math.max(...c.steps.map(s => s.rung));
 
 // ---- hash: #c=cuba&s=3&vs=kargil, or #c=cuba&m=play&p=0.2 (retry mode, option index per decision)
@@ -30,6 +36,8 @@ function parseChoices(id, str) {
 }
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
+  state.blind = !!(h.get('x') && blindCrisis(h.get('x')));
+  if (state.blind) { h.set('c', blindCrisis(h.get('x'))); h.set('m', 'play'); }
   state.m = h.get('m') === 'play' && CF[h.get('c')] ? 'play' : '';
   state.p = state.m ? parseChoices(h.get('c'), h.get('p')) : [];
   const departed = state.p.length && !CF[h.get('c')].decisions[state.p.length - 1].options[state.p[state.p.length - 1]].historical;
@@ -43,7 +51,7 @@ function readHash() {
 }
 function writeHash() {
   if (picking) return;  // no crisis chosen yet: keep the URL clean so a reload shows the picker again
-  const h = new URLSearchParams({ c: state.c });
+  const h = new URLSearchParams(state.m && state.blind ? { x: blindCode() } : { c: state.c });
   if (state.m) {
     h.set('m', 'play'); if (state.p.length) h.set('p', state.p.join('.'));
     if (state.b.length) h.set('b', state.b.join(''));
@@ -67,6 +75,7 @@ panel.innerHTML = `
     <div class="choices kl-crises" id="crises" role="group" aria-label="Choose a crisis">${CRISES.map(c =>
       `<button type="button" data-c="${c.id}" aria-pressed="false">${esc(c.short)}<small>${esc(c.years)}</small></button>`).join('')}</div>
     <button type="button" class="btn cf-entry" id="retry">Retry this crisis from the allied side</button>
+    <button type="button" class="btn cf-entry cf-blind" id="blind">Blind play: a random crisis, names and dates hidden</button>
     <p class="fine" id="retry-note" hidden></p>
   </div>
   <div class="sec cf" id="play" hidden></div>
@@ -133,26 +142,29 @@ function renderRungNote() {
 }
 
 function renderPlay() {
-  const c = byId(state.c), { me, hist } = play.render(c, state.p, state.b, state.seed);
+  const c = byId(state.c), { me, hist } = play.render(c, state.p, state.b, state.seed, state.blind);
   if (me.br) state.b = me.br.rounds.slice(1).map(r => r.mv);   // drop moves past the branch's end
-  const a = { crisis: asCrisis(me.rounds, 'Your run', 'Your run'), step: me.rounds.length - 1 };
-  const b = { crisis: asCrisis(hist.rounds, 'History', 'What happened'), step: -1 };
+  const B = play.live();   // blind and not yet over: hide the crisis list and the historical path
+  panel.classList.toggle('kl-blind', B);
+  const a = { crisis: asCrisis(me.rounds, 'Your run', 'Your run', B), step: me.rounds.length - 1 };
+  const b = B ? null : { crisis: asCrisis(hist.rounds, 'History', 'What happened'), step: -1 };
   markLadder(document.getElementById('ladder'), me.rounds.length ? a : null, b, state.rung);
   pathChart(document.getElementById('path'), a, b);
-  document.getElementById('path-legend').innerHTML = `<span><i></i>Your run</span><span><i class="b"></i>What happened (${esc(c.name)})</span>`;
-  document.getElementById('summary').innerHTML = `<b>${esc(c.name)}: retry from the allied side.</b> You play ${esc(CF[c.id].player)}. Blue marks your path; orange marks what happened.`;
+  document.getElementById('path-legend').innerHTML = `<span><i></i>Your run</span>` + (B ? '' : `<span><i class="b"></i>What happened (${esc(c.name)})</span>`);
+  document.getElementById('summary').innerHTML = B ? '<b>Blind play.</b> The crisis, its names and its dates stay hidden until the run ends; the historical path appears in the debrief. Blue marks your path.'
+    : `<b>${esc(c.name)}: retry from the allied side.</b> You play ${esc(CF[c.id].player)}. Blue marks your path; orange marks what happened.`;
 }
 
 function render() { render0(); afterRender(state); }
 function render0() {
   const inPlay = !!state.m && !!CF[state.c];
-  if (!inPlay) state.m = '';
+  if (!inPlay) { state.m = ''; state.blind = false; panel.classList.remove('kl-blind'); }
   panel.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === state.c));
   panel.querySelectorAll('.kl-hist').forEach(x => { x.hidden = inPlay; });
   document.getElementById('play').hidden = !inPlay;
   document.getElementById('model-card').hidden = !inPlay;
   const retry = document.getElementById('retry'), note = document.getElementById('retry-note');
-  retry.hidden = inPlay; retry.disabled = !CF[state.c];
+  retry.hidden = inPlay; retry.disabled = !CF[state.c]; document.getElementById('blind').hidden = inPlay;
   note.hidden = inPlay || !!CF[state.c]; note.textContent = EXCLUDED[state.c] || '';
   if (inPlay) { renderPlay(); writeHash(); return; }
   const a = { crisis: byId(state.c), step: state.s }, b = state.vs ? { crisis: byId(state.vs), step: -1 } : null;
@@ -169,11 +181,21 @@ function set(p) { Object.assign(state, p); render(); }
 panel.querySelector('#crises').addEventListener('click', e => {
   const b = e.target.closest('[data-c]'); if (!b) return;
   play.reset();
-  if (state.m && CF[b.dataset.c]) set({ c: b.dataset.c, p: [], b: [], vs: '' });
-  else set({ c: b.dataset.c, s: 0, m: '', p: [], b: [], vs: state.vs === b.dataset.c ? '' : state.vs });
+  if (state.m && CF[b.dataset.c]) set({ c: b.dataset.c, p: [], b: [], vs: '', blind: false });
+  else set({ c: b.dataset.c, s: 0, m: '', p: [], b: [], vs: state.vs === b.dataset.c ? '' : state.vs, blind: false });
 });
-const startPlay = () => { play.reset(); set({ m: 'play', p: [], b: [], vs: '', rung: 0 }); document.getElementById('panel').scrollIntoView({ block: 'start' }); };
+// Each new retry draws fresh dice (and so a fresh hidden opponent type); the seed stays in the URL for replays.
+const newSeed = () => 1 + Math.floor(Math.random() * 999998);
+const startPlay = () => { play.reset(); set({ m: 'play', p: [], b: [], vs: '', rung: 0, blind: false, seed: newSeed() }); document.getElementById('panel').scrollIntoView({ block: 'start' }); };
 document.getElementById('retry').onclick = startPlay;
+// Blind play: a fresh seed picks the crisis and the dice.
+const startBlind = () => {
+  const seed = newSeed();
+  if (picking) showPicker(false);
+  play.reset(); set({ c: PLAYABLE[seed % PLAYABLE.length], m: 'play', p: [], b: [], vs: '', rung: 0, seed, blind: true });
+  document.getElementById('panel').scrollIntoView({ block: 'start' });
+};
+document.getElementById('blind').onclick = startBlind;
 panel.addEventListener('click', e => { if (e.target.closest('[data-retry]')) startPlay(); });
 const play = createPlay({
   root: document.getElementById('play'), srcLinks,
@@ -181,7 +203,7 @@ const play = createPlay({
   onMove: mv => { if (mv) state.b = [...state.b, mv]; render(); if (mv) document.querySelector('.cf-log li.now')?.scrollIntoView({ block: 'nearest' }); },
   onReseed: () => set({ seed: 1 + Math.floor(Math.random() * 999998) }),
   onRestart: () => set({ p: [], b: [] }),
-  onLeave: () => set({ m: '', p: [], b: [], s: byId(state.c).steps.length - 1 }),
+  onLeave: () => set({ m: '', p: [], b: [], s: byId(state.c).steps.length - 1, blind: false }),
 });
 mountEditor(document.getElementById('model-edit'), () => render());
 panel.addEventListener('click', e => {
@@ -216,6 +238,12 @@ document.getElementById('cf-excluded').innerHTML = Object.entries(EXCLUDED).map(
     B.resp.map((g, gi) => g.map((r, mi) => `<tr><td>${bands[gi]}, ${mv[mi]}</td>${r.map(x => `<td class="num">${f(x)}</td>`).join('')}</tr>`).join('')).join('')}</tbody>`;
   document.getElementById('cf-br-params').textContent = `Rungs moved by your de-escalate / hold / escalate / major move: ${B.shift.map(sg).join(' / ')}. By the opponent's back down / hold / match / escalate: ${B.rshift.map(sg).join(' / ')}. Settlement chance per round when either side softens: ${B.settle.map(f).join(' / ')} by band, plus ${f(B.settleBoth)} when both soften; otherwise ${f(B.settleBase)}. War lock-in chance per round at rung 12 or higher: ${f(B.war)}. Rounds: ${B.rounds}.`;
 }
+{
+  const T = DEFAULTS.br.types, mv = ['de-escalate', 'hold', 'escalate one step', 'major escalation'];
+  document.getElementById('cf-type-table').innerHTML = `<thead><tr><th>Type, your move</th><th>Backs down</th><th>Holds</th><th>Matches</th><th>Escalates</th></tr></thead><tbody>${
+    Object.values(T).map(t => t.tilt.map((r, mi) => `<tr><td>${t.name}, ${mv[mi]}</td>${r.map(x => `<td class="num">×${x}</td>`).join('')}</tr>`).join('')).join('')}</tbody>
+    <tfoot>${Object.values(T).map(t => `<tr><td colspan="5">${t.name}: settlement chance ×${t.sYou} when only you soften, ×${t.sIt} when it backs down; presses a concession by ${t.press} rung${t.press === 1 ? '' : 's'}</td></tr>`).join('')}</tfoot>`;
+}
 document.getElementById('kahn-src').innerHTML = `<a href="${KAHN_SRC.url}" target="_blank" rel="noopener">${esc(KAHN_SRC.cite)}</a>`;
 const cfSrc = Object.values(CF).flatMap(x => x.decisions.flatMap(d => d.options.flatMap(o => o.src)));
 const used = new Set([...CRISES.flatMap(c => c.steps.flatMap(s => s.src)), ...CRITIQUES.flatMap(k => k.src), ...cfSrc]);
@@ -232,7 +260,8 @@ new ResizeObserver(() => { const w = document.querySelector('.kl-path').clientWi
 addEventListener('hashchange', () => { play.reset(); readHash(); render(); });
 // ---- crisis picker: shown first unless the link already names a crisis
 const pick = document.getElementById('pick');
-let picking = !byId(new URLSearchParams(location.hash.slice(1)).get('c'));
+const named = () => { const h = new URLSearchParams(location.hash.slice(1)); return !!byId(h.get('c')) || !!(h.get('x') && blindCrisis(h.get('x'))); };
+let picking = !named();
 pick.querySelector('#pick-grid').innerHTML = CRISES.map(c => `<button type="button" class="kl-pick-card" data-pick="${c.id}">
   <span class="kl-pick-y">${esc(c.years)}</span><b>${esc(c.name)}</b><span>${esc(c.summary)}</span></button>`).join('');
 function showPicker(on) {
@@ -244,10 +273,11 @@ pick.addEventListener('click', e => {
   showPicker(false); set({ c: b.dataset.pick, s: 0 }); scrollTo({ top: 0 });
 });
 document.getElementById('change-crisis').onclick = () => { showPicker(true); scrollTo({ top: 0 }); };
-addEventListener('hashchange', () => { if (picking && byId(new URLSearchParams(location.hash.slice(1)).get('c'))) showPicker(false); });
+addEventListener('hashchange', () => { if (picking && named()) showPicker(false); });
+document.getElementById('pick-blind').onclick = startBlind;
 const startLesson = mountLesson(pick, {
   state: () => state, set,
-  begin: () => { if (picking) showPicker(false); play.reset(); set({ c: 'cuba', s: 0, vs: '', rung: 0, m: '', p: [], b: [], seed: SEED }); scrollTo({ top: 0 }); },
+  begin: () => { if (picking) showPicker(false); play.reset(); set({ c: 'cuba', s: 0, vs: '', rung: 0, m: '', p: [], b: [], seed: SEED, blind: false }); scrollTo({ top: 0 }); },
 });
 document.getElementById('start-tour').onclick = () => startLesson();
 

@@ -123,7 +123,7 @@ export function afterRender(state) {
     if (logN && (!last || logN > last.logN)) {
       const li = log[logN - 1];
       replay(li, 'fx-rise');
-      li.querySelectorAll('.cf-roll').forEach((r, i) => setTimeout(() => tumble(r, T ? 560 : 420), i * 140));
+      li.querySelectorAll('.cf-roll').forEach((r, i) => tumble(r, T ? 560 : 420, i * 140));
       if (last && cur > last.cur) setTimeout(() => shake(li), 520);
     }
     body = [state.p.join('.'), state.b.join(''), play.querySelector('.cf-body > *')?.className || ''].join('|');

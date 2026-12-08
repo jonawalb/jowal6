@@ -18,6 +18,7 @@ export const SHEET = {
     ['Click a rung', 'See which crises in this tool reached that rung.'],
     ['Retry from the allied side', 'Play the crisis: choose among options that were really on the table.'],
     ['Run 1,000 futures', 'After you leave the record, replay the branch 1,000 times to see odds instead of one roll.'],
+    ['Blind play', 'Play a random crisis with names and dates hidden, so you decide without hindsight. All is revealed in the debrief.'],
     ['Edit the model', 'Change any of the notional numbers behind the outcome bar.'],
     ['Esc', 'Leave the tutorial or close this sheet.'],
   ],
@@ -26,6 +27,7 @@ export const SHEET = {
     'Climbing is easier than coming down: higher on the ladder, the model slides toward war faster than it slides back.',
     'A choice that is itself a deal (a pledge, a trade) pulls the odds toward settlement; one that leaves the dispute open pulls them toward standoff.',
     'Leaving the record hands the crisis to dice. One branch is one roll; "Run 1,000 futures" shows how often a policy ends badly.',
+    'In a branch the opponent is secretly resolute, bluffing or cautious. Conceding to resolve invites a push; pushing a cautious opponent starts a spiral. Read it from its moves; the debrief shows how well you did.',
     'Real crises jump, stall and come back down. A U-2 shot down over Cuba was a step nobody ordered. The ladder\'s neat climb hides that.',
   ],
   terms: [
@@ -78,12 +80,12 @@ function steps(api) {
     { title: 'What your choice did',
       target: () => $('.cf-rev .kl-rq') || $('.cf-rev'),
       body: () => ($('.cf-off')
-        ? 'You <b>left the record</b>: you picked something that did not happen. From now on the crisis is a model branch, not history. Each round the Soviet response is a roll of dice on a notional table, shown with its chance. The <b>seed</b> fixes the dice, so a shared link replays the same rolls.'
+        ? 'You <b>left the record</b>: you picked something that did not happen. From now on the crisis is a model branch, not history. Each round the Soviet response is a roll of dice on a notional table, tilted by a hidden type (resolute, bluffing or cautious) that you read from its moves. The <b>seed</b> fixes the dice, so a shared link replays the same rolls.'
         : 'You chose what Kennedy did. The crisis moves to the rung of the historical step, and the line under it shows the chance of "war or worse" before and after your choice.')
         + ' Below are all the options with their sources.' },
     { title: 'The one idea that wins',
       target: () => $('.cf-body'),
-      body: 'In this model, every rung you jump in one move adds risk, and stepping down earns relief. High on the ladder the slide toward war is faster than the slide back, because escalating is easier than de-escalating. Small steps and offers of a deal keep the right end of the bar short.',
+      body: 'In this model, every rung you jump in one move adds risk, and stepping down earns relief. High on the ladder the slide toward war is faster than the slide back, because escalating is easier than de-escalating. Small steps and offers of a deal keep the right end of the bar short. In a branch, though, a concession to a resolute opponent invites a push, so read it before you give way.',
       do: 'Keep choosing (press the button under the options, then decide again) until the run ends.',
       wait: 'It moves on when your run ends. You can skip.',
       done: () => !!$('.cf-end') },

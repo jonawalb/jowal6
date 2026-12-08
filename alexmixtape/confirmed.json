@@ -700,7 +700,7 @@
 "src": "Store website or menu",
 "phone": "(508) 347-2231",
 "ev": "stock",
-"checked": "Nov 30, 2026"
+"checked": "Dec 7, 2026"
 },
 {
 "name": "Brookline Wine & Spirits",
@@ -882,7 +882,7 @@
 "lng": -70.94019,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 64 on hand",
+"price": "$22.99 4-pack · about 36 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1704",
 "fl": [
 "Grape"
@@ -890,7 +890,7 @@
 "src": "Total Wine stock",
 "phone": "(978) 739-1415",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Dedham)",
@@ -901,7 +901,7 @@
 "lng": -71.17839,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 12 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1708",
 "fl": [
 "Grape"
@@ -909,7 +909,7 @@
 "src": "Total Wine stock",
 "phone": "(781) 613-0500",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Everett)",
@@ -928,7 +928,7 @@
 "src": "Total Wine stock",
 "phone": "(617) 315-4855",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Burlington)",
@@ -938,8 +938,8 @@
 "lat": 42.48405,
 "lng": -71.18698,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 7 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1705",
 "fl": [
 "Grape"
@@ -947,7 +947,7 @@
 "src": "Total Wine stock",
 "phone": "(781) 565-6521",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Alexandria)",
@@ -958,7 +958,7 @@
 "lng": -77.05005,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 120 on hand",
+"price": "$22.99 4-pack · about 99 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=221",
 "fl": [
 "Grape"
@@ -966,7 +966,7 @@
 "src": "Total Wine stock",
 "phone": "(571) 257-2168",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (McLean)",
@@ -977,7 +977,7 @@
 "lng": -77.1792,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 108 on hand",
+"price": "$22.99 4-pack · about 92 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=205",
 "fl": [
 "Grape"
@@ -985,7 +985,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 749-0011",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Fairfax)",
@@ -1004,7 +1004,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 817-1177",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Alexandria)",
@@ -1023,7 +1023,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 941-1133",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Springfield)",
@@ -1042,7 +1042,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 912-9387",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Sterling)",
@@ -1053,7 +1053,7 @@
 "lng": -77.39949,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 17 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=204",
 "fl": [
 "Grape"
@@ -1061,7 +1061,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 433-0522",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Fairfax)",
@@ -1072,7 +1072,7 @@
 "lng": -77.2711,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 13 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 12 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=214",
 "fl": [
 "Grape"
@@ -1080,7 +1080,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 250-0604",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Reston)",
@@ -1099,7 +1099,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 707-9101",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Arlington)",
@@ -1109,8 +1109,8 @@
 "lat": 38.88021,
 "lng": -77.11499,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 4 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=216",
 "fl": [
 "Grape"
@@ -1118,7 +1118,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 516-2810",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Fredericksburg)",
@@ -1129,7 +1129,7 @@
 "lng": -77.5077,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 76 on hand",
+"price": "$22.99 4-pack · about 53 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=208",
 "fl": [
 "Grape"
@@ -1137,7 +1137,7 @@
 "src": "Total Wine stock",
 "phone": "(540) 785-6737",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Knoxville)",
@@ -1148,7 +1148,7 @@
 "lng": -84.16074,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 1567 on hand",
+"price": "$22.99 4-pack · about 438 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=2001",
 "fl": [
 "Grape"
@@ -1156,7 +1156,7 @@
 "src": "Total Wine stock",
 "phone": "(865) 672-5100",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Brentwood)",
@@ -1167,7 +1167,7 @@
 "lng": -86.78994,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 333 on hand",
+"price": "$22.99 4-pack · about 232 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=2002",
 "fl": [
 "Grape"
@@ -1175,7 +1175,7 @@
 "src": "Total Wine stock",
 "phone": "(615) 823-2504",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Xül taproom (5th Ave)",
@@ -1212,7 +1212,7 @@
 "lng": -78.58321,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 20 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=608",
 "fl": [
 "Grape"
@@ -1220,7 +1220,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 235-0000",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Richmond (Robious Hall))",
@@ -1231,7 +1231,7 @@
 "lng": -77.58011,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 22 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 34 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=206",
 "fl": [
 "Grape"
@@ -1239,7 +1239,7 @@
 "src": "Total Wine stock",
 "phone": "(804) 323-5866",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Virginia Beach)",
@@ -1250,7 +1250,7 @@
 "lng": -76.02419,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 84 on hand",
+"price": "$22.99 4-pack · about 36 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=210",
 "fl": [
 "Grape"
@@ -1258,7 +1258,7 @@
 "src": "Total Wine stock",
 "phone": "(757) 428-6998",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Norfolk)",
@@ -1269,7 +1269,7 @@
 "lng": -76.29329,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 38 on hand",
+"price": "$22.99 4-pack · about 26 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=213",
 "fl": [
 "Grape"
@@ -1277,7 +1277,7 @@
 "src": "Total Wine stock",
 "phone": "(757) 623-6108",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Newport News)",
@@ -1288,7 +1288,7 @@
 "lng": -76.51648,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 44 on hand",
+"price": "$22.99 4-pack · about 20 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=217",
 "fl": [
 "Grape"
@@ -1296,7 +1296,7 @@
 "src": "Total Wine stock",
 "phone": "(757) 886-5390",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Apex)",
@@ -1307,7 +1307,7 @@
 "lng": -78.8884629,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 76 on hand",
+"price": "$22.99 4-pack · about 68 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=616",
 "fl": [
 "Grape"
@@ -1315,7 +1315,7 @@
 "src": "Total Wine stock",
 "phone": "(984) 246-4200",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Cornelius)",
@@ -1326,7 +1326,7 @@
 "lng": -80.87861,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 26 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 101 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=609",
 "fl": [
 "Grape"
@@ -1334,7 +1334,7 @@
 "src": "Total Wine stock",
 "phone": "(704) 895-6115",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Durham)",
@@ -1345,7 +1345,7 @@
 "lng": -78.98847,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 40 on hand",
+"price": "$22.99 4-pack · about 36 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=610",
 "fl": [
 "Grape"
@@ -1353,7 +1353,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 489-5082",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Wilmington)",
@@ -1364,7 +1364,7 @@
 "lng": -77.8268,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 56 on hand",
+"price": "$22.99 4-pack · about 44 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=615",
 "fl": [
 "Grape"
@@ -1372,7 +1372,7 @@
 "src": "Total Wine stock",
 "phone": "(910) 239-3259",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Raleigh (Brier Creek))",
@@ -1383,7 +1383,7 @@
 "lng": -78.7859,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 51 on hand",
+"price": "$22.99 4-pack · about 47 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=607",
 "fl": [
 "Grape"
@@ -1391,7 +1391,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 293-0362",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Winston-Salem)",
@@ -1402,7 +1402,7 @@
 "lng": -80.28798,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 76 on hand",
+"price": "$22.99 4-pack · about 68 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=604",
 "fl": [
 "Grape"
@@ -1410,7 +1410,7 @@
 "src": "Total Wine stock",
 "phone": "(336) 245-0388",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Charlotte (Ballantyne))",
@@ -1421,7 +1421,7 @@
 "lng": -80.77239,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 63 on hand",
+"price": "$22.99 4-pack · about 87 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=613",
 "fl": [
 "Grape"
@@ -1429,7 +1429,7 @@
 "src": "Total Wine stock",
 "phone": "(704) 841-1212",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Richmond (Westland Plaza))",
@@ -1440,7 +1440,7 @@
 "lng": -77.53405,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 13 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=207",
 "fl": [
 "Grape"
@@ -1448,7 +1448,7 @@
 "src": "Total Wine stock",
 "phone": "(804) 935-7750",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Cary)",
@@ -1459,7 +1459,7 @@
 "lng": -78.73783,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 112 on hand",
+"price": "$22.99 4-pack · about 92 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=606",
 "fl": [
 "Grape"
@@ -1467,7 +1467,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 235-3322",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Short Pump)",
@@ -1478,7 +1478,7 @@
 "lng": -77.61496,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 91 on hand",
+"price": "$22.99 4-pack · about 75 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=220",
 "fl": [
 "Grape"
@@ -1486,7 +1486,7 @@
 "src": "Total Wine stock",
 "phone": "(804) 253-0012",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Greensboro (Battleground))",
@@ -1497,7 +1497,7 @@
 "lng": -79.83521,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 62 on hand",
+"price": "$22.99 4-pack · about 38 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=602",
 "fl": [
 "Grape"
@@ -1505,7 +1505,7 @@
 "src": "Total Wine stock",
 "phone": "(336) 235-0400",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Raleigh (North Hills))",
@@ -1516,7 +1516,7 @@
 "lng": -78.6436,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 32 on hand",
+"price": "$22.99 4-pack · about 18 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=611",
 "fl": [
 "Grape"
@@ -1524,7 +1524,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 232-2580",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Charlotte (Rivergate))",
@@ -1535,7 +1535,7 @@
 "lng": -80.9868484,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 12 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 96 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=617",
 "fl": [
 "Grape"
@@ -1543,7 +1543,7 @@
 "src": "Total Wine stock",
 "phone": "(980) 985-0111",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Greensboro (Wendover))",
@@ -1554,7 +1554,7 @@
 "lng": -79.905219,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 10 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 9 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=603",
 "fl": [
 "Grape"
@@ -1562,7 +1562,7 @@
 "src": "Total Wine stock",
 "phone": "(336) 235-2323",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Chesapeake)",
@@ -1581,7 +1581,7 @@
 "src": "Total Wine stock",
 "phone": "(757) 420-6404",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Charlotte (Myers Park))",
@@ -1592,7 +1592,7 @@
 "lng": -80.84903,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 68 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=605",
 "fl": [
 "Grape"
@@ -1600,7 +1600,7 @@
 "src": "Total Wine stock",
 "phone": "(704) 295-9292",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Xül taproom (Nations)",
@@ -2414,8 +2414,8 @@
 "lat": 32.28612,
 "lng": -110.97665,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1001",
 "fl": [
 "Grape"
@@ -2423,7 +2423,7 @@
 "src": "Total Wine stock",
 "phone": "(520) 887-0174",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Tempe (Emerald Center))",
@@ -2433,8 +2433,8 @@
 "lat": 33.33697,
 "lng": -111.97041,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 14 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1004",
 "fl": [
 "Grape"
@@ -2442,7 +2442,7 @@
 "src": "Total Wine stock",
 "phone": "(480) 753-4225",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Gilbert)",
@@ -2453,7 +2453,7 @@
 "lng": -111.74274,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 47 on hand",
+"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1005",
 "fl": [
 "Grape"
@@ -2461,7 +2461,7 @@
 "src": "Total Wine stock",
 "phone": "(480) 786-0270",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Scottsdale)",
@@ -2472,7 +2472,7 @@
 "lng": -111.9278,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 36 on hand",
+"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1007",
 "fl": [
 "Grape"
@@ -2480,7 +2480,7 @@
 "src": "Total Wine stock",
 "phone": "(480) 308-0271",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Goodyear)",
@@ -2491,7 +2491,7 @@
 "lng": -112.36125,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 72 on hand",
+"price": "$22.99 4-pack · about 58 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1008",
 "fl": [
 "Grape"
@@ -2499,7 +2499,7 @@
 "src": "Total Wine stock",
 "phone": "(623) 547-2109",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Tucson (Park Place Mall))",
@@ -2510,7 +2510,7 @@
 "lng": -110.86451,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 23 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 1 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1009",
 "fl": [
 "Grape"
@@ -2518,7 +2518,7 @@
 "src": "Total Wine stock",
 "phone": "(520) 745-0540",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Tempe (Tempe Marketplace))",
@@ -2528,8 +2528,8 @@
 "lat": 33.43038,
 "lng": -111.90159,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 36 on hand",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1010",
 "fl": [
 "Grape"
@@ -2537,7 +2537,7 @@
 "src": "Total Wine stock",
 "phone": "(480) 967-0313",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Prescott)",
@@ -2548,7 +2548,7 @@
 "lng": -112.43392,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 56 on hand",
+"price": "$22.99 4-pack · about 44 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1012",
 "fl": [
 "Grape"
@@ -2556,7 +2556,7 @@
 "src": "Total Wine stock",
 "phone": "(928) 237-5430",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Surprise)",
@@ -2575,7 +2575,7 @@
 "src": "Total Wine stock",
 "phone": "(623) 565-8237",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Mesa)",
@@ -2586,7 +2586,7 @@
 "lng": -111.60161,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 15 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1014",
 "fl": [
 "Grape"
@@ -2594,7 +2594,7 @@
 "src": "Total Wine stock",
 "phone": "(623) 306-7300",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Bloomington)",
@@ -2605,7 +2605,7 @@
 "lng": -93.33142,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 25 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 22 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1601",
 "fl": [
 "Grape"
@@ -2613,7 +2613,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 835-6063",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Roseville (Rosedale))",
@@ -2632,7 +2632,7 @@
 "src": "Total Wine stock",
 "phone": "(651) 636-4157",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Burnsville)",
@@ -2643,7 +2643,7 @@
 "lng": -93.28949,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 32 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1603",
 "fl": [
 "Grape"
@@ -2651,7 +2651,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 435-7555",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Woodbury)",
@@ -2662,7 +2662,7 @@
 "lng": -92.95912,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 44 on hand",
+"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1604",
 "fl": [
 "Grape"
@@ -2670,7 +2670,7 @@
 "src": "Total Wine stock",
 "phone": "(651) 735-0910",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Maple Grove)",
@@ -2681,7 +2681,7 @@
 "lng": -93.443,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 4 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 16 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1605",
 "fl": [
 "Grape"
@@ -2689,7 +2689,7 @@
 "src": "Total Wine stock",
 "phone": "(763) 488-3300",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Chanhassen)",
@@ -2708,7 +2708,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 934-6484",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Eagan)",
@@ -2719,7 +2719,7 @@
 "lng": -93.16816,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 32 on hand",
+"price": "$22.99 4-pack · about 30 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1607",
 "fl": [
 "Grape"
@@ -2727,7 +2727,7 @@
 "src": "Total Wine stock",
 "phone": "(651) 452-0499",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Minnetonka)",
@@ -2738,7 +2738,7 @@
 "lng": -93.45709,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 60 on hand",
+"price": "$22.99 4-pack · about 47 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1608",
 "fl": [
 "Grape"
@@ -2746,7 +2746,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 545-2754",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Coon Rapids)",
@@ -2757,7 +2757,7 @@
 "lng": -93.35296,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 57 on hand",
+"price": "$22.99 4-pack · about 39 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1609",
 "fl": [
 "Grape"
@@ -2765,7 +2765,7 @@
 "src": "Total Wine stock",
 "phone": "(763) 515-1057",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (St. Louis Park)",
@@ -2776,7 +2776,7 @@
 "lng": -93.38279,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 20 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 12 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1610",
 "fl": [
 "Grape"
@@ -2784,7 +2784,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 521-3990",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Rochester)",
@@ -2803,7 +2803,7 @@
 "src": "Total Wine stock",
 "phone": "(507) 701-0111",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Brookfield)",
@@ -2814,7 +2814,7 @@
 "lng": -88.12838,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 62 on hand",
+"price": "$22.99 4-pack · about 93 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1901",
 "fl": [
 "Grape"
@@ -2822,7 +2822,7 @@
 "src": "Total Wine stock",
 "phone": "(262) 786-1520",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Madison)",
@@ -2833,7 +2833,7 @@
 "lng": -89.50551,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 77 on hand",
+"price": "$22.99 4-pack · about 64 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1902",
 "fl": [
 "Grape"
@@ -2841,7 +2841,7 @@
 "src": "Total Wine stock",
 "phone": "(608) 821-0743",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Greenfield)",
@@ -2852,7 +2852,7 @@
 "lng": -88.02174,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 68 on hand",
+"price": "$22.99 4-pack · about 118 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1903",
 "fl": [
 "Grape"
@@ -2860,7 +2860,7 @@
 "src": "Total Wine stock",
 "phone": "(414) 425-7373",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Glendale (Bayshore))",
@@ -2871,7 +2871,7 @@
 "lng": -87.91369,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 86 on hand",
+"price": "$22.99 4-pack · about 76 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1904",
 "fl": [
 "Grape"
@@ -2879,7 +2879,7 @@
 "src": "Total Wine stock",
 "phone": "(414) 395-2350",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Appleton)",
@@ -2890,7 +2890,7 @@
 "lng": -88.47879,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 76 on hand",
+"price": "$22.99 4-pack · about 48 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1905",
 "fl": [
 "Grape"
@@ -2898,7 +2898,7 @@
 "src": "Total Wine stock",
 "phone": "(920) 714-3300",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Columbia)",
@@ -2909,7 +2909,7 @@
 "lng": -81.15848,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 162 on hand",
+"price": "$22.99 4-pack · about 99 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=701",
 "fl": [
 "Grape"
@@ -2917,7 +2917,7 @@
 "src": "Total Wine stock",
 "phone": "(803) 407-3737",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Charleston)",
@@ -2928,7 +2928,7 @@
 "lng": -80.01705,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 243 on hand",
+"price": "$22.99 4-pack · about 199 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=702",
 "fl": [
 "Grape"
@@ -2936,7 +2936,7 @@
 "src": "Total Wine stock",
 "phone": "(843) 763-7034",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Greenville)",
@@ -2947,7 +2947,7 @@
 "lng": -82.29541,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 167 on hand",
+"price": "$22.99 4-pack · about 114 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=703",
 "fl": [
 "Grape"
@@ -2955,7 +2955,7 @@
 "src": "Total Wine stock",
 "phone": "(864) 288-4575",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Myrtle Beach)",
@@ -2966,7 +2966,7 @@
 "lng": -78.913,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 461 on hand",
+"price": "$22.99 4-pack · about 346 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=704",
 "fl": [
 "Grape"
@@ -2974,7 +2974,7 @@
 "src": "Total Wine stock",
 "phone": "(843) 353-5904",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Mount Pleasant)",
@@ -2985,7 +2985,7 @@
 "lng": -79.84296,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 130 on hand",
+"price": "$22.99 4-pack · about 112 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=705",
 "fl": [
 "Grape"
@@ -2993,7 +2993,7 @@
 "src": "Total Wine stock",
 "phone": "(843) 375-8999",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Tampa)",
@@ -3004,7 +3004,7 @@
 "lng": -82.50615,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 43 on hand",
+"price": "$22.99 4-pack · about 22 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=901",
 "fl": [
 "Grape"
@@ -3012,7 +3012,7 @@
 "src": "Total Wine stock",
 "phone": "(813) 350-9601",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Fort Myers)",
@@ -3023,7 +3023,7 @@
 "lng": -81.86959,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 35 on hand",
+"price": "$22.99 4-pack · about 15 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=902",
 "fl": [
 "Grape"
@@ -3031,7 +3031,7 @@
 "src": "Total Wine stock",
 "phone": "(239) 432-0510",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Palm Beach Gardens)",
@@ -3042,7 +3042,7 @@
 "lng": -80.09322,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 19 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=903",
 "fl": [
 "Grape"
@@ -3050,7 +3050,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 622-7340",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Fort Lauderdale)",
@@ -3061,7 +3061,7 @@
 "lng": -80.12921,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 40 on hand",
+"price": "$22.99 4-pack · about 36 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=904",
 "fl": [
 "Grape"
@@ -3069,7 +3069,7 @@
 "src": "Total Wine stock",
 "phone": "(954) 828-9463",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Boca Raton)",
@@ -3088,7 +3088,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 391-1281",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Boynton Beach)",
@@ -3099,7 +3099,7 @@
 "lng": -80.08972,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 27 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=906",
 "fl": [
 "Grape"
@@ -3107,7 +3107,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 731-5411",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Jacksonville (Town Center))",
@@ -3118,7 +3118,7 @@
 "lng": -81.52706,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 319 on hand",
+"price": "$22.99 4-pack · about 278 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=907",
 "fl": [
 "Grape"
@@ -3126,7 +3126,7 @@
 "src": "Total Wine stock",
 "phone": "(904) 998-1740",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Naples)",
@@ -3137,7 +3137,7 @@
 "lng": -81.77032,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 70 on hand",
+"price": "$22.99 4-pack · about 3 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=908",
 "fl": [
 "Grape"
@@ -3145,7 +3145,7 @@
 "src": "Total Wine stock",
 "phone": "(239) 649-4979",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Orlando (Colonial Plaza))",
@@ -3156,7 +3156,7 @@
 "lng": -81.34862,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 276 on hand",
+"price": "$22.99 4-pack · about 240 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=909",
 "fl": [
 "Grape"
@@ -3164,7 +3164,7 @@
 "src": "Total Wine stock",
 "phone": "(407) 894-6553",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Clearwater)",
@@ -3183,7 +3183,7 @@
 "src": "Total Wine stock",
 "phone": "(727) 431-1010",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (North Miami)",
@@ -3202,7 +3202,7 @@
 "src": "Total Wine stock",
 "phone": "(305) 354-3270",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (St. Petersburg)",
@@ -3212,8 +3212,8 @@
 "lat": 27.81669,
 "lng": -82.75604,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 7 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=913",
 "fl": [
 "Grape"
@@ -3221,7 +3221,7 @@
 "src": "Total Wine stock",
 "phone": "(727) 544-6018",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (University Park (Sarasota))",
@@ -3232,7 +3232,7 @@
 "lng": -82.45403,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 170 on hand",
+"price": "$22.99 4-pack · about 98 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=914",
 "fl": [
 "Grape"
@@ -3240,7 +3240,7 @@
 "src": "Total Wine stock",
 "phone": "(941) 351-7895",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Pembroke Pines)",
@@ -3251,7 +3251,7 @@
 "lng": -80.35743,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 16 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 12 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=915",
 "fl": [
 "Grape"
@@ -3259,7 +3259,7 @@
 "src": "Total Wine stock",
 "phone": "(954) 437-5557",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Stuart)",
@@ -3270,7 +3270,7 @@
 "lng": -80.27023,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 32 on hand",
+"price": "$22.99 4-pack · about 27 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=916",
 "fl": [
 "Grape"
@@ -3278,7 +3278,7 @@
 "src": "Total Wine stock",
 "phone": "(772) 692-1530",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Wellington)",
@@ -3289,7 +3289,7 @@
 "lng": -80.2008,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 41 on hand",
+"price": "$22.99 4-pack · about 33 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=917",
 "fl": [
 "Grape"
@@ -3297,7 +3297,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 795-9229",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Miami (Pinecrest))",
@@ -3316,7 +3316,7 @@
 "src": "Total Wine stock",
 "phone": "(305) 971-7615",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Plantation)",
@@ -3335,7 +3335,7 @@
 "src": "Total Wine stock",
 "phone": "",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Orlando (Millenia))",
@@ -3346,7 +3346,7 @@
 "lng": -81.42747,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 464 on hand",
+"price": "$22.99 4-pack · about 422 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=920",
 "fl": [
 "Grape"
@@ -3354,7 +3354,7 @@
 "src": "Total Wine stock",
 "phone": "(407) 352-6330",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Melbourne (Viera))",
@@ -3365,7 +3365,7 @@
 "lng": -80.72776,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 104 on hand",
+"price": "$22.99 4-pack · about 73 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=921",
 "fl": [
 "Grape"
@@ -3373,7 +3373,7 @@
 "src": "Total Wine stock",
 "phone": "(321) 637-9844",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Kendall)",
@@ -3392,7 +3392,7 @@
 "src": "Total Wine stock",
 "phone": "(305) 630-3790",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Daytona Beach)",
@@ -3403,7 +3403,7 @@
 "lng": -81.08288,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 118 on hand",
+"price": "$22.99 4-pack · about 61 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=923",
 "fl": [
 "Grape"
@@ -3411,7 +3411,7 @@
 "src": "Total Wine stock",
 "phone": "(386) 947-9310",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (South Sarasota)",
@@ -3421,8 +3421,8 @@
 "lat": 27.23056,
 "lng": -82.49621,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 11 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=924",
 "fl": [
 "Grape"
@@ -3430,7 +3430,7 @@
 "src": "Total Wine stock",
 "phone": "(941) 918-8075",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Altamonte Springs)",
@@ -3441,7 +3441,7 @@
 "lng": -81.38488,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 295 on hand",
+"price": "$22.99 4-pack · about 245 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=925",
 "fl": [
 "Grape"
@@ -3449,7 +3449,7 @@
 "src": "Total Wine stock",
 "phone": "(407) 262-0549",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Miami Beach)",
@@ -3459,8 +3459,8 @@
 "lat": 25.77485,
 "lng": -80.13992,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=926",
 "fl": [
 "Grape"
@@ -3468,7 +3468,7 @@
 "src": "Total Wine stock",
 "phone": "(786) 276-6545",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Coral Springs)",
@@ -3479,7 +3479,7 @@
 "lng": -80.2507,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 32 on hand",
+"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=927",
 "fl": [
 "Grape"
@@ -3487,7 +3487,7 @@
 "src": "Total Wine stock",
 "phone": "(954) 227-7093",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Brandon)",
@@ -3498,7 +3498,7 @@
 "lng": -82.32568,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 72 on hand",
+"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=928",
 "fl": [
 "Grape"
@@ -3506,7 +3506,7 @@
 "src": "Total Wine stock",
 "phone": "(813) 657-0001",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Gainesville)",
@@ -3517,7 +3517,7 @@
 "lng": -82.38252,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 114 on hand",
+"price": "$22.99 4-pack · about 52 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=929",
 "fl": [
 "Grape"
@@ -3525,7 +3525,7 @@
 "src": "Total Wine stock",
 "phone": "(352) 378-1948",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Estero)",
@@ -3535,8 +3535,8 @@
 "lat": 26.40888,
 "lng": -81.80834,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 15 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=930",
 "fl": [
 "Grape"
@@ -3544,7 +3544,7 @@
 "src": "Total Wine stock",
 "phone": "(239) 498-6211",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Aventura)",
@@ -3555,7 +3555,7 @@
 "lng": -80.1456,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 36 on hand",
+"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=931",
 "fl": [
 "Grape"
@@ -3563,7 +3563,7 @@
 "src": "Total Wine stock",
 "phone": "(786) 654-5488",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Doral)",
@@ -3582,7 +3582,7 @@
 "src": "Total Wine stock",
 "phone": "(305) 704-7130",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Lady Lake)",
@@ -3593,7 +3593,7 @@
 "lng": -81.92797,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 129 on hand",
+"price": "$22.99 4-pack · about 97 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=933",
 "fl": [
 "Grape"
@@ -3601,7 +3601,7 @@
 "src": "Total Wine stock",
 "phone": "(352) 350-5979",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Wesley Chapel)",
@@ -3612,7 +3612,7 @@
 "lng": -82.39559,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 111 on hand",
+"price": "$22.99 4-pack · about 118 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=934",
 "fl": [
 "Grape"
@@ -3620,7 +3620,7 @@
 "src": "Total Wine stock",
 "phone": "(813) 435-1027",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Port Charlotte)",
@@ -3631,7 +3631,7 @@
 "lng": -82.13481,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 47 on hand",
+"price": "$22.99 4-pack · about 4 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=935",
 "fl": [
 "Grape"
@@ -3639,7 +3639,7 @@
 "src": "Total Wine stock",
 "phone": "(941) 585-0628",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Grove Central (Miami))",
@@ -3650,7 +3650,7 @@
 "lng": -80.23901,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 31 on hand",
+"price": "$22.99 4-pack · about 27 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=936",
 "fl": [
 "Grape"
@@ -3658,7 +3658,7 @@
 "src": "Total Wine stock",
 "phone": "(786) 772-0710",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Pensacola)",
@@ -3669,7 +3669,7 @@
 "lng": -87.20706,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 164 on hand",
+"price": "$22.99 4-pack · about 156 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=937",
 "fl": [
 "Grape"
@@ -3677,7 +3677,7 @@
 "src": "Total Wine stock",
 "phone": "(850) 898-9946",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (St. Lucie West)",
@@ -3696,7 +3696,7 @@
 "src": "Total Wine stock",
 "phone": "(772) 348-0300",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (North Fort Lauderdale)",
@@ -3707,7 +3707,7 @@
 "lng": -80.11834,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 30 on hand",
+"price": "$22.99 4-pack · about 29 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=940",
 "fl": [
 "Grape"
@@ -3715,7 +3715,7 @@
 "src": "Total Wine stock",
 "phone": "(954) 526-9333",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Vero Beach)",
@@ -3726,7 +3726,7 @@
 "lng": -80.45325,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 35 on hand",
+"price": "$22.99 4-pack · about 31 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=941",
 "fl": [
 "Grape"
@@ -3734,7 +3734,7 @@
 "src": "Total Wine stock",
 "phone": "(772) 539-0500",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Delray Beach)",
@@ -3745,7 +3745,7 @@
 "lng": -80.07808,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 16 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=942",
 "fl": [
 "Grape"
@@ -3753,7 +3753,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 915-0101",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Destin)",
@@ -3764,7 +3764,7 @@
 "lng": -86.42245,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 254 on hand",
+"price": "$22.99 4-pack · about 225 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=943",
 "fl": [
 "Grape"
@@ -3772,7 +3772,7 @@
 "src": "Total Wine stock",
 "phone": "(850) 502-5900",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Lake Nona)",
@@ -3783,7 +3783,7 @@
 "lng": -81.30314,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 48 on hand",
+"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=944",
 "fl": [
 "Grape"
@@ -3791,7 +3791,7 @@
 "src": "Total Wine stock",
 "phone": "(689) 304-7171",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (North Jacksonville)",
@@ -3802,7 +3802,7 @@
 "lng": -81.63719,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 97 on hand",
+"price": "$22.99 4-pack · about 77 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=945",
 "fl": [
 "Grape"
@@ -3810,7 +3810,7 @@
 "src": "Total Wine stock",
 "phone": "(904) 801-2100",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Hollywood)",
@@ -3821,7 +3821,7 @@
 "lng": -80.15836,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 49 on hand",
+"price": "$22.99 4-pack · about 48 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=946",
 "fl": [
 "Grape"
@@ -3829,7 +3829,7 @@
 "src": "Total Wine stock",
 "phone": "(754) 295-4555",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Waterford Lakes)",
@@ -3840,7 +3840,7 @@
 "lng": -81.20432,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 317 on hand",
+"price": "$22.99 4-pack · about 252 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=948",
 "fl": [
 "Grape"
@@ -3848,7 +3848,7 @@
 "src": "Total Wine stock",
 "phone": "(689) 304-6114",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Total Wine & More (Sanford)",
@@ -3859,7 +3859,7 @@
 "lng": -81.33289,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 217 on hand",
+"price": "$22.99 4-pack · about 177 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=949",
 "fl": [
 "Grape"
@@ -3867,7 +3867,7 @@
 "src": "Total Wine stock",
 "phone": "(689) 315-1300",
 "ev": "stock",
-"checked": "2026-12-01"
+"checked": "2026-12-07"
 },
 {
 "name": "Abridged Beer Company: World Headquarters",

@@ -121,6 +121,12 @@ details.more summary{cursor:pointer;color:var(--grape);font-weight:600;min-heigh
 .fl em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--grape);margin-top:4px}
 .empty{padding:14px 0;color:var(--mute)}
 .status{font-size:14px;color:var(--mute);min-height:1.4em;margin:6px 0 0}
+.city{pointer-events:none}
+.city text{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:600;fill:var(--ink);stroke:var(--bg);paint-order:stroke;stroke-linejoin:round}
+.city.t0 text{font-weight:700}
+.city.t2 text,.city.t3 text{fill:var(--mute)}
+.city .ic{fill:var(--ink);stroke:var(--bg)}
+.legend .cityk{background:var(--ink)!important;border-radius:2px!important;width:9px;height:9px}
 </style>
 </head>
 <body>
@@ -157,6 +163,7 @@ details.more summary{cursor:pointer;color:var(--grape);font-weight:600;min-heigh
       <span><i class="tapk"></i>On tap</span>
       <span><i style="background:var(--jam)"></i>Listed, sold out</span>
       <span><i style="background:var(--peanut);opacity:.7"></i>Carries Xül (ask)</span>
+      <span><i class="cityk"></i>City</span>
     </div>
     <div class="tip" id="tip" role="dialog" aria-label="Store details" tabindex="-1" hidden></div>
     <div class="zoomhint">Pinch, or use + and −</div>
@@ -223,6 +230,33 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const HOME={boston:[42.3601,-71.0589],dc:[38.9072,-77.0369],knox:[35.9606,-83.9207]};
 const NAME={boston:"Boston",dc:"DC",knox:"Knoxville",me:"you"};
 const TN40=[[35.15,-90.05],[35.16,-89.85],[35.30,-89.60],[35.57,-89.25],[35.63,-88.85],[35.70,-88.40],[35.85,-87.95],[35.97,-87.60],[36.05,-87.35],[36.12,-87.05],[36.16,-86.78],[36.15,-86.60],[36.20,-86.30],[36.17,-85.95],[36.16,-85.50],[36.10,-85.25],[35.95,-85.03],[35.90,-84.75],[35.88,-84.50],[35.85,-84.25],[35.93,-84.05],[35.96,-83.92]];
+// [label, lat, lng, tier]: tier 0 always shown; higher tiers appear as you zoom in
+const CITY=[
+  ["Boston",42.3601,-71.0589,0],["Washington, DC",38.9072,-77.0369,0],["Hartford",41.7658,-72.6734,0],
+  ["New York",40.7128,-74.0060,1],["Philadelphia",39.9526,-75.1652,1],["Baltimore",39.2904,-76.6122,1],["Providence",41.8240,-71.4128,1],
+  ["Richmond",37.5407,-77.4360,1],["Knoxville",35.9606,-83.9207,1],["Nashville",36.1627,-86.7816,1],["Chicago",41.8781,-87.6298,1],
+  ["Charlotte",35.2271,-80.8431,1],["Raleigh",35.7796,-78.6382,1],["Pittsburgh",40.4406,-79.9959,1],["Atlanta",33.7490,-84.3880,1],
+  ["Orlando",28.5383,-81.3792,1],["Miami",25.7617,-80.1918,1],["Jacksonville",30.3322,-81.6557,1],["Tampa",27.9506,-82.4572,1],
+  ["Memphis",35.1495,-90.0490,1],["Minneapolis",44.9778,-93.2650,1],["Milwaukee",43.0389,-87.9065,1],["Denver",39.7392,-104.9903,1],
+  ["Phoenix",33.4484,-112.0740,1],["Las Vegas",36.1699,-115.1398,1],["Portland",43.6591,-70.2568,1],
+  ["Worcester",42.2626,-71.8023,2],["Springfield",42.1015,-72.5898,2],["New Haven",41.3083,-72.9279,2],["Waterbury",41.5582,-73.0515,2],
+  ["Danbury",41.3948,-73.4540,2],["Stamford",41.0534,-73.5387,2],["Newark",40.7357,-74.1724,2],["Trenton",40.2206,-74.7597,2],
+  ["Wilmington",39.7391,-75.5398,2],["Harrisburg",40.2732,-76.8867,2],["Scranton",41.4090,-75.6624,2],["Allentown",40.6084,-75.4902,2],
+  ["Hagerstown",39.6418,-77.7200,2],["Winchester",39.1857,-78.1633,2],["Roanoke",37.2710,-79.9414,2],["Lynchburg",37.4138,-79.1422,2],
+  ["Charlottesville",38.0293,-78.4767,2],["Norfolk",36.8508,-76.2859,2],["Fredericksburg",38.3032,-77.4605,2],["Chattanooga",35.0456,-85.3097,2],
+  ["Johnson City",36.3134,-82.3535,2],["Asheville",35.5951,-82.5515,2],["Greenville",34.8526,-82.3940,2],["Columbia",34.0007,-81.0348,2],
+  ["Charleston",32.7765,-79.9311,2],["Greensboro",36.0726,-79.7920,2],["Winston-Salem",36.0999,-80.2442,2],["Durham",35.9940,-78.8986,2],
+  ["Wilmington",34.2104,-77.8868,2],["Myrtle Beach",33.6891,-78.8867,2],["Savannah",32.0809,-81.0912,2],["Manchester",42.9956,-71.4548,2],
+  ["Lowell",42.6334,-71.3162,2],["Tucson",32.2226,-110.9747,2],["Rochester",44.0121,-92.4802,2],["Madison",43.0731,-89.4012,2],
+  ["Tallahassee",30.4383,-84.2807,2],["Gainesville",29.6516,-82.3248,2],["Fort Lauderdale",26.1224,-80.1373,2],["West Palm Beach",26.7153,-80.0534,2],
+  ["Sarasota",27.3364,-82.5307,2],["Melbourne",28.0836,-80.6081,2],["Cleveland",41.4993,-81.6944,2],["Toledo",41.6528,-83.5379,2],["Youngstown",41.0998,-80.6495,2],
+  ["Arlington",38.8816,-77.0910,3],["Alexandria",38.8048,-77.0469,3],["Fairfax",38.8462,-77.3064,3],["Leesburg",39.1157,-77.5636,3],
+  ["Springfield, VA",38.7893,-77.1872,3],["Annapolis",38.9784,-76.4922,3],["Frederick",39.4143,-77.4105,3],["Lancaster",40.0379,-76.3055,3],
+  ["Framingham",42.2793,-71.4162,3],["Brockton",42.0834,-71.0184,3],["Plymouth",41.9584,-70.6673,3],["Fall River",41.7015,-71.1550,3],
+  ["New Bedford",41.6362,-70.9342,3],["Sturbridge",42.1084,-72.0787,3],["Portsmouth",43.0718,-70.7626,3],["Newport News",37.0871,-76.4730,3],
+  ["Virginia Beach",36.8529,-75.9780,3],["Williamsburg",37.2707,-76.7075,3],["Pigeon Forge",35.7884,-83.5543,3],["Maryville",35.7565,-83.9705,3],
+  ["Naperville",41.7508,-88.1535,3],["St. Petersburg",27.7676,-82.6403,3]
+];
 const miles=(a,b)=>{const R=3958.8,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;const h=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
 const segD=(p,a,b)=>{const c=Math.cos(p[0]*Math.PI/180),P=[p[1]*69.17*c,p[0]*69],A=[a[1]*69.17*c,a[0]*69],B=[b[1]*69.17*c,b[0]*69],dx=B[0]-A[0],dy=B[1]-A[1];const t=Math.max(0,Math.min(1,((P[0]-A[0])*dx+(P[1]-A[1])*dy)/((dx*dx+dy*dy)||1)));return Math.hypot(P[0]-A[0]-t*dx,P[1]-A[1]-t*dy);};
 const lineD=(p,L)=>Math.min(...L.slice(1).map((b,i)=>segD(p,L[i],b)));
@@ -283,12 +317,34 @@ Promise.all(["states.json","retailers.json","confirmed.json","corridor.json"].ma
   const dots=g.append("g").selectAll("circle").data(pts).join("circle").attr("class","dot").attr("cx",d=>d.p[0]).attr("cy",d=>d.p[1])
     .on("click",(e,d)=>{e.stopPropagation();showRet(d);});
   function showRet(d){show(`<b>${esc(d.r[2])}</b>${esc(d.r[3])}, ${esc(d.r[4])}, ${esc(d.r[5])}<br>${d.r[6]==="on"?"Bar or restaurant":"Store"} that carries Xül. Ask about PB&amp;J Mixtape.<div class="acts"><a href="${dirURL(d.r[2],d.r[3],d.r[4],d.r[5])}" target="_blank" rel="noopener">Directions</a></div>`);}
+  // city icons + labels: drawn above the tan dots, below the store dots; labels never take clicks
+  const cities=CITY.map(([n,la,lo,t])=>({n,t,p:proj([lo,la])})).filter(d=>d.p);
+  const cg=g.append("g").attr("aria-hidden","true").selectAll("g").data(cities).join("g").attr("class",d=>"city t"+d.t);
+  const STAR="M0,-1L.294,-.405L.951,-.309L.476,.155L.588,.809L0,.5L-.588,.809L-.476,.155L-.951,-.309L-.294,-.405Z";
+  cg.append("path").attr("class","ic");
+  const ctext=cg.append("text").attr("dy",".35em").text(d=>d.n);
+  const MINK=[1,1,2.6,6],FS=[14,13,12,11.5];
+  function placeCities(){const svgEl=svg.node(),sc=svgEl.getBoundingClientRect().width/975||1,t=d3.zoomTransform(svgEl),u=1/(sc*K),y0=305-VH/2,H=VH*sc,W=975*sc;
+    const boxes=[],hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+    cities.forEach(d=>{d.vis=false;if(K<MINK[d.t])return;
+      const xs=t.applyX(d.p[0])*sc,ys=(t.applyY(d.p[1])-y0)*sc;if(xs<-60||xs>W+60||ys<-20||ys>H+20)return;
+      const fs=FS[d.t],w=d.n.length*fs*.56,h=fs/2+2;
+      const R=[xs-5,ys-h,xs+8+w,ys+h],L=[xs-8-w,ys-h,xs+5,ys+h];
+      d.side=!hit(R)?"r":!hit(L)?"l":d.t===0?"r":null;if(!d.side)return;
+      boxes.push(d.side==="r"?R:L);d.vis=true;d.fs=fs;});
+    cg.attr("display",d=>d.vis?null:"none");
+    cg.filter(d=>d.vis).select("path").attr("d",d=>{const s=(d.n==="Washington, DC"?6.5:3.6)*u,[x,y]=d.p;
+        return d.n==="Washington, DC"?STAR.replace(/-?[\d.]+,-?[\d.]+/g,m=>{const [a,b]=m.split(",");return (x+a*s)+","+(y+b*s);}):`M${x-s},${y-s}h${2*s}v${2*s}h${-2*s}Z`;})
+      .attr("stroke-width",1.4*u);
+    ctext.filter(d=>d.vis).attr("x",d=>d.p[0]+(d.side==="r"?8:-8)*u).attr("y",d=>d.p[1]).attr("text-anchor",d=>d.side==="r"?"start":"end")
+      .attr("font-size",d=>d.fs*u).attr("stroke-width",3*u);}
   const cpts=[...conf].sort((a,b)=>(a.status==="in")-(b.status==="in")).map(c=>({c,p:proj([c.lng,c.lat])})).filter(d=>d.p);
   const cdots=g.append("g").selectAll("circle").data(cpts).join("circle")
     .attr("class",d=>"conf "+d.c.status+(d.c.ev==="seen"?" seen":d.c.ev==="tap"?" tap":"")).attr("cx",d=>d.p[0]).attr("cy",d=>d.p[1])
     .on("click",(e,d)=>{e.stopPropagation();select(d.c.i,false);});
+  d3.select(cg.node().parentNode).raise();
   let sizeQ=false;function size(){if(sizeQ)return;sizeQ=true;requestAnimationFrame(()=>{sizeQ=false;size0();});}
-  function size0(){const gr=Math.min(Math.sqrt(K),1.6);roads.attr("stroke-width",2.5/K);dots.attr("r",2.4*gr/K);cdots.attr("r",d=>(S.sel===d.c.i?10:6.5)*gr/K).attr("stroke-width",d=>(d.c.ev==="seen"||d.c.ev==="tap"?2.6:1.5)/K*(S.sel===d.c.i?1.6:1));}
+  function size0(){const gr=Math.min(Math.sqrt(K),1.6);placeCities();roads.attr("stroke-width",2.5/K);dots.attr("r",2.4*gr/K);cdots.attr("r",d=>(S.sel===d.c.i?10:6.5)*gr/K).attr("stroke-width",d=>(d.c.ev==="seen"||d.c.ev==="tap"?2.6:1.5)/K*(S.sel===d.c.i?1.6:1));}
   const zoom=d3.zoom().scaleExtent([1,120]).filter(e=>e.type==="wheel"?e.ctrlKey||e.metaKey:e.type.startsWith("touch")?e.touches.length>1:!e.button).on("zoom",e=>{K=e.transform.k;g.attr("transform",e.transform);size();});
   svg.call(zoom);
   document.getElementById("zin").onclick=()=>svg.transition().duration(reduce0?0:300).call(zoom.scaleBy,1.8);
@@ -300,11 +356,11 @@ Promise.all(["states.json","retailers.json","confirmed.json","corridor.json"].ma
     if(best&&bd<=24){select(best.c.i,false);return;}
     let bt=null,bdt=1e9;dots.each(d=>{const x=t.applyX(d.p[0]),y=t.applyY(d.p[1]);const dd=Math.hypot(x-mx,y-my)*sc;if(dd<bdt){bdt=dd;bt=d;}});
     if(bt&&bdt<=16)showRet(bt);});
-  addEventListener("resize",()=>{fitView();});
+  addEventListener("resize",()=>{fitView();size();});
   const reduce=reduce0;
   function zoomBox(box,anim){let t=d3.zoomIdentity;
-    if(box){const a=proj([box[0][1],box[0][0]]),b=proj([box[1][1],box[1][0]]);
-      const x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]),y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]);
+    if(box){const cs=[[box[0][1],box[0][0]],[box[1][1],box[0][0]],[box[0][1],box[1][0]],[box[1][1],box[1][0]]].map(q=>proj(q)).filter(Boolean);
+      const x0=Math.min(...cs.map(q=>q[0])),x1=Math.max(...cs.map(q=>q[0])),y0=Math.min(...cs.map(q=>q[1])),y1=Math.max(...cs.map(q=>q[1]));
       const k=Math.min(975/(x1-x0),VH/(y1-y0))*.95;t=d3.zoomIdentity.translate(487.5,305).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);}
     (anim&&!reduce?svg.transition().duration(700):svg).call(zoom.transform,t);}
   function zoomPt(c){const p=proj([c.lng,c.lat]);if(!p)return;const k=Math.max(K,30);

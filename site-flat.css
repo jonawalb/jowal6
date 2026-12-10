@@ -1,0 +1,31 @@
+/* Flat pass (owner request, 2026-12-09), loaded last on the main pages.
+   Keeps the Field Manual colors and type; removes the rounded, soft, floating look:
+   square corners everywhere, no soft drop shadows or glow rings, no lift on hover,
+   no short accent bar under headings, no colored stripe down the side of cards.
+   Revert point: git tag site-pre-unslop. */
+
+/* Square corners and no soft shadows. !important because page-level <style> blocks set their own. */
+*, *::before, *::after { border-radius: 0 !important; box-shadow: none !important; }
+
+/* Headings: drop the 40px gradient stub under section titles */
+.section-title::after { display: none; }
+
+/* Cards: hairline box, ink border on hover, no lift */
+.exp-col:hover, .project-card:hover, .tk:hover, .tk:focus-within,
+.tsm-feature:hover, .grant-card:hover, .pub-item:hover {
+    transform: none;
+    border-color: var(--text);
+}
+
+/* Teaching stat cards: no side stripe; same hairline as the quote cards */
+.eval-stat { border-left-width: 1px; border-left-color: var(--border); }
+
+/* Focus: a solid outline instead of a soft glow ring */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--signal, #B3261E);
+    outline-offset: 2px;
+}
+
+/* Carousel dots: small squares, current one a short bar */
+.shows-dots button { width: 8px; height: 8px; }
+.shows-dots button[aria-current="true"] { width: 20px; }

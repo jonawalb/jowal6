@@ -345,7 +345,7 @@ function renderProgress() {
       ss.map(s => { const l = S.skills[s.id].level; const line = `${s.name.slice(0, 34).padEnd(36)}[${bar(l / 5, 10)}]  ${l}/5${l >= 4 ? '  * independent' : ''}${s.id === top ? '  <- current focus' : ''}`; return s.id === top ? `<span class="focus">${esc(line)}</span>` : esc(line); }).join('\n') + '\n';
   }).join('\n');
   $('#tab-progress').innerHTML = `<div class="radar-wrap">
-    <div class="card" style="background:#000;border-left:0;padding:8px">${radar(axisVals)}</div>
+    <div class="card" style="padding:8px">${radar(axisVals)}</div>
     <div>
       <h2>Stats</h2>
       <div class="grid g3" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px">
@@ -353,7 +353,7 @@ function renderProgress() {
         <div class="stat"><span class="k">At Level 4+</span><span class="big">${SKILLS.filter(s => S.skills[s.id].level >= 4).length}/${SKILLS.length}</span></div>
         <div class="stat"><span class="k">Max</span><span class="big">5</span></div>
       </div>
-      <table><tbody>${AXES.map((a, i) => `<tr><td>${esc(a.name)}</td><td style="width:55%"><div style="height:10px;background:#222"><div style="height:10px;width:${axisVals[i] / 5 * 100}%;background:var(--red)"></div></div></td><td>${axisVals[i].toFixed(1)}/5</td></tr>`).join('')}</tbody></table>
+      <table><tbody>${AXES.map((a, i) => `<tr><td>${esc(a.name)}</td><td style="width:55%"><div style="height:10px;background:#eee"><div style="height:10px;width:${axisVals[i] / 5 * 100}%;background:var(--red)"></div></div></td><td>${axisVals[i].toFixed(1)}/5</td></tr>`).join('')}</tbody></table>
       <p class="note"><span class="tag-adapt">Tutor adaptation</span> Each axis is the average level of its skills. Structure: conclusion, role, technique, disputes, match structure · Gaps &amp; Flaws: flaw, match flaw, necessary and sufficient assumption · Evaluate: strengthen/weaken, helpful to know, explain/resolve, principles · Inference: entailment, strongly supported · Conditional Logic: the Logic Toolbox skills · Reading: all RC skills.</p>
     </div></div>
     <div class="card" style="margin-top:16px"><h3>Skill map</h3><div class="map">${map}</div></div>`;
@@ -362,15 +362,12 @@ function radar(vals) {
   const W = 520, cx = 260, cy = 262, R = 180, n = vals.length;
   const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
   const ring = r => Array.from({ length: n }, (_, i) => pt(i, r).join(',')).join(' ');
-  const star = Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12; const r = i % 2 ? 228 : 250; return [cx + r * Math.cos(a), cy + r * Math.sin(a)].join(','); }).join(' ');
   const poly = vals.map((v, i) => pt(i, Math.max(0.15, v) / 5 * R).join(',')).join(' ');
   return `<svg viewBox="-120 -6 ${W + 240} ${W + 12}" role="img" aria-label="Mastery star chart: ${AXES.map((a, i) => `${a.name} ${vals[i].toFixed(1)} of 5`).join(', ')}">
-   <polygon points="${star}" fill="#e5132b"/>
-   <polygon points="${ring(R + 22)}" fill="#000" transform="rotate(4 ${cx} ${cy})"/>
-   ${[1, 2, 3, 4, 5].map(k => `<polygon points="${ring(k / 5 * R)}" fill="none" stroke="${k === 5 ? '#fff' : '#3a3a3a'}" stroke-width="${k === 5 ? 2 : 1}"/>`).join('')}
-   ${vals.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#3a3a3a"/>`; }).join('')}
-   <polygon points="${poly}" fill="#e5132b" fill-opacity=".85" stroke="#fff" stroke-width="3" stroke-linejoin="miter"/>
-   ${vals.map((v, i) => { const [x, y] = pt(i, R + 34); const anchor = Math.abs(x - cx) < 10 ? 'middle' : x > cx ? 'start' : 'end'; return `<g transform="translate(${x},${y})"><text text-anchor="${anchor}" dy="${y < cy - 100 ? -4 : y > cy + 100 ? 16 : 5}" font-family="Anton,Impact,sans-serif" font-size="19" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke" transform="skewX(-10)">${esc(AXES[i].name.toUpperCase())} ${v.toFixed(1)}</text></g>`; }).join('')}
+   ${[1, 2, 3, 4, 5].map(k => `<polygon points="${ring(k / 5 * R)}" fill="none" stroke="${k === 5 ? '#999' : '#ddd'}" stroke-width="${k === 5 ? 2 : 1}"/>`).join('')}
+   ${vals.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#ddd"/>`; }).join('')}
+   <polygon points="${poly}" fill="#b4232c" fill-opacity=".25" stroke="#b4232c" stroke-width="2" stroke-linejoin="miter"/>
+   ${vals.map((v, i) => { const [x, y] = pt(i, R + 34); const anchor = Math.abs(x - cx) < 10 ? 'middle' : x > cx ? 'start' : 'end'; return `<g transform="translate(${x},${y})"><text text-anchor="${anchor}" dy="${y < cy - 100 ? -4 : y > cy + 100 ? 16 : 5}" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">${esc(AXES[i].name.toUpperCase())} ${v.toFixed(1)}</text></g>`; }).join('')}
   </svg>`;
 }
 
@@ -507,9 +504,9 @@ function lineChart(pts, fmt, lo, hi) {
   const x = i => p + (pts.length === 1 ? (W - 2 * p) / 2 : i * (W - 2 * p) / (pts.length - 1));
   const y = v => H - p - (v - lo) / (hi - lo) * (H - 2 * p);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(pts.map(q => `${q[0]}: ${fmt(q[1])}`).join(', '))}">
-   ${[0, .5, 1].map(f => { const v = lo + f * (hi - lo); return `<line x1="${p}" x2="${W - p}" y1="${y(v)}" y2="${y(v)}" stroke="#2c2c30"/><text x="${p - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#a7a29a">${fmt(v)}</text>`; }).join('')}
-   <polyline points="${pts.map((q, i) => `${x(i)},${y(q[1])}`).join(' ')}" fill="none" stroke="#e5132b" stroke-width="3"/>
-   ${pts.map((q, i) => `<rect x="${x(i) - 5}" y="${y(q[1]) - 5}" width="10" height="10" fill="#fff" transform="rotate(45 ${x(i)} ${y(q[1])})"/><text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#a7a29a">${esc(q[0])}</text>`).join('')}
+   ${[0, .5, 1].map(f => { const v = lo + f * (hi - lo); return `<line x1="${p}" x2="${W - p}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e2e2"/><text x="${p - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#666">${fmt(v)}</text>`; }).join('')}
+   <polyline points="${pts.map((q, i) => `${x(i)},${y(q[1])}`).join(' ')}" fill="none" stroke="#b4232c" stroke-width="2"/>
+   ${pts.map((q, i) => `<rect x="${x(i) - 5}" y="${y(q[1]) - 5}" width="10" height="10" fill="#b4232c" transform="rotate(45 ${x(i)} ${y(q[1])})"/><text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#666">${esc(q[0])}</text>`).join('')}
   </svg>`;
 }
 

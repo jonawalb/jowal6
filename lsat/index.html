@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>LSAT Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA a stylish heist-crew HUD: ink black, signal red, paper white, slashed angles (Persona-inspired, no game assets)
+   TYPE Anton (display) + Archivo (text) + JetBrains Mono (skill map) */
+:root{--bg:#0b0b0c;--panel:#151517;--panel2:#1d1d20;--ink:#f4f1ec;--mute:#a7a29a;--red:#e5132b;--red2:#ff3a4f;--line:#2c2c30;--ok:#3ccf7a;--warn:#ffcc33;--focus:#ffcc33}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+a{color:var(--red2)}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+header{position:relative;padding:18px 20px 0;overflow:hidden}
+header::before{content:"";position:absolute;inset:0 0 auto 0;height:96px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 30%,0 100%);opacity:.95;z-index:0}
+.brand{position:relative;z-index:1;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.brand h1{font:400 44px/1 Anton,Impact,sans-serif;letter-spacing:.02em;margin:0;transform:skew(-8deg);text-shadow:4px 4px 0 #000}
+.brand .sub{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px;background:#000;color:#fff;padding:3px 10px;transform:skew(-12deg)}
+.toolbar{position:relative;z-index:1;margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:20px 20px 0;border-bottom:3px solid var(--red)}
+nav button{all:unset;cursor:pointer;font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:10px 18px 9px;background:var(--panel2);color:var(--mute);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+nav button[aria-selected=true]{background:var(--red);color:#fff}
+nav button:hover{color:#fff}
+nav button:focus-visible{outline:2px solid var(--focus)}
+main{padding:20px;max-width:1280px;margin:0 auto}
+section[hidden]{display:none}
+h2{font:400 28px/1.1 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;margin:0 0 12px;display:inline-block;background:#fff;color:#000;padding:4px 14px;transform:skew(-8deg)}
+h3{font:800 15px/1.3 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;color:var(--red2)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--panel);border-left:4px solid var(--red);padding:16px 18px}
+.card.hero{background:linear-gradient(135deg,#1d0306 0%,#151517 60%);border-left-width:8px}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+.btn{all:unset;cursor:pointer;display:inline-block;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:8px 14px;background:var(--red);color:#fff;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.btn:hover{background:var(--red2)}
+.btn.ghost{background:var(--panel2);color:var(--ink)}
+.btn.ghost:hover{background:#2a2a2f}
+.btn:focus-visible{outline:2px solid var(--focus)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;color:var(--ink);background:#0f0f11;border:1px solid var(--line);padding:7px 9px;border-radius:0}
+textarea{width:100%;min-height:120px;font:13px/1.45 "JetBrains Mono",monospace}
+label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+label.inline{flex-direction:row;align-items:center;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-bottom:2px solid var(--red);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.lvl{display:inline-block;min-width:34px;text-align:center;font:400 15px/1 Anton,Impact,sans-serif;padding:4px 6px;background:#000;color:#fff;border:1px solid var(--red);transform:skew(-8deg)}
+.lvl.l4,.lvl.l5{background:var(--red)}
+.pill{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;background:var(--panel2);color:var(--mute)}
+.pill.red{background:var(--red);color:#fff}
+.pill.ok{background:#12351f;color:var(--ok)}
+.pill.warn{background:#3a2f05;color:var(--warn)}
+.big{font:400 40px/1 Anton,Impact,sans-serif}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+ol.steps{margin:6px 0;padding-left:20px}
+ol.steps li{margin:2px 0}
+ul.traps{margin:6px 0;padding-left:18px;color:#ffb3bb}
+details summary{cursor:pointer;font-weight:600}
+.skillcard header{all:unset;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.skillcard .links a{display:block;font-size:13px}
+.map{font:13px/1.7 "JetBrains Mono",monospace;white-space:pre;overflow-x:auto;background:#0f0f11;padding:12px 14px;border:1px solid var(--line)}
+.map .focus{color:var(--red2)}
+.note{font-size:12px;color:var(--mute);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.tag-adapt{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.drill-q{font-size:20px;font-weight:600;margin:10px 0}
+.arrowpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:16px "JetBrains Mono",monospace}
+.ok{color:var(--ok)}.bad{color:var(--red2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) skew(-8deg);background:#fff;color:#000;font-weight:800;padding:10px 18px;z-index:9;box-shadow:6px 6px 0 var(--red)}
+.radar-wrap{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:20px;align-items:start}
+@media (max-width:800px){.radar-wrap{grid-template-columns:1fr}.brand h1{font-size:34px}}
+.chart svg{width:100%;height:auto;display:block}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>LSAT // MASTERY</h1>
+    <span class="sub">LawHub-sourced · Socratic tutor</span>
+    <div class="toolbar">
+      <button class="btn ghost" id="exportBtn" title="Download all progress as a JSON file">Back up</button>
+      <label class="btn ghost" title="Restore from a backup file" style="flex-direction:row">Restore<input type="file" id="importFile" accept="application/json" hidden></label>
+    </div>
+  </div>
+</header>
+<nav role="tablist" aria-label="Dashboard sections">
+  <button role="tab" data-tab="overview">Overview</button>
+  <button role="tab" data-tab="curriculum">Curriculum</button>
+  <button role="tab" data-tab="tutor">Socratic Tutor</button>
+  <button role="tab" data-tab="progress">Progress</button>
+  <button role="tab" data-tab="errors">Error Log</button>
+  <button role="tab" data-tab="study">Study &amp; Performance</button>
+</nav>
+<main>
+  <section id="tab-overview" role="tabpanel"></section>
+  <section id="tab-curriculum" role="tabpanel" hidden></section>
+  <section id="tab-tutor" role="tabpanel" hidden></section>
+  <section id="tab-progress" role="tabpanel" hidden></section>
+  <section id="tab-errors" role="tabpanel" hidden></section>
+  <section id="tab-study" role="tabpanel" hidden></section>
+  <p class="note">Progress is saved in this browser only. Use <b>Back up</b> to move it to another device. LawHub lessons stay the authority; this page summarizes and links to them, and official questions and credited answers stay in LawHub. Anything marked <span class="tag-adapt">Tutor adaptation</span> is this dashboard's own method, not LawHub's.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

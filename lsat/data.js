@@ -1,0 +1,308 @@
+// LSAT dashboard source layer.
+// Built from three LawHub index files (indexed 2026-12-10): summaries + links only.
+// LawHub lessons stay authoritative; official questions and credited answers stay in LawHub.
+// Anything not from LawHub is marked "Tutor adaptation".
+
+const LH = 'https://app.lawhub.org/library/lessons/';
+const lr = s => LH + 'logical-reasoning--article--' + s;
+const rc = s => LH + 'reading-comprehension--article--' + s;
+
+export const LEVELS = [
+  'Unaware', 'Heard of it', 'Can follow along',
+  'Can do with help', 'Can do independently', 'Can teach it / edge cases'
+];
+
+// Radar axes (Tutor adaptation: a proposed grouping, not LawHub's).
+export const AXES = [
+  { id: 'structure', name: 'Structure' },
+  { id: 'gaps', name: 'Gaps & Flaws' },
+  { id: 'evaluate', name: 'Evaluate' },
+  { id: 'inference', name: 'Inference' },
+  { id: 'logic', name: 'Conditional Logic' },
+  { id: 'reading', name: 'Reading' },
+];
+
+export const AREAS = [
+  { id: 'lr', name: 'Logical Reasoning' },
+  { id: 'rc', name: 'Reading Comprehension' },
+  { id: 'logic', name: 'Logic Toolbox' },
+];
+
+export const FOUNDATIONS = {
+  lr: [
+    ['Getting started with Logical Reasoning', lr('getting-started')],
+    ['Introduction to arguments', lr('intro-to-arguments')],
+    ['Catalog of question types', lr('question-type-catalog')],
+    ['Types of conclusions', lr('types-of-conclusions')],
+    ['Types of evidence', lr('types-of-evidence')],
+    ['Types of flaws', lr('types-of-flaws')],
+  ],
+  rc: [
+    ['Getting started with Reading Comprehension', rc('getting-started')],
+    ['Catalog of question types — Reading comprehension', rc('question-type-catalog')],
+  ],
+  logic: [
+    ['Conditional reasoning and logical equivalence', LH + 'logic-toolbox--article--conditional-reasoning-logical-equivalence'],
+    ['If X, then Y — Sufficiency and necessity', LH + 'logic-toolbox--article--if-x-then-y--sufficiency-and-necessity'],
+    ['The Logic of “If” vs. “Only if”', LH + 'logic-toolbox--if-and-only-if'],
+    ['A quick guide to conditional logic', LH + 'logic-toolbox--article--quick-guide-conditional-logic'],
+  ],
+};
+
+const qgLm = (slug, name) => [
+  [name + ' — Quick guide', lr(slug + '--quick-guide')],
+  [name + ' — Learn more', lr(slug + '--learn-more')],
+];
+
+export const SKILLS = [
+  // ---------- Logical Reasoning ----------
+  { id: 'lr-conclusion', area: 'lr', axis: 'structure', name: 'Identify the conclusion',
+    links: [...qgLm('identify-the-conclusion', 'Identify the conclusion'), ['Identify the conclusion — Examples', lr('identify-the-conclusion--examples')]],
+    aliases: ['main conclusion', 'main point', 'conclusion', 'identify the conclusion', 'main idea'],
+    steps: ['Find the one claim the author is trying to establish.', 'Separate support, background and intermediate conclusions.', 'Use indicator words only as clues.', 'Ask whether the candidate supports a different claim; if so, it is probably not the main conclusion.', 'Keep the degree: “likely” and “definitely” are not interchangeable.'],
+    traps: ['A premise or background statement', 'An intermediate conclusion', 'A valid inference the author never asserted', 'A distorted version of the conclusion'] },
+  { id: 'lr-entail', area: 'lr', axis: 'inference', name: 'Identify an entailment',
+    links: [['Identify an entailment — Quick guide', lr('identify-entailments-implications--quick-guide')], ['Identify an entailment — Learn more', lr('identify-entailments-implications--learn-more')]],
+    aliases: ['must be true', 'entailment', 'implication', 'inference must be true', 'must follow', 'identify an entailment'],
+    steps: ['Break the passage into individual claims.', 'Connect overlapping relationships; symbolize conditionals when helpful.', 'Predict an inference when the connections make one apparent.', 'Truth test: if every statement is true, must this choice be true?', 'Compare each choice with the passage, not with the other choices.'],
+    traps: ['Merely possible', 'Imports outside assumptions', 'Stronger language than the premises', 'Reversed conditional'] },
+  { id: 'lr-ssi', area: 'lr', axis: 'inference', name: 'Strongly supported inference',
+    links: qgLm('strongly-supported-inference', 'Strongly supported inferences'),
+    aliases: ['most strongly supported', 'strongly supported', 'inference', 'supported', 'most supported'],
+    steps: ['Separate the stimulus into claims and look for connections.', 'Track conditional, numerical or relational information; sketch if useful.', 'Notice strong and weak language.', 'Usually test choices rather than predict.', 'Ask whether the passage actively supports the choice.'],
+    traps: ['Exceeds the passage’s strength', 'Unsupported new idea', 'Needs an added assumption'] },
+  { id: 'lr-dispute', area: 'lr', axis: 'structure', name: 'Disputes',
+    links: qgLm('disputes', 'Disputes'),
+    aliases: ['point at issue', 'dispute', 'disagree', 'agreement', 'point of disagreement', 'disputes'],
+    steps: ['Paraphrase each speaker’s conclusion and support.', 'For each choice, check that both speakers have an expressed or inferable position.', 'Disagreement: positions must oppose. Agreement: they must align.', 'Go back to the speakers instead of relying on memory.'],
+    traps: ['One speaker’s view is unknown, so it cannot be the point at issue'] },
+  { id: 'lr-technique', area: 'lr', axis: 'structure', name: 'Identify the technique',
+    links: qgLm('identify-the-technique', 'Identify the technique'),
+    aliases: ['method of reasoning', 'method', 'technique', 'argument technique', 'describe the reasoning', 'identify the technique'],
+    steps: ['Identify conclusion and support.', 'One position, a response to another, or a direct debate?', 'Spot structural moves: analogy, counterexample, appeal, generalization, refutation.', 'Restate the reasoning in general terms.', 'Predict, or eliminate choices with unmatched actions.'],
+    traps: ['Describes subject matter instead of method', 'Contains a move the argument never makes'] },
+  { id: 'lr-role', area: 'lr', axis: 'structure', name: 'Identify the role',
+    links: qgLm('identify-the-role', 'Identify the role'),
+    aliases: ['role', 'argument part', 'role of a statement', 'identify the role', 'function'],
+    steps: ['Mark the referenced statement first.', 'Find the main conclusion and support structure.', 'Name the statement’s function: background, premise, intermediate conclusion, main conclusion, opposing view, illustration…', 'Pick the answer that states the role AND what it supports or is supported by.'],
+    traps: ['Describes another statement’s role', 'Wrong speaker', 'Starts right but names the wrong conclusion'] },
+  { id: 'lr-principle', area: 'lr', axis: 'evaluate', name: 'Identify the principle',
+    links: qgLm('identify-the-principle', 'Identify the principle'),
+    aliases: ['principle', 'principle justify', 'principle conform', 'identify the principle', 'principle support', 'principle illustrate'],
+    steps: ['A principle is a general rule that governs an argument or situation.', 'Is the task: justify an argument, describe an illustrated principle, or find a conforming situation?', 'Restate the argument or situation accurately and generally.', 'Symbolize conditional language when helpful.', 'Check every relevant part of the choice fits the principle’s scope and direction.'],
+    traps: ['Right topic, wrong scope', 'Reversed direction'] },
+  { id: 'lr-match-structure', area: 'lr', axis: 'structure', name: 'Match structure',
+    links: qgLm('match-structure', 'Match structure'),
+    aliases: ['parallel reasoning', 'parallel', 'match structure', 'parallel structure', 'matching reasoning'],
+    steps: ['Identify the reference argument’s conclusion and support.', 'Abstract away the topic.', 'Characterize the conclusion’s type and strength.', 'Symbolize recurring or conditional relationships.', 'Eliminate clear mismatches before full comparison.'],
+    traps: ['Same topic, different structure', 'Conclusion type or strength mismatch'], skippable: true },
+  { id: 'lr-match-principle', area: 'lr', axis: 'evaluate', name: 'Match principles',
+    links: qgLm('match-principles', 'Match principles'),
+    aliases: ['parallel principle', 'match principle', 'match principles', 'same principle'],
+    steps: ['Identify the broad principle governing the reference.', 'If it is an argument, separate conclusion and evidence.', 'Focus on what is valued and how the reasoning works, not the topic.', 'Test each answer for the same governing principle.'],
+    traps: ['Predicting the subject matter (topics can differ completely)'] },
+  { id: 'lr-flaw', area: 'lr', axis: 'gaps', name: 'Identify a flaw',
+    links: [['Identify a flaw — Quick guide', lr('identify-flaw--quick-guide')], ['Identify a flaw — Learn more', lr('identify-flaw--learn-more')]],
+    aliases: ['flaw', 'identify a flaw', 'flaw in the reasoning', 'vulnerable to criticism', 'reasoning error', 'descriptive weakening'],
+    steps: ['Identify conclusion and evidence.', 'Check briefly for familiar flaw patterns.', 'If no label fits, describe the evidence–conclusion disconnect in plain words.', 'Choose the answer describing the defect actually present.'],
+    traps: ['A real flaw that is absent from this stimulus', 'An omission that would not repair the reasoning', 'A weakener (new info) instead of a description'] },
+  { id: 'lr-match-flaw', area: 'lr', axis: 'gaps', name: 'Match a flaw',
+    links: [['Match a flaw — Quick guide', lr('match-flaws--quick-guide')], ['Match a flaw — Learn more', lr('match-flaws--learn-more')]],
+    aliases: ['parallel flaw', 'match flaw', 'match a flaw', 'parallel flawed reasoning'],
+    steps: ['Determine the flaw in the reference argument.', 'Abstract or symbolize the defective reasoning.', 'Test answers for the same defect, ignoring subject matter.', 'Eliminate sound arguments and arguments with a different flaw.'],
+    traps: ['Valid argument', 'Different flaw'], skippable: true },
+  { id: 'lr-na', area: 'lr', axis: 'gaps', name: 'Necessary assumption',
+    links: qgLm('necessary-assumptions', 'Necessary assumptions'),
+    aliases: ['necessary assumption', 'assumption required', 'required assumption', 'assumption on which', 'depends on assumption', 'necessary'],
+    steps: ['Separate conclusion and support.', 'Find the scope gap or overlooked possibility.', 'Predict what must connect or protect the reasoning.', 'Match or eliminate strategically.', 'Negation test: if the negation wrecks the argument, it is necessary.'],
+    traps: ['Too strong', 'Irrelevant', 'Weakens instead', 'Helpful but not required'] },
+  { id: 'lr-sa', area: 'lr', axis: 'gaps', name: 'Sufficient assumption',
+    links: qgLm('sufficient-assumptions', 'Sufficient assumptions'),
+    aliases: ['sufficient assumption', 'justify', 'assumption enables', 'if assumed', 'conclusion follows logically', 'sufficient'],
+    steps: ['Separate conclusion and support.', 'Identify every gap preventing validity.', 'Symbolize conditionals when useful.', 'Find a choice that fully bridges the gap.', 'Add it to the premises: must the conclusion now follow?'],
+    traps: ['Helps but does not guarantee', 'Merely necessary', 'Irrelevant'] },
+  { id: 'lr-sw', area: 'lr', axis: 'evaluate', name: 'Strengthen and weaken',
+    links: qgLm('strengthen-and-weaken', 'Strengthen and weaken'),
+    aliases: ['strengthen', 'weaken', 'strengthen and weaken', 'support', 'undermine', 'most seriously weakens', 'strengthen/weaken'],
+    steps: ['Identify conclusion and support.', 'Find any logical or scope gap.', 'Recognize patterns: causal, sample, comparison, conditional.', 'Evaluate choices by impact.', 'Classify each: strengthen, weaken, or no effect.'],
+    traps: ['Right relevance, wrong direction', 'Same topic, no effect'] },
+  { id: 'lr-helpful', area: 'lr', axis: 'evaluate', name: 'Helpful to know',
+    links: qgLm('helpful-to-know', 'Helpful to know'),
+    aliases: ['evaluate', 'helpful to know', 'most useful to know', 'evaluate the argument', 'useful to determine'],
+    steps: ['Identify conclusion and support.', 'Identify the unresolved gap.', 'What information could push the argument toward or away from its conclusion?', 'Turn each answer into a question; consider how different answers would affect the argument.'],
+    traps: ['Sounds related but cannot change the evaluation'] },
+  { id: 'lr-resolve', area: 'lr', axis: 'evaluate', name: 'Explain or resolve',
+    links: qgLm('explain-or-resolve', 'Explain or resolve'),
+    aliases: ['resolve', 'explain', 'paradox', 'discrepancy', 'explain or resolve', 'resolve the paradox', 'explanation'],
+    steps: ['State the puzzling facts simply.', 'Notice contrast language.', 'Phrase the mystery as a question.', 'Test each answer as a possible explanation.'],
+    traps: ['Irrelevant', 'Makes the puzzle worse'] },
+
+  // ---------- Reading Comprehension ----------
+  { id: 'rc-main', area: 'rc', axis: 'reading', name: 'Main point', links: [['Main point — Quick guide', rc('main-point--quick-guide')]],
+    aliases: ['rc main point', 'main point rc', 'best title', 'central idea'],
+    steps: ['State the central point in your own words first.', 'Track the author’s view and the major contrast with other views.', 'Review the structural skeleton.', 'Pick the answer covering the whole passage with the author’s emphasis and qualification.', 'Check every answer.'],
+    traps: ['Too narrow', 'Too broad', 'Mischaracterized', 'Background rather than point'] },
+  { id: 'rc-purpose', area: 'rc', axis: 'reading', name: 'Primary purpose', links: [['Primary purpose — Quick guide', rc('primary-purpose--quick-guide')]],
+    aliases: ['primary purpose', 'purpose of the passage', 'author’s purpose'],
+    steps: ['Rephrase: “The purpose of the passage is to ____.”', 'Fill the blank with your own verb first.', 'Match the author’s action: describe, argue, criticize, compare, evaluate, explain, propose, qualify…', 'Keep scope and strength.'],
+    traps: ['Too narrow', 'Too strong', 'Wrong verb'] },
+  { id: 'rc-recognition', area: 'rc', axis: 'reading', name: 'Recognition', links: [['Recognition — Quick guide', rc('recognition--quick-guide')]],
+    aliases: ['recognition', 'stated', 'according to the passage', 'detail', 'explicitly stated'],
+    steps: ['Read the stem carefully: NOT / EXCEPT.', 'Eliminate choices you know were absent.', 'Verify against the lines, not memory.', 'EXCEPT: track supported choices; the one unsupported is the answer.'],
+    traps: ['Demanding exact wording (paraphrase can be correct)', 'Missing NOT/EXCEPT'] },
+  { id: 'rc-meaning', area: 'rc', axis: 'reading', name: 'Clarifying meaning', links: [['Clarifying meaning — Quick guide', rc('clarifying-meaning--quick-guide')]],
+    aliases: ['clarifying meaning', 'meaning in context', 'word in context', 'most nearly means', 'refers to'],
+    steps: ['Return to the lines and read around them.', 'Cover the phrase; predict a substitute.', 'Compare choices with the prediction.', 'Plug candidates into the sentence.', 'For referents, find what the pronoun or phrase points back to.'],
+    traps: ['Familiar dictionary meaning that does not fit', 'Generally true definition, not the contextual one'] },
+  { id: 'rc-reference', area: 'rc', axis: 'reading', name: 'Purpose of reference', links: [['Purpose of reference — Quick guide', rc('purpose-of-reference--quick-guide')]],
+    aliases: ['purpose of reference', 'why mention', 'function of', 'in order to', 'purpose of a reference'],
+    steps: ['Predict the reference’s function in your words.', 'Read the immediate context.', 'Check the paragraph’s first and last claims if unclear.', 'Connect it to the paragraph’s purpose and the main point.'],
+    traps: ['Describes the content, not the function'] },
+  { id: 'rc-organize', area: 'rc', axis: 'reading', name: 'Organizing information', links: [['Organizing information — Quick guide', rc('organizing-information--quick-guide')]],
+    aliases: ['organization', 'organizing information', 'structure of the passage', 'passage organization'],
+    steps: ['Identify each paragraph’s purpose.', 'Review first and last sentences for shifts.', 'Describe the progression in functional terms.', 'Keep the order of moves.', 'In comparative reading, find techniques used by one or both passages.'],
+    traps: ['Real elements in the wrong order', 'Misstated paragraph role'] },
+  { id: 'rc-views', area: 'rc', axis: 'reading', name: 'Inferences about views', links: [['Inferences about views — Quick guide', rc('inferences-about-views--quick-guide')]],
+    aliases: ['inferences about views', 'would agree', 'would most likely agree', 'author would agree', 'views'],
+    steps: ['Whose viewpoint is tested?', 'Locate claims attributable to them.', 'Infer conservatively.', 'Eliminate positions without textual support.', 'In comparative reading, keep the two authors separate.'],
+    traps: ['A view from the passage, but the wrong person’s', 'Stronger than the evidence'] },
+  { id: 'rc-info', area: 'rc', axis: 'reading', name: 'Inferences about information', links: [['Inferences about information — Quick guide', rc('inferences-about-information--quick-guide')]],
+    aliases: ['inferences about information', 'rc inference', 'implied', 'suggests', 'can be inferred'],
+    steps: ['Identify the relevant facts or principles.', 'Connect them without outside knowledge.', 'Eliminate unsupported choices.', 'Prefer the modestly stated inference.'],
+    traps: ['Out of scope', 'Extreme words: all, always, every, never'] },
+  { id: 'rc-attitude', area: 'rc', axis: 'reading', name: 'Inferences about attitudes', links: [['Inferences about attitudes — Quick guide', rc('inferences-about-attitudes--quick-guide')]],
+    aliases: ['attitude', 'tone', 'inferences about attitudes', 'author’s attitude'],
+    steps: ['Whose attitude is tested?', 'Notice evaluative words, praise, criticism, hesitation, reservation.', 'Direction: positive, negative, neutral, mixed.', 'Judge the degree, not just the direction.', 'Account for tone changes.'],
+    traps: ['Too positive', 'Too negative', 'Too neutral', 'Wrong person'] },
+  { id: 'rc-apply', area: 'rc', axis: 'reading', name: 'Applying to new contexts', links: [['Applying to new contexts — Quick guide', rc('new-contexts--quick-guide')]],
+    aliases: ['applying to new contexts', 'application', 'new context', 'apply'],
+    steps: ['Restate the concept simply and generally.', 'Check each choice for the same operative relationship.', 'Match the logic, not the subject.', 'EXCEPT: four conform, one does not.'],
+    traps: ['Similar subject, wrong idea', 'Reversed relationship', 'Impressive language that doesn’t apply the principle'] },
+  { id: 'rc-analogy', area: 'rc', axis: 'reading', name: 'Principles and analogies', links: [['Principles and analogies — Quick guide', rc('principles-analogies--quick-guide')]],
+    aliases: ['analogy', 'principles and analogies', 'analogous', 'rc principle', 'most analogous'],
+    steps: ['Abstract the argument, plan or relationship.', 'Ignore topic similarity.', 'Ask why each choice fails to match.', 'Choose the one whose structure cannot be disproved as a match.'],
+    traps: ['Superficial topic match'] },
+  { id: 'rc-evidence', area: 'rc', axis: 'reading', name: 'Additional evidence', links: [['Additional evidence — Quick guide', rc('additional-evidence--quick-guide')]],
+    aliases: ['additional evidence', 'rc strengthen', 'rc weaken', 'new evidence'],
+    steps: ['State the target position.', 'Strengthen or weaken?', 'Does each choice really change the target’s plausibility?', 'Reject same-topic, no-effect information.'],
+    traps: ['Points the wrong direction'] },
+  { id: 'rc-compare', area: 'rc', axis: 'reading', name: 'Comparative-passage relationships', links: [['Getting started with Reading Comprehension', rc('getting-started')]],
+    aliases: ['comparative', 'comparative reading', 'passage a and b', 'both passages', 'relationship between passages'],
+    steps: ['Keep the two authors separate.', 'Find agreements, disagreements, differences in emphasis.', 'Compare organization and technique.', 'How would one author respond to the other?', 'Shared purpose ≠ shared main point.'],
+    traps: ['Assigning one author’s view to both'] },
+  { id: 'rc-mapping', area: 'rc', axis: 'reading', name: 'Passage mapping and execution', links: [['Getting started with Reading Comprehension', rc('getting-started')]],
+    aliases: ['passage mapping', 'mapping', 'timing', 'execution', 'pacing'],
+    steps: ['First read: main point, purpose of each paragraph, author’s view vs others, contrast words, attitude.', 'Ask “why is this here?” for paragraphs, examples, quotes.', 'Know where details live; return to them when a question needs precision.', 'Do not force faster reading.', 'Skip strategically to protect time.'],
+    traps: ['Memorizing details instead of structure', 'Rushing at the expense of active reading', 'Paragraph-level answer for a passage-level question'] },
+
+  // ---------- Logic Toolbox ----------
+  { id: 'lg-suff-nec', area: 'logic', axis: 'logic', name: 'Identify sufficient and necessary conditions', links: [FOUNDATIONS.logic[1]],
+    evidence: 'Correctly places both sides of unfamiliar rules', error: 'Reverses the arrow',
+    steps: ['Ask: what is enough to trigger the rule? Left side.', 'Ask: what is required? Right side.'], traps: ['Reversing the arrow'] },
+  { id: 'lg-if', area: 'logic', axis: 'logic', name: 'Translate “if”', links: [FOUNDATIONS.logic[2]],
+    evidence: 'Translates “X if Y” as Y → X', error: 'Keeps sentence order instead of logical order',
+    steps: ['“X if Y” means Y → X.', 'Translate logical meaning, not word order.'], traps: ['Sentence order'] },
+  { id: 'lg-onlyif', area: 'logic', axis: 'logic', name: 'Translate “only if”', links: [FOUNDATIONS.logic[2]],
+    evidence: 'Puts the condition after “only if” on the necessary side', error: 'Treats “only if” like “if”',
+    steps: ['“X only if Y” means X → Y.', '“Only” marks the necessary condition; it goes on the right.', 'Same family: X only when Y; only Y are X; the only time X is when Y.'], traps: ['Treating “only if” like “if”'] },
+  { id: 'lg-unless', area: 'logic', axis: 'logic', name: 'Translate “unless”', links: [FOUNDATIONS.logic[3]],
+    evidence: 'Converts “No X unless Y” to X → Y', error: 'Treats Y as the trigger',
+    steps: ['“Unless” marks a necessary condition, not a trigger.', '“No X unless Y” → X → Y.'], traps: ['Treating the unless-term as the trigger'] },
+  { id: 'lg-contra', area: 'logic', axis: 'logic', name: 'Form a simple contrapositive', links: [FOUNDATIONS.logic[0]],
+    evidence: 'Reverses and negates both terms', error: 'Negates without reversing',
+    steps: ['Reverse the two sides.', 'Negate each side.', 'Original and contrapositive are the only two guaranteed forms.'], traps: ['Negating without reversing'] },
+  { id: 'lg-compound', area: 'logic', axis: 'logic', name: 'Negate compound conditions', links: [FOUNDATIONS.logic[0]],
+    evidence: 'Correctly swaps AND and OR', error: 'Negates each term but keeps the connector',
+    steps: ['¬(X AND Y) = ¬X OR ¬Y.', '¬(X OR Y) = ¬X AND ¬Y.', 'S → H AND G has contrapositive ¬H OR ¬G → ¬S.'], traps: ['Keeping the connector'] },
+  { id: 'lg-converse', area: 'logic', axis: 'logic', name: 'Reject converse reasoning', links: [FOUNDATIONS.logic[1]],
+    evidence: 'Explains why Y → X does not follow', error: 'Treats a requirement as a guarantee',
+    steps: ['From X → Y, Y → X is NOT licensed.', 'A requirement may be met while other requirements are missing.'], traps: ['Necessity mistaken for sufficiency'] },
+  { id: 'lg-inverse', area: 'logic', axis: 'logic', name: 'Reject inverse reasoning', links: [FOUNDATIONS.logic[1]],
+    evidence: 'Explains why ¬X → ¬Y does not follow', error: 'Treats one route as the only route',
+    steps: ['From X → Y, ¬X → ¬Y is NOT licensed.', 'X may guarantee Y without being the only way to Y.'], traps: ['Sufficiency mistaken for necessity'] },
+  { id: 'lg-chrono', area: 'logic', axis: 'logic', name: 'Separate logic from chronology', links: [FOUNDATIONS.logic[0]],
+    evidence: 'Evaluates the rule without assuming event order', error: 'Reads the arrow as “happens before”',
+    steps: ['The arrow says what must be true, not a timeline.', 'The necessary side can be past, present or future.'], traps: ['Arrow as “happens before”'] },
+  { id: 'lg-apply', area: 'logic', axis: 'logic', name: 'Apply conditionals in LR', links: [FOUNDATIONS.logic[3]],
+    evidence: 'Spots valid and invalid conditional moves inside arguments', error: 'Symbolizes correctly but never tests the author’s inference',
+    steps: ['Conditionals show up in flaws, matching flaws, implications, weaken, necessary and sufficient assumptions.', 'After symbolizing, ask: did the author use the rule validly?'], traps: ['Stopping at the symbols'] },
+];
+
+// Flaw taxonomy (LawHub) — offered as error-log categories.
+export const FLAWS = [
+  'Causation from correlation', 'Sampling', 'Ad hominem', 'Faulty analogy',
+  'Quantity vs. percentage', 'Lack of evidence as proof', 'False dichotomy',
+  'Possible vs. certain', 'Circular reasoning', 'Equivocation',
+  'Necessity/sufficiency confusion',
+];
+
+// Personal error categories (Tutor adaptation).
+export const ERROR_TYPES = [
+  'Misread stem (NOT/EXCEPT, strengthen vs weaken)',
+  'Misidentified conclusion',
+  'Missed the gap',
+  'Fell for too-strong language',
+  'Out of scope / outside knowledge',
+  'Wrong direction',
+  'Wrong speaker / wrong author',
+  'Conditional error (reversed, negated)',
+  'Topic match instead of logic match',
+  'Didn’t check every answer',
+  'Timing / rushed',
+  'Changed right → wrong',
+  'Knew it, careless',
+  'Concept gap',
+];
+
+export const DISTINCTIONS = [
+  ['Entailment vs. strongly supported', 'Entailment must be true; strongly supported only needs the most support among the choices.'],
+  ['Flaw vs. weaken', 'Flaw describes a defect already present; weaken adds information that damages the argument.'],
+  ['Necessary vs. sufficient assumption', 'Necessary is required for survival; sufficient guarantees validity.'],
+  ['Technique vs. role', 'Technique describes the overall method; role describes one statement’s function.'],
+  ['Identify principle vs. match principle', 'One identifies or applies a governing rule; the other finds another case governed by the same rule.'],
+  ['Argument question vs. explain/resolve', 'Argument questions link evidence to a conclusion; explain/resolve reconciles puzzling facts.'],
+  ['Main point vs. primary purpose', 'Main point = what central claim; primary purpose = what the author is doing.'],
+  ['Recognition vs. inference', 'Recognition needs explicit support; inference permits an unstated, supported conclusion.'],
+  ['Purpose of reference vs. clarifying meaning', 'Why it was included vs. what it means in context.'],
+  ['Views vs. attitudes', 'Positions or beliefs vs. tone or evaluation.'],
+  ['Applying a principle vs. analogy', 'Extending an idea to a new case vs. finding the same structure.'],
+];
+
+// LawHub translation guide, as drill templates. rule = [left, right] using A/B ('~' = not).
+// kind 'c' uses clause/noun-phrase pairs; kind 'n' uses category nouns.
+export const TRANSLATIONS = [
+  { kind: 'c', src: 'If X, then Y', t: 'If {Ac}, then {Bc}.', rule: ['A', 'B'] },
+  { kind: 'c', src: 'X if Y', t: '{Ac} if {Bc}.', rule: ['B', 'A'] },
+  { kind: 'c', src: 'X only if Y', t: '{Ac} only if {Bc}.', rule: ['A', 'B'] },
+  { kind: 'c', src: 'X happens whenever Y happens', t: '{Ac} whenever {Bc}.', rule: ['B', 'A'] },
+  { kind: 'c', src: 'X requires Y', t: '{An} requires {Bn}.', rule: ['A', 'B'] },
+  { kind: 'c', src: 'X depends on Y', t: '{An} depends on {Bn}.', rule: ['A', 'B'] },
+  { kind: 'c', src: 'Without X, there can be no Y', t: 'Without {Bn}, there can be no {An0}.', rule: ['A', 'B'] },
+  { kind: 'c', src: 'No X unless Y', t: 'No {An0} happens unless {Bc}.', rule: ['A', 'B'] },
+  { kind: 'c', src: 'In order for X to be true, Y must be true', t: 'In order for {An} to happen, it must be true that {Bc}.', rule: ['A', 'B'] },
+  { kind: 'n', src: 'Only X are Y', t: 'Only {Bp} are {Ap}.', rule: ['A', 'B'] },
+  { kind: 'n', src: 'Any X is Y', t: 'Any {A1} is {B1}.', rule: ['A', 'B'] },
+  { kind: 'n', src: 'Every X is Y', t: 'Every {A1} is {B1}.', rule: ['A', 'B'] },
+  { kind: 'n', src: 'No X is Y', t: 'No {A1} is {B1}.', rule: ['A', '~B'] },
+  { kind: 'n', src: 'X cannot be Y', t: '{A1cap} cannot be {B1}.', rule: ['A', '~B'] },
+];
+
+// Tutor-created vocabulary for drills (not LawHub content).
+// c-pairs: clause (c) and noun phrase (n) for each side, plus a short symbol label.
+export const DRILL_C = [
+  { A: 'Open', Ac: 'the bridge opens', An: 'the bridge opening', An0: 'bridge opening', B: 'Inspected', Bc: 'the inspection is complete', Bn: 'a completed inspection' },
+  { A: 'Vote', Ac: 'the council votes', An: 'the council vote', An0: 'council vote', B: 'Quorum', Bc: 'a quorum is present', Bn: 'a quorum' },
+  { A: 'Launch', Ac: 'the rocket launches', An: 'the launch', An0: 'launch', B: 'Clear', Bc: 'the weather is clear', Bn: 'clear weather' },
+  { A: 'Hire', Ac: 'the firm hires an analyst', An: 'the new hire', An0: 'new hire', B: 'Budget', Bc: 'the budget is approved', Bn: 'an approved budget' },
+  { A: 'Alarm', Ac: 'the alarm sounds', An: 'the alarm', An0: 'alarm', B: 'Smoke', Bc: 'smoke is detected', Bn: 'detected smoke' },
+  { A: 'Bloom', Ac: 'the orchid blooms', An: 'the orchid’s bloom', An0: 'orchid bloom', B: 'Light', Bc: 'the orchid gets bright light', Bn: 'bright light' },
+  { A: 'Publish', Ac: 'the journal publishes the study', An: 'publication of the study', An0: 'publication', B: 'Review', Bc: 'the study passes peer review', Bn: 'passing peer review' },
+];
+// n-pairs: singular with article (1), plural (p).
+export const DRILL_N = [
+  { A: 'Violinist', A1: 'violinist in the orchestra', Ap: 'violinists in the orchestra', B: 'Member', B1: 'a union member', Bp: 'union members' },
+  { A: 'Senator', A1: 'senator on the panel', Ap: 'senators on the panel', B: 'Lawyer', B1: 'a lawyer', Bp: 'lawyers' },
+  { A: 'Finalist', A1: 'finalist', Ap: 'finalists', B: 'Rookie', B1: 'a rookie', Bp: 'rookies' },
+  { A: 'Pilot', A1: 'pilot at the airline', Ap: 'pilots at the airline', B: 'Certified', B1: 'a certified instructor', Bp: 'certified instructors' },
+  { A: 'Fern', A1: 'fern in the greenhouse', Ap: 'ferns in the greenhouse', B: 'Native', B1: 'a native species', Bp: 'native species' },
+];

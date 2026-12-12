@@ -1,5 +1,6 @@
-import { LEVELS, AXES, AREAS, FOUNDATIONS, SKILLS, FLAWS, ERROR_TYPES, DISTINCTIONS, TRANSLATIONS, DRILL_C, DRILL_N } from './data.js';
-import { emptyState, normalize, canRaise, setLevel, skillAccuracy, priorities, nextAction, parseResults, parseTutorState, today, daysAgo, addDays, REVIEW_DAYS } from './logic.js';
+import { LEVELS, AXES, AREAS, FOUNDATIONS, SKILLS, FLAWS, ERROR_TYPES, DISTINCTIONS, TRANSLATIONS, DRILL_C, DRILL_N, FLAW_CARDS, STEM_CARDS } from './data.js';
+import { emptyState, normalize, canRaise, setLevel, skillAccuracy, priorities, nextAction, parseResults, parseTutorState, today, daysAgo, addDays, REVIEW_DAYS,
+  newErrorDates, logRedo, redoDue, XP, totalXP, rankOf, activeDays, streak, makeQuests, questProgress, bossStatus, BADGES, earnedBadges, STREAK_MIN } from './logic.js';
 
 const KEY = 'lsat-dash-v1';
 let S = load();
@@ -14,18 +15,77 @@ const fmtT = s => s == null ? '' : `${Math.floor(s / 60)}:${String(s % 60).padSt
 function load() { try { return normalize(JSON.parse(localStorage.getItem(KEY))); } catch { return emptyState(); } }
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
 function toast(msg) {
+  let box = $('#toasts'); if (!box) { box = document.createElement('div'); box.id = 'toasts'; box.setAttribute('aria-live', 'polite'); document.body.append(box); }
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-  document.body.append(t); setTimeout(() => t.remove(), 2600);
+  box.append(t); setTimeout(() => t.remove(), 3200);
+}
+
+// ---------- Game: XP, quests, badges ----------
+function ensureQuests() {
+  if (!S.quests || S.quests.date !== today()) { S.quests = makeQuests(S, today(), priorities(S)[0].skill.name); save(); }
+  return S.quests;
+}
+function gain(kind, pts, extra = {}) {
+  const r0 = rankOf(totalXP(S)).rank;
+  S.xp.push({ date: today(), kind, pts, ...extra });
+  const Q = ensureQuests();
+  for (const q of Q.list) if (!Q.awarded.includes(q.id) && questProgress(S, q, Q.date) >= q.need) {
+    Q.awarded.push(q.id); S.xp.push({ date: today(), kind: 'quest', pts: XP.quest, note: q.id }); toast(`Quest done: ${q.label} (+${XP.quest} XP)`);
+  }
+  if (!Q.all && Q.awarded.length === Q.list.length) { Q.all = true; S.xp.push({ date: today(), kind: 'allQuests', pts: XP.allQuests }); toast(`All three quests done (+${XP.allQuests} XP)`); }
+  for (const id of earnedBadges(S)) if (!S.badges[id]) { S.badges[id] = today(); toast(`Badge earned: ${BADGES.find(b => b.id === id).name}`); }
+  const r1 = rankOf(totalXP(S)).rank;
+  if (r1 > r0) toast(`Rank up: Rank ${r1}`);
+  save();
+}
+const shortDate = iso => iso ? iso.slice(5) : '';
+function todayStrip() {
+  const due = redoDue(S.errors);
+  return `<div class="grid g2" style="margin-bottom:16px">
+    ${statusCard()}
+    <div class="card">
+      <h3>Redo queue · ${due.length} due</h3>
+      ${redoList(due.slice(0, 8))}
+      <p class="note">Redo each miss cold (cover your old answer). Missed questions come back after 1 day, then 7. Two right in a row clears it; a keeper check comes 21 days later. Get it wrong and it starts over.</p>
+    </div>
+  </div>`;
+}
+function statusCard() {
+  const Q = ensureQuests();
+  const xp = totalXP(S), R = rankOf(xp), st = streak(activeDays(S));
+  const todayXP = S.xp.filter(x => x.date === today() && !['quest', 'allQuests', 'bossWin'].includes(x.kind)).reduce((a, x) => a + x.pts, 0);
+  const bs = bossStatus(S);
+  return `<div class="card hero">
+      <div class="row" style="justify-content:space-between;align-items:baseline">
+        <div><span class="big">${st.days}</span> <span class="muted">day streak</span></div>
+        <div class="small muted">${st.todayDone ? 'Today counts ✓' : `Today: ${todayXP}/${STREAK_MIN} XP to count`} · freeze ${st.freezeLeft ? 'available' : 'used'} this week</div>
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:8px"><b>Rank ${R.rank}</b><span class="small muted">${xp} XP · ${R.next - xp} to Rank ${R.rank + 1}</span></div>
+      <div class="xpbar"><div style="width:${Math.round(R.into / R.span * 100)}%"></div></div>
+      <h3 style="margin-top:14px">Today's quests</h3>
+      ${questList(Q)}
+      <p class="small muted" style="margin:8px 0 0">Weekly boss: ${bs.defeated ? '<span class="ok">defeated ✓</span>' : bs.thisWeek.length ? 'not beaten yet, try again' : 'not fought yet'}${current === 'arena' ? '' : ' · <a href="#arena">Arena</a>'}</p>
+    </div>`;
+}
+function questList(Q) {
+  return `<ul class="quests">${Q.list.map(q => { const p = questProgress(S, q, Q.date); const done = Q.awarded.includes(q.id); return `<li class="${done ? 'done' : ''}"><span class="qbox">${done ? '✓' : ''}</span><span>${esc(q.label)}</span><span class="small muted">${p}/${q.need}</span></li>`; }).join('')}</ul>`;
+}
+function redoList(list) {
+  if (!list.length) { const next = S.errors.filter(e => !e.resolved && e.review).map(e => e.review).sort()[0]; return `<p class="muted small">Nothing to redo today.${next ? ` Next redo: ${next}.` : ''}</p>`; }
+  return `<table><tbody>${list.map(e => `<tr><td><b>${esc(byId[e.skill]?.name || e.skill)}</b><div class="small muted">${esc(e.ref || e.source)}${e.resolved ? ' · keeper check' : ` · ${e.right || 0}/2 right`}</div></td>
+    <td style="white-space:nowrap;text-align:right"><button class="btn ghost" data-redo="${e.id}" title="Redid it correctly">Right ✓</button> <button class="btn ghost" data-again="${e.id}" title="Missed it again">Wrong ✗</button></td></tr>`).join('')}</tbody></table>`;
 }
 const levelBadge = l => `<span class="lvl l${l}" title="${esc(LEVELS[l])}">${l}/5</span>`;
 const skillOptions = (sel, area) => SKILLS.filter(s => !area || s.area === area).map(s =>
   `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(AREAS.find(a => a.id === s.area).name.split(' ').map(w => w[0]).join(''))} · ${esc(s.name)}</option>`).join('');
 
 // ---------- Tabs ----------
-const TABS = ['overview', 'curriculum', 'tutor', 'progress', 'errors', 'study'];
+const TABS = ['overview', 'arena', 'curriculum', 'tutor', 'progress', 'errors', 'study'];
+let current = 'overview';
 let tutorSkill = null;
 function show(tab) {
   if (!TABS.includes(tab)) tab = 'overview';
+  current = tab; stopSpeedTimer();
   for (const b of $$('nav button')) b.setAttribute('aria-selected', b.dataset.tab === tab);
   for (const t of TABS) $('#tab-' + t).hidden = t !== tab;
   RENDER[tab]();
@@ -44,9 +104,8 @@ function renderOverview() {
   const wkAtt = S.attempts.filter(x => daysAgo(x.date) < 7);
   const mins = wk.reduce((a, x) => a + (+x.minutes || 0), 0);
   const openErr = S.errors.filter(e => !e.resolved).length;
-  const errDue = S.errors.filter(e => !e.resolved && e.review && e.review <= today()).length;
   const baseline = S.attempts.length > 0 || S.sessions.length > 0;
-  $('#tab-overview').innerHTML = `
+  $('#tab-overview').innerHTML = `${todayStrip()}
     ${baseline ? '' : `<div class="card hero" style="margin-bottom:16px"><h3>Step 1 · Diagnostic baseline</h3>
       <p>Nothing logged yet, so every skill sits at 0 and the priorities below are just the curriculum order. Take one fresh <b>LR</b> section and one fresh <b>RC</b> section in LawHub (or an Adept LR set), blind-review them, then bring the results in on <a href="#study">Study &amp; Performance</a>. Use the <a href="#tutor">tutor</a> to place each skill's starting level.</p></div>`}
     <div class="grid g2">
@@ -69,7 +128,6 @@ function renderOverview() {
           <div class="stat"><span class="k">Accuracy</span><span class="big">${pct(weekAcc(wk, wkAtt))}</span></div>
           <div class="stat"><span class="k">Open errors</span><span class="big">${openErr}</span></div>
         </div>
-        ${errDue ? `<p><span class="pill red">${errDue} error${errDue > 1 ? 's' : ''} due to redo</span> <a href="#errors">Error Log</a></p>` : ''}
         ${due.length ? `<p class="small"><b>Reviews due:</b> ${due.map(p => `<a href="#" data-tutor-review="${p.skill.id}">${esc(p.skill.name)}</a>`).join(', ')}</p>` : '<p class="small muted">No spaced reviews due.</p>'}
       </div>
     </div>
@@ -259,7 +317,7 @@ function renderTutor() {
       ${r.unknown.length ? `<p class="small bad">Unknown skill ids ignored: ${esc(r.unknown.join(', '))}</p>` : ''}
       <button class="btn" id="tApply">Apply</button> <span class="small muted">Adds the evidence; raises a level only if the rules allow, otherwise records it and tells you what's missing.</span><div id="tMsg" class="small"></div>`;
     $('#tApply').addEventListener('click', () => {
-      const msgs = [];
+      const msgs = [], ups = [];
       r.skills.forEach((x, i) => {
         if (!$(`[data-ti="${i}"]`).checked) return;
         addEvidence(x.id, { kind: x.kind === 'teach' ? 'teach' : 'tutor', result: x.result, note: x.evidence });
@@ -268,10 +326,14 @@ function renderTutor() {
         if (to >= 4 && !S.skills[x.id].evidence.some(e => e.kind === 'official' && e.result === 'pass')) to = Math.max(cur, 3);
         if (!S.skills[x.id].changedAt && to !== cur) { setLevel(S.skills[x.id], to); msgs.push(`${byId[x.id].name}: placed at ${to} (first diagnostic)`); }
         else if (to < cur) { setLevel(S.skills[x.id], to); msgs.push(`${byId[x.id].name}: lowered to ${to}`); }
-        else if (to > cur) { const why = tryLevel(x.id, to); msgs.push(why ? `${byId[x.id].name}: stays ${cur} (${why.join('; ')})` : `${byId[x.id].name}: raised to ${to}`); }
+        else if (to > cur) { const why = tryLevel(x.id, to); msgs.push(why ? `${byId[x.id].name}: stays ${cur} (${why.join('; ')})` : `${byId[x.id].name}: raised to ${to}`); if (!why) ups.push(to); }
       });
       for (const m of r.misconceptions) S.skills[m.id].notes = (S.skills[m.id].notes ? S.skills[m.id].notes + ' | ' : '') + m.text;
       save();
+      const applied = r.skills.filter((x, i) => $(`[data-ti="${i}"]`).checked);
+      if (applied.length) gain('tutor', XP.tutor);
+      if (applied.some(x => x.kind === 'teach' && x.result === 'pass')) gain('teach', XP.teach);
+      for (const to of ups) gain('levelUp', XP.levelUp * to);
       $('#tMsg').innerHTML = msgs.length ? msgs.map(esc).join('<br>') : 'Evidence saved; no level changes.';
       toast('Tutor results saved');
     });
@@ -328,7 +390,7 @@ function renderDrill() {
     const per = {};
     for (const [k, x] of Object.entries(D.log)) if (map[k]) { per[map[k]] = per[map[k]] || { n: 0, c: 0 }; per[map[k]].n += x.n; per[map[k]].c += x.c; }
     for (const [id, x] of Object.entries(per)) addEvidence(id, { kind: 'drill', result: x.c === x.n ? 'pass' : x.c / x.n >= 0.5 ? 'partial' : 'fail', note: `Drill ${x.c}/${x.n}` });
-    toast('Drill logged as evidence'); D = null; renderDrill();
+    toast('Drill logged as evidence'); gain('drill', XP.drill); D = null; renderDrill();
   });
 }
 
@@ -374,7 +436,7 @@ function radar(vals) {
 // ---------- Error Log ----------
 let errFilter = 'open';
 function renderErrors() {
-  const list = S.errors.filter(e => errFilter === 'all' || (errFilter === 'open' ? !e.resolved : errFilter === 'due' ? !e.resolved && e.review && e.review <= today() : e.skill === errFilter)).slice().reverse();
+  const list = S.errors.filter(e => errFilter === 'all' || (errFilter === 'open' ? !e.resolved : errFilter === 'due' ? redoDue([e]).length : e.skill === errFilter)).slice().reverse();
   const counts = {};
   for (const e of S.errors) counts[e.etype] = (counts[e.etype] || 0) + 1;
   const topTypes = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -389,7 +451,7 @@ function renderErrors() {
       <label style="flex:1">Flaw in the stimulus (if any)<select name="flaw"><option value="">—</option>${FLAWS.map(x => `<option>${esc(x)}</option>`).join('')}</select></label></div>
      <label>What I was thinking vs. what was right<textarea name="why" style="min-height:60px;font-family:inherit" placeholder="Picked C because it matched the topic; B was right because…"></textarea></label>
      <label>Fix / rule for next time<input name="fix" placeholder="Negate NA choices before picking"></label>
-     <div class="row"><button class="btn" type="submit">Add to log</button><span class="small muted">Redo date is set 3 days out.</span></div>
+     <div class="row"><button class="btn" type="submit">Add to log</button><span class="small muted">First redo is tomorrow, then 7 days later. Writing a real "why" earns ${XP.why} XP.</span></div>
     </form></div>
    <div class="card"><h3>Patterns</h3>
     ${topTypes.length ? `<table><tbody>${topTypes.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('')}</tbody></table>` : '<p class="muted small">Nothing logged yet.</p>'}
@@ -400,17 +462,36 @@ function renderErrors() {
     <div class="row" style="margin-bottom:8px"><h3 style="margin:0">Log</h3>
      <select id="errF" style="margin-left:auto" aria-label="filter"><option value="open">Open</option><option value="due">Due to redo</option><option value="all">All</option>${skillOptions(errFilter)}</select></div>
     <div class="scroll"><table><thead><tr><th>Date</th><th>Where</th><th>Skill</th><th>Why</th><th>Fix</th><th>Redo</th><th></th></tr></thead><tbody>
-    ${list.map(e => `<tr><td class="small">${e.date}<div class="muted">${esc(e.source)}</div></td><td class="small">${esc(e.ref)}</td><td>${esc(byId[e.skill]?.name || e.skill)}</td><td class="small"><b>${esc(e.etype)}</b>${e.flaw ? ` · ${esc(e.flaw)}` : ''}<div>${esc(e.why)}</div></td><td class="small">${esc(e.fix)}</td><td class="small">${e.resolved ? '<span class="pill ok">done</span>' : e.review <= today() ? `<span class="pill red">${e.review}</span>` : e.review}</td>
-     <td>${e.resolved ? '' : `<button class="btn ghost" data-redo="${e.id}" title="Redid it correctly">Redid ✓</button> <button class="btn ghost" data-again="${e.id}" title="Missed it again">Again ✗</button>`} <button class="btn ghost" data-delerr="${e.id}" aria-label="delete">×</button></td></tr>`).join('') || '<tr><td colspan="7" class="muted">No entries.</td></tr>'}
+    ${list.map(e => `<tr><td class="small">${e.date}<div class="muted">${esc(e.source)}</div></td><td class="small">${esc(e.ref)}</td><td>${esc(byId[e.skill]?.name || e.skill)}</td><td class="small"><b>${esc(e.etype)}</b>${e.flaw ? ` · ${esc(e.flaw)}` : ''}<div>${esc(e.why)}</div></td><td class="small">${esc(e.fix)}</td><td class="small">${redoCell(e)}</td>
+     <td style="white-space:nowrap">${redoDue([e]).length ? `<button class="btn ghost" data-redo="${e.id}" title="Redid it correctly">Right ✓</button> <button class="btn ghost" data-again="${e.id}" title="Missed it again">Wrong ✗</button> ` : ''}<button class="btn ghost" data-editerr="${e.id}">Edit</button> <button class="btn ghost" data-delerr="${e.id}" aria-label="delete">×</button></td></tr>
+     <tr class="editrow" id="edit-${e.id}" hidden><td colspan="7"></td></tr>`).join('') || '<tr><td colspan="7" class="muted">No entries.</td></tr>'}
     </tbody></table></div></div>`;
   $('#errF').value = errFilter;
   $('#errF').addEventListener('change', e => { errFilter = e.target.value; renderErrors(); });
   $('#errForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
-    S.errors.push({ id: uid(), ...f, review: addDays(f.date, 3), resolved: false, tries: 0 });
-    save(); toast('Miss logged'); renderErrors();
+    S.errors.push({ id: uid(), ...f, ...newErrorDates(today()) });
+    save(); toast('Miss logged');
+    if ((f.why || '').trim().length >= 15) gain('why', XP.why);
+    renderErrors();
   });
+}
+function redoCell(e) {
+  if (e.resolved) return e.keeper ? `<span class="pill ok">cleared</span><div class="muted">keeper ${e.keeper <= today() ? '<b class="bad">due</b>' : e.keeper}</div>` : '<span class="pill ok">done</span>';
+  return `${e.review <= today() ? '<span class="pill red">due</span>' : e.review}<div class="muted">${e.right || 0}/2 right</div>`;
+}
+function editErr(id) {
+  const row = $('#edit-' + id); if (!row) return;
+  if (!row.hidden) { row.hidden = true; return; }
+  const e = S.errors.find(x => x.id === id);
+  row.hidden = false;
+  row.firstElementChild.innerHTML = `<div class="grid" style="gap:8px">
+    <div class="row"><label style="flex:1">Why I missed it<select name="etype">${ERROR_TYPES.map(x => `<option ${x === e.etype ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+    <label style="flex:1">Flaw in the stimulus<select name="flaw"><option value="">—</option>${FLAWS.map(x => `<option ${x === e.flaw ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label></div>
+    <label>What I was thinking vs. what was right<textarea name="why" style="min-height:60px;font-family:inherit">${esc(/fill in why/.test(e.why) ? '' : e.why)}</textarea></label>
+    <label>Fix / rule for next time<input name="fix" value="${esc(e.fix)}"></label>
+    <div><button class="btn" data-saveerr="${id}">Save</button></div></div>`;
 }
 function errBySkill() {
   const c = {}; for (const e of S.errors.filter(e => !e.resolved)) c[e.skill] = (c[e.skill] || 0) + 1;
@@ -449,7 +530,7 @@ function renderStudy() {
    </div></div>
    <div class="grid g2" style="margin-top:16px">
     <div class="card chart"><h3>Weekly accuracy</h3>${lineChart(weeks.map(w => [w.slice(5), byWeek[w].c / byWeek[w].n]), v => Math.round(v * 100) + '%', 0, 1)}</div>
-    <div class="card chart"><h3>Practice tests</h3>${lineChart(S.tests.slice().sort((a, b) => a.date < b.date ? -1 : 1).map(t => [t.date.slice(5), +t.score]), v => v, 120, 180)}
+    <div class="card chart"><h3>Practice tests</h3>${lineChart(S.tests.slice().sort((a, b) => a.date < b.date ? -1 : 1).map(t => [t.date.slice(5), +t.score]), v => v, 120, 180, +S.settings.targetScore)}<p class="small muted">Dashed line: target score ${esc(S.settings.targetScore)} (change it in Arena).</p>
      ${S.tests.length ? `<table class="small"><tbody>${S.tests.slice().reverse().map(t => `<tr><td>${t.date}</td><td>${esc(t.name)}</td><td>${t.score}${t.br ? ` · BR ${t.br}` : ''}</td><td><button class="btn ghost" data-deltest="${t.id}" aria-label="delete">×</button></td></tr>`).join('')}</tbody></table>` : ''}</div>
    </div>
    <div class="card" style="margin-top:16px"><h3>Accuracy by question type (imported questions)</h3>
@@ -475,44 +556,202 @@ function renderStudy() {
         const skill = $(`[data-ps="${i}"]`).value, c = $(`[data-pc="${i}"]`).value;
         if (!skill || c === '') { skipped++; return; }
         S.attempts.push({ id: uid(), batch, date, source: src, q: r.q, skill, correct: c === '1', time: r.time, timed });
-        if (c === '0' && $('#iErr').checked) S.errors.push({ id: uid(), date, source: src, ref: `${src} ${date}${r.q ? ' · Q' + r.q : ''}`, skill, etype: 'Concept gap', flaw: '', why: '(imported — fill in why)', fix: '', review: addDays(date, 3), resolved: false, tries: 0, batch });
+        if (c === '0' && $('#iErr').checked) S.errors.push({ id: uid(), date, source: src, ref: `${src} ${date}${r.q ? ' · Q' + r.q : ''}`, skill, etype: 'Concept gap', flaw: '', why: '(imported — fill in why)', fix: '', ...newErrorDates(today()), batch });
         n++;
       });
       // official-question evidence per skill (pass ≥ 80%, fail < 50%)
       const per = {};
       for (const a of S.attempts.filter(a => a.batch === batch)) { per[a.skill] = per[a.skill] || { n: 0, c: 0 }; per[a.skill].n++; if (a.correct) per[a.skill].c++; }
       for (const [id, x] of Object.entries(per)) if (x.n >= 3) addEvidence(id, { kind: 'official', result: x.c / x.n >= 0.8 ? 'pass' : x.c / x.n < 0.5 ? 'fail' : 'partial', note: `${src} ${x.c}/${x.n}${timed ? ' timed' : ''}`, batch });
-      save(); toast(`Imported ${n}${skipped ? `, skipped ${skipped} incomplete` : ''}`); pending = null; renderStudy();
+      save(); toast(`Imported ${n}${skipped ? `, skipped ${skipped} incomplete` : ''}`); if (n) gain('question', n * XP.question, { n, batch }); pending = null; renderStudy();
     });
   });
-  $('#sForm').addEventListener('submit', e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); S.sessions.push({ id: uid(), ...f, timed: !!f.timed, blind: !!f.blind }); save(); toast('Session saved'); renderStudy(); });
+  $('#sForm').addEventListener('submit', e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const id = uid(); S.sessions.push({ id, ...f, timed: !!f.timed, blind: !!f.blind }); save(); toast('Session saved'); gain('session', XP.session, { ref: id }); if (f.blind) gain('blind', XP.blind, { ref: id }); renderStudy(); });
   $('#pForm').addEventListener('submit', e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); if (!f.score) return toast('Add a score'); S.tests.push({ id: uid(), ...f }); save(); toast('Test saved'); renderStudy(); });
   $('#undoImport').addEventListener('click', () => {
     const last = S.attempts[S.attempts.length - 1]?.batch; if (!last) return;
     const n = S.attempts.filter(a => a.batch === last).length;
     if (!confirm(`Remove the last import (${n} questions, its auto-added errors and evidence)?`)) return;
-    S.attempts = S.attempts.filter(a => a.batch !== last); S.errors = S.errors.filter(e => e.batch !== last);
+    S.attempts = S.attempts.filter(a => a.batch !== last); S.errors = S.errors.filter(e => e.batch !== last); S.xp = S.xp.filter(x => x.batch !== last);
     for (const sk of Object.values(S.skills)) sk.evidence = sk.evidence.filter(e => e.batch !== last);
     save(); renderStudy();
   });
   $('#resetAll').addEventListener('click', () => { if (confirm('Erase ALL progress in this browser? Download a backup first if unsure.')) { S = emptyState(); save(); renderStudy(); } });
 }
 function weekOf(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); }
-function lineChart(pts, fmt, lo, hi) {
+function lineChart(pts, fmt, lo, hi, target = null) {
   if (!pts.length) return '<p class="muted small">No data yet.</p>';
   const W = 520, H = 200, p = 34;
   const x = i => p + (pts.length === 1 ? (W - 2 * p) / 2 : i * (W - 2 * p) / (pts.length - 1));
   const y = v => H - p - (v - lo) / (hi - lo) * (H - 2 * p);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(pts.map(q => `${q[0]}: ${fmt(q[1])}`).join(', '))}">
    ${[0, .5, 1].map(f => { const v = lo + f * (hi - lo); return `<line x1="${p}" x2="${W - p}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e2e2"/><text x="${p - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#666">${fmt(v)}</text>`; }).join('')}
+   ${target != null ? `<line x1="${p}" x2="${W - p}" y1="${y(target)}" y2="${y(target)}" stroke="#1a1a1a" stroke-dasharray="5 4"/><text x="${W - p}" y="${y(target) - 5}" text-anchor="end" font-size="11" fill="#1a1a1a">target ${fmt(target)}</text>` : ''}
    <polyline points="${pts.map((q, i) => `${x(i)},${y(q[1])}`).join(' ')}" fill="none" stroke="#b4232c" stroke-width="2"/>
    ${pts.map((q, i) => `<rect x="${x(i) - 5}" y="${y(q[1]) - 5}" width="10" height="10" fill="#b4232c" transform="rotate(45 ${x(i)} ${y(q[1])})"/><text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#666">${esc(q[0])}</text>`).join('')}
   </svg>`;
 }
 
+
+// ---------- Arena: speed rounds, weekly boss, badges ----------
+const DECKS = {
+  flaw: { name: 'Name the flaw', secs: 25, desc: 'Read a short argument, pick its flaw' },
+  cond: { name: 'Translate the conditional', secs: 15, desc: 'Pick the correct arrow' },
+  stem: { name: 'Spot the question type', secs: 12, desc: 'Read a stem, name the LR type' },
+  mixed: { name: 'Mixed', secs: null, desc: 'All three, shuffled' },
+};
+let SP = null, spTimer = null;
+function stopSpeedTimer() { if (spTimer) { clearInterval(spTimer); spTimer = null; } }
+const shuffle = arr => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+const sample = (arr, k, excl = []) => shuffle(arr.filter(x => !excl.includes(x))).slice(0, k);
+function makeCard(deck, used) {
+  if (deck === 'flaw') {
+    const c = shuffle(FLAW_CARDS.filter(x => !used.has(x.t)))[0]; used.add(c.t);
+    const choices = shuffle([c.f, ...sample(FLAWS, 3, [c.f])]);
+    return { deck, q: 'Which flaw does this argument commit?', text: c.t, choices, ans: choices.indexOf(c.f), why: c.w };
+  }
+  if (deck === 'stem') {
+    const c = shuffle(STEM_CARDS.filter(x => !used.has(x.t)))[0]; used.add(c.t);
+    const right = byId[c.s].name;
+    const choices = shuffle([right, ...sample(SKILLS.filter(s => s.area === 'lr').map(s => s.name), 3, [right])]);
+    return { deck, q: 'Which question type is this stem?', text: c.t, choices, ans: choices.indexOf(right), why: '' };
+  }
+  let it; for (let k = 0; k < 8; k++) { it = newDrillItem(); if (!used.has(it.text)) break; } used.add(it.text);
+  const [L, Rr] = it.tpl.rule;
+  const lab = o => `${sym(it.v, o[0])} → ${sym(it.v, o[1])}`;
+  const right = lab([L, Rr]);
+  const choices = shuffle([[L, Rr], [Rr, L], [neg(L), neg(Rr)], [L, neg(Rr)]].map(lab));
+  return { deck: 'cond', q: 'Which translation is correct?', text: it.text, choices, ans: choices.indexOf(right), why: `Pattern: “${it.tpl.src}”. Ask what is required for what; the required part goes on the right.` };
+}
+const mult = () => SP ? Math.min(3, 1 + Math.floor(SP.combo / 3)) : 1;
+function startSpeed(deck) {
+  stopSpeedTimer();
+  if (deck === 'menu') { SP = null; renderSpeed(); return; }
+  const used = new Set();
+  const cards = Array.from({ length: 10 }, () => makeCard(deck === 'mixed' ? ['flaw', 'cond', 'stem'][Math.floor(Math.random() * 3)] : deck, used));
+  SP = { deck, cards, i: 0, correct: 0, combo: 0, maxCombo: 0, score: 0, missed: [], answered: false, logged: false };
+  renderSpeed();
+}
+function renderSpeed() {
+  const box = $('#speed'); if (!box) return;
+  stopSpeedTimer();
+  if (!SP) {
+    box.innerHTML = `<h3>Speed rounds <span class="tag-adapt">Tutor-created cards</span></h3>
+      <p class="small muted">10 cards against the clock. Three right in a row doubles your points, six triples them. Keys 1–4 answer, Enter moves on. Cards are original practice, not LSAC questions.</p>
+      <div class="grid g3">${Object.entries(DECKS).map(([k, d]) => `<button class="deckbtn" data-deck="${k}"><b>${esc(d.name)}</b><span class="small muted">${esc(d.desc)}${d.secs ? ` · ${d.secs}s a card` : ''}</span><span class="small">Best: ${S.speedBest[k] ?? '—'}</span></button>`).join('')}</div>`;
+    return;
+  }
+  if (SP.i >= SP.cards.length) {
+    if (!SP.logged) {
+      SP.logged = true;
+      const best = S.speedBest[SP.deck] ?? 0; SP.newBest = SP.score > best;
+      if (SP.newBest) S.speedBest[SP.deck] = SP.score;
+      save(); gain('speed', 5 + SP.correct, { deck: SP.deck, perfect: SP.correct === SP.cards.length });
+    }
+    box.innerHTML = `<h3>Round over · ${esc(DECKS[SP.deck].name)}</h3>
+      <div class="row" style="gap:28px"><div class="stat"><span class="k">Score</span><span class="big">${SP.score}</span></div><div class="stat"><span class="k">Right</span><span class="big">${SP.correct}/10</span></div><div class="stat"><span class="k">Best combo</span><span class="big">${SP.maxCombo}</span></div><div class="stat"><span class="k">Best score</span><span class="big">${S.speedBest[SP.deck]}</span></div></div>
+      ${SP.newBest ? '<p class="ok"><b>New best score.</b></p>' : ''}
+      ${SP.missed.length ? `<h3 style="margin-top:12px">Review what you missed</h3><ul class="small">${SP.missed.map(c => `<li><i>${esc(c.text)}</i><br><b>${esc(c.choices[c.ans])}</b>${c.why ? ' · ' + esc(c.why) : ''}</li>`).join('')}</ul>` : ''}
+      <div class="row" style="margin-top:10px"><button class="btn" data-deck="${SP.deck}">Play again</button><button class="btn ghost" data-deck="menu">Change deck</button></div>`;
+    return;
+  }
+  const c = SP.cards[SP.i], secs = DECKS[c.deck].secs;
+  box.innerHTML = `<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(DECKS[SP.deck].name)}</h3><span class="small">Card ${SP.i + 1}/10 · Score <b>${SP.score}</b> · Combo ${SP.combo}${mult() > 1 ? ` <span class="pill red">×${mult()}</span>` : ''}</span></div>
+    <div class="timer"><div id="spBar"></div></div>
+    <p class="small muted" style="margin:10px 0 0">${esc(c.q)}</p><div class="drill-q">“${esc(c.text)}”</div>
+    <div class="choices">${c.choices.map((x, i) => `<button class="choice" data-ans="${i}"><span class="key">${i + 1}</span>${esc(x)}</button>`).join('')}</div><div id="spRes"></div>`;
+  SP.answered = false; SP.t0 = Date.now();
+  spTimer = setInterval(() => {
+    const bar = $('#spBar'); if (!bar || !SP) { stopSpeedTimer(); return; }
+    const f = 1 - (Date.now() - SP.t0) / (secs * 1000);
+    bar.style.width = Math.max(0, f * 100) + '%';
+    if (f <= 0) answerSpeed(-1);
+  }, 100);
+}
+function answerSpeed(i) {
+  if (!SP || SP.answered || SP.i >= SP.cards.length) return;
+  SP.answered = true; stopSpeedTimer();
+  const c = SP.cards[SP.i], ok = i === c.ans;
+  if (ok) { SP.correct++; SP.combo++; SP.maxCombo = Math.max(SP.maxCombo, SP.combo); SP.score += 10 * mult(); }
+  else { SP.combo = 0; SP.missed.push(c); }
+  $$('.choice').forEach((b, k) => { b.disabled = true; if (k === c.ans) b.classList.add('right'); else if (k === i) b.classList.add('wrong'); });
+  const next = () => { SP.i++; renderSpeed(); };
+  if (ok) { $('#spRes').innerHTML = `<p class="ok"><b>Right.</b> +${10 * mult()}</p>`; const at = SP.i; setTimeout(() => { if (SP && SP.i === at && current === 'arena') next(); }, 650); return; }
+  $('#spRes').innerHTML = `<p class="bad"><b>${i < 0 ? 'Time.' : 'Not quite.'}</b> Answer: <b>${esc(c.choices[c.ans])}</b>${c.why ? `. ${esc(c.why)}` : ''}</p><button class="btn" id="spNext">Next (Enter)</button>`;
+  $('#spNext').addEventListener('click', next); $('#spNext').focus();
+}
+document.addEventListener('keydown', e => {
+  if (current !== 'arena' || !SP || SP.i >= SP.cards.length) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if (/^[1-4]$/.test(e.key) && !SP.answered) answerSpeed(+e.key - 1);
+});
+
+function bossCard() {
+  const bs = bossStatus(S), tgt = +S.settings.bossTarget;
+  const need = bs.prevBest != null ? Math.min(tgt, bs.prevBest) : tgt;
+  const acc = bs.best ? bs.best.correct / bs.best.total : 0;
+  const hp = bs.defeated ? 0 : Math.max(4, Math.round(100 * (1 - Math.min(1, acc / need))));
+  const hist = S.bosses.slice().sort((x, y) => x.date < y.date ? -1 : 1);
+  return `<h3>Weekly boss · week of ${bs.week}</h3>
+    <p class="small">Do one <b>timed</b> LR section (35 minutes) in LawHub, or a timed Adept LR set, then log it here. You win by beating last week's best${bs.prevBest != null ? ` (${pct(bs.prevBest)})` : ''} or hitting your target (${pct(tgt)}).</p>
+    <div class="row" style="justify-content:space-between"><b>Boss HP</b><span class="small muted">${bs.defeated ? '<span class="ok">Defeated ✓</span>' : bs.best ? `Best this week ${bs.best.correct}/${bs.best.total}` : 'Not fought yet'}</span></div>
+    <div class="hpbar"><div style="width:${hp}%"></div></div>
+    <form id="bossForm" class="row" style="margin-top:10px">
+      <label>Date<input type="date" name="date" value="${today()}"></label>
+      <label style="flex:1">Section<input name="ref" placeholder="PT 141 · S2"></label>
+      <label>Right<input type="number" name="correct" min="0" max="40" style="width:70px" required></label>
+      <label>Of<input type="number" name="total" min="1" max="40" value="25" style="width:70px" required></label>
+      <button class="btn" type="submit">Log boss fight</button></form>
+    ${hist.length ? `<div class="chart" style="margin-top:10px">${lineChart(hist.map(b => [b.date.slice(5), b.correct / b.total]), v => Math.round(v * 100) + '%', 0, 1, tgt)}</div>
+      <table class="small"><tbody>${hist.slice().reverse().slice(0, 8).map(b => `<tr><td>${b.date}</td><td>${esc(b.ref)}</td><td>${b.correct}/${b.total} · ${pct(b.correct / b.total)}</td><td>${b.won ? '<span class="pill ok">win</span>' : ''}</td><td><button class="btn ghost" data-delboss="${b.id}" aria-label="delete">×</button></td></tr>`).join('')}</tbody></table>` : ''}`;
+}
+function renderArena() {
+  const earned = S.badges;
+  const recent = S.xp.slice(-10).reverse();
+  const LABEL = { session: 'Study session', blind: 'Blind review', why: 'Wrote a why', redo: 'Redo right', redoMiss: 'Redo attempt', kept: 'Keeper check', tutor: 'Tutor session', teach: 'Teach-back pass', levelUp: 'Level up', drill: 'Conditional drill', question: 'Imported questions', boss: 'Boss fight', bossWin: 'Boss win', quest: 'Quest', allQuests: 'All quests', speed: 'Speed round' };
+  $('#tab-arena').innerHTML = `<div class="grid g2">${statusCard()}<div class="card">${bossCard()}</div></div>
+    <div class="card" style="margin-top:16px" id="speed"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Badges · ${Object.keys(earned).length}/${BADGES.length}</h3>
+        <div class="badges">${BADGES.map(b => `<div class="badge ${earned[b.id] ? 'on' : ''}"><b>${esc(b.name)}</b><span class="small muted">${esc(b.desc)}${earned[b.id] ? ` · ${earned[b.id]}` : ''}</span></div>`).join('')}</div></div>
+      <div class="card"><h3>How XP works</h3>
+        <p class="small">XP rewards the habits that move scores, not raw volume. A day counts toward your streak once you earn ${STREAK_MIN} XP from real work; you get one free missed day per week.</p>
+        <table class="small"><tbody>
+          <tr><td>Teach-back pass with the tutor</td><td>${XP.teach}</td></tr><tr><td>Boss fight (+${XP.bossWin} if you win)</td><td>${XP.boss}</td></tr>
+          <tr><td>Level up</td><td>${XP.levelUp} × new level</td></tr><tr><td>Blind-reviewed session (on top of the session's ${XP.session})</td><td>${XP.blind}</td></tr>
+          <tr><td>Keeper check passed</td><td>${XP.kept}</td></tr><tr><td>Writing a real "why" for a miss</td><td>${XP.why}</td></tr>
+          <tr><td>Tutor session applied</td><td>${XP.tutor}</td></tr><tr><td>Redo right (wrong: ${XP.redoMiss})</td><td>${XP.redo}</td></tr>
+          <tr><td>Conditional drill logged</td><td>${XP.drill}</td></tr><tr><td>Speed round</td><td>5 + cards right</td></tr>
+          <tr><td>Each imported official question</td><td>${XP.question}</td></tr><tr><td>Each daily quest (all three: +${XP.allQuests})</td><td>${XP.quest}</td></tr>
+        </tbody></table>
+        <h3 style="margin-top:12px">Recent XP</h3>
+        ${recent.length ? `<table class="small"><tbody>${recent.map(x => `<tr><td>${x.date}</td><td>${esc(LABEL[x.kind] || x.kind)}</td><td>+${x.pts}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Nothing yet.</p>'}
+        <h3 style="margin-top:12px">Targets</h3>
+        <div class="row"><label>Target LSAT score<input type="number" id="setScore" min="120" max="180" value="${esc(S.settings.targetScore)}" style="width:90px"></label>
+          <label>Boss target (% right)<input type="number" id="setBoss" min="40" max="100" value="${Math.round(S.settings.bossTarget * 100)}" style="width:90px"></label></div>
+      </div>
+    </div>`;
+  renderSpeed();
+  $('#bossForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const b = { id: uid(), date: f.date || today(), ref: f.ref, correct: +f.correct, total: +f.total };
+    if (!(b.total > 0) || b.correct > b.total) return toast('Check the numbers');
+    const before = bossStatus(S, b.date);
+    b.won = before.beat(b);
+    S.bosses.push(b); save();
+    toast(b.won ? 'Boss defeated' : 'Logged. Not beaten yet; another section this week can still win');
+    gain('boss', XP.boss, { ref: b.id });
+    if (b.won && !before.defeated) gain('bossWin', XP.bossWin, { ref: b.id });
+    renderArena();
+  });
+  $('#setScore').addEventListener('change', e => { const v = +e.target.value; if (v >= 120 && v <= 180) { S.settings.targetScore = v; save(); toast('Target saved'); } });
+  $('#setBoss').addEventListener('change', e => { const v = +e.target.value; if (v >= 40 && v <= 100) { S.settings.bossTarget = v / 100; save(); renderArena(); } });
+}
+
 // ---------- Global click handling ----------
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tutor],[data-tutor-review],[data-card],[data-area],[data-evidence],[data-addev],[data-setlvl],[data-redo],[data-again],[data-delerr],[data-delsess],[data-deltest]');
+  const t = e.target.closest('[data-tutor],[data-tutor-review],[data-card],[data-area],[data-evidence],[data-addev],[data-setlvl],[data-redo],[data-again],[data-delerr],[data-delsess],[data-deltest],[data-editerr],[data-saveerr],[data-delboss],[data-deck],[data-ans]');
   if (!t) return;
   const d = t.dataset;
   if (d.tutor) { tutorSkill = d.tutor; show('tutor'); }
@@ -525,16 +764,32 @@ document.addEventListener('click', e => {
     addEvidence(d.addev, { kind: $('[name=kind]', box).value, result: $('[name=result]', box).value, note: $('[name=note]', box).value });
     toast('Evidence added'); renderCurriculum(); evidenceForm(d.addev);
   } else if (d.setlvl) {
-    const box = $('#ev-' + d.setlvl); const to = +$('[name=lvl]', box).value;
+    const box = $('#ev-' + d.setlvl); const to = +$('[name=lvl]', box).value; const was = S.skills[d.setlvl].level;
     const why = tryLevel(d.setlvl, to);
     if (why) $('[data-msg]', box).textContent = 'Not yet: ' + why.join('; ') + '.';
-    else { toast(`Level set to ${to}`); renderCurriculum(); }
+    else { toast(`Level set to ${to}`); if (to > was) gain('levelUp', XP.levelUp * to); renderCurriculum(); }
   } else if (d.redo || d.again) {
-    const er = S.errors.find(x => x.id === (d.redo || d.again)); er.tries = (er.tries || 0) + 1;
-    if (d.redo) { er.resolved = true; } else { er.review = addDays(today(), 3); }
-    save(); renderErrors();
-  } else if (d.delerr) { if (confirm('Delete this entry?')) { S.errors = S.errors.filter(x => x.id !== d.delerr); save(); renderErrors(); } }
-  else if (d.delsess) { S.sessions = S.sessions.filter(x => x.id !== d.delsess); save(); renderStudy(); }
+    const er = S.errors.find(x => x.id === (d.redo || d.again));
+    const res = logRedo(er, !!d.redo);
+    save();
+    if (res === 'kept') { toast('Keeper check passed'); gain('kept', XP.kept); }
+    else if (res === 'cleared') { toast(`Cleared. Keeper check on ${er.keeper}`); gain('redo', XP.redo); }
+    else if (res === 'up') { toast(`1/2 right. Next redo ${er.review}`); gain('redo', XP.redo); }
+    else { toast(`Back to the start. Redo again ${er.review}`); gain('redoMiss', XP.redoMiss); }
+    RENDER[current]();
+  } else if (d.editerr) editErr(d.editerr);
+  else if (d.saveerr) {
+    const er = S.errors.find(x => x.id === d.saveerr), box = $('#edit-' + d.saveerr);
+    const was = /fill in why/.test(er.why || '');
+    for (const k of ['etype', 'flaw', 'why', 'fix']) er[k] = $(`[name=${k}]`, box).value;
+    if (!er.why.trim()) er.why = '(imported — fill in why)';
+    save(); toast('Saved');
+    if (was && er.why.trim().length >= 15 && !/fill in why/.test(er.why)) gain('why', XP.why);
+    renderErrors();
+  } else if (d.delboss) { S.bosses = S.bosses.filter(x => x.id !== d.delboss); S.xp = S.xp.filter(x => x.ref !== d.delboss); save(); renderArena(); }
+  else if (d.deck) startSpeed(d.deck);
+  else if (d.ans) answerSpeed(+d.ans); else if (d.delerr) { if (confirm('Delete this entry?')) { S.errors = S.errors.filter(x => x.id !== d.delerr); save(); renderErrors(); } }
+  else if (d.delsess) { S.sessions = S.sessions.filter(x => x.id !== d.delsess); S.xp = S.xp.filter(x => x.ref !== d.delsess); save(); renderStudy(); }
   else if (d.deltest) { S.tests = S.tests.filter(x => x.id !== d.deltest); save(); renderStudy(); }
 });
 
@@ -555,5 +810,5 @@ $('#importFile').addEventListener('change', async e => {
   e.target.value = '';
 });
 
-const RENDER = { overview: renderOverview, curriculum: renderCurriculum, tutor: renderTutor, progress: renderProgress, errors: renderErrors, study: renderStudy };
+const RENDER = { overview: renderOverview, arena: renderArena, curriculum: renderCurriculum, tutor: renderTutor, progress: renderProgress, errors: renderErrors, study: renderStudy };
 show(location.hash.slice(1) || 'overview');

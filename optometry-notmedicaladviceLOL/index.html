@@ -162,6 +162,25 @@ async function startCamera() {
   video.playsInline = true; video.muted = true; video.srcObject = stream; video.id = "cam";
   await video.play();
   S.camera = true; loopOn = true; requestAnimationFrame(track);
+  startClap();
+}
+// Optional clap trigger: a loud, sharp sound marks the blur moment from across the room.
+async function startClap() {
+  try {
+    const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const ac = new AudioContext(); const an = ac.createAnalyser(); an.fftSize = 1024;
+    ac.createMediaStreamSource(mic).connect(an); S.mic = mic; S.clap = true;
+    const buf = new Float32Array(an.fftSize); let floor = 0.01, last = 0;
+    const tick = () => {
+      if (!loopOn) { mic.getTracks().forEach((t) => t.stop()); ac.close(); return; }
+      an.getFloatTimeDomainData(buf); let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v));
+      const now = performance.now();
+      if (peak > 0.3 && peak > floor * 8 && now - last > 1000) { last = now; fire("clap"); }
+      floor = floor * 0.98 + Math.min(peak, 0.2) * 0.02;
+      requestAnimationFrame(tick);
+    };
+    tick();
+  } catch { S.clap = false; }
 }
 let lastT = -1;
 function track() {
@@ -183,11 +202,19 @@ function track() {
         if (S.hist.length > 120) S.hist.shift();
       }
       const bs = r.faceBlendshapes && r.faceBlendshapes[0];
-      const jaw = bs ? (bs.categories.find((c) => c.categoryName === "jawOpen") || {}).score || 0 : 0;
-      S.jaw = jaw;
-      $("#jawbar").style.width = Math.round(Math.min(1, jaw / 0.4) * 100) + "%";
-      if (jaw > 0.4 && !S.jawLatch) { S.jawLatch = true; fire("jaw"); }
-      if (jaw < 0.15) S.jawLatch = false;
+      const jawBS = bs ? (bs.categories.find((c) => c.categoryName === "jawOpen") || {}).score || 0 : 0;
+      // Geometric mouth opening: inner-lip gap over face height (forehead 10 to chin 152). Works when blendshapes don't.
+      const gap = Math.hypot((lm[13].x - lm[14].x) * w, (lm[13].y - lm[14].y) * h);
+      const faceH = Math.hypot((lm[10].x - lm[152].x) * w, (lm[10].y - lm[152].y) * h) || 1;
+      const sig = Math.max(Math.min(1, (gap / faceH) / 0.16), Math.min(1, jawBS / 0.5));
+      // Adaptive resting level, so a mouth that rests slightly open doesn't jam the trigger.
+      S.rest = S.rest == null ? sig : Math.min(S.rest * 0.995 + sig * 0.005, Math.max(sig, S.rest - 0.01));
+      if (sig < S.rest) S.rest = sig;
+      const lift = sig - S.rest;
+      S.jaw = lift;
+      $("#jawbar").style.width = Math.round(Math.min(1, lift / 0.35) * 100) + "%";
+      if (lift > 0.35 && !S.jawLatch) { S.jawLatch = true; fire("jaw"); }
+      if (lift < 0.15) S.jawLatch = false;
     } else { S.face = false; }
     $("#dockstat").textContent = !S.face ? "no face" : S.K && S.dist ? Math.round(S.dist) + " cm" : S.ipd.toFixed(1) + " px";
     S.lastSeen = S.face ? performance.now() : S.lastSeen;
@@ -310,7 +337,7 @@ function blurRun(kind, theta, label) {
       const done = (r) => { clearInterval(iv); trig = null; flash(); resolve(r); };
       trig = (src) => { if (!armed) return; const d = distBefore(); if (d) done({ cm: d, open: false }); };
       hud(`${label}: start close, then back away slowly.`,
-        `The moment ${what} stop being crisp, open your mouth wide, like saying "ah" (or press Space). The green bar top left fills when it sees your mouth open. Keep your face toward the screen.`,
+        `The moment ${what} stop being crisp, clap once, or open your mouth wide like saying "ah" (Space works too). Keep your face toward the screen.`,
         [["It never got blurry", () => done({ cm: Math.max(maxSeen, S.dist || 0) || MAX_CM, open: true }), true]]);
     } else {
       // tape-measure mode: fixed physical size
@@ -413,7 +440,7 @@ async function oneEye(eye) {
   const theta = await dial(fogCm);
   let par = null, perp = null;
   if (theta != null) {
-    await pause("Two quick line tests for astigmatism.", 0, "Same as before: start close, back away, open your mouth (or press Space) when the lines go soft.");
+    await pause("Two quick line tests for astigmatism.", 0, "Same as before: start close, back away, clap or open your mouth when the lines go soft.");
     par = await measure("grating", theta, "Lines, round 1");
     perp = await measure("grating", (theta + 90) % 180, "Lines, round 2");
   }
@@ -429,7 +456,7 @@ async function oneEye(eye) {
 }
 
 async function runEyes() {
-  page(3, `<h2>Right eye first</h2><p>The test goes full screen. Take off glasses or contacts.${S.camera ? " Keep the camera seeing your face. Open your mouth wide to mark the moment things blur; Space works too." : " You'll need a tape measure and someone (or something) to note the distance."}</p><button id="b">Go</button>`);
+  page(3, `<h2>Right eye first</h2><p>The test goes full screen. Take off glasses or contacts.${S.camera ? " Keep the camera seeing your face. Clap or open your mouth wide to mark the moment things blur; Space works too." : " You'll need a tape measure and someone (or something) to note the distance."}</p><button id="b">Go</button>`);
   await clickOnce("#b");
   S.eyes.right = await oneEye("right");
   page(4, `<h2>Now the left eye</h2><p>Same thing, other eye.</p><button id="b">Go</button>`);

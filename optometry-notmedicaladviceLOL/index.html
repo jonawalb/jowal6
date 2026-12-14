@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Optometry (not medical advice LOL)</title>
+<meta name="description" content="A rough, for-fun estimate of how nearsighted you are, from a camera, a credit card and a few choices between images. Not a prescription.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful but honest: a parlour trick with real optics underneath
+   IDEA the eye-chart room: white wall, black letters, the red/green duochrome lamp
+   COLOUR paper #fbfaf7, ink #111, duochrome red #d7262e + green #1f9d55 as the only accents, warning amber #b45309
+   TYPE Archivo 800 for heads, Archivo 400 body, JetBrains Mono for numbers
+   LAYOUT one column of steps; during tests a full-screen canvas with the target near the top (close to the camera) */
+:root{--paper:#fbfaf7;--ink:#111;--mute:#5b5b5b;--line:#d9d6cf;--red:#d7262e;--green:#1f9d55;--warn:#b45309;--panel:#f2f0ea}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:max(28px,4vw) max(18px,env(safe-area-inset-left)) 80px}
+h1{font-weight:800;font-size:clamp(34px,6vw,56px);line-height:1;letter-spacing:-.02em;margin:0 0 6px}
+h1 .lol{display:inline-block;font-size:.42em;vertical-align:middle;border:2px solid var(--red);color:var(--red);padding:2px 8px;transform:rotate(-4deg);margin-left:8px;letter-spacing:.02em}
+h2{font-weight:800;font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+h2[tabindex]:focus{outline:none}
+.mute{color:var(--mute)}
+.chart{font-weight:800;letter-spacing:.35em;text-align:center;line-height:1.15;margin:18px 0 22px;user-select:none}
+.chart div:nth-child(1){font-size:64px}.chart div:nth-child(2){font-size:40px}.chart div:nth-child(3){font-size:24px}.chart div:nth-child(4){font-size:14px}
+.warn{border-left:4px solid var(--warn);background:#fff7ed;padding:12px 14px;margin:16px 0}
+.card{border:1px solid var(--line);background:#fff;padding:20px;margin:18px 0}
+button{font:600 16px Archivo,sans-serif;padding:11px 18px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;margin:4px 8px 4px 0}
+button.ghost{background:transparent;color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+label{display:block;margin:10px 0}
+input[type=range]{width:100%}
+input[type=number],select{font:500 16px "JetBrains Mono",monospace;padding:8px;border:1px solid var(--ink);width:9em;background:#fff}
+.num{font-family:"JetBrains Mono",monospace}
+.steps{display:flex;gap:6px;margin:10px 0 22px;flex-wrap:wrap}
+.steps span{font:600 12px Archivo;padding:3px 8px;border:1px solid var(--line);color:var(--mute)}
+.steps span.on{border-color:var(--ink);color:var(--ink)}
+.steps span.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+#cardbox{margin:16px 0;display:flex;justify-content:center}
+#cardshape{border:2px solid var(--ink);border-radius:3.2% / 5%;background:repeating-linear-gradient(135deg,#f1efe9 0 10px,#fff 10px 20px);position:relative}
+#cardshape span{position:absolute;left:8%;bottom:12%;font:500 12px "JetBrains Mono";color:var(--mute)}
+video#cam{width:220px;transform:scaleX(-1);border:1px solid var(--line);background:#000;display:block}
+.camrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.big{font:500 44px "JetBrains Mono",monospace}
+table.rx{border-collapse:collapse;width:100%;font-family:"JetBrains Mono",monospace;font-size:18px}
+table.rx th,table.rx td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right}
+table.rx th:first-child,table.rx td:first-child{text-align:left;font-family:Archivo;font-weight:600}
+ul{padding-left:20px}
+/* test overlay */
+#test{position:fixed;inset:0;background:#fff;display:none;z-index:10}
+#test.on{display:block}
+#view{position:absolute;inset:0;width:100%;height:100%}
+#hud{position:absolute;left:0;right:0;bottom:0;padding:14px max(18px,3vw) max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(255,255,255,.96) 30%);text-align:center}
+#hud .say{font-weight:800;font-size:clamp(20px,3.2vw,34px);line-height:1.2;margin-bottom:6px}
+#hud .sub{color:var(--mute);margin-bottom:8px}
+#dist{position:absolute;top:10px;right:14px;font:500 clamp(22px,3vw,40px) "JetBrains Mono",monospace;color:var(--mute)}
+#dist.goal{color:var(--ink)}
+#flash{position:absolute;inset:0;background:var(--green);opacity:0;pointer-events:none;transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){#flash{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<div id="test" role="dialog" aria-modal="true" aria-label="Vision test">
+  <canvas id="view"></canvas>
+  <div id="dist" aria-live="polite"></div>
+  <div id="flash"></div>
+  <div id="hud"><div class="say" id="say"></div><div class="sub" id="sub"></div><div id="btns"></div></div>
+</div>
+
+<script type="module">
+import * as O from "./optics.js";
+
+const MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0";
+const MODEL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+const MAX_CM = 300;
+const $ = (s) => document.querySelector(s);
+const app = $("#app");
+
+const S = {
+  pxPerMm: Number(localStorage.getItem("opt.pxPerMm")) || 96 / 25.4,
+  camera: false, K: null, // distance = K / ipdPx
+  dist: null, face: false, jaw: 0, hist: [],
+  eyes: {}, step: 0,
+};
+
+/* ---------- small UI helpers ---------- */
+const STEPS = ["Start", "Screen", "Distance", "Right eye", "Left eye", "Result"];
+function page(stepIdx, html) {
+  S.step = stepIdx;
+  const bar = STEPS.map((s, i) => `<span class="${i < stepIdx ? "done" : i === stepIdx ? "on" : ""}">${s}</span>`).join("");
+  app.innerHTML = `<div class="steps" aria-label="Progress">${bar}</div>` + html;
+  window.scrollTo(0, 0);
+  const h = app.querySelector("h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function clickOnce(sel) { return new Promise((r) => app.querySelector(sel).addEventListener("click", r, { once: true })); }
+
+/* ---------- 0. intro ---------- */
+function intro() {
+  page(0, `
+  <h1>Optometry <span class="lol">NOT MEDICAL ADVICE LOL</span></h1>
+  <div class="chart" aria-hidden="true"><div>E</div><div>F P</div><div>T O Z</div><div>L P E D</div></div>
+  <p>This page makes a rough guess at your glasses prescription using your laptop camera, a credit card and a few "which looks sharper?" choices. It takes about 10 minutes.</p>
+  <div class="warn"><b>This is not an eye exam and not a prescription.</b> It can be off by half a step or more, it cannot measure farsightedness, and it can't check the health of your eyes. Don't order glasses from it. If your vision changed suddenly, you see flashes or a curtain, or something hurts, see an eye doctor, not a website.</div>
+  <div class="card">
+    <h2>How it works</h2>
+    <ul>
+      <li><b>Nearsightedness:</b> you back away from the screen until small letters go blurry. If that happens at 50 cm, your eye is about −2.00 (1 ÷ 0.5 m).</li>
+      <li><b>Distance:</b> the camera watches the gap between your pupils to know how far away you are. Video never leaves your browser.</li>
+      <li><b>Astigmatism:</b> a clock dial. You pick the line that looks darkest, then two quick line tests measure how much.</li>
+      <li><b>Check:</b> red vs green letters tell whether the estimate is a touch too strong or too weak.</li>
+    </ul>
+    <p class="mute">You'll need: a credit card or ID card, a sheet of printer paper, and room to walk back about 2–3 m. Take glasses and contacts off. Best on a laptop.</p>
+  </div>
+  <label><input type="checkbox" id="ok"> I get it: this is a toy, not a prescription.</label>
+  <button id="go" disabled>Start</button>`);
+  $("#ok").addEventListener("change", (e) => ($("#go").disabled = !e.target.checked));
+  $("#go").addEventListener("click", screenCal);
+}
+
+/* ---------- 1. screen calibration ---------- */
+function screenCal() {
+  page(1, `
+  <h2>Make the card match</h2>
+  <p>Hold a credit card (or any ID-size card) flat against the screen and drag the slider until the outline is exactly the card's size.</p>
+  <div id="cardbox"><div id="cardshape"><span>85.6 × 54 mm</span></div></div>
+  <input type="range" id="sl" min="150" max="900" step="1" aria-label="Card outline width">
+  <p class="mute">Or type the width of the box in millimetres measured with a ruler: <input type="number" id="mm" step="0.5" min="20" max="200" aria-label="Measured outline width in mm"></p>
+  <button id="next">That matches</button>`);
+  const sl = $("#sl"), box = $("#cardshape");
+  const draw = () => { const w = +sl.value; box.style.width = w + "px"; box.style.height = (w * 53.98 / 85.6) + "px"; };
+  sl.value = Math.round(85.6 * S.pxPerMm); draw();
+  sl.addEventListener("input", draw);
+  $("#mm").addEventListener("change", (e) => { const mm = +e.target.value; if (mm > 0) { sl.value = Math.round(+sl.value * 85.6 / mm); draw(); } });
+  $("#next").addEventListener("click", () => {
+    S.pxPerMm = +sl.value / 85.6; localStorage.setItem("opt.pxPerMm", S.pxPerMm);
+    distanceSetup();
+  });
+}
+
+/* ---------- 2. camera + distance calibration ---------- */
+let landmarker = null, video = null, loopOn = false;
+async function startCamera() {
+  const { FaceLandmarker, FilesetResolver } = await import(MP + "/vision_bundle.mjs");
+  const fs = await FilesetResolver.forVisionTasks(MP + "/wasm");
+  const opts = (delegate) => ({ baseOptions: { modelAssetPath: MODEL, delegate }, runningMode: "VIDEO", numFaces: 1, outputFaceBlendshapes: true });
+  try { landmarker = await FaceLandmarker.createFromOptions(fs, opts("GPU")); }
+  catch { landmarker = await FaceLandmarker.createFromOptions(fs, opts("CPU")); }
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  video = document.createElement("video");
+  video.playsInline = true; video.muted = true; video.srcObject = stream; video.id = "cam";
+  await video.play();
+  S.camera = true; loopOn = true; requestAnimationFrame(track);
+}
+let lastT = -1;
+function track() {
+  if (!loopOn) return;
+  if (video.readyState >= 2 && video.currentTime !== lastT) {
+    lastT = video.currentTime;
+    const r = landmarker.detectForVideo(video, performance.now());
+    const lm = r.faceLandmarks && r.faceLandmarks[0];
+    if (lm && lm.length > 473) {
+      const w = video.videoWidth, h = video.videoHeight;
+      const a = lm[468], b = lm[473];
+      const ipd = Math.hypot((a.x - b.x) * w, (a.y - b.y) * h);
+      S.face = true; S.ipd = ipd;
+      if (S.K) {
+        const d = S.K / ipd;
+        S.dist = S.dist == null ? d : S.dist * 0.6 + d * 0.4;
+        S.hist.push({ t: performance.now(), d: S.dist });
+        if (S.hist.length > 120) S.hist.shift();
+      }
+      const bs = r.faceBlendshapes && r.faceBlendshapes[0];
+      const jaw = bs ? (bs.categories.find((c) => c.categoryName === "jawOpen") || {}).score || 0 : 0;
+      S.jaw = jaw;
+      if (jaw > 0.5 && !S.jawLatch) { S.jawLatch = true; fire("jaw"); }
+      if (jaw < 0.2) S.jawLatch = false;
+    } else { S.face = false; }
+    S.lastSeen = S.face ? performance.now() : S.lastSeen;
+  }
+  requestAnimationFrame(track);
+}
+// Distance just before a trigger: median of the smoothed track 150-700 ms earlier (before the mouth opened).
+function distBefore() {
+  const now = performance.now();
+  const win = S.hist.filter((h) => h.t > now - 700 && h.t < now - 150).map((h) => h.d);
+  return win.length ? O.median(win) : S.dist;
+}
+
+function distanceSetup() {
+  page(2, `
+  <h2>Teach it how far away you are</h2>
+  <p>The camera measures the gap between your pupils. To turn that into centimetres it needs one known distance, so you'll hold a sheet of paper between the screen and your face.</p>
+  <div class="camrow"><div id="camslot"><button id="cam">Turn on camera</button></div><div><div class="big" id="ipd">–</div><div class="mute" id="camstat">Video stays on this device. Models load from Google's MediaPipe.</div></div></div>
+  <div class="card">
+    <p><b>Paper:</b> <select id="paper"><option value="27.94">US Letter, long edge (27.9 cm)</option><option value="29.7">A4, long edge (29.7 cm)</option><option value="custom">I measured it myself</option></select>
+    <input type="number" id="custom" placeholder="cm" step="0.5" style="display:none" aria-label="Measured distance in cm"></p>
+    <p>Touch one end of the paper's long edge to the screen right under the camera, the other end to your cheekbone just below your eye. Look at the camera, keep your face square to the screen, then press <b>Calibrate</b> (or Space).</p>
+    <button id="cal" disabled>Calibrate</button> <span id="calmsg" class="mute"></span>
+  </div>
+  <p class="mute">No camera, or it won't work? <button class="ghost" id="manual">Use a tape measure instead</button></p>`);
+  $("#paper").addEventListener("change", (e) => ($("#custom").style.display = e.target.value === "custom" ? "inline-block" : "none"));
+  $("#manual").addEventListener("click", () => { S.camera = false; S.K = null; runEyes(); });
+  $("#cam").addEventListener("click", async () => {
+    $("#camstat").textContent = "Loading the face model (about 4 MB)…";
+    $("#cam").disabled = true;
+    try {
+      await startCamera();
+      $("#camslot").replaceChildren(video);
+      $("#camstat").textContent = "Pupil gap in camera pixels. Video stays on this device.";
+      $("#cal").disabled = false;
+      const tick = () => { if (S.step !== 2) return; $("#ipd").textContent = S.face ? S.ipd.toFixed(1) + " px" : "no face"; requestAnimationFrame(tick); };
+      tick();
+    } catch (err) {
+      $("#camstat").textContent = "Camera didn't start (" + (err.name || err.message) + "). Use the tape-measure mode instead.";
+      $("#cam").disabled = false;
+    }
+  });
+  const doCal = async () => {
+    const sel = $("#paper").value; const dcal = sel === "custom" ? +$("#custom").value : +sel;
+    if (!(dcal > 10)) { $("#calmsg").textContent = "Enter the distance in cm."; return; }
+    $("#calmsg").textContent = "Hold still…"; $("#cal").disabled = true;
+    const xs = []; const t0 = performance.now();
+    while (performance.now() - t0 < 1500) { if (S.face) xs.push(S.ipd); await wait(40); }
+    const ipd = O.median(xs);
+    if (xs.length < 10 || !Number.isFinite(ipd)) { $("#calmsg").textContent = "Couldn't see your face clearly. Try again with more light."; $("#cal").disabled = false; return; }
+    S.K = ipd * dcal; S.hist = []; S.dist = null;
+    $("#calmsg").textContent = "Got it.";
+    window.removeEventListener("keydown", calKey);
+    await wait(400); runEyes();
+  };
+  const calKey = (e) => { if (e.code === "Space" && !$("#cal").disabled) { e.preventDefault(); doCal(); } };
+  window.addEventListener("keydown", calKey);
+  $("#cal").addEventListener("click", doCal);
+}
+
+/* ---------- test overlay & drawing ---------- */
+const test = $("#test"), cv = $("#view"), ctx = cv.getContext("2d");
+let drawFn = null, trig = null;
+function fire(src) { if (trig) { const f = trig; f(src); } }
+window.addEventListener("keydown", (e) => { if (test.classList.contains("on") && e.code === "Space") { e.preventDefault(); fire("key"); } });
+function sizeCanvas() { const r = devicePixelRatio || 1; cv.width = innerWidth * r; cv.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+addEventListener("resize", sizeCanvas);
+function overlay(on) { test.classList.toggle("on", on); if (on) sizeCanvas(); }
+function hud(say, sub, buttons = []) {
+  $("#say").textContent = say; $("#sub").textContent = sub || "";
+  const b = $("#btns"); b.replaceChildren();
+  buttons.forEach(([label, fn, ghost]) => { const el = document.createElement("button"); el.textContent = label; if (ghost) el.className = "ghost"; el.onclick = fn; b.append(el); });
+}
+function flash() { const f = $("#flash"); f.style.opacity = .35; setTimeout(() => (f.style.opacity = 0), 250); }
+const px = (arcmin, dCm) => O.arcminToPx(arcmin, dCm, S.pxPerMm);
+const mmPx = (mm) => mm * S.pxPerMm;
+const cx = () => innerWidth / 2, cy = () => Math.min(innerHeight * 0.3, 260);
+const curDist = () => (S.camera ? S.dist : null);
+
+function render() {
+  if (!test.classList.contains("on")) return;
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  if (drawFn) drawFn();
+  const d = curDist(); const de = $("#dist");
+  de.textContent = S.camera ? (S.face && d ? Math.round(d) + " cm" : "can't see you") : "";
+  requestAnimationFrame(render);
+}
+function letters(str, hPx, color = "#111", x = cx(), y = cy()) {
+  ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `700 ${hPx / 0.72}px Helvetica, Arial, sans-serif`; // cap height ≈ 0.72 em
+  ctx.letterSpacing = (hPx * 0.6) + "px";
+  ctx.fillText(str.split("").join(""), x + hPx * 0.3, y);
+}
+function grating(theta, linePx, lenPx, n = 5, x = cx(), y = cy()) {
+  const t = theta * Math.PI / 180, ux = Math.cos(t), uy = -Math.sin(t), nx = -uy, ny = ux;
+  ctx.strokeStyle = "#111"; ctx.lineWidth = linePx; ctx.lineCap = "butt";
+  for (let i = 0; i < n; i++) {
+    const o = (i - (n - 1) / 2) * linePx * 2.2;
+    ctx.beginPath(); ctx.moveTo(x + nx * o - ux * lenPx / 2, y + ny * o - uy * lenPx / 2); ctx.lineTo(x + nx * o + ux * lenPx / 2, y + ny * o + uy * lenPx / 2); ctx.stroke();
+  }
+}
+const randLetters = (n = 5) => Array.from({ length: n }, () => O.SLOAN[Math.floor(Math.random() * O.SLOAN.length)]).join("");
+
+/* ---------- a blur-point run ---------- */
+// kind: "letters" | "grating"; returns { cm, open }
+function blurRun(kind, theta, label) {
+  return new Promise((resolve) => {
+    const str = randLetters();
+    const MIN_LETTER_MM = 1.1, MIN_LINE_MM = 0.18;
+    drawFn = () => {
+      const d = curDist() || 100;
+      if (kind === "letters") letters(str, Math.max(px(7.5, d), mmPx(MIN_LETTER_MM)));
+      else { const lw = Math.max(px(1.5, d), mmPx(MIN_LINE_MM)); grating(theta, lw, Math.max(px(60, d), 60)); }
+    };
+    const what = kind === "letters" ? "the letters" : "the lines";
+    if (S.camera) {
+      let armed = false, maxSeen = 0;
+      const t0 = performance.now();
+      const iv = setInterval(() => { if (S.face && S.dist) maxSeen = Math.max(maxSeen, S.dist); if (!armed && performance.now() - t0 > 1500) armed = true; }, 100);
+      const done = (r) => { clearInterval(iv); trig = null; flash(); resolve(r); };
+      trig = (src) => { if (!armed) return; const d = distBefore(); if (d) done({ cm: d, open: false }); };
+      hud(`${label}: start close, then back away slowly.`,
+        `The moment ${what} stop being crisp, open your mouth wide (or press Space). Keep your face toward the screen.`,
+        [["It never got blurry", () => done({ cm: Math.max(maxSeen, S.dist || 0) || MAX_CM, open: true }), true]]);
+    } else {
+      // tape-measure mode: fixed physical size
+      drawFn = () => { if (kind === "letters") letters(str, mmPx(3)); else grating(theta, mmPx(0.5), mmPx(25)); };
+      hud(`${label}: start close, back away slowly, stop when ${what} go soft.`, "Measure from your eye to the screen and type it in.", []);
+      const b = $("#btns");
+      const inp = Object.assign(document.createElement("input"), { type: "number", placeholder: "cm", min: 5, max: 600, step: 1 }); inp.setAttribute("aria-label", "Distance in cm");
+      const ok = Object.assign(document.createElement("button"), { textContent: "Save" });
+      const never = Object.assign(document.createElement("button"), { textContent: "Never blurred", className: "ghost" });
+      ok.onclick = () => { const v = +inp.value; if (v > 3) { trig = null; resolve({ cm: v, open: false }); } };
+      never.onclick = () => { const v = +inp.value || MAX_CM; trig = null; resolve({ cm: v, open: true }); };
+      b.append(inp, ok, never);
+    }
+  });
+}
+// Two runs, a third if they disagree by more than 0.5 D; returns the median.
+async function measure(kind, theta, label) {
+  const runs = [];
+  for (let i = 0; i < 3; i++) {
+    if (i === 2 && O.spreadD(runs.map((r) => r.cm)) <= 0.5) break;
+    if (i > 0) await pause(`Again (${i + 1}). Come back close to the screen.`, 1);
+    runs.push(await blurRun(kind, theta, label));
+  }
+  const cms = runs.map((r) => r.cm);
+  return { cm: O.median(cms), open: runs.every((r) => r.open), spread: O.spreadD(cms), runs: cms };
+}
+function pause(say, _n, sub = "Press Continue (or Space) when you're ready.") {
+  return new Promise((resolve) => {
+    drawFn = null;
+    const go = () => { trig = null; resolve(); };
+    trig = (src) => { if (src === "key") go(); };
+    hud(say, sub, [["Continue", go]]);
+  });
+}
+
+/* ---------- clock dial ---------- */
+function dial(fogCm) {
+  return new Promise((resolve) => {
+    let pick = null;
+    const geo = () => {
+      const R = Math.min(Math.max(px(150, fogCm), 120), Math.min(innerWidth, innerHeight * 0.62) * 0.42);
+      return { R, x: cx(), y: Math.max(cy(), R + 40), lw: Math.max(px(2.2, fogCm), 1.6) };
+    };
+    drawFn = () => {
+      const { R, x, y, lw } = geo();
+      for (let t = 0; t < 180; t += 15) {
+        const a = t * Math.PI / 180, ux = Math.cos(a), uy = -Math.sin(a), nx = -uy, ny = ux;
+        ctx.strokeStyle = pick === t ? "#1f9d55" : "#111"; ctx.lineWidth = lw;
+        for (const k of [-1, 0, 1]) {
+          const o = k * lw * 2.4;
+          for (const s of [-1, 1]) {
+            ctx.beginPath();
+            ctx.moveTo(x + s * ux * R * 0.3 + nx * o, y + s * uy * R * 0.3 + ny * o);
+            ctx.lineTo(x + s * ux * R * 0.86 + nx * o, y + s * uy * R * 0.86 + ny * o); ctx.stroke();
+          }
+        }
+      }
+      ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.letterSpacing = "0px";
+      ctx.font = `700 ${Math.max(R * 0.1, 18)}px Archivo, sans-serif`;
+      for (let h = 1; h <= 12; h++) { const a = (90 - h * 30) * Math.PI / 180; ctx.fillText(String(h), x + Math.cos(a) * R, y - Math.sin(a) * R); }
+    };
+    const choose = (e) => {
+      const { x, y, R } = geo(); const dx = e.clientX - x, dy = -(e.clientY - y);
+      if (Math.hypot(dx, dy) > R * 1.1 || Math.hypot(dx, dy) < R * 0.12) return;
+      let t = Math.atan2(dy, dx) * 180 / Math.PI; t = ((Math.round(t / 15) * 15) % 180 + 180) % 180;
+      pick = t; hud("Darkest line: " + O.clockLabel(t), "Tap a different line to change it.", btns());
+    };
+    const btns = () => [["That's the one", () => { if (pick == null) return; cv.removeEventListener("click", choose); resolve(pick); }], ["They all look the same", () => { cv.removeEventListener("click", choose); resolve(null); }, true]];
+    cv.addEventListener("click", choose);
+    const where = S.camera ? `Stand about ${Math.round(fogCm)} cm away (the number top right).` : `Stand about ${Math.round(fogCm)} cm from the screen.`;
+    hud("Clock dial: which line looks darkest and sharpest?", where + " Everything should look a little soft; that's on purpose. Remember the clock numbers of the darkest line, then come back and tap it.", btns());
+  });
+}
+
+/* ---------- red / green ---------- */
+function duo(atCm) {
+  return new Promise((resolve) => {
+    const str = randLetters(3), str2 = randLetters(3);
+    drawFn = () => {
+      const h = Math.max(px(20, atCm), mmPx(4)), w = h * 6.5, H = h * 2.6, y = cy();
+      ctx.fillStyle = "#d7262e"; ctx.fillRect(cx() - w, y - H / 2, w, H);
+      ctx.fillStyle = "#1f9d55"; ctx.fillRect(cx(), y - H / 2, w, H);
+      letters(str, h, "#000", cx() - w / 2, y); letters(str2, h, "#000", cx() + w / 2, y);
+    };
+    const pick = (v) => () => resolve(v);
+    hud("Red or green: which letters look sharper and blacker?",
+      `Stand about ${Math.round(atCm)} cm away. Look at each side for a second, then come back and choose.`,
+      [["Red side", pick("red")], ["Green side", pick("green")], ["About the same", pick("same"), true]]);
+  });
+}
+
+/* ---------- per-eye flow ---------- */
+async function oneEye(eye) {
+  const cover = eye === "right" ? "left" : "right";
+  overlay(true); render();
+  await pause(`${eye[0].toUpperCase() + eye.slice(1)} eye. Cover your ${cover} eye with your palm.`, 0, "Don't press on it or squint. Keep both eyes open behind the hand. Press Continue (or Space).");
+  const L = await measure("letters", null, "Letters");
+  const seCm = Math.min(L.cm, MAX_CM);
+  const fogCm = O.fogDistance(seCm, MAX_CM);
+  const theta = await dial(fogCm);
+  let par = null, perp = null;
+  if (theta != null) {
+    await pause("Two quick line tests for astigmatism.", 0, "Same as before: start close, back away, open your mouth (or press Space) when the lines go soft.");
+    par = await measure("grating", theta, "Lines, round 1");
+    perp = await measure("grating", (theta + 90) % 180, "Lines, round 2");
+  }
+  const pre = O.solveEye({ letterCm: seCm, letterOpen: L.open, theta, parCm: par?.cm, perpCm: perp?.cm, duo: null });
+  let d = null;
+  if (pre.se < -0.4) d = await duo(-100 / pre.se);
+  const res = O.solveEye({ letterCm: seCm, letterOpen: L.open, theta, parCm: par?.cm, perpCm: perp?.cm, duo: d });
+  const wobble = Math.max(L.spread, par?.spread || 0, perp?.spread || 0);
+  if (wobble > 0.75) res.notes.push(`Your repeat runs differed by ${wobble.toFixed(2)} D, so this eye's numbers are shaky.`);
+  res.raw = { letters: L, theta, par, perp, duo: d };
+  drawFn = null; overlay(false);
+  return res;
+}
+
+async function runEyes() {
+  page(3, `<h2>Right eye first</h2><p>The test goes full screen. Take off glasses or contacts.${S.camera ? " Keep the camera seeing your face. Open your mouth wide to mark the moment things blur; Space works too." : " You'll need a tape measure and someone (or something) to note the distance."}</p><button id="b">Go</button>`);
+  await clickOnce("#b");
+  S.eyes.right = await oneEye("right");
+  page(4, `<h2>Now the left eye</h2><p>Same thing, other eye.</p><button id="b">Go</button>`);
+  await clickOnce("#b");
+  S.eyes.left = await oneEye("left");
+  loopOn = false; if (video && video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
+  results();
+}
+
+/* ---------- results ---------- */
+const f = (x) => (x > 0 ? "+" : x === 0 ? " " : "") + x.toFixed(2).replace(/^0/, "0");
+function results() {
+  const row = (name, r) => `<tr><td>${name}</td><td>${r.sphere === 0 ? "plano" : f(r.sphere)}</td><td>${r.cyl === 0 ? "–" : f(r.cyl)}</td><td>${r.axis == null ? "–" : String(r.axis).padStart(3, "0")}</td><td>${f(r.se)}</td></tr>`;
+  const R = S.eyes.right, L = S.eyes.left;
+  const notes = [...R.notes.map((n) => "Right: " + n), ...L.notes.map((n) => "Left: " + n)];
+  const text = `Right (OD): SPH ${f(R.sphere)} CYL ${R.cyl ? f(R.cyl) : "0"} AX ${R.axis ?? "-"}\nLeft (OS): SPH ${f(L.sphere)} CYL ${L.cyl ? f(L.cyl) : "0"} AX ${L.axis ?? "-"}\n(estimate from jwalberg.com/optometry-notmedicaladviceLOL, not a prescription)`;
+  page(5, `
+  <h2>Your very unofficial numbers</h2>
+  <div class="card">
+    <table class="rx"><thead><tr><th>Eye</th><th>Sphere</th><th>Cylinder</th><th>Axis</th><th>Overall</th></tr></thead>
+    <tbody>${row("Right (OD)", R)}${row("Left (OS)", L)}</tbody></table>
+    <p class="mute" style="margin-top:10px">"Overall" is the single-number version (sphere + half the cylinder). Expect it to be within about ±0.50 of a real exam if everything went well.</p>
+  </div>
+  ${notes.length ? `<div class="warn"><ul style="margin:0">${notes.map((n) => `<li>${n}</li>`).join("")}</ul></div>` : ""}
+  <div class="card">
+    <h2>Reading it</h2>
+    <ul>
+      <li><b>Sphere</b> is the main nearsighted number. Negative means nearsighted. "Plano" means the test found none, which could also mean farsighted: this method can't tell.</li>
+      <li><b>Cylinder and axis</b> describe astigmatism. The axis came from a clock dial with 15° steps, so treat it as rough.</li>
+      <li>If you have an old prescription, compare. A change of 0.50 or more is a decent reason to book a real exam.</li>
+    </ul>
+    <button id="copy">Copy numbers</button> <button class="ghost" id="again">Start over</button>
+  </div>
+  <div class="warn">Still not medical advice. An optometrist measures this with lenses in front of your eyes and checks for things no website can, like glaucoma and retinal problems.</div>`);
+  $("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(text); $("#copy").textContent = "Copied"; } catch { $("#copy").textContent = "Couldn't copy"; } });
+  $("#again").addEventListener("click", () => location.reload());
+}
+
+intro();
+</script>
+</body>
+</html>

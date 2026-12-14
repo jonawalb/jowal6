@@ -44,7 +44,10 @@ input[type=number],select{font:500 16px "JetBrains Mono",monospace;padding:8px;b
 #cardbox{margin:16px 0;display:flex;justify-content:center}
 #cardshape{border:2px solid var(--ink);border-radius:3.2% / 5%;background:repeating-linear-gradient(135deg,#f1efe9 0 10px,#fff 10px 20px);position:relative}
 #cardshape span{position:absolute;left:8%;bottom:12%;font:500 12px "JetBrains Mono";color:var(--mute)}
-video#cam{width:220px;transform:scaleX(-1);border:1px solid var(--line);background:#000;display:block}
+#dock{position:fixed;left:12px;top:12px;z-index:20;display:none;background:#fff;border:1px solid var(--line);padding:4px;font:500 12px "JetBrains Mono",monospace}
+#dock.on{display:block}
+video#cam{width:160px;transform:scaleX(-1);background:#000;display:block}
+#dock .meter{height:6px;background:var(--panel);margin-top:4px}#dock .meter i{display:block;height:100%;width:0;background:var(--green)}
 .camrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .big{font:500 44px "JetBrains Mono",monospace}
 table.rx{border-collapse:collapse;width:100%;font-family:"JetBrains Mono",monospace;font-size:18px}
@@ -66,6 +69,7 @@ ul{padding-left:20px}
 </head>
 <body>
 <main id="app"></main>
+<div id="dock" aria-hidden="true"><div id="camhold"></div><div id="dockstat">–</div><div class="meter" title="mouth"><i id="jawbar"></i></div></div>
 
 <div id="test" role="dialog" aria-modal="true" aria-label="Vision test">
   <canvas id="view"></canvas>
@@ -162,6 +166,7 @@ async function startCamera() {
 let lastT = -1;
 function track() {
   if (!loopOn) return;
+  if (video.paused) video.play().catch(() => {});
   if (video.readyState >= 2 && video.currentTime !== lastT) {
     lastT = video.currentTime;
     const r = landmarker.detectForVideo(video, performance.now());
@@ -180,9 +185,11 @@ function track() {
       const bs = r.faceBlendshapes && r.faceBlendshapes[0];
       const jaw = bs ? (bs.categories.find((c) => c.categoryName === "jawOpen") || {}).score || 0 : 0;
       S.jaw = jaw;
-      if (jaw > 0.5 && !S.jawLatch) { S.jawLatch = true; fire("jaw"); }
-      if (jaw < 0.2) S.jawLatch = false;
+      $("#jawbar").style.width = Math.round(Math.min(1, jaw / 0.4) * 100) + "%";
+      if (jaw > 0.4 && !S.jawLatch) { S.jawLatch = true; fire("jaw"); }
+      if (jaw < 0.15) S.jawLatch = false;
     } else { S.face = false; }
+    $("#dockstat").textContent = !S.face ? "no face" : S.K && S.dist ? Math.round(S.dist) + " cm" : S.ipd.toFixed(1) + " px";
     S.lastSeen = S.face ? performance.now() : S.lastSeen;
   }
   requestAnimationFrame(track);
@@ -213,7 +220,7 @@ function distanceSetup() {
     $("#cam").disabled = true;
     try {
       await startCamera();
-      $("#camslot").replaceChildren(video);
+      $("#camhold").append(video); $("#dock").classList.add("on"); $("#camslot").textContent = "Camera on (top left).";
       $("#camstat").textContent = "Pupil gap in camera pixels. Video stays on this device.";
       $("#cal").disabled = false;
       const tick = () => { if (S.step !== 2) return; $("#ipd").textContent = S.face ? S.ipd.toFixed(1) + " px" : "no face"; requestAnimationFrame(tick); };
@@ -303,7 +310,7 @@ function blurRun(kind, theta, label) {
       const done = (r) => { clearInterval(iv); trig = null; flash(); resolve(r); };
       trig = (src) => { if (!armed) return; const d = distBefore(); if (d) done({ cm: d, open: false }); };
       hud(`${label}: start close, then back away slowly.`,
-        `The moment ${what} stop being crisp, open your mouth wide (or press Space). Keep your face toward the screen.`,
+        `The moment ${what} stop being crisp, open your mouth wide, like saying "ah" (or press Space). The green bar top left fills when it sees your mouth open. Keep your face toward the screen.`,
         [["It never got blurry", () => done({ cm: Math.max(maxSeen, S.dist || 0) || MAX_CM, open: true }), true]]);
     } else {
       // tape-measure mode: fixed physical size
@@ -428,7 +435,7 @@ async function runEyes() {
   page(4, `<h2>Now the left eye</h2><p>Same thing, other eye.</p><button id="b">Go</button>`);
   await clickOnce("#b");
   S.eyes.left = await oneEye("left");
-  loopOn = false; if (video && video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
+  $("#dock").classList.remove("on"); loopOn = false; if (video && video.srcObject) video.srcObject.getTracks().forEach((t) => t.stop());
   results();
 }
 

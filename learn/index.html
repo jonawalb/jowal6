@@ -9,6 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#faf8f4">
 </head>
 <body>
 <div id="gate" class="gate">
@@ -27,7 +33,10 @@
     <a href="#/today" class="brand">Field Notes</a>
     <nav>
       <a href="#/today" data-nav="today">Today</a>
+      <a href="#/learn" data-nav="learn">Learn</a>
+      <a href="#/listen" data-nav="listen">Listen</a>
       <a href="#/map" data-nav="map">Map</a>
+      <a href="#/visuals" data-nav="visuals">Visuals</a>
       <a href="#/graph" data-nav="graph">Bridges</a>
       <a href="#/papers" data-nav="papers">My papers</a>
       <a href="#/inbox" data-nav="inbox">Inbox <span id="inbox-count" class="pill" hidden></span></a>
@@ -41,6 +50,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <script src="fsrs.js"></script>
+<script src="learn.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

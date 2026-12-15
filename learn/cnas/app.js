@@ -12,6 +12,7 @@
   var S = loadState();
   var session = null;        // today's queue
   var bonusNew = 0;          // extra new debates requested for today only
+  var KEYRAW = null;         // AES key bytes, kept in memory to decrypt audio
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var now = function () { return Date.now(); };
@@ -60,13 +61,13 @@
             var msg = $('#gate-msg'); msg.textContent = 'Unlocking...';
             deriveRaw($('#gate-pw').value, cfg).then(function (raw) {
               return tryRaw(raw).then(function (b) {
-                (($('#gate-remember').checked) ? localStorage : sessionStorage).setItem(PWKEY, b64e(raw));
+                (($('#gate-remember').checked) ? localStorage : sessionStorage).setItem(PWKEY, b64e(raw)); KEYRAW = raw;
                 $('#gate').hidden = true; start(b);
               });
             }).catch(function () { msg.textContent = 'Wrong password.'; });
           };
         };
-        if (stored) tryRaw(b64d(stored)).then(function (b) { $('#gate').hidden = true; start(b); }).catch(function () { localStorage.removeItem(PWKEY); ask(); });
+        if (stored) tryRaw(KEYRAW = b64d(stored)).then(function (b) { $('#gate').hidden = true; start(b); }).catch(function () { localStorage.removeItem(PWKEY); ask(); });
         else ask();
       });
     }).catch(function (e) { document.body.textContent = 'Could not load: ' + e; });
@@ -84,6 +85,9 @@
     if (!(B.papers || []).length) $('[data-nav=papers]').hidden = true;
     if (!(B.inbox || []).length && !B.inbox_built) $('[data-nav=inbox]').hidden = true;
     if (!(B.bridges || []).length) $('[data-nav=graph]').hidden = true;
+    if (!(B.lessons || []).length) $('[data-nav=learn]').hidden = true;
+    if (!(B.audio || []).length) $('[data-nav=listen]').hidden = true;
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { });
     var css = B.fields.map(function (f, i) { return '.ftag.' + f.field + '{background:' + (f.color || PALETTE[i % PALETTE.length]) + '}'; }).join('');
     if (META.fieldOrder || B.fields.some(function (f) { return ['affective', 'psych', 'soc', 'polisci', 'intel'].indexOf(f.field) < 0; })) { var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
     B.fields.forEach(function (f) {
@@ -152,6 +156,9 @@
     if (v === 'settings') return renderSettings(view);
     if (v === 'search') return renderSearch(view, decodeURIComponent(parts.slice(1).join('/')));
     if (v === 'field') return renderField(view, parts[1]);
+    if (v === 'learn') return FNL.renderLearn(view, parts[1] && decodeURIComponent(parts.slice(1).join('/')));
+    if (v === 'listen') return FNL.renderListen(view);
+    if (v === 'visuals') return FNL.renderVisuals(view);
     renderToday(view);
   }
 
@@ -174,9 +181,9 @@
     var due = [];
     ORDER.forEach(function (id) {
       if (!S.seen[id]) return;
-      itemsOf(CARDS[id]).forEach(function (it) { var st = S.items[it.id]; if (st && st.due <= t) due.push(it); });
+      itemsOf(CARDS[id]).forEach(function (it) { var st = S.items[it.id]; if (!st || st.due <= t) due.push(it); });
     });
-    due.sort(function (a, b) { return S.items[a.id].due - S.items[b.id].due; });
+    due.sort(function (a, b) { return ((S.items[a.id] || {}).due || 0) - ((S.items[b.id] || {}).due || 0); });
     var doneNew = (S.log[today()] || {}).new || 0;
     var fresh = newCandidates().slice(0, Math.max(0, newPerDay() + bonusNew - doneNew));
     // New cards: predict first (blind), then read, then immediate retrieval.
@@ -192,6 +199,12 @@
   /** New card: predict study results blind, read, then retrieve (recall, fact quiz, spoken drill). */
   function introSteps(c) {
     var its = itemsOf(c), out = [];
+    // Teach first: a step-by-step lesson built from the card, then the spoken drills.
+    if (!S.settings.classicNew && window.FNL && FNL.lessonById('c:' + c.id)) {
+      out.push({ type: 'lesson', card: c });
+      its.filter(function (x) { return x.kind === 'drill'; }).forEach(function (x) { out.push({ type: 'drill', it: x, first: true }); });
+      return out;
+    }
     its.filter(function (x) { return x.kind === 'predict' && x.study; }).forEach(function (x) { out.push({ type: 'predict', it: x, first: true }); });
     out.push({ type: 'read', card: c });
     its.filter(function (x) { return x.kind === 'recall'; }).forEach(function (x) { out.push({ type: 'recall', it: x, first: true }); });
@@ -222,6 +235,7 @@
     view.innerHTML = head + '<div class="progress"><i style="width:' + pct + '%"></i></div><div id="stepbox"></div>';
     var box = $('#stepbox');
     if (st.type === 'read') return stepRead(box, st);
+    if (st.type === 'lesson') return FNL.runLesson(box, FNL.lessonById('c:' + st.card.id), { inline: true, onDone: next });
     if (st.type === 'predict') return stepPredict(box, st);
     if (st.type === 'drill') return stepDrill(box, st);
     return stepRecall(box, st);
@@ -380,6 +394,7 @@
     var c = CARDS[id]; if (!c) { view.innerHTML = '<p>No such debate.</p>'; return; }
     var m = mastery(c);
     view.innerHTML = cardBody(c, false) + '<div class="row muted">' + (m == null ? 'Not started yet.' : 'Recall strength now: ' + Math.round(m * 100) + '%') +
+      ' <a class="btn ghost" href="#/learn/c:' + encodeURIComponent(c.id) + '">Learn it step by step</a>' +
       (S.seen[c.id] ? '' : ' <button class="ghost" id="learn">Add to today</button>') + '</div>';
     var b = $('#learn'); if (b) b.onclick = function () {
       buildSession(); var extra = introSteps(c);
@@ -389,7 +404,7 @@
 
   /* ---------- map ---------- */
   function renderMap(view) {
-    var h = '<h1>Map</h1><p class="muted">Every square is a ' + (META.unitOne || 'debate') + '. Color shows how well you would recall it today (FSRS retrievability). Bold squares are core (tier 1).</p>' +
+    var h = '<h1>Map</h1><p class="muted">Every square is a ' + (META.unitOne || 'debate') + '. Color shows how well you would recall it today (FSRS retrievability). Bold squares are core (tier 1). Unstarted squares open a step-by-step lesson.</p>' +
       '<div class="legend"><span><i style="background:var(--bg-alt)"></i>not started</span><span><i style="background:' + color(0.3) + '"></i>fading</span><span><i style="background:' + color(0.75) + '"></i>shaky</span><span><i style="background:' + color(0.97) + '"></i>solid</span></div>';
     B.fields.forEach(function (f) {
       var seen = f.debates.filter(function (c) { return S.seen[c.id]; }).length;
@@ -399,7 +414,7 @@
         if (!cs.length) return;
         h += '<div class="sub"><div class="sub-name">' + esc(sf.name) + '</div><div class="cells">' + cs.map(function (c, i) {
           var m = mastery(c);
-          return '<a class="cell t' + c.tier + '" title="' + esc(c.title) + (m == null ? '' : ' (' + Math.round(m * 100) + '%)') + '" href="#/card/' + encodeURIComponent(c.id) + '" style="background:' + color(m) + (m != null ? ';color:#fff' : '') + '">' + (i + 1) + '</a>';
+          return '<a class="cell t' + c.tier + '" title="' + esc(c.title) + (m == null ? '' : ' (' + Math.round(m * 100) + '%)') + '" href="#/' + (m == null && B.lessons ? 'learn/c:' : 'card/') + encodeURIComponent(c.id) + '" style="background:' + color(m) + (m != null ? ';color:#fff' : '') + '">' + (i + 1) + '</a>';
         }).join('') + '</div></div>';
       });
       h += '</div>';
@@ -523,5 +538,9 @@
     $('#lock').onclick = function () { localStorage.removeItem(PWKEY); sessionStorage.removeItem(PWKEY); location.reload(); };
   }
 
+  window.FN = {
+    get B() { return B; }, get S() { return S; }, get META() { return META; }, CARDS: CARDS,
+    esc: esc, save: save, now: now, logToday: logToday, capExam: capExam, keyRaw: function () { return KEYRAW; }
+  };
   boot();
 })();

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Field Notes | Jonathan Walberg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate" class="gate">
+  <form id="gate-form" class="gate-box" autocomplete="off">
+    <h1>Field Notes</h1>
+    <p class="muted">Private. Enter the access password.</p>
+    <input id="gate-pw" type="password" aria-label="Password" autocomplete="off" autofocus>
+    <label class="check"><input id="gate-remember" type="checkbox" checked> Remember on this device</label>
+    <button type="submit">Open</button>
+    <p id="gate-msg" class="gate-msg" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <a href="#/today" class="brand">Field Notes</a>
+    <nav>
+      <a href="#/today" data-nav="today">Today</a>
+      <a href="#/map" data-nav="map">Map</a>
+      <a href="#/graph" data-nav="graph">Bridges</a>
+      <a href="#/papers" data-nav="papers">My papers</a>
+      <a href="#/inbox" data-nav="inbox">Inbox <span id="inbox-count" class="pill" hidden></span></a>
+      <a href="#/settings" data-nav="settings">Settings</a>
+    </nav>
+    <input id="search" type="search" placeholder="Search debates, people, concepts" aria-label="Search">
+  </header>
+  <main id="view"></main>
+  <footer class="foot muted" id="foot"></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+<script src="fsrs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

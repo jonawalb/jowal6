@@ -80,6 +80,7 @@
     B.fields.sort(function (a, b) { return FIELD_ORDER.indexOf(a.field) - FIELD_ORDER.indexOf(b.field); });
     if (!META.fieldOrder && B.fields.some(function (f) { return FIELD_ORDER.indexOf(f.field) < 0; })) FIELD_ORDER = B.fields.map(function (f) { return f.field; });
     if (META.title) { document.title = META.title; $('.brand').textContent = META.title; }
+    if (META.searchHint) $('#search').placeholder = META.searchHint;
     if (!(B.papers || []).length) $('[data-nav=papers]').hidden = true;
     if (!(B.inbox || []).length && !B.inbox_built) $('[data-nav=inbox]').hidden = true;
     if (!(B.bridges || []).length) $('[data-nav=graph]').hidden = true;
@@ -384,7 +385,7 @@
 
   /* ---------- map ---------- */
   function renderMap(view) {
-    var h = '<h1>Map</h1><p class="muted">Every square is a debate. Color shows how well you would recall it today (FSRS retrievability). Bold squares are core (tier 1).</p>' +
+    var h = '<h1>Map</h1><p class="muted">Every square is a ' + (META.unitOne || 'debate') + '. Color shows how well you would recall it today (FSRS retrievability). Bold squares are core (tier 1).</p>' +
       '<div class="legend"><span><i style="background:var(--bg-alt)"></i>not started</span><span><i style="background:' + color(0.3) + '"></i>fading</span><span><i style="background:' + color(0.75) + '"></i>shaky</span><span><i style="background:' + color(0.97) + '"></i>solid</span></div>';
     B.fields.forEach(function (f) {
       var seen = f.debates.filter(function (c) { return S.seen[c.id]; }).length;

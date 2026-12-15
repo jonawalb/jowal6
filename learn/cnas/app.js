@@ -260,15 +260,18 @@
       '<div class="muted">' + esc(it.card.title) + '</div>' + (s ? '<p><b>' + esc(s.citation.split(/\s\(\d{4}/)[0].replace(/[.,]\s*$/, '')) + ' (' + s.year + ').</b> ' + esc(s.design) + '</p>' : '') +
       '<div class="q">' + esc(p.question) + '</div><div class="opts"></div><div class="answer" hidden></div></div>';
     var opts = $('.opts', box);
-    p.options.forEach(function (o, i) {
-      var b = document.createElement('button'); b.className = 'opt'; b.innerHTML = '<span class="kbd">' + (i + 1) + '</span> ' + esc(o);
+    // Shuffle the options on every showing, so the answer's position carries no information.
+    var order = p.options.map(function (_, i) { return i; });
+    for (var r = order.length - 1; r > 0; r--) { var j = Math.floor(Math.random() * (r + 1)), t = order[r]; order[r] = order[j]; order[j] = t; }
+    order.forEach(function (oi, i) {
+      var b = document.createElement('button'); b.className = 'opt'; b.innerHTML = '<span class="kbd">' + (i + 1) + '</span> ' + esc(p.options[oi]);
       b.onclick = function () { choose(i); }; opts.appendChild(b);
     });
     var chosen = false;
     function choose(i) {
       if (chosen) return; chosen = true;
-      var right = i === p.answer;
-      opts.querySelectorAll('.opt').forEach(function (b, k) { b.disabled = true; if (k === p.answer) b.classList.add('right'); else if (k === i) b.classList.add('wrong'); });
+      var right = order[i] === p.answer;
+      opts.querySelectorAll('.opt').forEach(function (b, k) { b.disabled = true; if (order[k] === p.answer) b.classList.add('right'); else if (k === i) b.classList.add('wrong'); });
       logToday('predicted'); if (right) logToday('correct');
       if (st.first) S.pred[it.id] = right;
       var ans = $('.answer', box); ans.hidden = false;
@@ -349,7 +352,8 @@
       return '<div class="study"><div class="cite">' + esc(s.citation) + (u ? ' <a class="mono" href="' + esc(u) + '" target="_blank" rel="noopener">source</a>' : '') + '</div><dl>' +
         '<dt>Design</dt><dd>' + esc(s.design) + '</dd><dt>Finding</dt><dd>' + esc(s.finding) + '</dd>' +
         (s.effect ? '<dt>Effect</dt><dd>' + esc(s.effect) + '</dd>' : '') +
-        '<dt>Replication</dt><dd><span class="repl ' + esc(s.replication) + '">' + esc(s.replication) + '</span> ' + esc(s.replication_note || '') + '</dd></dl></div>';
+        '<dt>Replication</dt><dd><span class="repl ' + esc(s.replication) + '">' + esc(s.replication) + '</span> ' + esc(s.replication_note || '') + '</dd>' +
+        (s.unverified ? '<dt>Check</dt><dd><span class="repl failed">unverified</span> Finding not confirmed against an accessible abstract; read the source before citing.</dd>' : '') + '</dl></div>';
     }).join('');
     if (c.current_state) h += '<h2>Where it stands</h2><p>' + esc(c.current_state) + '</p>';
     if (c.open_questions && c.open_questions.length) h += '<h3>Open questions</h3><ul>' + c.open_questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';

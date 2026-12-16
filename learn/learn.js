@@ -309,6 +309,7 @@
       timer = setInterval(function () { left--; $('#tm').textContent = left >= 0 ? left + 's' : 'over by ' + (-left) + 's'; $('#tm').classList.toggle('over', left < 0); $('#tbar').style.width = Math.max(0, 100 * left / secs) + '%'; }, 1000);
     };
     var finish = function () {
+      if (take.done) return; take.done = true; $('#cdone').disabled = true;
       clearInterval(timer); take.used = Math.round((Date.now() - t0) / 1000);
       var after = function () {
         call.takes.push(take);

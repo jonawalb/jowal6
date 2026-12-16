@@ -86,7 +86,9 @@
     if (!(B.inbox || []).length && !B.inbox_built) $('[data-nav=inbox]').hidden = true;
     if (!(B.bridges || []).length) $('[data-nav=graph]').hidden = true;
     if (!(B.lessons || []).length) $('[data-nav=learn]').hidden = true;
+    if (!B.sheet) $('[data-nav=sheet]').hidden = true;
     if (!(B.audio || []).length) $('[data-nav=listen]').hidden = true;
+    if (!(B.audio || []).some(function (t) { return t.group === '_clip'; })) $('[data-nav=call]').hidden = true;
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { });
     var css = B.fields.map(function (f, i) { return '.ftag.' + f.field + '{background:' + (f.color || PALETTE[i % PALETTE.length]) + '}'; }).join('');
     if (META.fieldOrder || B.fields.some(function (f) { return ['affective', 'psych', 'soc', 'polisci', 'intel'].indexOf(f.field) < 0; })) { var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
@@ -159,6 +161,9 @@
     if (v === 'learn') return FNL.renderLearn(view, parts[1] && decodeURIComponent(parts.slice(1).join('/')));
     if (v === 'listen') return FNL.renderListen(view);
     if (v === 'visuals') return FNL.renderVisuals(view);
+    if (v === 'call') return FNL.renderCall(view);
+    if (v === 'sheet') return FNL.renderSheet(view);
+    if (v === 'weak') return renderWeak(view);
     renderToday(view);
   }
 
@@ -224,12 +229,13 @@
       (META.exam ? '<div class="stat"><b>' + (daysLeft() < 1 ? Math.round(daysLeft() * 24) + 'h' : daysLeft().toFixed(1)) + '</b><span>' + (daysLeft() < 1 ? 'hours' : 'days') + ' to ' + esc(META.examLabel || 'exam') + '</span></div>'
         : '<div class="stat"><b>' + streak + '</b><span>day streak</span></div>') + '</div>';
     if (session.i >= session.steps.length) {
-      view.innerHTML = head + '<div class="step"><div class="q">Done for today.</div><p class="muted">' + lg.reviews + ' reviews, ' + lg.new + ' new ' + unit() + '. Come back later, or browse the <a href="#/map">map</a>.</p>' +
+      view.innerHTML = head + '<div class="step"><div class="q">Done for today.</div><p class="muted">' + lg.reviews + ' reviews, ' + lg.new + ' new ' + unit() + '. Come back later, browse the <a href="#/map">map</a>, or retest your <a href="#/weak">weak spots</a>.</p>' +
         '<div class="row"><button class="ghost" id="more">Add 3 more new ' + unit() + '</button>' + (META.drillAll ? ' <button class="ghost" id="drillall">Drill every question now</button>' : '') + '</div></div>';
       var da = $('#drillall'); if (da) da.onclick = function () { drillAll(); renderToday(view); };
       $('#more').onclick = function () { bonusNew += 3; session = null; renderToday(view); };
       return;
     }
+    head += '<p class="small muted"><a href="#/weak">Weak spots</a> · the items you miss most, with a one-tap retest.</p>';
     var st = session.steps[session.i];
     var pct = Math.round(100 * session.i / session.total);
     view.innerHTML = head + '<div class="progress"><i style="width:' + pct + '%"></i></div><div id="stepbox"></div>';
@@ -343,6 +349,40 @@
   function onKey(e) {
     if (/input|textarea|select/i.test(e.target.tagName)) return;
     var box = $('#stepbox'); if (box && box.onkey) { box.onkey(e.key); if (e.key === ' ') e.preventDefault(); }
+  }
+
+  /* ---------- weak spots ---------- */
+  function weakItems() {
+    var t = now(), out = [];
+    ORDER.forEach(function (id) {
+      itemsOf(CARDS[id]).forEach(function (it) {
+        var st = S.items[it.id]; if (!st) return;
+        var r = FSRS.retrievability(st, t), missedFirst = S.pred[it.id] === false;
+        var score = (st.lapses || 0) * 2 + (missedFirst ? 1 : 0) + (r != null ? (1 - r) * 3 : 0) + (st.d || 5) / 5;
+        if ((st.lapses || 0) > 0 || missedFirst || (r != null && r < 0.8) || (st.d || 0) >= 7) out.push({ it: it, score: score, r: r, lapses: st.lapses || 0 });
+      });
+    });
+    return out.sort(function (a, b) { return b.score - a.score; });
+  }
+  function itemLabel(it) {
+    if (it.study) return it.study.predict.question; if (it.quiz) return it.quiz.question; if (it.d) return it.d.q; return it.r.q;
+  }
+  function renderWeak(view) {
+    var w = weakItems();
+    var h = '<h1>Weak spots</h1><p class="muted">Items you have missed, rated hard, or are about to forget, worst first.</p>';
+    if (!w.length) { view.innerHTML = h + '<p>Nothing weak yet. Come back after a few sessions.</p>'; return; }
+    h += '<div class="row"><button id="retest">Retest the top ' + Math.min(15, w.length) + ' now</button></div><ol class="list">' + w.slice(0, 40).map(function (x) {
+      var c = x.it.card;
+      return '<li><span class="ftag ' + c.field + '">' + esc(fieldOf(c.id).name || c.field) + '</span> ' + esc(itemLabel(x.it)) +
+        '<div class="muted small">' + esc(c.title) + ' · ' + (x.lapses ? 'missed ' + x.lapses + 'x · ' : '') + (x.r != null ? 'recall ' + Math.round(x.r * 100) + '%' : '') +
+        ' · <a href="#/card/' + encodeURIComponent(c.id) + '">card</a></div></li>';
+    }).join('') + '</ol>';
+    view.innerHTML = h;
+    $('#retest').onclick = function () {
+      var steps = w.slice(0, 15).map(function (x) { return { type: x.it.kind, it: x.it }; });
+      session = { steps: steps, i: 0, total: steps.length, newCount: 0, dueCount: steps.length };
+      location.hash = '#/today';
+    };
   }
 
   /* ---------- card ---------- */

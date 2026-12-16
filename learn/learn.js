@@ -4,14 +4,16 @@
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
   var F = function () { return window.FN; };
   var esc = function (s) { return F().esc(s); };
-  var GROUP_NAMES = { _read: 'The Long Read', _book: 'Prep book' };
+  var GROUP_NAMES = { _read: 'The Long Read', _book: 'Prep book', _morning: 'Morning of the call', _mock: 'Mock calls (phone locked)' };
 
   function lessons() { return F().B.lessons || []; }
   function lessonById(id) { return lessons().filter(function (l) { return l.id === id; })[0]; }
   function groupName(g) { if (GROUP_NAMES[g]) return GROUP_NAMES[g]; var f = F().B.fields.filter(function (x) { return x.field === g; })[0]; return f ? f.name : g; }
+  var FIRST = ['_morning', '_mock', '_read', '_book'];
   function groups(list) {
     var order = [], by = {};
     list.forEach(function (x) { if (!by[x.group]) { by[x.group] = []; order.push(x.group); } by[x.group].push(x); });
+    order.sort(function (a, b) { var ia = FIRST.indexOf(a), ib = FIRST.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
     return order.map(function (g) { return { g: g, items: by[g] }; });
   }
   function prog(id) { var S = F().S; S.lessons = S.lessons || {}; return S.lessons[id] || (S.lessons[id] = { i: 0, right: 0, total: 0 }); }
@@ -139,6 +141,7 @@
   /* ---------- Listen ---------- */
   var player = null, queue = [], qi = 0, urls = {}, pre = null;
   function tracks() { return F().B.audio || []; }
+  function listenTracks() { return tracks().filter(function (t) { return t.group !== '_clip'; }); }
   function trackFor(id) { return tracks().filter(function (t) { return t.id === id; })[0]; }
   function decryptTrack(t) {
     if (urls[t.id]) return Promise.resolve(urls[t.id]);
@@ -202,7 +205,7 @@
     document.querySelectorAll('[data-track]').forEach(function (el) { el.classList.toggle('heard', !!L[el.dataset.track]); });
   }
   function renderListen(view) {
-    var ts = tracks();
+    var ts = listenTracks();
     if (!ts.length) { view.innerHTML = '<h1>Listen</h1><p class="muted">Audio has not been built for this site yet.</p>'; return; }
     var total = ts.reduce(function (a, t) { return a + t.seconds; }, 0);
     var h = '<h1>Listen</h1><p class="muted">Each lesson read aloud. Questions come with a pause to answer out loud, then the answer. Keeps playing with the screen locked; use the lock-screen controls to skip. ' +
@@ -235,6 +238,119 @@
         return Promise.all(gr.items.map(function (t) { return Promise.all(cs.map(function (c) { return c.match('data/audio/' + t.file); })).then(function (r) { return r.some(Boolean); }); }));
       }).then(function (hits) { var c = hits.filter(Boolean).length, el = view.querySelector('[data-offstat="' + gr.g + '"]'); if (el && c) el.textContent = c + '/' + gr.items.length + ' offline'; });
     });
+  }
+
+
+  /* ---------- Mock call ---------- */
+  var call = null;
+  function clip(id) { return tracks().filter(function (t) { return t.id === id; })[0]; }
+  function allDrills() {
+    var out = [];
+    F().B.fields.forEach(function (f) {
+      if (f.field === 'logistics') return;
+      f.debates.forEach(function (c) { (c.drill || []).forEach(function (d, i) { var id = c.id + '::d' + i; if (clip('q:' + id)) out.push({ id: id, d: d, card: c, section: f.field }); }); });
+    });
+    return out;
+  }
+  function pickCall(n) {
+    var ds = allDrills(), S = F().S;
+    var opener = ds.filter(function (x) { return x.d.q.trim() === 'Tell me about yourself.'; })[0];
+    // Weakest first: unseen or low recall strength gets picked more often.
+    var weight = function (x) { var r = FSRS.retrievability(S.items[x.id], F().now()); return r == null ? 1 : 1.2 - r; };
+    var pool = ds.filter(function (x) { return x !== opener; }).map(function (x) { return { x: x, k: Math.pow(Math.random(), 1 / weight(x)) }; })
+      .sort(function (a, b) { return b.k - a.k; }).map(function (o) { return o.x; });
+    var seen = {}, picks = [];
+    pool.forEach(function (x) { if (picks.length < n - 1 && !seen[x.card.id]) { seen[x.card.id] = 1; picks.push(x); } });
+    return (opener ? [opener] : []).concat(picks);
+  }
+  function playClip(id) {
+    var t = clip(id), a = $('#callaudio');
+    if (!t) return Promise.resolve();
+    return decryptTrack(t).then(function (u) {
+      return new Promise(function (res) { a.onended = res; a.onerror = res; a.src = u; a.play().catch(res); });
+    });
+  }
+  function renderCall(view) {
+    if (!allDrills().length) { view.innerHTML = '<h1>Mock call</h1><p class="muted">No interviewer audio built for this site.</p>'; return; }
+    var S = F().S, o = S.settings.call || (S.settings.call = { n: 8, follow: true, rec: true, hide: true });
+    view.innerHTML = '<h1>Mock call</h1><p class="muted">An interviewer voice asks the questions; you answer out loud, as on the phone. It starts with "Tell me about yourself", then picks questions you know least well. ' +
+      'Recordings stay in this page only: nothing is uploaded, and they are gone when you leave.</p>' +
+      '<div class="callopts"><label>Questions <select id="cn"><option>5</option><option>8</option><option>12</option></select></label>' +
+      '<label class="check"><input type="checkbox" id="cf"> Follow-up questions</label>' +
+      '<label class="check"><input type="checkbox" id="cr"> Record my answers</label>' +
+      '<label class="check"><input type="checkbox" id="ch"> Phone mode: hide the question text</label></div>' +
+      '<div class="row"><button id="cgo">Start the call</button></div><audio id="callaudio" hidden></audio><div id="stepbox"></div>';
+    $('#cn').value = String(o.n); $('#cf').checked = o.follow; $('#cr').checked = o.rec; $('#ch').checked = o.hide;
+    $('#cgo').onclick = function () {
+      o.n = +$('#cn').value; o.follow = $('#cf').checked; o.rec = $('#cr').checked; o.hide = $('#ch').checked; F().save();
+      var go = function (stream) {
+        call = { qs: pickCall(o.n), i: 0, stream: stream, takes: [], o: o };
+        $('.callopts').hidden = true; $('#cgo').hidden = true;
+        playClip('x:hello').then(function () { ask(); });
+      };
+      if (o.rec && navigator.mediaDevices && window.MediaRecorder) navigator.mediaDevices.getUserMedia({ audio: true }).then(go).catch(function () { o.rec = false; go(null); });
+      else go(null);
+    };
+  }
+  function ask(isFollow) {
+    var box = $('#stepbox'), q = call.qs[call.i];
+    if (!q) return closeCall();
+    var text = isFollow ? q.d.followup : q.d.q, secs = isFollow ? 45 : (q.d.seconds || 90);
+    box.innerHTML = '<div class="step"><div class="step-kind">Question ' + (call.i + 1) + ' of ' + call.qs.length + (isFollow ? ' · follow-up' : '') + '</div>' +
+      '<div class="q">' + (call.o.hide ? '<span class="muted">Listening...</span>' : esc(text)) + '</div>' +
+      '<div class="drill-timer" id="tm">' + secs + 's</div><div class="progress"><i id="tbar" style="width:100%"></i></div>' +
+      '<div class="row"><button id="cdone" disabled>Done answering <span class="kbd">enter</span></button> <button class="ghost" id="crep">Repeat question</button> <button class="ghost" id="cend">End call</button></div></div>';
+    var left = secs, timer = null, rec = null, chunks = [], t0 = 0;
+    var take = { q: q, follow: !!isFollow, text: text, secs: secs };
+    var startAnswer = function () {
+      $('#cdone').disabled = false; t0 = Date.now();
+      if (call.o.hide) $('.q', box).innerHTML = '<span class="muted">Answer now.</span>';
+      if (call.stream) { rec = new MediaRecorder(call.stream); rec.ondataavailable = function (e) { chunks.push(e.data); }; rec.start(); }
+      timer = setInterval(function () { left--; $('#tm').textContent = left >= 0 ? left + 's' : 'over by ' + (-left) + 's'; $('#tm').classList.toggle('over', left < 0); $('#tbar').style.width = Math.max(0, 100 * left / secs) + '%'; }, 1000);
+    };
+    var finish = function () {
+      clearInterval(timer); take.used = Math.round((Date.now() - t0) / 1000);
+      var after = function () {
+        call.takes.push(take);
+        if (!isFollow && call.o.follow && q.d.followup && clip('f:' + q.id)) return playClip('f:' + q.id).then(function () { ask(true); });
+        call.i++; ask();
+      };
+      if (rec && rec.state !== 'inactive') { rec.onstop = function () { take.url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); after(); }; rec.stop(); } else after();
+    };
+    $('#cdone').onclick = function () { if (!$('#cdone').disabled) finish(); };
+    $('#crep').onclick = function () { playClip((isFollow ? 'f:' : 'q:') + q.id); };
+    $('#cend').onclick = function () { clearInterval(timer); if (rec && rec.state !== 'inactive') rec.stop(); call.qs = call.qs.slice(0, call.i); closeCall(); };
+    box.onkey = function (k) { if (k === 'Enter' && !$('#cdone').disabled) finish(); };
+    if (isFollow) startAnswer(); else playClip('q:' + q.id).then(startAnswer);
+  }
+  function closeCall() {
+    if (call.stream) call.stream.getTracks().forEach(function (t) { t.stop(); });
+    var box = $('#stepbox');
+    box.innerHTML = '<div class="step"><div class="step-kind">Call over: review your answers</div><p class="muted">Listen back to each answer next to the points, then rate it. Ratings feed your review schedule.</p>' +
+      call.takes.map(function (t, k) {
+        var d = t.q.d, over = t.used > t.secs;
+        return '<div class="take"><h3>' + (t.follow ? 'Follow-up: ' : '') + esc(t.text) + '</h3>' +
+          '<p class="mono small' + (over ? ' over' : '') + '">' + t.used + 's of ' + t.secs + 's' + (over ? ' (too long)' : '') + '</p>' +
+          (t.url ? '<audio controls src="' + t.url + '"></audio>' : '') +
+          (t.follow ? '' : '<ul>' + (d.points || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + (d.trap ? '<p><b>Trap:</b> ' + esc(d.trap) + '</p>' : '') +
+            '<div class="rate" data-k="' + k + '"><button class="again" data-g="1">Again</button><button class="hard" data-g="2">Hard</button><button class="good" data-g="3">Good</button><button class="easy" data-g="4">Easy</button></div>') + '</div>';
+      }).join('') + '<div class="row"><button id="cagain">Another call</button></div></div>';
+    box.querySelectorAll('.rate').forEach(function (r) {
+      r.querySelectorAll('button').forEach(function (b) {
+        b.onclick = function () { credit(call.takes[+r.dataset.k].q.id, +b.dataset.g); F().save(); r.innerHTML = '<span class="mono small">rated ' + b.textContent + '</span>'; };
+      });
+    });
+    $('#cagain').onclick = function () { renderCall($('#view')); };
+    box.onkey = null;
+  }
+
+  /* ---------- Call sheet ---------- */
+  function renderSheet(view) {
+    var sh = F().B.sheet;
+    if (!sh) { view.innerHTML = '<p>No call sheet for this site.</p>'; return; }
+    view.innerHTML = '<h1>' + esc(sh.title) + '</h1><p class="muted small noprint">Keep this open during the call. <a href="#" id="pr">Print</a></p><div class="sheet">' +
+      sh.sections.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><ul>' + s.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>'; }).join('') + '</div>';
+    $('#pr').onclick = function (e) { e.preventDefault(); window.print(); };
   }
 
   /* ---------- Visuals ---------- */
@@ -293,5 +409,5 @@
     view.querySelectorAll('.tl-ev').forEach(function (e) { e.onclick = function (ev) { if (ev.target.tagName !== 'A') e.classList.toggle('peek'); }; });
   }
 
-  window.FNL = { renderLearn: renderLearn, renderListen: renderListen, renderVisuals: renderVisuals, runLesson: runLesson, lessonById: lessonById };
+  window.FNL = { renderSheet: renderSheet, renderCall: renderCall, renderLearn: renderLearn, renderListen: renderListen, renderVisuals: renderVisuals, runLesson: runLesson, lessonById: lessonById };
 })();

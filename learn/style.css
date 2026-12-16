@@ -179,3 +179,15 @@ body.has-player { padding-bottom: 150px; }
 .g5 { background: #9a4a1f; } .g6 { background: #2f6f73; } .g7 { background: #6a4a8a; } .g8 { background: #5a5a2a; }
 .timeline.testing .tl-ev:not(.peek) .tl-text { filter: blur(6px); user-select: none; }
 @media (max-width: 640px) { p.teach { font-size: 17px; } .lesson-head { flex-direction: column; gap: 4px; } }
+/* mock call */
+.callopts { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 14px 0; }
+.callopts select { padding: 4px 8px; margin-left: 6px; }
+.take { border-top: 1px solid var(--border, #ddd8ce); padding: 14px 0; }
+.take audio { width: 100%; height: 40px; margin: 6px 0; }
+.take .over { color: var(--signal, #B3261E); }
+/* call sheet */
+.sheet { columns: 2 320px; column-gap: 28px; }
+.sheet section { break-inside: avoid; margin-bottom: 14px; }
+.sheet h3 { margin: 0 0 4px; font-size: 15px; }
+.sheet ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; }
+@media print { header.top, .foot, .noprint, .player { display: none !important; } .sheet { columns: 2; font-size: 9pt; } body { background: #fff; } }

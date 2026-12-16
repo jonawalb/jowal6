@@ -169,7 +169,7 @@
       var b = beats[p.b], body = '';
       var segs = beats.map(function (_, i) { return '<i class="' + (i < p.b ? 'past' : i === p.b ? 'now' : '') + '"></i>'; }).join('');
       var top = '<div class="segs">' + segs + '</div><div class="swipe-top"><span class="muted small">' + esc(lesson.title) + '</span>' +
-        '<button class="ghost small" id="asread">Read as text</button></div>';
+        (lesson.steps.length ? '<button class="ghost small" id="asread">Read as text</button>' : '') + '</div>';
       var icon = b.icon ? '<div class="icon">' + esc(b.icon) + '</div>' : '';
       var head = b.head ? '<div class="step-kind">' + esc(b.head) + '</div>' : '';
       if (b.t === 'big') body = head + icon + '<div class="big">' + esc(b.big) + '</div><p class="say">' + esc(b.say) + '</p>';
@@ -182,7 +182,7 @@
       else body = head + icon + '<p class="say">' + hl(b.say, b.em) + '</p>';
       box.innerHTML = '<div class="swipe-wrap">' + top + '<div class="swipe ' + (d < 0 ? 'in-l' : 'in-r') + ' t-' + b.t + '">' + body + '</div>' +
         '<div class="swipe-nav"><button class="ghost" id="sback"' + (p.b ? '' : ' disabled') + '>←</button><span class="mono small muted">' + (p.b + 1) + ' / ' + beats.length + '</span><button id="snext">' + (p.b === beats.length - 1 ? 'Finish' : 'Next →') + '</button></div></div>';
-      $('#asread', box).onclick = function () { S.settings.readMode = true; F().save(); runLesson(box, lesson, opts); };
+      if (lesson.steps.length) $('#asread', box).onclick = function () { S.settings.readMode = true; F().save(); runLesson(box, lesson, opts); };
       $('#sback', box).onclick = function () { go(-1); }; $('#snext', box).onclick = function () { go(1); };
       var card = $('.swipe', box);
       card.onclick = function (e) { if (e.target.closest('button, a') || locked(b)) return; var r = card.getBoundingClientRect(); go(e.clientX - r.left < r.width / 3 ? -1 : 1); };

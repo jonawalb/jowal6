@@ -4,12 +4,12 @@
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
   var F = function () { return window.FN; };
   var esc = function (s) { return F().esc(s); };
-  var GROUP_NAMES = { _read: 'The Long Read', _book: 'Prep book', _morning: 'Morning of the call', _mock: 'Mock calls (phone locked)' };
+  var GROUP_NAMES = { _read: 'The Long Read', _book: 'Prep book', _morning: 'Morning of the call', _mock: 'Mock calls (phone locked)', _talk: 'Conversations (two voices)' };
 
   function lessons() { return F().B.lessons || []; }
   function lessonById(id) { return lessons().filter(function (l) { return l.id === id; })[0]; }
   function groupName(g) { if (GROUP_NAMES[g]) return GROUP_NAMES[g]; var f = F().B.fields.filter(function (x) { return x.field === g; })[0]; return f ? f.name : g; }
-  var FIRST = ['_morning', '_mock', '_read', '_book'];
+  var FIRST = ['_morning', '_talk', '_mock', '_read', '_book'];
   function groups(list) {
     var order = [], by = {};
     list.forEach(function (x) { if (!by[x.group]) { by[x.group] = []; order.push(x.group); } by[x.group].push(x); });
@@ -49,6 +49,7 @@
   function runLesson(box, lesson, opts) {
     opts = opts || {};
     var p = prog(lesson.id), S = F().S;
+    if (!S.settings.readMode || !lesson.steps.length) return runSwipe(box, lesson, opts);
     if (p.i >= lesson.steps.length) { p.i = 0; p.right = 0; p.total = 0; }
     function finish() {
       p.done = F().now(); p.i = lesson.steps.length;
@@ -67,7 +68,7 @@
       var st = lesson.steps[p.i], blanksOn = !!S.settings.blanks;
       var head = '<div class="lesson-head"><div><div class="step-kind">' + (opts.inline ? 'New: learn it' : 'Lesson') + ' · step ' + (p.i + 1) + ' of ' + lesson.steps.length + '</div>' +
         '<div class="muted">' + esc(lesson.title) + '</div></div>' +
-        '<label class="check small"><input type="checkbox" id="blanks"' + (blanksOn ? ' checked' : '') + '> Fill-in blanks</label></div>' +
+        '<span><label class="check small"><input type="checkbox" id="blanks"' + (blanksOn ? ' checked' : '') + '> Fill-in blanks</label> <button class="ghost small" id="asswipe">One idea per screen</button></span></div>' +
         '<div class="progress thin"><i style="width:' + Math.round(100 * p.i / lesson.steps.length) + '%"></i></div>';
       var body = '';
       if (st.type === 'teach') {
@@ -83,6 +84,7 @@
       }
       box.innerHTML = '<div class="step lesson">' + head + body + '</div>';
       $('#blanks', box).onchange = function () { S.settings.blanks = this.checked; F().save(); render(); };
+      $('#asswipe', box).onclick = function () { S.settings.readMode = false; F().save(); runSwipe(box, lesson, opts); };
       var adv = function () { p.i++; F().save(); render(); };
       if (st.type === 'teach') {
         wireBlanks(box);
@@ -112,25 +114,127 @@
     render();
   }
 
+  /* ---------- Swipe: one idea per screen ---------- */
+  var NUM_RX = /(\$\d[\d,.]*\s?(?:billion|million|trillion|[BMK])?|\b\d[\d,.]*\s?(?:%|percent\b)|\b(?:1[6-9]|20)\d\d\b|\b\d[\d,.]*\s?(?:billion|million|trillion)\b)/i;
+  function sentences(t) { return (t || '').replace(/\s+/g, ' ').match(/[^.!?]+(?:[.!?]+["')\]]*|$)/g) || []; }
+  function chunks(t, max) {
+    var out = [], cur = '';
+    sentences(t).forEach(function (s) { s = s.trim(); if (!s) return; if (cur && (cur + ' ' + s).split(' ').length > max) { out.push(cur); cur = s; } else cur = cur ? cur + ' ' + s : s; });
+    if (cur) out.push(cur); return out;
+  }
+  function autoBeat(txt, head) { var m = txt.match(NUM_RX); return m && txt.split(' ').length <= 40 ? { t: 'big', big: m[0].trim(), say: txt, head: head } : { t: 'say', say: txt, head: head }; }
+  function autoBeats(lesson) {
+    var out = [], st = lesson.steps;
+    for (var i = 0; i < st.length; i++) {
+      var s = st[i], head = s.heading && s.heading !== lesson.title ? s.heading : '';
+      if (s.type === 'teach') {
+        var nx = st[i + 1];
+        if (s.camp && nx && nx.camp && !(st[i - 1] || {}).camp) out.push({ t: 'vs', a: { h: s.heading, say: sentences(s.text)[0] }, b: { h: nx.heading, say: sentences(nx.text)[0] }, say: 'The two sides in one line each. The next screens give each in full.' });
+        (s.list || chunks(s.text, 24)).forEach(function (c, k) { out.push(autoBeat(c, k === 0 ? head : '')); });
+      } else if (s.kind === 'quiz') {
+        out.push({ t: 'guess', lead: s.lead, q: s.question, options: s.options, answer: s.answer, reveal: s.explain, item: s.item });
+      } else {
+        out.push({ t: 'recall', q: s.q, a: s.a, item: s.item });
+      }
+    }
+    return out;
+  }
+  function beatsFor(lesson) { return lesson.beats && lesson.beats.length ? lesson.beats : autoBeats(lesson); }
+  function hl(say, em) { var e = esc(say); if (!em || say.indexOf(em) < 0) return e; return e.replace(esc(em), '<mark>' + esc(em) + '</mark>'); }
+
+  function runSwipe(box, lesson, opts) {
+    opts = opts || {};
+    var S = F().S, beats = beatsFor(lesson), p = prog(lesson.id), state = {};
+    if (p.b == null || p.b >= beats.length) { p.b = 0; p.right = 0; p.total = 0; }
+    function finish() {
+      p.done = F().now(); p.b = beats.length;
+      (lesson.cards || []).forEach(function (id) { if (F().CARDS[id] && !S.seen[id]) { S.seen[id] = F().now(); F().logToday('new'); } });
+      F().save();
+      if (opts.onDone) return opts.onDone();
+      var all = lessons(), k = all.indexOf(lesson), nxt = all[k + 1];
+      box.innerHTML = '<div class="swipe done"><div class="step-kind">Done</div><div class="big">' + p.right + ' / ' + p.total + '</div><p>guesses right in <b>' + esc(lesson.title) + '</b>.' +
+        ((lesson.cards || []).length ? ' Its flashcards are now in your review schedule.' : '') + '</p><div class="row">' +
+        (nxt ? '<a class="btn" href="#/learn/' + encodeURIComponent(nxt.id) + '">Next: ' + esc(nxt.title) + '</a> ' : '') +
+        '<a class="btn ghost" href="#/learn">All lessons</a></div></div>';
+      box.onkey = function (k2) { if ((k2 === 'Enter' || k2 === 'ArrowRight') && nxt) location.hash = '#/learn/' + encodeURIComponent(nxt.id); };
+    }
+    function locked(b) { return (b.t === 'guess' || b.t === 'recall') && !state[p.b]; }
+    function go(d) {
+      var b = beats[p.b];
+      if (d > 0 && b && locked(b)) { var el = $('.swipe', box); if (el) { el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); } return; }
+      p.b = Math.max(0, p.b + d); F().save(); render(d);
+    }
+    function render(d) {
+      if (p.b >= beats.length) return finish();
+      var b = beats[p.b], body = '';
+      var segs = beats.map(function (_, i) { return '<i class="' + (i < p.b ? 'past' : i === p.b ? 'now' : '') + '"></i>'; }).join('');
+      var top = '<div class="segs">' + segs + '</div><div class="swipe-top"><span class="muted small">' + esc(lesson.title) + '</span>' +
+        '<button class="ghost small" id="asread">Read as text</button></div>';
+      var icon = b.icon ? '<div class="icon">' + esc(b.icon) + '</div>' : '';
+      var head = b.head ? '<div class="step-kind">' + esc(b.head) + '</div>' : '';
+      if (b.t === 'big') body = head + icon + '<div class="big">' + esc(b.big) + '</div><p class="say">' + esc(b.say) + '</p>';
+      else if (b.t === 'vs') body = head + '<div class="vs"><div><h4>' + esc(b.a.h) + '</h4><p>' + esc(b.a.say) + '</p></div><div class="vsx">vs</div><div><h4>' + esc(b.b.h) + '</h4><p>' + esc(b.b.say) + '</p></div></div>' + (b.say ? '<p class="say small">' + esc(b.say) + '</p>' : '');
+      else if (b.t === 'flow') body = head + '<div class="flow">' + b.steps.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('<b>→</b>') + '</div><p class="say">' + esc(b.say || '') + '</p>';
+      else if (b.t === 'pic') body = head + '<div class="icon huge">' + esc(b.icon || '') + '</div><p class="say">' + esc(b.say) + '</p>';
+      else if (b.t === 'line') body = '<div class="step-kind">Say it on the call</div><p class="say line">“' + esc(b.say) + '”</p><p class="muted small">Say it out loud once before you move on.</p>';
+      else if (b.t === 'guess') body = '<div class="step-kind">Guess first</div>' + (b.lead ? '<p class="muted small">' + esc(b.lead) + '</p>' : '') + '<p class="say q">' + esc(b.q) + '</p><div class="opts"></div><div class="answer" hidden></div>';
+      else if (b.t === 'recall') body = '<div class="step-kind">From memory</div><p class="say q">' + esc(b.q) + '</p><button id="show">Show</button><div class="answer" hidden><p>' + esc(b.a) + '</p><div class="row"><button class="again" id="miss">Missed it</button> <button class="good" id="got">Got it</button></div></div>';
+      else body = head + icon + '<p class="say">' + hl(b.say, b.em) + '</p>';
+      box.innerHTML = '<div class="swipe-wrap">' + top + '<div class="swipe ' + (d < 0 ? 'in-l' : 'in-r') + ' t-' + b.t + '">' + body + '</div>' +
+        '<div class="swipe-nav"><button class="ghost" id="sback"' + (p.b ? '' : ' disabled') + '>←</button><span class="mono small muted">' + (p.b + 1) + ' / ' + beats.length + '</span><button id="snext">' + (p.b === beats.length - 1 ? 'Finish' : 'Next →') + '</button></div></div>';
+      $('#asread', box).onclick = function () { S.settings.readMode = true; F().save(); runLesson(box, lesson, opts); };
+      $('#sback', box).onclick = function () { go(-1); }; $('#snext', box).onclick = function () { go(1); };
+      var card = $('.swipe', box);
+      card.onclick = function (e) { if (e.target.closest('button, a') || locked(b)) return; var r = card.getBoundingClientRect(); go(e.clientX - r.left < r.width / 3 ? -1 : 1); };
+      var x0 = null, y0 = null;
+      card.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      card.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { card.onclick = null; setTimeout(function () { go(dx < 0 ? 1 : -1); }, 0); } }, { passive: true });
+      var keys = function (k) { if (k === 'ArrowRight' || k === 'Enter' || k === ' ') go(1); else if (k === 'ArrowLeft') go(-1); };
+      box.onkey = keys;
+      if (b.t === 'guess') {
+        var order = shuffle(b.options.length), o = $('.opts', box);
+        order.forEach(function (oi, i) { var el = document.createElement('button'); el.className = 'opt'; el.innerHTML = '<span class="kbd">' + (i + 1) + '</span> ' + esc(b.options[oi]); el.onclick = function () { choose(i); }; o.appendChild(el); });
+        var choose = function (i) {
+          if (state[p.b]) return; var right = order[i] === b.answer; state[p.b] = 1;
+          o.querySelectorAll('.opt').forEach(function (el, k) { el.disabled = true; if (order[k] === b.answer) el.classList.add('right'); else if (k === i) el.classList.add('wrong'); });
+          p.total++; if (right) p.right++; credit(b.item, right ? 3 : 1); F().save();
+          var a = $('.answer', box); a.hidden = false; a.innerHTML = '<p><b>' + (right ? 'Yes.' : 'No.') + '</b> ' + esc(b.reveal || '') + '</p>';
+          box.onkey = keys;
+        };
+        box.onkey = function (k) { var n = +k; if (n >= 1 && n <= b.options.length) choose(n - 1); else if (k === 'ArrowLeft') go(-1); };
+        if (state[p.b]) box.onkey = keys;
+      } else if (b.t === 'recall') {
+        var shown = false, show = function () { shown = true; $('#show', box).hidden = true; $('.answer', box).hidden = false; };
+        var rate = function (ok) { if (state[p.b]) return; state[p.b] = 1; p.total++; if (ok) p.right++; credit(b.item, ok ? 3 : 1); go(1); };
+        $('#show', box).onclick = show; $('#got', box).onclick = function () { rate(true); }; $('#miss', box).onclick = function () { rate(false); };
+        box.onkey = function (k) { if (!shown && (k === ' ' || k === 'Enter')) show(); else if (shown && k === '1') rate(false); else if (shown && (k === '3' || k === 'Enter')) rate(true); else if (k === 'ArrowLeft') go(-1); };
+      }
+    }
+    render(1);
+  }
+
   /* ---------- Learn tab ---------- */
   function renderLearn(view, id) {
     if (id) {
       var l = lessonById(id); if (!l) { view.innerHTML = '<p>No such lesson.</p>'; return; }
+      var talk = trackFor((F().B.talks || {})[l.id]);
       var card = (l.cards || []).length === 1 && l.auto ? '<a href="#/card/' + encodeURIComponent(l.cards[0]) + '">Full card</a> · ' : '';
-      view.innerHTML = '<p class="muted small"><a href="#/learn">All lessons</a> · ' + card + (trackFor(l.id) ? '<a href="#" id="listen1">Listen to this lesson</a>' : '') + '</p><div id="stepbox"></div>';
+      view.innerHTML = '<p class="muted small"><a href="#/learn">All lessons</a> · ' + card + (trackFor(l.id) ? '<a href="#" id="listen1">Listen to this lesson</a>' : '') +
+        (talk ? ' · <a href="#" id="talk1">Hear it as a conversation</a>' : '') + '</p><div id="stepbox"></div>';
+      var tk = $('#talk1'); if (tk) tk.onclick = function (e) { e.preventDefault(); playQueue([talk], 0); };
       var ln = $('#listen1'); if (ln) ln.onclick = function (e) { e.preventDefault(); playQueue([trackFor(l.id)], 0); };
       return runLesson($('#stepbox'), l);
     }
     var all = lessons(), S = F().S;
     var done = all.filter(function (l) { return prog(l.id).done; }).length;
-    var h = '<h1>Learn</h1><p class="muted">Short passages, each followed by a question on it. Finishing a lesson puts its ' + (F().META.unit || 'debates') +
-      ' into your review schedule. Turn on <b>fill-in blanks</b> inside a lesson to read with the key numbers and names hidden.</p>' +
+    var h = '<h1>Learn</h1><p class="muted">One idea per screen. Tap or swipe to move on; you guess before each answer. Finishing a lesson puts its ' + (F().META.unit || 'debates') +
+      ' into your review schedule. Prefer paragraphs? Tap <b>Read as text</b> inside any lesson.</p>' +
       '<p class="mono small">' + done + ' of ' + all.length + ' lessons done</p>';
     groups(all).forEach(function (gr) {
       var gd = gr.items.filter(function (l) { return prog(l.id).done; }).length;
       h += '<details class="lgroup"' + (gr.g.charAt(0) === '_' || gr.items.length < 30 && gd < gr.items.length ? ' open' : '') + '><summary><h2>' + esc(groupName(gr.g)) + ' <span class="muted mono">' + gd + '/' + gr.items.length + '</span></h2></summary><ol class="list lessons">' +
         gr.items.map(function (l) {
-          var p = prog(l.id), st = p.done ? '<span class="repl replicated">done ' + p.right + '/' + p.total + '</span>' : (p.i ? '<span class="repl mixed">step ' + (p.i + 1) + '/' + l.steps.length + '</span>' : '');
+          var p = prog(l.id), st = p.done ? '<span class="repl replicated">done ' + p.right + '/' + p.total + '</span>' : (p.b ? '<span class="repl mixed">screen ' + (p.b + 1) + '</span>' : p.i ? '<span class="repl mixed">step ' + (p.i + 1) + '/' + l.steps.length + '</span>' : '');
           var mins = l.minutes || Math.max(2, Math.round(l.steps.length * 0.7));
           return '<li><a href="#/learn/' + encodeURIComponent(l.id) + '"><span class="t">' + esc(l.title) + '</span></a> <span class="muted mono">' + mins + ' min</span> ' + st + '</li>';
         }).join('') + '</ol></details>';
@@ -410,5 +514,5 @@
     view.querySelectorAll('.tl-ev').forEach(function (e) { e.onclick = function (ev) { if (ev.target.tagName !== 'A') e.classList.toggle('peek'); }; });
   }
 
-  window.FNL = { renderSheet: renderSheet, renderCall: renderCall, renderLearn: renderLearn, renderListen: renderListen, renderVisuals: renderVisuals, runLesson: runLesson, lessonById: lessonById };
+  window.FNL = { renderSheet: renderSheet, renderCall: renderCall, renderLearn: renderLearn, renderListen: renderListen, renderVisuals: renderVisuals, runLesson: runLesson, runSwipe: runSwipe, lessonById: lessonById };
 })();

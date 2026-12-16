@@ -126,7 +126,7 @@ export const ALL_TOOLS = [
   { slug: 'brit', sites: ['tsm'], cat: 'geo', title: 'Belt and Road Initiative Tracker (BRIT)', status: 'live',
     blurb: 'Where Chinese state lending, investment and construction went from 2000 to 2023, country by country, with mapped projects, BRI membership and the sources behind each deal.' },
   { slug: 'japan-view', sites: ['tsm'], cat: 'geo', title: "Japan's View: PLA Near Japan", status: 'live',
-    blurb: "Every PLA Navy crossing of Japan's straits that Tokyo reported in 2025\u201326, by strait, direction and hull number, set against Taiwan's daily counts." },
+    blurb: "Every PLA Navy strait crossing Japan reported from 2021 to 2026, set against Japan's scramble and coast guard data and Taiwan's daily counts." },
   { slug: 'crossing-windows', siteCat: { deterrence: 'tsm' }, also: ['regions'], sub: { regions: 'indopacific' }, cat: 'geo', title: 'Crossing Windows', status: 'live',
     blurb: 'Thirty years of Taiwan Strait wind, wave, fog and typhoon records, tested against sea-state limits you set: which weeks allowed an amphibious crossing, and how the claimed April and October windows hold up.' },
   { slug: 'energy-blockade', unlisted: true, sites: ['tsm'], cat: 'models', title: 'Energy Blockade Clock', status: 'live',

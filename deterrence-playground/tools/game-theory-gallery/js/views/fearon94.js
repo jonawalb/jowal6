@@ -29,7 +29,7 @@ export default {
 
   why(P, e) {
     const L = who(e, e.L), H = who(e, e.H);
-    return `Audience costs rise with every moment of escalation, so each side eventually reaches the point where backing down costs more than fighting. The crisis has a horizon t* = ${f2(e.ts)}, set by the state that reaches its limit first (Proposition 1, p. 584). Low-resolve types quit along the way; any state still standing at t* attacks. ${L} concedes at the outset with probability k/v = ${pct(e.pConcede0)}. Once a crisis begins, ${e.odds > 1.005 ? `${L} is ${f2(e.odds)} times as likely as ${H} to be a type that backs down` : e.odds < 0.995 ? `${H} is ${f2(1 / e.odds)} times as likely as ${L} to be a type that backs down` : 'the two are equally likely to back down'}, whatever the prize or the priors (p. 586).`;
+    return `Audience costs rise with every moment of escalation, so each side eventually reaches the point where backing down costs more than fighting. The crisis has a horizon t* = ${f2(e.ts)}, set by the state that reaches its limit first (Proposition 1, p. 584). Low-resolve types quit along the way; any state still standing at t* attacks. ${L} concedes at the outset with probability k/v = ${pct(e.pConcede0)}. Once a crisis begins, ${e.odds > 1.005 ? `${L} is ${f2(e.odds)} times as likely as ${H} to be a type that backs down` : e.odds < 0.995 ? `${H} is ${f2(1 / e.odds)} times as likely as ${L} to be a type that backs down` : 'the two are equally likely to back down'}. Whatever the prize or the priors, the side with higher audience costs is the less likely to back down (p. 585).`;
   },
 
   effect(k, P, e, pP, pe) {
@@ -39,9 +39,9 @@ export default {
       const i = k === 'a1' ? 0 : 1, j = 1 - i;
       const bi = i === e.H ? e.backH : e.backL, bj = j === e.H ? e.backH : e.backL;
       const pbi = pe ? (i === pe.H ? pe.backH : pe.backL) : null;
-      return `${who(e, i)} can now ${up ? 'more' : 'less'} credibly tie its hands: its escalation says ${up ? 'more' : 'less'} about its resolve. Its chance of being a type that backs down in a crisis ${pbi != null ? `went from ${pct(pbi)} to ${pct(bi)}` : `is ${pct(bi)}`} (${who(e, j)}: ${pct(bj)}). Fearon’s result: the side with higher audience costs is always less likely to back down (p. 585).${Math.abs(P.a1 - P.a2) < 0.001 ? ' With equal rates the risk of war given a crisis does not depend on the rate at all (p. 586).' : ''}`;
+      return `${who(e, i)} now locks in ${up ? 'sooner' : 'later'}: the horizon t* ${pe ? `moves from ${f2(pe.ts)} to ${f2(e.ts)}` : `is ${f2(e.ts)}`}, so escalating is a ${up ? 'costlier' : 'cheaper'} signal. Its chance of being a type that backs down in a crisis ${pbi != null ? `went from ${pct(pbi)} to ${pct(bi)}` : `is ${pct(bi)}`} (${who(e, j)}: ${pct(bj)}). Fearon’s result: the side with higher audience costs is always less likely to back down (p. 585).${Math.abs(P.a1 - P.a2) < 0.001 ? ' With equal rates the risk of war given a crisis does not depend on the rate at all (p. 586).' : ''}`;
     }
-    if (k === 'W1' || k === 'W2') return `Priors about resolve change who concedes before any crisis starts (p. 586), but once both escalate, relative audience costs alone set the odds of backing down. Watch the odds hold steady while the chance of an immediate concession moves.`;
+    if (k === 'W1' || k === 'W2') return `Priors about resolve change who concedes before any crisis starts (p. 586), but once both escalate, the side with the higher audience-cost rate is always the less likely to back down. Priors move those odds only through the horizon t*, and with equal rates the odds stay at 1.`;
     if (k === 'v') return `A bigger prize makes both hold out longer: the horizon moves ${up ? 'out' : 'in'}.`;
     return '';
   },

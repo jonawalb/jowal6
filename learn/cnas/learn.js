@@ -268,12 +268,15 @@
     var bar = document.createElement('div'); bar.id = 'player'; bar.className = 'player'; bar.hidden = true;
     bar.innerHTML = '<div class="ptitle mono small" id="ptitle"></div><audio id="paudio" controls preload="auto"></audio>' +
       '<div class="row pbtns"><button class="ghost" id="pprev">Prev</button><button class="ghost" id="pnext">Next</button>' +
-      '<select id="prate" aria-label="Speed"><option value="1">1x</option><option value="1.15">1.15x</option><option value="1.3">1.3x</option><option value="1.5">1.5x</option></select>' +
+      '<span class="prates" role="group" aria-label="Speed">' + [1, 1.1, 1.25, 1.5].map(function (r) { return '<button class="small ghost" data-rate="' + r + '">' + r + '\u00d7</button>'; }).join('') + '</span>' +
       '<button class="ghost" id="psave">Save file</button><button class="ghost" id="pclose">Close</button></div>';
     document.body.appendChild(bar);
     player = $('#paudio');
-    var S = F().S; $('#prate').value = String(S.settings.rate || 1);
-    $('#prate').onchange = function () { S.settings.rate = +this.value; player.playbackRate = +this.value; F().save(); };
+    var S = F().S;
+    if ([1, 1.1, 1.25, 1.5].indexOf(S.settings.rate) < 0) S.settings.rate = 1;
+    function showRate() { bar.querySelectorAll('[data-rate]').forEach(function (b) { b.classList.toggle('ghost', +b.dataset.rate !== (S.settings.rate || 1)); }); }
+    bar.querySelectorAll('[data-rate]').forEach(function (b) { b.onclick = function () { S.settings.rate = +b.dataset.rate; player.playbackRate = S.settings.rate; F().save(); showRate(); }; });
+    showRate();
     $('#pprev').onclick = function () { if (qi > 0) load(qi - 1); };
     $('#pnext').onclick = function () { if (qi < queue.length - 1) load(qi + 1); };
     $('#pclose').onclick = function () { player.pause(); bar.hidden = true; document.body.classList.remove('has-player'); };
@@ -285,6 +288,7 @@
     });
     player.addEventListener('ratechange', function () { });
     player.addEventListener('loadedmetadata', function () { player.playbackRate = S.settings.rate || 1; });
+    player.addEventListener('play', function () { player.playbackRate = S.settings.rate || 1; });
     if ('mediaSession' in navigator) {
       var ms = navigator.mediaSession;
       ms.setActionHandler('play', function () { player.play(); });

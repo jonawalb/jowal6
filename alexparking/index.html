@@ -14,13 +14,9 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
-header{padding:28px 0 8px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
 h2{font-size:24px;margin:0 0 12px;letter-spacing:-.01em}
 h3{font-size:17px;margin:0 0 4px}
-.lede{color:var(--mute);max-width:70ch;margin:0}
-.lede b{color:var(--ink)}
-.alert{margin:16px 0 0;padding:12px 14px;border-left:4px solid var(--no);background:#fdf1f1;border-radius:6px;max-width:80ch}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:18px 0 12px}
 .controls label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
 input,select,textarea,button{font:inherit;color:inherit}
@@ -57,11 +53,6 @@ button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .t-go{background:var(--go)}.t-maybe{background:var(--maybe)}.t-no{background:var(--no)}.t-none{background:var(--none)}
 .next{font-size:14px;color:var(--mute);margin:4px 0 0;padding-left:18px}
 section{padding:36px 0 8px;border-top:1px solid var(--line);margin-top:32px}
-.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.find{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.find .n{font-weight:700;color:var(--no);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-.find p{margin:6px 0 0;font-size:15px}
-.find .src{font-size:13px;color:var(--mute)}
 .steps{max-width:80ch}
 .steps li{margin:8px 0}
 .kit{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
@@ -79,13 +70,9 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:13px}
 </head>
 <body>
 <div class="wrap">
-<header>
-  <h1>Can I park here?</h1>
-  <p class="lede">Street-by-street parking rules within about 6 blocks of <b>Mike's City Diner, 1714 Washington St</b>. Each line is one side of one block, built from the City of Boston's own sweeping schedule, street map, snow routes and 311 records. Tap a block, then the side you're parking on, to see which days that curb is open or closed for parking.</p>
-  <p class="alert"><b>December in the South End:</b> daytime street sweeping <b>keeps going until December 31</b> here, even though the rest of Boston stopped on November 30. <b>Washington St is swept overnight every week, all year</b> (even-numbered side Monday night into Tuesday, odd side Tuesday night into Wednesday, 12–7 AM). The overnight ticket is $90.</p>
-</header>
 
-<div class="grid">
+
+<div class="grid" style="margin-top:24px">
   <div id="map" aria-label="Map of curb-side parking rules"></div>
   <div class="side">
     <div class="card">
@@ -103,23 +90,9 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:13px}
 
 <p class="verdict" style="margin-top:10px">Odd/even means the house numbers on that side of the street. The map shows which side is which. Not listed here: resident-permit-only signs, meters, hydrants (10 ft), the 20-ft corner rule, driveways. Read the posted sign every time; <b>the sign wins</b> whenever it differs from the city's website or email.</p>
 
-<section id="found">
-  <h2>What I found</h2>
-  <div class="finds" id="finds"></div>
-</section>
 
-<section id="routine">
-  <h2>A routine that avoids tickets</h2>
-  <ol class="steps">
-    <li><b>Read both ends of the block.</b> Under city rules, a sweeping or snow sign anywhere on the block covers the whole block, so the sign that applies may be at the far corner.</li>
-    <li><b>Check the month line on the sign.</b> No months printed means year-round. "Mar–Dec" (South End) means it's still on in December.</li>
-    <li><b>Count the week correctly.</b> "1st &amp; 3rd Thursday" means the 1st and 3rd Thursday <i>of the month</i>, not of the calendar week. A month with five Thursdays has a 5th Thursday; the city says every-other-week streets are not enforced then, but some signs and the city's data say 1st/3rd/5th.</li>
-    <li><b>Look for paper signs.</b> Moving trucks, construction and filming get temporary "No Parking" signs that outrank the permanent ones. They must go up 48 hours ahead on residential streets (24 on commercial ones), so check the car every other day.</li>
-    <li><b>Turn on city alerts.</b> Sign up at <a href="https://notify.boston.gov/street-alerts/">Notify Boston</a> for sweeping reminders <i>and</i> temporary no-parking alerts on her street. Add notify@boston.gov to contacts so they don't land in spam.</li>
-    <li><b>Snow:</b> Washington St, Mass Ave, Northampton St, Harrison Ave, Tremont St, Albany St and Columbus Ave are snow arteries: cars there get towed during a declared snow emergency. The side streets are not.</li>
-    <li><b>Photograph the car and the nearest sign</b> every time she parks (time-stamped). That photo is the whole case if a ticket comes.</li>
-  </ol>
-</section>
+
+
 
 <section id="appeal">
   <h2>Got a ticket? Appeal it</h2>
@@ -174,8 +147,8 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:13px}
 <footer>Built Dec 16, 2026 from public City of Boston data. Not legal advice. The posted sign always governs.</footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="data.js?v=4"></script>
-<script src="logic.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="logic.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

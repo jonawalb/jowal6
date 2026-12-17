@@ -47,7 +47,7 @@
     const line = L.polyline(ll, Object.assign({ lineCap: 'butt', interactive: false }, BASE)).addTo(map);
     // wide invisible hit area so a finger can tap a 5px line
     const hit = L.polyline(ll, { weight: 22, opacity: 0, lineCap: 'butt' }).addTo(map);
-    hit.on('click', () => select(i));
+    hit.on('click', e => tap(i, e));
     hit.on('mouseover', () => { if (!sel.includes(i)) line.setStyle({ color: '#000', weight: 7 }); });
     hit.on('mouseout', () => { if (!sel.includes(i)) line.setStyle(BASE); });
     line.hit = hit;
@@ -64,30 +64,44 @@
   $('showSigns').onchange = e => e.target.checked ? signLayer.addTo(map) : map.removeLayer(signLayer);
   $('showPermits').onchange = e => e.target.checked ? permitLayer.addTo(map) : map.removeLayer(permitLayer);
 
-  // ---- selection: one block = curbs of the same street whose midpoints sit within 30 m ----
+  // ---- selection: one side of one block ----
   let sel = [], month = null;
+  const sideKey = r => /odd/i.test(r.side) ? 'Odd' : /even/i.test(r.side) ? 'Even' : r.side;
+  const curbSide = c => sideKey(c.rules[0]);
+  // the block = curbs of the same street whose midpoints sit within 30 m of the tapped one
+  const blockOf = i => P.curbs.map((d, j) => j).filter(j => P.curbs[j].st === P.curbs[i].st && Math.hypot(P.curbs[j].m[0] - P.curbs[i].m[0], P.curbs[j].m[1] - P.curbs[i].m[1]) < 30);
+  function pxDist(latlng, j) {
+    const p = map.latLngToLayerPoint(latlng), pts = curbLines[j].getLatLngs().map(x => map.latLngToLayerPoint(x));
+    let best = 1e9;
+    for (let k = 0; k + 1 < pts.length; k++) best = Math.min(best, L.LineUtil.pointToSegmentDistance(p, pts[k], pts[k + 1]));
+    return best;
+  }
+  function tap(i, e) {
+    const block = blockOf(i), keys = [...new Set(block.map(j => curbSide(P.curbs[j])))];
+    if (keys.length > 1 && map.getZoom() < 18) {
+      map.fitBounds(L.featureGroup(block.map(j => curbLines[j])).getBounds(), { maxZoom: 19, padding: [40, 40] });
+      return choose(block);
+    }
+    const near = block.reduce((b, j) => pxDist(e.latlng, j) < pxDist(e.latlng, b) ? j : b, block[0]);
+    select(near);
+  }
+  function choose(block) {
+    sel.forEach(j => curbLines[j].setStyle(BASE)); sel = [];
+    const c = P.curbs[block[0]];
+    const opts = [...new Map(block.map(j => [curbSide(P.curbs[j]), j])).entries()];
+    $('detail').innerHTML = `<h3>${c.st}</h3><p class="verdict">${c.rules[0].from} → ${c.rules[0].to}</p><p>Which side are you parking on? Tap the line on the map, or pick here:</p>` +
+      '<div class="chips">' + opts.map(([k, j]) => `<button type="button" data-j="${j}">${/^(Odd|Even)$/.test(k) ? k + '-numbered side' : k}${P.curbs[j].side ? ' (' + P.curbs[j].side + ')' : ''}</button>`).join('') + '</div>';
+    $('detail').querySelectorAll('[data-j]').forEach(b => b.onclick = () => select(+b.dataset.j));
+  }
   function select(i) {
     sel.forEach(j => curbLines[j].setStyle(BASE));
-    const c = P.curbs[i];
-    sel = P.curbs.map((d, j) => j).filter(j => P.curbs[j].st === c.st && Math.hypot(P.curbs[j].m[0] - c.m[0], P.curbs[j].m[1] - c.m[1]) < 30);
+    const k = curbSide(P.curbs[i]);
+    // same side of the same block (divided roads can have two pieces)
+    sel = blockOf(i).filter(j => curbSide(P.curbs[j]) === k);
     sel.forEach(j => curbLines[j].setStyle({ color: '#2b6cd4', weight: 8, opacity: 1 }));
     const n = bostonNow(); month = [n.getUTCFullYear(), n.getUTCMonth()];
     drawDetail();
     if (window.innerWidth < 900) $('detail').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  function sides() {
-    // group the selected curbs' rules by the side they apply to
-    const g = new Map();
-    for (const j of sel) {
-      const c = P.curbs[j];
-      for (const r of c.rules) {
-        const k = /odd/i.test(r.side) ? 'Odd' : /even/i.test(r.side) ? 'Even' : r.side;
-        if (!g.has(k)) g.set(k, { rules: [], where: new Set() });
-        const s = g.get(k); if (!s.rules.includes(r)) s.rules.push(r); if (c.side) s.where.add(c.side);
-      }
-    }
-    return [...g.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }
 
   const short = d => { const h = d.getUTCHours(), m = d.getUTCMinutes(); return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? 'a' : 'p'); };
@@ -97,10 +111,8 @@
     const hits = {};
     for (const r of rules) for (const w of PL.windows(r, first, last)) {
       if (w.s < first || w.s >= last) continue;
-      const day = w.s.getUTCDate();
-      const prev = hits[day];
-      const lvl = w.flag ? 'maybe' : 'no';
-      const txt = short(w.s).replace(/^12a$/, '12a') + '–' + short(w.e);
+      const day = w.s.getUTCDate(), prev = hits[day], lvl = w.flag ? 'maybe' : 'no';
+      const txt = short(w.s) + '–' + short(w.e);
       hits[day] = { lvl: prev && prev.lvl === 'no' ? 'no' : lvl, txt: prev ? prev.txt + ' ' + txt : txt };
     }
     const n = bostonNow(), todayKey = n.getUTCFullYear() === y && n.getUTCMonth() === mo ? n.getUTCDate() : -1;
@@ -109,27 +121,27 @@
     const days = (last - first) / PL.DAY;
     for (let d = 1; d <= days; d++) {
       const x = hits[d];
-      const past = (y < n.getUTCFullYear() || (y === n.getUTCFullYear() && (mo < n.getUTCMonth() || (mo === n.getUTCMonth() && d < n.getUTCDate()))));
+      const past = y < n.getUTCFullYear() || (y === n.getUTCFullYear() && (mo < n.getUTCMonth() || (mo === n.getUTCMonth() && d < n.getUTCDate())));
       h += `<div class="d${x ? ' ' + x.lvl : ''}${d === todayKey ? ' today' : ''}${past ? ' past' : ''}" title="${x ? 'No parking ' + x.txt : 'Open all day'}"><b>${d}</b>${x ? x.txt : 'OK'}</div>`;
     }
     return h + '</div>';
   }
 
   function drawDetail() {
-    const c = P.curbs[sel[0]];
-    const block = c.rules[0];
-    let h = `<h3>${c.st}</h3><p class="verdict">${block.from} → ${block.to}${c.snow ? ' · <b>snow emergency artery</b>: towed when a snow emergency is declared' : ''}</p>
-      <div class="cal-head"><button type="button" id="prevM" aria-label="Previous month">‹</button><b>${MONTHS[month[1]]} ${month[0]}</b><button type="button" id="nextM" aria-label="Next month">›</button></div>`;
-    for (const [side, s] of sides()) {
-      const where = [...s.where].join(' / ');
-      h += `<div class="side-h">${/^(Odd|Even)$/.test(side) ? side + '-numbered side' : side}${where ? ' (' + where + ')' : ''}</div>`;
-      h += s.rules.map(r => `<p class="rule-t">No parking ${PL.describe(r)}${r.from !== block.from || r.to !== block.to ? ' · rule covers ' + r.from + ' → ' + r.to : ''}</p>`).join('');
-      h += calendar(s.rules);
-    }
+    const c = P.curbs[sel[0]], k = curbSide(c);
+    const rules = [...new Set(sel.flatMap(j => P.curbs[j].rules))];
+    const block = rules[0];
+    const other = blockOf(sel[0]).find(j => curbSide(P.curbs[j]) !== k);
+    let h = `<h3>${c.st}</h3><p class="verdict"><b>${/^(Odd|Even)$/.test(k) ? k + '-numbered side' : k}${c.side ? ' (' + c.side + ')' : ''}</b> · ${block.from} → ${block.to}${c.snow ? ' · <b>snow emergency artery</b>: towed when a snow emergency is declared' : ''}</p>`;
+    h += rules.map(r => `<p class="rule-t">No parking ${PL.describe(r)}${r.from !== block.from || r.to !== block.to ? ' · rule covers ' + r.from + ' → ' + r.to : ''}</p>`).join('');
+    h += `<div class="cal-head"><button type="button" id="prevM" aria-label="Previous month">‹</button><b>${MONTHS[month[1]]} ${month[0]}</b><button type="button" id="nextM" aria-label="Next month">›</button></div>`;
+    h += calendar(rules);
+    if (other !== undefined) h += `<p style="margin:12px 0 0"><button type="button" id="otherSide">Other side of this block →</button></p>`;
     h += `<p class="key">Red = no parking during the time shown (12a–7a means overnight: move the car the evening before). Amber = city sources disagree (5th week of the month, or a block filed under the Roxbury calendar): read the sign. Green = no sweeping. Temporary paper signs, resident-permit and meter rules are not included.</p>`;
     $('detail').innerHTML = h;
     $('prevM').onclick = () => { month = month[1] === 0 ? [month[0] - 1, 11] : [month[0], month[1] - 1]; drawDetail(); };
     $('nextM').onclick = () => { month = month[1] === 11 ? [month[0] + 1, 0] : [month[0], month[1] + 1]; drawDetail(); };
+    if (other !== undefined) $('otherSide').onclick = () => { const m = month; select(other); month = m; drawDetail(); };
   }
 
   // ---- findings ----

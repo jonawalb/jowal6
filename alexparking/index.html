@@ -47,6 +47,8 @@ button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cal .d.today{outline:2px solid var(--ink)}
 .cal .d.pad{background:none}
 .cal .d.past{opacity:.45}
+[hidden]{display:none!important}
+.res-t{margin:8px 0;font-size:14px}.res-t .sw{display:inline-block;width:18px;height:6px;margin-right:6px;vertical-align:middle;border-radius:2px}
 .key{font-size:12px;color:var(--mute);margin-top:6px}
 #detail .rule{border-top:1px solid var(--line);padding:8px 0}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff}
@@ -80,15 +82,26 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:13px}
         <span class="sw" style="background:#3d4350"></span><span>Has a sweeping schedule: tap it</span>
         <span class="sw" style="background:var(--none)"></span><span>No schedule on file: the sign is all you have</span>
         <span class="sw" style="background:var(--snow);height:8px;opacity:.35"></span><span>Snow emergency artery (towed during a snow emergency)</span>
+        <span class="sw" style="background:linear-gradient(90deg,#c62828 33%,#2e86de 33% 66%,#3c8d2f 66%)"></span><span><label><input type="checkbox" id="showRes"> Color by resident sticker (no sticker yet)</label></span>
         <span class="dot" style="background:var(--sign)"></span><span><label><input type="checkbox" id="showSigns" checked> Open 311 sign reports</label></span>
         <span class="dot" style="background:var(--permit)"></span><span><label><input type="checkbox" id="showPermits" checked> Moving-truck permits (temporary signs)</label></span>
       </div>
+      <div class="legend" id="resKey" hidden style="margin-top:10px">
+        <span class="sw" style="background:#c62828"></span><span>South End sticker only, all times</span>
+        <span class="sw" style="background:#ef8a17"></span><span>South End sticker only, some hours</span>
+        <span class="sw" style="background:#e3b505"></span><span>2 hours max without a sticker, weekdays</span>
+        <span class="sw" style="background:#5b2a86"></span><span>Another neighborhood's sticker (e.g. Roxbury), all times: a South End sticker won't work</span>
+        <span class="sw" style="background:#a77bd1"></span><span>Another neighborhood's sticker, some hours</span>
+        <span class="sw" style="background:#2e86de"></span><span>Meter: anyone who pays</span>
+        <span class="sw" style="background:#3c8d2f"></span><span>No resident sign on file: anyone</span>
+      </div>
+      <p class="key" style="margin-top:8px"><a href="olympia-sweeping.png">Sweeping graphic</a> · <a href="olympia-permits.png">Resident-sticker graphic</a> (2 blocks around 1745 Washington St)</p>
     </div>
     <div class="card" id="detail"><h3>Tap a block</h3><p class="verdict">Tap a block on the map, then pick the side you're parking on. You'll get that curb's calendar: green days are open all day, red days have a no-parking window (time shown).</p></div>
   </div>
 </div>
 
-<p class="verdict" style="margin-top:10px">Odd/even means the house numbers on that side of the street. The map shows which side is which. Not listed here: resident-permit-only signs, meters, hydrants (10 ft), the 20-ft corner rule, driveways. Read the posted sign every time; <b>the sign wins</b> whenever it differs from the city's website or email.</p>
+<p class="verdict" style="margin-top:10px">Odd/even means the house numbers on that side of the street. The map shows which side is which. Turn on "Color by resident sticker" to see resident-permit and meter blocks (from the city's sign inventory). Not listed here: hydrants (10 ft), the 20-ft corner rule, driveways. Read the posted sign every time; <b>the sign wins</b> whenever it differs from the city's website or email.</p>
 
 
 
@@ -147,8 +160,8 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:13px}
 <footer>Built Dec 16, 2026 from public City of Boston data. Not legal advice. The posted sign always governs.</footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="data.js?v=5"></script>
-<script src="logic.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="logic.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

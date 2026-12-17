@@ -38,6 +38,10 @@
   const isSnow = st => snowNames.has(st.toLowerCase().replace(/^west /, 'w ').replace(/^east /, 'e ')) || snowNames.has(st.toLowerCase());
 
   const BASE = { color: '#3d4350', weight: 5, opacity: .85 };
+  // resident-sticker view: color by who may park without a South End sticker (rank from the BTD sign inventory)
+  const RES = { 5: '#5b2a86', 4: '#a77bd1', 3: '#c62828', 2: '#ef8a17', 1: '#e3b505', 0: '#2e86de', '-1': '#3c8d2f' };
+  let resView = false;
+  const baseStyle = i => resView ? { color: RES[P.curbs[i].p[0]], weight: 5, opacity: .95 } : BASE;
   const curbLines = P.curbs.map((c, i) => {
     c.rules = c.r.map(id => P.rules[id]);
     c.side = sideWord(c);
@@ -49,7 +53,7 @@
     const hit = L.polyline(ll, { weight: 22, opacity: 0, lineCap: 'butt' }).addTo(map);
     hit.on('click', e => tap(i, e));
     hit.on('mouseover', () => { if (!sel.includes(i)) line.setStyle({ color: '#000', weight: 7 }); });
-    hit.on('mouseout', () => { if (!sel.includes(i)) line.setStyle(BASE); });
+    hit.on('mouseout', () => { if (!sel.includes(i)) line.setStyle(baseStyle(i)); });
     line.hit = hit;
     return line;
   });
@@ -62,6 +66,11 @@
   const permitLayer = L.layerGroup(P.permits.map(p => L.circleMarker([p.lat, p.lon], { radius: 6, color: '#fff', weight: 1.5, fillColor: '#7a3fc2', fillOpacity: 1 })
     .bindPopup(`<b>Street occupancy permit</b> ${p.n}<br>${p.c}<br>Issued ${p.i}, expires ${p.e}<br><span style="color:#5b6270">Expect temporary No Parking signs near here on the permit days. Exact dates aren't public in this file.</span>`))).addTo(map);
   $('showSigns').onchange = e => e.target.checked ? signLayer.addTo(map) : map.removeLayer(signLayer);
+  $('showRes').onchange = e => {
+    resView = e.target.checked;
+    curbLines.forEach((l, i) => { if (!sel.includes(i)) l.setStyle(baseStyle(i)); });
+    $('resKey').hidden = !resView;
+  };
   $('showPermits').onchange = e => e.target.checked ? permitLayer.addTo(map) : map.removeLayer(permitLayer);
 
   // ---- selection: one side of one block ----
@@ -86,7 +95,7 @@
     select(near);
   }
   function choose(block) {
-    sel.forEach(j => curbLines[j].setStyle(BASE)); sel = [];
+    sel.forEach(j => curbLines[j].setStyle(baseStyle(j))); sel = [];
     const c = P.curbs[block[0]];
     const opts = [...new Map(block.map(j => [curbSide(P.curbs[j]), j])).entries()];
     $('detail').innerHTML = `<h3>${c.st}</h3><p class="verdict">${c.rules[0].from} → ${c.rules[0].to}</p><p>Which side are you parking on? Tap the line on the map, or pick here:</p>` +
@@ -94,7 +103,7 @@
     $('detail').querySelectorAll('[data-j]').forEach(b => b.onclick = () => select(+b.dataset.j));
   }
   function select(i) {
-    sel.forEach(j => curbLines[j].setStyle(BASE));
+    sel.forEach(j => curbLines[j].setStyle(baseStyle(j)));
     const k = curbSide(P.curbs[i]);
     // same side of the same block (divided roads can have two pieces)
     sel = blockOf(i).filter(j => curbSide(P.curbs[j]) === k);
@@ -127,17 +136,28 @@
     return h + '</div>';
   }
 
+  function resText(p) {
+    const [r, lbl] = p;
+    if (r === -1) return 'no resident-permit sign on file here: anyone can park (sweeping still applies)';
+    if (r === 0) return 'metered: anyone who pays; a sticker does not exempt you';
+    if (r >= 4) return lbl + '. A South End sticker does not count here';
+    if (r === 1) return lbl + '. Without a sticker, 2 hours max in those hours';
+    return lbl + (r === 3 ? '. Without a South End sticker you will be ticketed here' : '. Without a South End sticker you will be ticketed in those hours');
+  }
+
   function drawDetail() {
     const c = P.curbs[sel[0]], k = curbSide(c);
     const rules = [...new Set(sel.flatMap(j => P.curbs[j].rules))];
     const block = rules[0];
     const other = blockOf(sel[0]).find(j => curbSide(P.curbs[j]) !== k);
     let h = `<h3>${c.st}</h3><p class="verdict"><b>${/^(Odd|Even)$/.test(k) ? k + '-numbered side' : k}${c.side ? ' (' + c.side + ')' : ''}</b> · ${block.from} → ${block.to}${c.snow ? ' · <b>snow emergency artery</b>: towed when a snow emergency is declared' : ''}</p>`;
+    const pr = [...new Map(sel.map(j => [P.curbs[j].p[1], P.curbs[j].p])).values()].sort((a, b) => b[0] - a[0]);
+    h += `<p class="res-t"><span class="sw" style="background:${RES[pr[0][0]]}"></span><b>Resident sticker:</b> ${pr.map(x => resText(x)).join(' / ')}</p>`;
     h += rules.map(r => `<p class="rule-t">No parking ${PL.describe(r)}${r.from !== block.from || r.to !== block.to ? ' · rule covers ' + r.from + ' → ' + r.to : ''}</p>`).join('');
     h += `<div class="cal-head"><button type="button" id="prevM" aria-label="Previous month">‹</button><b>${MONTHS[month[1]]} ${month[0]}</b><button type="button" id="nextM" aria-label="Next month">›</button></div>`;
     h += calendar(rules);
     if (other !== undefined) h += `<p style="margin:12px 0 0"><button type="button" id="otherSide">Other side of this block →</button></p>`;
-    h += `<p class="key">Red = no parking during the time shown (12a–7a means overnight: move the car the evening before). Amber = city sources disagree (5th week of the month, or a block filed under the Roxbury calendar): read the sign. Green = no sweeping. Temporary paper signs, resident-permit and meter rules are not included.</p>`;
+    h += `<p class="key">Red = no parking during the time shown (12a–7a means overnight: move the car the evening before). Amber = city sources disagree (5th week of the month, or a block filed under the Roxbury calendar): read the sign. Green = no sweeping. Resident sticker line: from the city's sign inventory; a block with mixed signs lists each. Temporary paper signs are not included.</p>`;
     $('detail').innerHTML = h;
     $('prevM').onclick = () => { month = month[1] === 0 ? [month[0] - 1, 11] : [month[0], month[1] - 1]; drawDetail(); };
     $('nextM').onclick = () => { month = month[1] === 11 ? [month[0] + 1, 0] : [month[0], month[1] + 1]; drawDetail(); };

@@ -329,9 +329,9 @@
         }).join('') + '</ol></details>';
     });
     if (tracks().some(function (t) { return t.cast; })) {
-      h = h.replace('</p><p class="small muted">On the train', '</p><div class="row castpick"><span class="small muted">Voices:</span> ' +
+      h = h.replace('</p><p class="small muted">Before you set off', '</p><div class="row castpick"><span class="small muted">Voices:</span> ' +
         Object.keys(CASTS).map(function (k) { return '<button class="small' + (k === cast() ? '' : ' ghost') + '" data-cast="' + k + '">' + esc(CASTS[k]) + '</button>'; }).join(' ') +
-        '</div><p class="small muted">On the train');
+        '</div><p class="small muted">Before you set off');
     }
     view.innerHTML = h; markListened();
     view.querySelectorAll('[data-cast]').forEach(function (b) { b.onclick = function () { F().S.settings.cast = b.dataset.cast; F().save(); renderListen(view); }; });

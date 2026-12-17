@@ -1,6 +1,6 @@
 (function () {
   const P = window.PARK, L = window.L, PL = window.ParkLogic;
-  const COLORS = { go: '#1d8a4e', maybe: '#c98a00', no: '#d03838', none: '#9aa1ad' };
+  const COLORS = { none: '#9aa1ad' };
   const $ = id => document.getElementById(id);
   const DIN = P.center;
 
@@ -10,24 +10,11 @@
       .formatToParts(new Date()).map(x => [x.type, x.value]));
     return new Date(Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute));
   }
-  const toInput = d => d.toISOString().slice(0, 16);
-  const fromInput = s => { const [a, b] = s.split('T'); const [y, m, d] = a.split('-').map(Number); const [h, mi] = b.split(':').map(Number); return new Date(Date.UTC(y, m - 1, d, h, mi)); };
-  const atHour = (d, h, addDays = 0) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + addDays, h));
-
-  function setQuick(q) {
-    const n = bostonNow(); let a = n, b;
-    if (q === 'tonight') { const h = n.getUTCHours(); if (h < 5) b = atHour(n, 9); else { a = h < 17 ? atHour(n, 18) : n; b = atHour(n, 9, 1); } }
-    else if (q === 'now3') b = new Date(n.getTime() + 3 * 3600e3);
-    else if (q === 'day') b = new Date(n.getTime() + 24 * 3600e3);
-    else if (q === 'weekend') { const toFri = (5 - n.getUTCDay() + 7) % 7; a = atHour(n, 18, toFri); if (a < n) a = n; b = atHour(a, 9, 3); }
-    $('from').value = toInput(a); $('to').value = toInput(b);
-    document.querySelectorAll('[data-q]').forEach(x => x.classList.toggle('on', x.dataset.q === q));
-    render();
-  }
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   // ---- geometry helpers ----
   const KX = 111320 * Math.cos(DIN[0] * Math.PI / 180), KY = 111320;
-  const meters = (lat, lon) => Math.hypot((lat - DIN[0]) * KY, (lon - DIN[1]) * KX);
+  const mxy = c => [(c[0] - DIN[1]) * KX, (c[1] - DIN[0]) * KY];
   const mid = g => g[Math.floor(g.length / 2)];
   function sideWord(curb) {
     if (curb.c !== 'L' && curb.c !== 'R') return '';
@@ -43,24 +30,31 @@
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, className: 'tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
-  const snowLayer = L.layerGroup(P.snow.map(g => L.polyline(g.map(c => [c[1], c[0]]), { color: '#2b6cd4', weight: 12, opacity: .14, interactive: false }))).addTo(map);
-  const noneLayer = L.layerGroup(P.nodata.map(n => L.polyline(n.g.map(c => [c[1], c[0]]), { color: COLORS.none, weight: 4, dashArray: '2 6', opacity: .9 })
+  L.layerGroup(P.snow.map(g => L.polyline(g.map(c => [c[1], c[0]]), { color: '#2b6cd4', weight: 14, opacity: .14, interactive: false }))).addTo(map);
+  L.layerGroup(P.nodata.map(n => L.polyline(n.g.map(c => [c[1], c[0]]), { color: COLORS.none, weight: 4, dashArray: '2 6', opacity: .9 })
     .bindPopup(`<b>${n.st}</b><br>No sweeping schedule on file for this block. Notify Boston can't warn you here, so the posted sign is the only source.`))).addTo(map);
 
-  const snowNames = new Set(P.snowNames.map(s => s.toLowerCase().replace('street', 'st').replace('avenue', 'ave')));
-  const isSnow = st => { const k = st.toLowerCase().replace(/^west /, 'w ').replace(/^east /, 'e '); return [...snowNames].some(s => s.replace(/^west /, 'w ') === k); };
+  const snowNames = new Set(P.snowNames.map(s => s.toLowerCase()));
+  const isSnow = st => snowNames.has(st.toLowerCase().replace(/^west /, 'w ').replace(/^east /, 'e ')) || snowNames.has(st.toLowerCase());
 
+  const BASE = { color: '#3d4350', weight: 5, opacity: .85 };
   const curbLines = P.curbs.map((c, i) => {
     c.rules = c.r.map(id => P.rules[id]);
     c.side = sideWord(c);
-    c.dist = meters(mid(c.g)[1], mid(c.g)[0]);
+    c.m = mxy(mid(c.g));
     c.snow = isSnow(c.st);
-    const line = L.polyline(c.g.map(x => [x[1], x[0]]), { weight: 5, opacity: .95, lineCap: 'butt' }).addTo(map);
-    line.on('click', () => showDetail(i));
+    const ll = c.g.map(x => [x[1], x[0]]);
+    const line = L.polyline(ll, Object.assign({ lineCap: 'butt', interactive: false }, BASE)).addTo(map);
+    // wide invisible hit area so a finger can tap a 5px line
+    const hit = L.polyline(ll, { weight: 22, opacity: 0, lineCap: 'butt' }).addTo(map);
+    hit.on('click', () => select(i));
+    hit.on('mouseover', () => { if (!sel.includes(i)) line.setStyle({ color: '#000', weight: 7 }); });
+    hit.on('mouseout', () => { if (!sel.includes(i)) line.setStyle(BASE); });
+    line.hit = hit;
     return line;
   });
 
-  L.circleMarker(DIN, { radius: 9, color: '#16181d', weight: 3, fillColor: '#fff', fillOpacity: 1 }).addTo(map)
+  L.circleMarker(DIN, { radius: 9, color: '#16181d', weight: 3, fillColor: '#fff', fillOpacity: 1, interactive: false }).addTo(map)
     .bindTooltip("Mike's City Diner", { permanent: true, direction: 'top', offset: [0, -8] });
 
   const signLayer = L.layerGroup(P.signs.map(s => L.circleMarker([s.lat, s.lon], { radius: 6, color: '#fff', weight: 1.5, fillColor: '#e0611a', fillOpacity: 1 })
@@ -70,45 +64,72 @@
   $('showSigns').onchange = e => e.target.checked ? signLayer.addTo(map) : map.removeLayer(signLayer);
   $('showPermits').onchange = e => e.target.checked ? permitLayer.addTo(map) : map.removeLayer(permitLayer);
 
-  // ---- evaluate ----
-  let last = [];
-  function evalCurb(c, a, b, snow) {
-    const r = PL.status(c.rules, a, b);
-    if (snow && c.snow) { r.st = 'no'; r.snow = true; }
-    return r;
-  }
-  function render() {
-    const a = fromInput($('from').value), b = fromInput($('to').value), snow = $('snow').checked;
-    if (!(b > a)) { $('summary').textContent = 'Pick an end time after the start time.'; return; }
-    last = P.curbs.map((c, i) => { const r = evalCurb(c, a, b, snow); curbLines[i].setStyle({ color: COLORS[r.st] }); return r; });
-    const near = P.curbs.map((c, i) => ({ c, i, r: last[i] })).filter(x => x.c.dist < 450);
-    const cnt = k => near.filter(x => x.r.st === k).length;
-    $('summary').innerHTML = `${PL.fmtDT(a)} → ${PL.fmtDT(b)}. Within ~5 blocks: <b style="color:${COLORS.go}">${cnt('go')}</b> clear, <b style="color:${COLORS.maybe}">${cnt('maybe')}</b> check-the-sign, <b style="color:${COLORS.no}">${cnt('no')}</b> swept.`;
-    // best clear curbs, one per street+side, nearest first
-    const seen = new Set(), best = [];
-    for (const x of near.filter(x => x.r.st === 'go').sort((p, q) => p.c.dist - q.c.dist)) {
-      const k = x.c.st + '|' + x.c.rules[0].side + '|' + x.c.rules[0].from;
-      if (seen.has(k)) continue; seen.add(k); best.push(x); if (best.length >= 8) break;
-    }
-    $('best').innerHTML = '<h3>Closest clear curbs</h3>' + (best.length ? '<ol>' + best.map(x =>
-      `<li data-i="${x.i}">${x.c.st}, ${x.c.rules[0].side.toLowerCase()} side${x.c.side ? ' (' + x.c.side + ')' : ''}, ${x.c.rules[0].from} → ${x.c.rules[0].to} · ${Math.max(1, Math.round(x.c.dist * 1.3 / 80))} min walk</li>`).join('') + '</ol>' : '<p class="verdict">Nothing nearby is clear for the whole window. Try a shorter window.</p>') +
-      '<p class="verdict" style="margin-top:8px">Checks sweeping and snow routes only. Still read the sign for resident-permit, meter and temporary rules.</p>';
-    $('best').querySelectorAll('li').forEach(li => li.onclick = () => { const i = +li.dataset.i; map.fitBounds(curbLines[i].getBounds(), { maxZoom: 18 }); showDetail(i); });
+  // ---- selection: one block = curbs of the same street whose midpoints sit within 30 m ----
+  let sel = [], month = null;
+  function select(i) {
+    sel.forEach(j => curbLines[j].setStyle(BASE));
+    const c = P.curbs[i];
+    sel = P.curbs.map((d, j) => j).filter(j => P.curbs[j].st === c.st && Math.hypot(P.curbs[j].m[0] - c.m[0], P.curbs[j].m[1] - c.m[1]) < 30);
+    sel.forEach(j => curbLines[j].setStyle({ color: '#2b6cd4', weight: 8, opacity: 1 }));
+    const n = bostonNow(); month = [n.getUTCFullYear(), n.getUTCMonth()];
+    drawDetail();
+    if (window.innerWidth < 900) $('detail').scrollIntoView({ behavior: 'smooth' });
   }
 
-  function showDetail(i) {
-    const c = P.curbs[i], r = last[i] || { st: 'go', hits: [] };
-    const n = bostonNow(), horizon = new Date(n.getTime() + 21 * PL.DAY);
-    const tagTxt = { go: 'Clear for your window', maybe: 'Sources disagree: read the sign', no: 'Not OK for your window' }[r.st];
-    let h = `<h3>${c.st}</h3><p class="verdict">${c.rules[0].side} side${c.side ? ' · ' + c.side : ''}${c.snow ? ' · snow emergency artery' : ''}</p><span class="tag t-${r.st}">${tagTxt}</span>`;
-    if (r.snow) h += '<p class="verdict">Snow emergency declared: cars on this artery get ticketed and towed.</p>';
-    for (const rule of c.rules) {
-      const next = PL.windows(rule, n, horizon).slice(0, 4);
-      h += `<div class="rule"><b>${rule.from} → ${rule.to}</b> (${rule.side})<br>${PL.describe(rule)}` +
-        (next.length ? '<ul class="next">' + next.map(w => `<li>${PL.fmtDT(w.s)} – ${PL.fmtT(w.e.toISOString().slice(11, 16))}${w.flag === 'fifth' ? ' · 5th week: city says not enforced on every-other-week streets, data says swept' : w.flag === 'season' ? ' · filed as Roxbury (Apr–Nov), but it sits in the South End (Mar–Dec)' : ''}</li>`).join('') + '</ul>' : '<p class="next">No sweeping in the next 3 weeks.</p>') +
-        `<div style="font-size:12px;color:#5b6270">City record ${rule.district || 'no district'} · last edited ${rule.updated}</div></div>`;
+  function sides() {
+    // group the selected curbs' rules by the side they apply to
+    const g = new Map();
+    for (const j of sel) {
+      const c = P.curbs[j];
+      for (const r of c.rules) {
+        const k = /odd/i.test(r.side) ? 'Odd' : /even/i.test(r.side) ? 'Even' : r.side;
+        if (!g.has(k)) g.set(k, { rules: [], where: new Set() });
+        const s = g.get(k); if (!s.rules.includes(r)) s.rules.push(r); if (c.side) s.where.add(c.side);
+      }
     }
+    return [...g.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }
+
+  const short = d => { const h = d.getUTCHours(), m = d.getUTCMinutes(); return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? 'a' : 'p'); };
+
+  function calendar(rules) {
+    const [y, mo] = month, first = new Date(Date.UTC(y, mo, 1)), last = new Date(Date.UTC(y, mo + 1, 1));
+    const hits = {};
+    for (const r of rules) for (const w of PL.windows(r, first, last)) {
+      if (w.s < first || w.s >= last) continue;
+      const day = w.s.getUTCDate();
+      const prev = hits[day];
+      const lvl = w.flag ? 'maybe' : 'no';
+      const txt = short(w.s).replace(/^12a$/, '12a') + '–' + short(w.e);
+      hits[day] = { lvl: prev && prev.lvl === 'no' ? 'no' : lvl, txt: prev ? prev.txt + ' ' + txt : txt };
+    }
+    const n = bostonNow(), todayKey = n.getUTCFullYear() === y && n.getUTCMonth() === mo ? n.getUTCDate() : -1;
+    let h = '<div class="cal">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<div class="dow">${d}</div>`).join('');
+    for (let k = 0; k < first.getUTCDay(); k++) h += '<div class="d pad"></div>';
+    const days = (last - first) / PL.DAY;
+    for (let d = 1; d <= days; d++) {
+      const x = hits[d];
+      const past = (y < n.getUTCFullYear() || (y === n.getUTCFullYear() && (mo < n.getUTCMonth() || (mo === n.getUTCMonth() && d < n.getUTCDate()))));
+      h += `<div class="d${x ? ' ' + x.lvl : ''}${d === todayKey ? ' today' : ''}${past ? ' past' : ''}" title="${x ? 'No parking ' + x.txt : 'Open all day'}"><b>${d}</b>${x ? x.txt : 'OK'}</div>`;
+    }
+    return h + '</div>';
+  }
+
+  function drawDetail() {
+    const c = P.curbs[sel[0]];
+    const block = c.rules[0];
+    let h = `<h3>${c.st}</h3><p class="verdict">${block.from} → ${block.to}${c.snow ? ' · <b>snow emergency artery</b>: towed when a snow emergency is declared' : ''}</p>
+      <div class="cal-head"><button type="button" id="prevM" aria-label="Previous month">‹</button><b>${MONTHS[month[1]]} ${month[0]}</b><button type="button" id="nextM" aria-label="Next month">›</button></div>`;
+    for (const [side, s] of sides()) {
+      const where = [...s.where].join(' / ');
+      h += `<div class="side-h">${/^(Odd|Even)$/.test(side) ? side + '-numbered side' : side}${where ? ' (' + where + ')' : ''}</div>`;
+      h += s.rules.map(r => `<p class="rule-t">No parking ${PL.describe(r)}${r.from !== block.from || r.to !== block.to ? ' · rule covers ' + r.from + ' → ' + r.to : ''}</p>`).join('');
+      h += calendar(s.rules);
+    }
+    h += `<p class="key">Red = no parking during the time shown (12a–7a means overnight: move the car the evening before). Amber = city sources disagree (5th week of the month, or a block filed under the Roxbury calendar): read the sign. Green = no sweeping. Temporary paper signs, resident-permit and meter rules are not included.</p>`;
     $('detail').innerHTML = h;
+    $('prevM').onclick = () => { month = month[1] === 0 ? [month[0] - 1, 11] : [month[0], month[1] - 1]; drawDetail(); };
+    $('nextM').onclick = () => { month = month[1] === 11 ? [month[0] + 1, 0] : [month[0], month[1] + 1]; drawDetail(); };
   }
 
   // ---- findings ----
@@ -163,8 +184,4 @@ Thank you,
   $('copy').onclick = () => { navigator.clipboard.writeText($('letter').value); $('copy').textContent = 'Copied'; setTimeout(() => $('copy').textContent = 'Copy letter', 1500); };
   letter();
 
-  // ---- wire up ----
-  document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => setQuick(b.dataset.q));
-  ['from', 'to', 'snow'].forEach(id => $(id).addEventListener('change', () => { document.querySelectorAll('[data-q]').forEach(x => x.classList.remove('on')); render(); }));
-  setQuick('tonight');
 })();

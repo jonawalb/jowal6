@@ -30,7 +30,7 @@ button{border:1px solid #c9cdd5;background:#fff;border-radius:999px;padding:7px 
 button:hover{background:var(--panel)}
 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .controls label.toggle{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--ink);padding-bottom:8px}
-.grid{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+.grid{display:grid;grid-template-columns:1fr 400px;gap:16px;align-items:start}
 #map{height:min(72vh,680px);border-radius:12px;border:1px solid var(--line)}
 .side{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border-radius:12px;padding:14px 16px}
@@ -38,9 +38,20 @@ button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sw{width:26px;height:6px;border-radius:3px;display:inline-block}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block;justify-self:center}
 .verdict{font-size:14px;margin:0 0 6px;color:var(--mute)}
-#best ol{margin:6px 0 0;padding-left:20px}
-#best li{margin:4px 0;cursor:pointer}
-#best li:hover{text-decoration:underline}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px}
+.cal-head button{padding:4px 12px}
+.side-h{margin:14px 0 2px;font-weight:700}
+.rule-t{font-size:14px;color:var(--mute);margin:0 0 6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:12px;text-align:center}
+.cal .dow{color:var(--mute);font-weight:600;padding:2px 0}
+.cal .d{border-radius:6px;padding:4px 1px;min-height:44px;background:#e3f3e9;color:#134e2f;line-height:1.2}
+.cal .d b{display:block;font-size:13px}
+.cal .d.no{background:#fbe3e3;color:#8e1f1f}
+.cal .d.maybe{background:#fbefd2;color:#6b4a00}
+.cal .d.today{outline:2px solid var(--ink)}
+.cal .d.pad{background:none}
+.cal .d.past{opacity:.45}
+.key{font-size:12px;color:var(--mute);margin-top:6px}
 #detail .rule{border-top:1px solid var(--line);padding:8px 0}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff}
 .t-go{background:var(--go)}.t-maybe{background:var(--maybe)}.t-no{background:var(--no)}.t-none{background:var(--none)}
@@ -70,39 +81,23 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:13px}
 <div class="wrap">
 <header>
   <h1>Can I park here?</h1>
-  <p class="lede">Street-by-street parking rules within about 6 blocks of <b>Mike's City Diner, 1714 Washington St</b>. Each line is one side of one block, built from the City of Boston's own sweeping schedule, street map, snow routes and 311 records. Pick when you're parking and when you'll move the car.</p>
+  <p class="lede">Street-by-street parking rules within about 6 blocks of <b>Mike's City Diner, 1714 Washington St</b>. Each line is one side of one block, built from the City of Boston's own sweeping schedule, street map, snow routes and 311 records. Tap any street to see which days each side is open or closed for parking.</p>
   <p class="alert"><b>December in the South End:</b> daytime street sweeping <b>keeps going until December 31</b> here, even though the rest of Boston stopped on November 30. <b>Washington St is swept overnight every week, all year</b> (even-numbered side Monday night into Tuesday, odd side Tuesday night into Wednesday, 12–7 AM). The overnight ticket is $90.</p>
 </header>
-
-<div class="controls" role="group" aria-label="Parking window">
-  <label>Parking from<input type="datetime-local" id="from"></label>
-  <label>Moving the car by<input type="datetime-local" id="to"></label>
-  <div class="chips" aria-label="Quick windows">
-    <button type="button" data-q="tonight">Tonight → 9 AM</button>
-    <button type="button" data-q="now3">Next 3 hours</button>
-    <button type="button" data-q="day">Next 24 hours</button>
-    <button type="button" data-q="weekend">This weekend</button>
-  </div>
-  <label class="toggle"><input type="checkbox" id="snow"> Snow emergency declared</label>
-</div>
 
 <div class="grid">
   <div id="map" aria-label="Map of curb-side parking rules"></div>
   <div class="side">
     <div class="card">
-      <p class="verdict" id="summary"></p>
       <div class="legend">
-        <span class="sw" style="background:var(--go)"></span><span>No sweeping in your window</span>
-        <span class="sw" style="background:var(--maybe)"></span><span>City sources disagree: read the sign</span>
-        <span class="sw" style="background:var(--no)"></span><span>Swept (or snow ban) during your window</span>
+        <span class="sw" style="background:#3d4350"></span><span>Has a sweeping schedule: tap it</span>
         <span class="sw" style="background:var(--none)"></span><span>No schedule on file: the sign is all you have</span>
-        <span class="sw" style="background:var(--snow);height:3px"></span><span>Snow emergency artery</span>
+        <span class="sw" style="background:var(--snow);height:8px;opacity:.35"></span><span>Snow emergency artery (towed during a snow emergency)</span>
         <span class="dot" style="background:var(--sign)"></span><span><label><input type="checkbox" id="showSigns" checked> Open 311 sign reports</label></span>
         <span class="dot" style="background:var(--permit)"></span><span><label><input type="checkbox" id="showPermits" checked> Moving-truck permits (temporary signs)</label></span>
       </div>
     </div>
-    <div class="card" id="detail"><h3>Tap a curb</h3><p class="verdict">Tap any colored line to see its rules and next sweeping times.</p></div>
-    <div class="card" id="best"></div>
+    <div class="card" id="detail"><h3>Tap a street</h3><p class="verdict">Tap any line on the map. You'll get a calendar for each side of that block: green days are open all day, red days have a no-parking window (time shown).</p></div>
   </div>
 </div>
 

@@ -40,16 +40,6 @@
     return out;
   }
 
-  // Status of a curb (list of rules) over [a, b): 'no' | 'maybe' | 'go'
-  function status(rules, a, b) {
-    let st = 'go', hits = [];
-    for (const r of rules) for (const w of windows(r, a, b)) {
-      hits.push(Object.assign({ rule: r }, w));
-      if (!w.flag) st = 'no'; else if (st !== 'no') st = 'maybe';
-    }
-    return { st, hits };
-  }
-
   function describe(rule) {
     const days = rule.everyDay ? 'every day' : rule.days.map(d => DAYNAMES[d]).join(' & ');
     const weekly = rule.weeks.length >= 4 || rule.everyDay;
@@ -67,11 +57,6 @@
     const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
     return h + (m ? ':' + String(m).padStart(2, '0') : '') + ' ' + ap;
   }
-  function fmtDT(d) {
-    return DAYNAMES[d.getUTCDay()].slice(0, 3) + ' ' + (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' ' +
-      fmtT(String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'));
-  }
-
-  root.ParkLogic = { windows, status, describe, season, fmtDT, fmtT, DAY };
+  root.ParkLogic = { windows, describe, season, fmtT, DAY };
   if (typeof module !== 'undefined') module.exports = root.ParkLogic;
 })(typeof window !== 'undefined' ? window : globalThis);

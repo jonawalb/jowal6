@@ -4,12 +4,12 @@
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
   var F = function () { return window.FN; };
   var esc = function (s) { return F().esc(s); };
-  var GROUP_NAMES = { _read: 'The Long Read', _book: 'Prep book', _morning: 'Morning of the call', _mock: 'Mock calls (phone locked)', _talk: 'Conversations (two voices)' };
+  var GROUP_NAMES = { _read: 'The Long Read', _book: 'Prep book', _morning: 'Morning of the call', _mock: 'Mock calls (phone locked)', _talk: 'Conversations (two voices)', _drive: 'Drive series: learn to explain it (3 voices)' };
 
   function lessons() { return F().B.lessons || []; }
   function lessonById(id) { return lessons().filter(function (l) { return l.id === id; })[0]; }
   function groupName(g) { if (GROUP_NAMES[g]) return GROUP_NAMES[g]; var f = F().B.fields.filter(function (x) { return x.field === g; })[0]; return f ? f.name : g; }
-  var FIRST = ['_morning', '_talk', '_mock', '_read', '_book'];
+  var FIRST = ['_drive', '_morning', '_talk', '_mock', '_read', '_book'];
   function groups(list) {
     var order = [], by = {};
     list.forEach(function (x) { if (!by[x.group]) { by[x.group] = []; order.push(x.group); } by[x.group].push(x); });
@@ -245,7 +245,13 @@
   /* ---------- Listen ---------- */
   var player = null, queue = [], qi = 0, urls = {}, pre = null;
   function tracks() { return F().B.audio || []; }
-  function listenTracks() { return tracks().filter(function (t) { return t.group !== '_clip'; }); }
+  var CASTS = { a: 'British host, American guests', b: 'American host, British skeptic' };
+  function cast() { return F().S.settings.cast || 'a'; }
+  function listenTracks() {
+    var all = tracks().filter(function (t) { return t.group !== '_clip'; }), has = {};
+    all.forEach(function (t) { if (t.cast === cast()) has[t.base] = 1; });
+    return all.filter(function (t) { return !t.cast || t.cast === cast() || (t.cast === 'a' && !has[t.base]); });
+  }
   function trackFor(id) { return tracks().filter(function (t) { return t.id === id; })[0]; }
   function decryptTrack(t) {
     if (urls[t.id]) return Promise.resolve(urls[t.id]);
@@ -262,12 +268,15 @@
     var bar = document.createElement('div'); bar.id = 'player'; bar.className = 'player'; bar.hidden = true;
     bar.innerHTML = '<div class="ptitle mono small" id="ptitle"></div><audio id="paudio" controls preload="auto"></audio>' +
       '<div class="row pbtns"><button class="ghost" id="pprev">Prev</button><button class="ghost" id="pnext">Next</button>' +
-      '<select id="prate" aria-label="Speed"><option value="1">1x</option><option value="1.15">1.15x</option><option value="1.3">1.3x</option><option value="1.5">1.5x</option></select>' +
+      '<span class="prates" role="group" aria-label="Speed">' + [1, 1.1, 1.25, 1.5].map(function (r) { return '<button class="small ghost" data-rate="' + r + '">' + r + '\u00d7</button>'; }).join('') + '</span>' +
       '<button class="ghost" id="psave">Save file</button><button class="ghost" id="pclose">Close</button></div>';
     document.body.appendChild(bar);
     player = $('#paudio');
-    var S = F().S; $('#prate').value = String(S.settings.rate || 1);
-    $('#prate').onchange = function () { S.settings.rate = +this.value; player.playbackRate = +this.value; F().save(); };
+    var S = F().S;
+    if ([1, 1.1, 1.25, 1.5].indexOf(S.settings.rate) < 0) S.settings.rate = 1;
+    function showRate() { bar.querySelectorAll('[data-rate]').forEach(function (b) { b.classList.toggle('ghost', +b.dataset.rate !== (S.settings.rate || 1)); }); }
+    bar.querySelectorAll('[data-rate]').forEach(function (b) { b.onclick = function () { S.settings.rate = +b.dataset.rate; player.playbackRate = S.settings.rate; F().save(); showRate(); }; });
+    showRate();
     $('#pprev').onclick = function () { if (qi > 0) load(qi - 1); };
     $('#pnext').onclick = function () { if (qi < queue.length - 1) load(qi + 1); };
     $('#pclose').onclick = function () { player.pause(); bar.hidden = true; document.body.classList.remove('has-player'); };
@@ -279,6 +288,7 @@
     });
     player.addEventListener('ratechange', function () { });
     player.addEventListener('loadedmetadata', function () { player.playbackRate = S.settings.rate || 1; });
+    player.addEventListener('play', function () { player.playbackRate = S.settings.rate || 1; });
     if ('mediaSession' in navigator) {
       var ms = navigator.mediaSession;
       ms.setActionHandler('play', function () { player.play(); });
@@ -312,8 +322,8 @@
     var ts = listenTracks();
     if (!ts.length) { view.innerHTML = '<h1>Listen</h1><p class="muted">Audio has not been built for this site yet.</p>'; return; }
     var total = ts.reduce(function (a, t) { return a + t.seconds; }, 0);
-    var h = '<h1>Listen</h1><p class="muted">Each lesson read aloud. Questions come with a pause to answer out loud, then the answer. Keeps playing with the screen locked; use the lock-screen controls to skip. ' +
-      fmt(total) + ' in ' + ts.length + ' tracks.</p><p class="small muted">On the train: tap <b>Save for offline</b> on a group while on wifi. Files are stored encrypted on this device.</p>';
+    var h = '<h1>Listen</h1><p class="muted">Start with the Drive series. Every track keeps playing with the phone locked, and Play all runs a whole group in order; use the lock-screen controls to skip. ' +
+      fmt(total) + ' in ' + ts.length + ' tracks.</p><p class="small muted">Before you set off: tap <b>Save for offline</b> on a group while on wifi. Files are stored encrypted on this device.</p>';
     groups(ts).forEach(function (gr, gi) {
       var secs = gr.items.reduce(function (a, t) { return a + t.seconds; }, 0);
       h += '<details class="lgroup"' + (gi === 0 ? ' open' : '') + '><summary><h2>' + esc(groupName(gr.g)) + ' <span class="muted mono">' + fmt(secs) + '</span></h2></summary>' +
@@ -322,7 +332,13 @@
           return '<li data-track="' + esc(t.id) + '"><a href="#" data-play="' + esc(gr.g) + '" data-i="' + i + '"><span class="t">' + esc(t.title) + '</span></a> <span class="muted mono">' + fmt(t.seconds) + '</span></li>';
         }).join('') + '</ol></details>';
     });
+    if (tracks().some(function (t) { return t.cast; })) {
+      h = h.replace('</p><p class="small muted">Before you set off', '</p><div class="row castpick"><span class="small muted">Voices:</span> ' +
+        Object.keys(CASTS).map(function (k) { return '<button class="small' + (k === cast() ? '' : ' ghost') + '" data-cast="' + k + '">' + esc(CASTS[k]) + '</button>'; }).join(' ') +
+        '</div><p class="small muted">Before you set off');
+    }
     view.innerHTML = h; markListened();
+    view.querySelectorAll('[data-cast]').forEach(function (b) { b.onclick = function () { F().S.settings.cast = b.dataset.cast; F().save(); renderListen(view); }; });
     var byG = {}; groups(ts).forEach(function (gr) { byG[gr.g] = gr.items; });
     view.querySelectorAll('[data-playall]').forEach(function (b) { b.onclick = function () { playQueue(byG[b.dataset.playall], 0); }; });
     view.querySelectorAll('[data-play]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); playQueue(byG[a.dataset.play], +a.dataset.i); }; });

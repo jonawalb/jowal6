@@ -15,7 +15,6 @@
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -66,6 +65,7 @@
         @media (prefers-reduced-motion: reduce) { .shows-layer { transition: none; } .shows-prog { display: none; } }
     </style>
 <link rel="stylesheet" href="/site-flat.css">
+<link rel="stylesheet" href="/site-polish.css">
 </head>
 <body>
 
@@ -202,7 +202,7 @@
         $('shows-open').href = href; $('shows-open').setAttribute('aria-label', 'Open ' + title);
         $('shows-title').textContent = title; $('shows-line').textContent = line;
         dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
-        $('shows-count').textContent = (i + 1) + ' / ' + SHOWS.length;
+        $('shows-count').textContent = (i + 1) + ' of ' + SHOWS.length;
         schedule(motion ? TRAILER_MS : IMG_MS);
     }
     // A trailer reports its loop length when it starts; advance when it ends.

@@ -1,0 +1,138 @@
+/* Polish pass (2026-12-24), loaded after /site-flat.css on the main pages except the landing page.
+   Same Field Manual look; fewer boxes and lines, one type scale, one gray family, one red, visible focus. */
+:root {
+    --fs-1: 0.8125rem;  /* 13 labels, dates */
+    --fs-2: 0.9375rem;  /* 15 supporting text */
+    --fs-3: 1.0625rem;  /* 17 body, item titles */
+    --fs-4: 1.375rem;   /* 22 subsection titles */
+    --fs-5: 2rem;       /* 32 page titles */
+    --signal-dark: #8C1D17;
+    --measure: 62ch;
+}
+
+/* ---- Type scale ---- */
+.nav-links a, .footer-links a, .research-subnav, .pub-badge, .pres-year, .teaching-year, .service-date,
+.exp-col-date, .project-methods span, .eval-quote figcaption, .tk-tag { font-size: var(--fs-1); }
+.btn, .pub-venue, .pres-meta, .pres-slides-note, .teaching-meta, .edu-meta, .service-item p, .exp-col-org, .exp-col-desc,
+.tsm-role, .tsm-body p, .project-desc, .project-tool, .eval-label, .eval-meta, .evals-intro, .interactive-note, .ix-count,
+.shows-cap p, .shows-cap a, .shows-count, .tk p, .tk-open, .tk-note, .tk-head p, .nav-logo { font-size: var(--fs-2); }
+.about-intro p, .ix-intro p, .pub-title, .pres-title, .teaching-course, .edu-degree, .service-item h3, .exp-col-header h3,
+.project-card h4, .eval-quote blockquote, .footer-name, .pres-heading { font-size: var(--fs-3); }
+.ix-intro p.interactive-note, .ix-intro p.ix-count { font-size: var(--fs-2); }
+.research-sub-title, .pub-category-title, .about-education h3, .evals-title, .tsm-header h3, .shows-cap h3, .tk h3, .eval-num small { font-size: var(--fs-4); }
+.section-title, .ix .section-title, .tk-head h2, .eval-num { font-size: var(--fs-5); }
+.eval-num small { font-size: var(--fs-2); }
+
+/* Labels: sentence case and weight instead of tracked capitals */
+.pub-category-title, .pres-heading, .about-education h3, .tsm-role, .tk-tag, .tk-play {
+    text-transform: none; letter-spacing: 0; }
+.pub-category-title, .pres-heading, .about-education h3 { color: var(--text); font-weight: 600; border: 0; padding: 0; }
+.tk-play { font-size: var(--fs-1); }
+
+/* ---- One gray family, one red ---- */
+.btn-primary { background: var(--signal); border-color: var(--signal); color: #fff; }
+.btn-primary:hover { background: var(--signal-dark); border-color: var(--signal-dark); color: #fff; }
+.btn-outline { color: var(--text); border-color: var(--text); background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.btn-outline:hover { background: var(--text); color: var(--surface); }
+.shows-frame, .shows-layer iframe, .tk-media { background: var(--text); }
+.shows-prog { background: var(--signal); }
+.shows-arrow { font-family: inherit; }
+.tk-play { color: #fff; background: rgba(22, 25, 28, .8); border: 0; }
+.footer-links a { color: var(--border); }
+
+.nav-links a.active { border-bottom-color: var(--signal); }
+
+/* ---- Buttons ---- */
+.btn { white-space: nowrap; }
+.footer-links a { padding: 6px 0; }
+.nav-toggle { padding: 12px 8px; }
+
+/* ---- Focus: the flat pass removed the glow rings, so give these an outline ---- */
+.shows-arrow:focus-visible, .shows-hit:focus-visible,
+.research-subnav a:focus-visible, .project-tool:focus-visible, .shows-dots button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--signal); outline-offset: 2px; }
+.shows-hit:focus-visible { outline-offset: -4px; }
+.tk:focus-within { outline: none; }
+.tk:has(a:focus-visible) { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+/* ---- Space instead of rules ---- */
+.research-subsection { border-top: 0; padding-top: 0; margin-top: 96px; }
+.evals { border-top: 0; padding-top: 0; margin-top: 96px; }
+.evals-title { margin-bottom: 4px; }
+.edu-item, .teaching-item, .pres-item { border-bottom: 0; }
+.edu-item { padding: 0 0 20px; }
+.teaching-item { padding: 0 0 28px; }
+.pres-item { padding: 0; }
+.pres-list { gap: 24px; }
+.research-subnav { border-left: 0; }
+.research-subnav a { padding-left: 0; border-left: 0; text-transform: none; letter-spacing: 0; }
+.research-subnav a[aria-current="true"] { color: var(--signal); }
+
+/* ---- About: text beside picture and degrees, so lines stay readable ---- */
+.about-intro p { max-width: var(--measure); }
+.about-cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 72px; align-items: start; }
+.about-cols .edu-image img { display: block; width: 100%; border: 1px solid var(--border); }
+.about-cols .about-education { margin-top: 32px; }
+
+/* ---- Things I Do ---- */
+.tsm-feature { border: 1px solid var(--border); }
+.tsm-feature, .exp-appointment { display: grid; grid-template-columns: 260px minmax(0, var(--measure)); column-gap: 48px; }
+.tsm-feature { padding: 28px; }
+.tsm-header { margin: 0; }
+.exp-appointment { align-items: baseline; }
+.exp-appointment .exp-col-org { margin: 0; }
+.exp-col::before, .project-card::before { display: none; }
+
+/* ---- Research: rows, not boxes ---- */
+.research-columns { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+.pub-category-title { margin-bottom: 24px; }
+.pub-list { gap: 24px; }
+.pub-item { display: grid; grid-template-columns: 112px minmax(0, var(--measure)); background: none; border: 0; padding: 0; }
+.pub-badge { grid-row: 1 / span 2; background: none; color: var(--text-muted); font-family: var(--font-mono); font-weight: 400; letter-spacing: 0; padding: 0; margin: 0; line-height: calc(var(--fs-3) * 1.5); }
+.pub-title { margin-bottom: 2px; }
+.pub-title a:hover { color: var(--signal); }
+.pres-year, .teaching-year, .service-date { font-family: var(--font-mono); font-weight: 400; color: var(--text-muted); }
+.pub-more summary { cursor: pointer; width: max-content; padding: 9px 16px; border: 1px solid var(--text); font-size: var(--fs-2); font-weight: 500; list-style: none; }
+.pub-more summary::-webkit-details-marker { display: none; }
+.pub-more summary:hover { background: var(--text); color: var(--surface); }
+.pub-more[open] summary { margin-bottom: 24px; }
+.pub-more .when-open, .pub-more[open] .when-closed { display: none; }
+.pub-more[open] .when-open { display: inline; }
+.pub-more-list { display: flex; flex-direction: column; gap: 24px; }
+.project-methods { gap: 0; }
+.project-methods span { background: none; color: var(--text-muted); font-weight: 400; letter-spacing: 0; padding: 0; }
+.project-methods span:not(:last-child)::after { content: ",\00a0"; }
+
+/* ---- Teaching: masonry quotes, hanging quote marks ---- */
+.eval-stats { gap: 32px; margin-bottom: 48px; }
+.eval-stat { background: none; border: 0; padding: 0; align-content: start; }
+.eval-quotes { display: block; columns: 3 280px; column-gap: 20px; }
+.eval-quote { break-inside: avoid; margin-bottom: 20px; padding: 24px; }
+.eval-quote blockquote, .pub-title, .pres-title { text-indent: -0.42em; }
+
+/* ---- Carousels ---- */
+.shows-dots button { width: 24px; height: 24px; padding: 8px; background-clip: content-box; }
+.shows-dots button[aria-current="true"] { width: 36px; background: var(--signal) content-box; }
+.shows-dots { gap: 0; }
+#interactive .shows-dots { display: none; }
+#interactive .shows-count { display: block; text-align: left; margin-top: 4px; }
+
+@media (min-width: 1000px) { #interactive.section, #narratives.section { min-height: 100svh; } }
+
+@media (max-width: 900px) {
+    .about-cols { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .tsm-feature, .exp-appointment { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+    .exp-appointment { row-gap: 4px; }
+}
+@media (max-width: 768px) {
+    .nav-links { background: rgba(236, 238, 240, .98); }
+    .about-portrait-row { text-align: left; align-items: flex-start; }
+    .research-subsection, .evals { margin-top: 64px; }
+    .research-columns { gap: 56px; }
+    .pub-item { grid-template-columns: minmax(0, 1fr); }
+    .pub-badge { grid-row: auto; }
+}
+
+/* Working projects: masonry, so short cards don't stretch to match tall ones */
+.projects-grid { display: block; columns: 3 240px; column-gap: 20px; }
+.project-card { break-inside: avoid; margin-bottom: 20px; }

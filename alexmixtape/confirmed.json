@@ -890,7 +890,7 @@
 "src": "Total Wine stock",
 "phone": "(978) 739-1415",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Dedham)",
@@ -909,7 +909,7 @@
 "src": "Total Wine stock",
 "phone": "(781) 613-0500",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Everett)",
@@ -928,7 +928,7 @@
 "src": "Total Wine stock",
 "phone": "(617) 315-4855",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Burlington)",
@@ -947,7 +947,7 @@
 "src": "Total Wine stock",
 "phone": "(781) 565-6521",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Alexandria)",
@@ -966,7 +966,7 @@
 "src": "Total Wine stock",
 "phone": "(571) 257-2168",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (McLean)",
@@ -985,7 +985,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 749-0011",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Fairfax)",
@@ -1004,7 +1004,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 817-1177",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Alexandria)",
@@ -1023,7 +1023,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 941-1133",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Springfield)",
@@ -1042,7 +1042,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 912-9387",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Sterling)",
@@ -1061,7 +1061,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 433-0522",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Fairfax)",
@@ -1072,7 +1072,7 @@
 "lng": -77.2711,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 13 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 12 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=214",
 "fl": [
 "Grape"
@@ -1080,7 +1080,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 250-0604",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Reston)",
@@ -1099,7 +1099,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 707-9101",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Arlington)",
@@ -1110,7 +1110,7 @@
 "lng": -77.11499,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 28 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 4 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=216",
 "fl": [
 "Grape"
@@ -1118,7 +1118,7 @@
 "src": "Total Wine stock",
 "phone": "(703) 516-2810",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Fredericksburg)",
@@ -1129,7 +1129,7 @@
 "lng": -77.5077,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 80 on hand",
+"price": "$22.99 4-pack · about 32 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=208",
 "fl": [
 "Grape"
@@ -1137,7 +1137,7 @@
 "src": "Total Wine stock",
 "phone": "(540) 785-6737",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Knoxville)",
@@ -1156,7 +1156,7 @@
 "src": "Total Wine stock",
 "phone": "(865) 672-5100",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Brentwood)",
@@ -1175,7 +1175,7 @@
 "src": "Total Wine stock",
 "phone": "(615) 823-2504",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Xül taproom (5th Ave)",
@@ -1212,7 +1212,7 @@
 "lng": -78.58321,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 44 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=608",
 "fl": [
 "Grape"
@@ -1220,7 +1220,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 235-0000",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Richmond (Robious Hall))",
@@ -1239,7 +1239,7 @@
 "src": "Total Wine stock",
 "phone": "(804) 323-5866",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Virginia Beach)",
@@ -1258,7 +1258,7 @@
 "src": "Total Wine stock",
 "phone": "(757) 428-6998",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Norfolk)",
@@ -1277,7 +1277,7 @@
 "src": "Total Wine stock",
 "phone": "(757) 623-6108",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Newport News)",
@@ -1296,7 +1296,7 @@
 "src": "Total Wine stock",
 "phone": "(757) 886-5390",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Apex)",
@@ -1307,7 +1307,7 @@
 "lng": -78.8884629,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 7 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 47 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=616",
 "fl": [
 "Grape"
@@ -1315,7 +1315,7 @@
 "src": "Total Wine stock",
 "phone": "(984) 246-4200",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Cornelius)",
@@ -1326,7 +1326,7 @@
 "lng": -80.87861,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 66 on hand",
+"price": "$22.99 4-pack · about 35 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=609",
 "fl": [
 "Grape"
@@ -1334,7 +1334,7 @@
 "src": "Total Wine stock",
 "phone": "(704) 895-6115",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Durham)",
@@ -1345,7 +1345,7 @@
 "lng": -78.98847,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 48 on hand",
+"price": "$22.99 4-pack · about 44 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=610",
 "fl": [
 "Grape"
@@ -1353,7 +1353,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 489-5082",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Wilmington)",
@@ -1372,7 +1372,7 @@
 "src": "Total Wine stock",
 "phone": "(910) 239-3259",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Raleigh (Brier Creek))",
@@ -1383,7 +1383,7 @@
 "lng": -78.7859,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 1 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 19 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=607",
 "fl": [
 "Grape"
@@ -1391,7 +1391,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 293-0362",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Winston-Salem)",
@@ -1402,7 +1402,7 @@
 "lng": -80.28798,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 64 on hand",
+"price": "$22.99 4-pack · about 4 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=604",
 "fl": [
 "Grape"
@@ -1410,7 +1410,7 @@
 "src": "Total Wine stock",
 "phone": "(336) 245-0388",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Charlotte (Ballantyne))",
@@ -1421,7 +1421,7 @@
 "lng": -80.77239,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 111 on hand",
+"price": "$22.99 4-pack · about 154 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=613",
 "fl": [
 "Grape"
@@ -1429,7 +1429,7 @@
 "src": "Total Wine stock",
 "phone": "(704) 841-1212",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Richmond (Westland Plaza))",
@@ -1439,8 +1439,8 @@
 "lat": 37.62725,
 "lng": -77.53405,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 42 on hand",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=207",
 "fl": [
 "Grape"
@@ -1448,7 +1448,7 @@
 "src": "Total Wine stock",
 "phone": "(804) 935-7750",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Cary)",
@@ -1459,7 +1459,7 @@
 "lng": -78.73783,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 58 on hand",
+"price": "$22.99 4-pack · about 86 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=606",
 "fl": [
 "Grape"
@@ -1467,7 +1467,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 235-3322",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Short Pump)",
@@ -1478,7 +1478,7 @@
 "lng": -77.61496,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 32 on hand",
+"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=220",
 "fl": [
 "Grape"
@@ -1486,7 +1486,7 @@
 "src": "Total Wine stock",
 "phone": "(804) 253-0012",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Greensboro (Battleground))",
@@ -1505,7 +1505,7 @@
 "src": "Total Wine stock",
 "phone": "(336) 235-0400",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Raleigh (North Hills))",
@@ -1524,7 +1524,7 @@
 "src": "Total Wine stock",
 "phone": "(919) 232-2580",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Charlotte (Rivergate))",
@@ -1535,7 +1535,7 @@
 "lng": -80.9868484,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 75 on hand",
+"price": "$22.99 4-pack · about 91 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=617",
 "fl": [
 "Grape"
@@ -1543,7 +1543,7 @@
 "src": "Total Wine stock",
 "phone": "(980) 985-0111",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Greensboro (Wendover))",
@@ -1554,7 +1554,7 @@
 "lng": -79.905219,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 56 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=603",
 "fl": [
 "Grape"
@@ -1562,7 +1562,7 @@
 "src": "Total Wine stock",
 "phone": "(336) 235-2323",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Chesapeake)",
@@ -1581,7 +1581,7 @@
 "src": "Total Wine stock",
 "phone": "(757) 420-6404",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Charlotte (Myers Park))",
@@ -1600,7 +1600,7 @@
 "src": "Total Wine stock",
 "phone": "(704) 295-9292",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Xül taproom (Nations)",
@@ -2423,7 +2423,7 @@
 "src": "Total Wine stock",
 "phone": "(520) 887-0174",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Tempe (Emerald Center))",
@@ -2433,8 +2433,8 @@
 "lat": 33.33697,
 "lng": -111.97041,
 "flavor": "Grape",
-"status": "out",
-"price": "Sold out at last check",
+"status": "in",
+"price": "$22.99 4-pack · about 48 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1004",
 "fl": [
 "Grape"
@@ -2442,7 +2442,7 @@
 "src": "Total Wine stock",
 "phone": "(480) 753-4225",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Gilbert)",
@@ -2461,7 +2461,7 @@
 "src": "Total Wine stock",
 "phone": "(480) 786-0270",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Scottsdale)",
@@ -2472,7 +2472,7 @@
 "lng": -111.9278,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 3 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1007",
 "fl": [
 "Grape"
@@ -2480,7 +2480,7 @@
 "src": "Total Wine stock",
 "phone": "(480) 308-0271",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Goodyear)",
@@ -2490,8 +2490,8 @@
 "lat": 33.46182,
 "lng": -112.36125,
 "flavor": "Grape",
-"status": "out",
-"price": "Sold out at last check",
+"status": "in",
+"price": "$22.99 4-pack · about 48 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1008",
 "fl": [
 "Grape"
@@ -2499,7 +2499,7 @@
 "src": "Total Wine stock",
 "phone": "(623) 547-2109",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Tucson (Park Place Mall))",
@@ -2518,7 +2518,7 @@
 "src": "Total Wine stock",
 "phone": "(520) 745-0540",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Tempe (Tempe Marketplace))",
@@ -2537,7 +2537,7 @@
 "src": "Total Wine stock",
 "phone": "(480) 967-0313",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Prescott)",
@@ -2548,7 +2548,7 @@
 "lng": -112.43392,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 34 on hand",
+"price": "$22.99 4-pack · about 1 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1012",
 "fl": [
 "Grape"
@@ -2556,7 +2556,7 @@
 "src": "Total Wine stock",
 "phone": "(928) 237-5430",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Surprise)",
@@ -2566,8 +2566,8 @@
 "lat": 33.60823,
 "lng": -112.41393,
 "flavor": "Grape",
-"status": "out",
-"price": "Sold out at last check",
+"status": "in",
+"price": "$22.99 4-pack · about 48 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1013",
 "fl": [
 "Grape"
@@ -2575,7 +2575,7 @@
 "src": "Total Wine stock",
 "phone": "(623) 565-8237",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Mesa)",
@@ -2594,7 +2594,7 @@
 "src": "Total Wine stock",
 "phone": "(623) 306-7300",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Bloomington)",
@@ -2613,7 +2613,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 835-6063",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Roseville (Rosedale))",
@@ -2624,7 +2624,7 @@
 "lng": -93.18045,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 52 on hand",
+"price": "$22.99 4-pack · about 48 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1602",
 "fl": [
 "Grape"
@@ -2632,7 +2632,7 @@
 "src": "Total Wine stock",
 "phone": "(651) 636-4157",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Burnsville)",
@@ -2643,7 +2643,7 @@
 "lng": -93.28949,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 32 on hand",
+"price": "$22.99 4-pack · about 16 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1603",
 "fl": [
 "Grape"
@@ -2651,7 +2651,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 435-7555",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Woodbury)",
@@ -2661,8 +2661,8 @@
 "lat": 44.92708,
 "lng": -92.95912,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1604",
 "fl": [
 "Grape"
@@ -2670,7 +2670,7 @@
 "src": "Total Wine stock",
 "phone": "(651) 735-0910",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Maple Grove)",
@@ -2680,8 +2680,8 @@
 "lat": 45.09287,
 "lng": -93.443,
 "flavor": "Grape",
-"status": "out",
-"price": "Sold out at last check",
+"status": "in",
+"price": "$22.99 4-pack · about 15 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1605",
 "fl": [
 "Grape"
@@ -2689,7 +2689,7 @@
 "src": "Total Wine stock",
 "phone": "(763) 488-3300",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Chanhassen)",
@@ -2708,7 +2708,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 934-6484",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Eagan)",
@@ -2727,7 +2727,7 @@
 "src": "Total Wine stock",
 "phone": "(651) 452-0499",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Minnetonka)",
@@ -2738,7 +2738,7 @@
 "lng": -93.45709,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 27 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 22 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1608",
 "fl": [
 "Grape"
@@ -2746,7 +2746,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 545-2754",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Coon Rapids)",
@@ -2757,7 +2757,7 @@
 "lng": -93.35296,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 27 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 21 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1609",
 "fl": [
 "Grape"
@@ -2765,7 +2765,7 @@
 "src": "Total Wine stock",
 "phone": "(763) 515-1057",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (St. Louis Park)",
@@ -2784,7 +2784,7 @@
 "src": "Total Wine stock",
 "phone": "(952) 521-3990",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Rochester)",
@@ -2795,7 +2795,7 @@
 "lng": -92.45941,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 11 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 6 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1611",
 "fl": [
 "Grape"
@@ -2803,7 +2803,7 @@
 "src": "Total Wine stock",
 "phone": "(507) 701-0111",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Brookfield)",
@@ -2813,8 +2813,8 @@
 "lat": 43.03778,
 "lng": -88.12838,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 24 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1901",
 "fl": [
 "Grape"
@@ -2822,7 +2822,7 @@
 "src": "Total Wine stock",
 "phone": "(262) 786-1520",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Madison)",
@@ -2833,7 +2833,7 @@
 "lng": -89.50551,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 112 on hand",
+"price": "$22.99 4-pack · about 103 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1902",
 "fl": [
 "Grape"
@@ -2841,7 +2841,7 @@
 "src": "Total Wine stock",
 "phone": "(608) 821-0743",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Greenfield)",
@@ -2852,7 +2852,7 @@
 "lng": -88.02174,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 108 on hand",
+"price": "$22.99 4-pack · about 106 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1903",
 "fl": [
 "Grape"
@@ -2860,7 +2860,7 @@
 "src": "Total Wine stock",
 "phone": "(414) 425-7373",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Glendale (Bayshore))",
@@ -2871,7 +2871,7 @@
 "lng": -87.91369,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 83 on hand",
+"price": "$22.99 4-pack · about 79 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1904",
 "fl": [
 "Grape"
@@ -2879,7 +2879,7 @@
 "src": "Total Wine stock",
 "phone": "(414) 395-2350",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Appleton)",
@@ -2890,7 +2890,7 @@
 "lng": -88.47879,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 107 on hand",
+"price": "$22.99 4-pack · about 83 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=1905",
 "fl": [
 "Grape"
@@ -2898,7 +2898,7 @@
 "src": "Total Wine stock",
 "phone": "(920) 714-3300",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Columbia)",
@@ -2909,7 +2909,7 @@
 "lng": -81.15848,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 229 on hand",
+"price": "$22.99 4-pack · about 197 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=701",
 "fl": [
 "Grape"
@@ -2917,7 +2917,7 @@
 "src": "Total Wine stock",
 "phone": "(803) 407-3737",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Charleston)",
@@ -2928,7 +2928,7 @@
 "lng": -80.01705,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 63 on hand",
+"price": "$22.99 4-pack · about 51 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=702",
 "fl": [
 "Grape"
@@ -2936,7 +2936,7 @@
 "src": "Total Wine stock",
 "phone": "(843) 763-7034",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Greenville)",
@@ -2955,7 +2955,7 @@
 "src": "Total Wine stock",
 "phone": "(864) 288-4575",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Myrtle Beach)",
@@ -2966,7 +2966,7 @@
 "lng": -78.913,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 330 on hand",
+"price": "$22.99 4-pack · about 270 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=704",
 "fl": [
 "Grape"
@@ -2974,7 +2974,7 @@
 "src": "Total Wine stock",
 "phone": "(843) 353-5904",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Mount Pleasant)",
@@ -2985,7 +2985,7 @@
 "lng": -79.84296,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 54 on hand",
+"price": "$22.99 4-pack · about 82 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=705",
 "fl": [
 "Grape"
@@ -2993,7 +2993,7 @@
 "src": "Total Wine stock",
 "phone": "(843) 375-8999",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Tampa)",
@@ -3012,7 +3012,7 @@
 "src": "Total Wine stock",
 "phone": "(813) 350-9601",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Fort Myers)",
@@ -3031,7 +3031,7 @@
 "src": "Total Wine stock",
 "phone": "(239) 432-0510",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Palm Beach Gardens)",
@@ -3050,7 +3050,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 622-7340",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Fort Lauderdale)",
@@ -3069,7 +3069,7 @@
 "src": "Total Wine stock",
 "phone": "(954) 828-9463",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Boca Raton)",
@@ -3080,7 +3080,7 @@
 "lng": -80.12271,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 4 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 3 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=905",
 "fl": [
 "Grape"
@@ -3088,7 +3088,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 391-1281",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Boynton Beach)",
@@ -3107,7 +3107,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 731-5411",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Jacksonville (Town Center))",
@@ -3118,7 +3118,7 @@
 "lng": -81.52706,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 83 on hand",
+"price": "$22.99 4-pack · about 45 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=907",
 "fl": [
 "Grape"
@@ -3126,7 +3126,7 @@
 "src": "Total Wine stock",
 "phone": "(904) 998-1740",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Naples)",
@@ -3145,7 +3145,7 @@
 "src": "Total Wine stock",
 "phone": "(239) 649-4979",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Orlando (Colonial Plaza))",
@@ -3164,7 +3164,7 @@
 "src": "Total Wine stock",
 "phone": "(407) 894-6553",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Clearwater)",
@@ -3183,7 +3183,7 @@
 "src": "Total Wine stock",
 "phone": "(727) 431-1010",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (North Miami)",
@@ -3202,7 +3202,7 @@
 "src": "Total Wine stock",
 "phone": "(305) 354-3270",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (St. Petersburg)",
@@ -3221,7 +3221,7 @@
 "src": "Total Wine stock",
 "phone": "(727) 544-6018",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (University Park (Sarasota))",
@@ -3240,7 +3240,7 @@
 "src": "Total Wine stock",
 "phone": "(941) 351-7895",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Pembroke Pines)",
@@ -3259,7 +3259,7 @@
 "src": "Total Wine stock",
 "phone": "(954) 437-5557",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Stuart)",
@@ -3278,7 +3278,7 @@
 "src": "Total Wine stock",
 "phone": "(772) 692-1530",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Wellington)",
@@ -3297,7 +3297,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 795-9229",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Miami (Pinecrest))",
@@ -3308,7 +3308,7 @@
 "lng": -80.33672,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 8 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 4 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=918",
 "fl": [
 "Grape"
@@ -3316,7 +3316,7 @@
 "src": "Total Wine stock",
 "phone": "(305) 971-7615",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Plantation)",
@@ -3335,7 +3335,7 @@
 "src": "Total Wine stock",
 "phone": "",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Orlando (Millenia))",
@@ -3346,7 +3346,7 @@
 "lng": -81.42747,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 163 on hand",
+"price": "$22.99 4-pack · about 77 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=920",
 "fl": [
 "Grape"
@@ -3354,7 +3354,7 @@
 "src": "Total Wine stock",
 "phone": "(407) 352-6330",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Melbourne (Viera))",
@@ -3373,7 +3373,7 @@
 "src": "Total Wine stock",
 "phone": "(321) 637-9844",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Kendall)",
@@ -3392,7 +3392,7 @@
 "src": "Total Wine stock",
 "phone": "(305) 630-3790",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Daytona Beach)",
@@ -3411,7 +3411,7 @@
 "src": "Total Wine stock",
 "phone": "(386) 947-9310",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (South Sarasota)",
@@ -3430,7 +3430,7 @@
 "src": "Total Wine stock",
 "phone": "(941) 918-8075",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Altamonte Springs)",
@@ -3441,7 +3441,7 @@
 "lng": -81.38488,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 65 on hand",
+"price": "$22.99 4-pack · about 34 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=925",
 "fl": [
 "Grape"
@@ -3449,7 +3449,7 @@
 "src": "Total Wine stock",
 "phone": "(407) 262-0549",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Miami Beach)",
@@ -3468,7 +3468,7 @@
 "src": "Total Wine stock",
 "phone": "(786) 276-6545",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Coral Springs)",
@@ -3479,7 +3479,7 @@
 "lng": -80.2507,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 16 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 12 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=927",
 "fl": [
 "Grape"
@@ -3487,7 +3487,7 @@
 "src": "Total Wine stock",
 "phone": "(954) 227-7093",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Brandon)",
@@ -3506,7 +3506,7 @@
 "src": "Total Wine stock",
 "phone": "(813) 657-0001",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Gainesville)",
@@ -3516,8 +3516,8 @@
 "lat": 29.62753,
 "lng": -82.38252,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 1 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=929",
 "fl": [
 "Grape"
@@ -3525,7 +3525,7 @@
 "src": "Total Wine stock",
 "phone": "(352) 378-1948",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Estero)",
@@ -3544,7 +3544,7 @@
 "src": "Total Wine stock",
 "phone": "(239) 498-6211",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Aventura)",
@@ -3555,7 +3555,7 @@
 "lng": -80.1456,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 21 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 17 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=931",
 "fl": [
 "Grape"
@@ -3563,7 +3563,7 @@
 "src": "Total Wine stock",
 "phone": "(786) 654-5488",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Doral)",
@@ -3582,7 +3582,7 @@
 "src": "Total Wine stock",
 "phone": "(305) 704-7130",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Lady Lake)",
@@ -3601,7 +3601,7 @@
 "src": "Total Wine stock",
 "phone": "(352) 350-5979",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Wesley Chapel)",
@@ -3620,7 +3620,7 @@
 "src": "Total Wine stock",
 "phone": "(813) 435-1027",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Port Charlotte)",
@@ -3639,7 +3639,7 @@
 "src": "Total Wine stock",
 "phone": "(941) 585-0628",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Grove Central (Miami))",
@@ -3658,7 +3658,7 @@
 "src": "Total Wine stock",
 "phone": "(786) 772-0710",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Pensacola)",
@@ -3668,8 +3668,8 @@
 "lat": 30.48122,
 "lng": -87.20706,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 17 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=937",
 "fl": [
 "Grape"
@@ -3677,7 +3677,7 @@
 "src": "Total Wine stock",
 "phone": "(850) 898-9946",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (St. Lucie West)",
@@ -3687,8 +3687,8 @@
 "lat": 27.31407,
 "lng": -80.3947,
 "flavor": "Grape",
-"status": "out",
-"price": "Sold out at last check",
+"status": "in",
+"price": "$22.99 4-pack · about 1 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=939",
 "fl": [
 "Grape"
@@ -3696,7 +3696,7 @@
 "src": "Total Wine stock",
 "phone": "(772) 348-0300",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (North Fort Lauderdale)",
@@ -3715,7 +3715,7 @@
 "src": "Total Wine stock",
 "phone": "(954) 526-9333",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Vero Beach)",
@@ -3734,7 +3734,7 @@
 "src": "Total Wine stock",
 "phone": "(772) 539-0500",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Delray Beach)",
@@ -3753,7 +3753,7 @@
 "src": "Total Wine stock",
 "phone": "(561) 915-0101",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Destin)",
@@ -3764,7 +3764,7 @@
 "lng": -86.42245,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 128 on hand",
+"price": "$22.99 4-pack · about 112 on hand",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=943",
 "fl": [
 "Grape"
@@ -3772,7 +3772,7 @@
 "src": "Total Wine stock",
 "phone": "(850) 502-5900",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Lake Nona)",
@@ -3791,7 +3791,7 @@
 "src": "Total Wine stock",
 "phone": "(689) 304-7171",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (North Jacksonville)",
@@ -3802,7 +3802,7 @@
 "lng": -81.63719,
 "flavor": "Grape",
 "status": "in",
-"price": "$22.99 4-pack · about 26 on hand, in store only, call first",
+"price": "$22.99 4-pack · about 10 on hand, in store only, call first",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=945",
 "fl": [
 "Grape"
@@ -3810,7 +3810,7 @@
 "src": "Total Wine stock",
 "phone": "(904) 801-2100",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Hollywood)",
@@ -3829,7 +3829,7 @@
 "src": "Total Wine stock",
 "phone": "(754) 295-4555",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Waterford Lakes)",
@@ -3839,8 +3839,8 @@
 "lat": 28.55521,
 "lng": -81.20432,
 "flavor": "Grape",
-"status": "in",
-"price": "$22.99 4-pack · about 7 on hand, in store only, call first",
+"status": "out",
+"price": "Sold out at last check",
 "url": "https://www.totalwine.com/beer/specialty-styles/gluten-free-low-gluten/xul-beer-pbj-mixtape/p/2126220524?s=948",
 "fl": [
 "Grape"
@@ -3848,7 +3848,7 @@
 "src": "Total Wine stock",
 "phone": "(689) 304-6114",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Total Wine & More (Sanford)",
@@ -3867,7 +3867,7 @@
 "src": "Total Wine stock",
 "phone": "(689) 315-1300",
 "ev": "stock",
-"checked": "2026-12-26"
+"checked": "2026-12-30"
 },
 {
 "name": "Abridged Beer Company: World Headquarters",
@@ -3916,15 +3916,15 @@
 "lng": -75.8565,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 17",
+"price": "On draft as of Dec 28",
 "url": "https://untappd.com/venue/23478",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 17",
+"src": "Untappd: on draft Dec 28",
 "phone": "(570) 693-2270",
 "ev": "tap",
-"checked": "2026-12-17"
+"checked": "2026-12-28"
 },
 {
 "name": "Local Goat",
@@ -3965,44 +3965,6 @@
 "checked": "2026-11-30"
 },
 {
-"name": "The 320 Market Café",
-"addr": "733 S Chester Rd",
-"city": "Swarthmore",
-"st": "PA",
-"lat": 39.889,
-"lng": -75.3538,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 29",
-"url": "https://untappd.com/venue/1027786",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 29",
-"phone": "(610) 328-7211",
-"ev": "tap",
-"checked": "2026-11-29"
-},
-{
-"name": "Red Hand Brewing Co.",
-"addr": "348 Bedford Street",
-"city": "Lakeville",
-"st": "MA",
-"lat": 41.84,
-"lng": -70.9451,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 29",
-"url": "https://untappd.com/venue/12989400",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 29",
-"phone": "(781) 291-9359",
-"ev": "tap",
-"checked": "2026-11-29"
-},
-{
 "name": "Forager Brewing Company",
 "addr": "1005 6th St NW",
 "city": "Rochester",
@@ -4011,15 +3973,15 @@
 "lng": -92.4781,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 20",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/3492420",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 20",
+"src": "Untappd: on draft Dec 29",
 "phone": "(507) 258-7490",
 "ev": "tap",
-"checked": "2026-12-20"
+"checked": "2026-12-29"
 },
 {
 "name": "Lowes Foods #161 - Clemmons",
@@ -4060,25 +4022,6 @@
 "checked": "2026-12-04"
 },
 {
-"name": "BoomBozz Craft Pizza & Taphouse - East Nashville",
-"addr": "1003 Russell St",
-"city": "Nashville",
-"st": "TN",
-"lat": 36.1764,
-"lng": -86.7513,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 29",
-"url": "https://untappd.com/venue/8282801",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 29",
-"phone": "(615) 505-3217",
-"ev": "tap",
-"checked": "2026-11-29"
-},
-{
 "name": "Broadway Brewhouse Downtown",
 "addr": "317 Broadway",
 "city": "Nashville",
@@ -4117,26 +4060,6 @@
 "checked": "2026-12-16"
 },
 {
-"name": "8 Bit Arcade Bar Bloomington",
-"addr": "217 W Jefferson St",
-"city": "Bloomington",
-"st": "IL",
-"lat": 40.4805,
-"lng": -88.9953,
-"flavor": "Grape, Strawberry",
-"status": "in",
-"price": "On draft as of Nov 29",
-"url": "https://untappd.com/venue/13946863",
-"fl": [
-"Grape",
-"Strawberry"
-],
-"src": "Untappd: on draft Nov 29",
-"phone": "(309) 808-1087",
-"ev": "tap",
-"checked": "2026-11-29"
-},
-{
 "name": "Thirsty Moose Taphouse - Merrimack",
 "addr": "360 Daniel Webster Hwy",
 "city": "Merrimack",
@@ -4156,44 +4079,6 @@
 "checked": "2026-12-23"
 },
 {
-"name": "Tubthumpers Beverage House",
-"addr": "623 Red Banks Road",
-"city": "Greenville",
-"st": "NC",
-"lat": 35.5819,
-"lng": -77.3697,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/13634642",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(252) 933-0266",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "Cafe 4",
-"addr": "4 Market Sq",
-"city": "Knoxville",
-"st": "TN",
-"lat": 35.9649,
-"lng": -83.9192,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/50493",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(865) 544-4144",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
 "name": "8 Bit Beercade",
 "addr": "100 State St",
 "city": "Peoria",
@@ -4202,73 +4087,16 @@
 "lng": -89.5952,
 "flavor": "Grape, Strawberry",
 "status": "in",
-"price": "On draft as of Nov 28",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/3580004",
 "fl": [
 "Grape",
 "Strawberry"
 ],
-"src": "Untappd: on draft Nov 28",
+"src": "Untappd: on draft Dec 29",
 "phone": "(309) 713-3007",
 "ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "Isaac Newton's",
-"addr": "18 S State St",
-"city": "Newtown",
-"st": "PA",
-"lat": 40.2288,
-"lng": -74.9374,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/2584",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(215) 860-5100",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "Dunedin House of Beer",
-"addr": "927 Broadway",
-"city": "Dunedin",
-"st": "FL",
-"lat": 28.0141,
-"lng": -82.7895,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/16082",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(727) 216-6318",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "Food+Beer",
-"addr": "11705 W Hillsborough Ave",
-"city": "Tampa",
-"st": "FL",
-"lat": 28.0152,
-"lng": -82.6148,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/14106372",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(813) 616-3106",
-"ev": "tap",
-"checked": "2026-11-28"
+"checked": "2026-12-29"
 },
 {
 "name": "Barrel Chest Wine & Beer",
@@ -4288,25 +4116,6 @@
 "phone": "(540) 206-3475",
 "ev": "tap",
 "checked": "2026-12-05"
-},
-{
-"name": "Keg & Coin",
-"addr": "1271 King St",
-"city": "Jacksonville",
-"st": "FL",
-"lat": 30.3111,
-"lng": -81.6938,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/7134321",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(904) 388-0033",
-"ev": "tap",
-"checked": "2026-11-28"
 },
 {
 "name": "Flying Saucer Draught Emporium - Memphis",
@@ -4336,34 +4145,15 @@
 "lng": -89.7936,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Nov 28",
+"price": "On draft as of Dec 26",
 "url": "https://untappd.com/venue/11040",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Nov 28",
+"src": "Untappd: on draft Dec 26",
 "phone": "(901) 755-5530",
 "ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "Bully's Pub & Grill",
-"addr": "4868 Hwy 17 S",
-"city": "North Myrtle Beach",
-"st": "SC",
-"lat": 33.7995,
-"lng": -78.7374,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/61039",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(843) 272-4123",
-"ev": "tap",
-"checked": "2026-11-28"
+"checked": "2026-12-26"
 },
 {
 "name": "Level99 @ Disney Springs",
@@ -4384,25 +4174,6 @@
 "phone": "",
 "ev": "tap",
 "checked": "2026-12-08"
-},
-{
-"name": "The Bronson Bierhall",
-"addr": "4100 Fairfax Dr",
-"city": "Arlington",
-"st": "VA",
-"lat": 38.882,
-"lng": -77.1098,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/9356830",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(703) 528-1110",
-"ev": "tap",
-"checked": "2026-11-28"
 },
 {
 "name": "Kemp's Upper Tap",
@@ -4443,45 +4214,6 @@
 "checked": "2026-12-22"
 },
 {
-"name": "Drunken Duck Brewing Company",
-"addr": "101 2nd St Ste 401",
-"city": "Holly Hill",
-"st": "FL",
-"lat": 29.2304,
-"lng": -81.029,
-"flavor": "Grape, Strawberry",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/12681355",
-"fl": [
-"Grape",
-"Strawberry"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(386) 506-1788",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "Mellow Mushroom St Augustine - Murabella",
-"addr": "5330 FL-16",
-"city": "St. Augustine",
-"st": "FL",
-"lat": 29.9642,
-"lng": -81.4917,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/12463296",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(904) 788-7900",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
 "name": "Crown Public House",
 "addr": "333 E Jefferson St",
 "city": "Phoenix",
@@ -4499,101 +4231,6 @@
 "phone": "(602) 368-4344",
 "ev": "tap",
 "checked": "2026-12-06"
-},
-{
-"name": "Ember & Elm at Dollywood's HeartSong Resort",
-"addr": "1210 Dollywood Resorts Blvd",
-"city": "Pigeon Forge",
-"st": "TN",
-"lat": 35.8139,
-"lng": -83.5309,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/12378601",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(865) 366-3500",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "Grille 3501",
-"addr": "3501 Broadway",
-"city": "Allentown",
-"st": "PA",
-"lat": 40.5868,
-"lng": -75.5298,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/422816",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(610) 706-0100",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "South Fork Tap House",
-"addr": "4189 Bluff City Hwy",
-"city": "Bluff City",
-"st": "TN",
-"lat": 36.4754,
-"lng": -82.2638,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/13234916",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(423) 330-7825",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "Kings Beer & Wine",
-"addr": "2811 N Central Ave",
-"city": "Phoenix",
-"st": "AZ",
-"lat": 33.4792,
-"lng": -112.073,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/3678917",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "(602) 265-1777",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "Community Crafthouse",
-"addr": "1049 Point Hope Parkway, Ste B",
-"city": "Charleston",
-"st": "SC",
-"lat": 32.9206,
-"lng": -79.8688,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/12295366",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "(843) 377-8154",
-"ev": "tap",
-"checked": "2026-11-27"
 },
 {
 "name": "Mash & Hops",
@@ -4634,25 +4271,6 @@
 "checked": "2026-12-11"
 },
 {
-"name": "Taste of Tops",
-"addr": "403 West University Drive, #104",
-"city": "Tempe",
-"st": "AZ",
-"lat": 33.4217,
-"lng": -111.945,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/2484",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "(480) 967-2520",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
 "name": "The Whale South Slope",
 "addr": "21 Buxton Avenue",
 "city": "Asheville",
@@ -4672,44 +4290,6 @@
 "checked": "2026-12-19"
 },
 {
-"name": "The Casual Pint - Virginia Beach",
-"addr": "3380 Princess Anne Rd, Ste 111",
-"city": "Virginia Beach",
-"st": "VA",
-"lat": 36.7758,
-"lng": -76.0888,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/7372913",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "(757) 689-6296",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "Craft 60 Taphouse & Grill",
-"addr": "14346 Warwick Boulevard",
-"city": "Newport News",
-"st": "VA",
-"lat": 37.1283,
-"lng": -76.5335,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/1809869",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "(757) 872-3500",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
 "name": "Southern Pines Growler Company",
 "addr": "160 West New York Ave, Unit 1",
 "city": "Southern Pines",
@@ -4718,53 +4298,15 @@
 "lng": -79.3944,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Nov 27",
+"price": "On draft as of Dec 26",
 "url": "https://untappd.com/venue/1345020",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Nov 27",
+"src": "Untappd: on draft Dec 26",
 "phone": "(910) 693-7742",
 "ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "Eden Abbey Brewing Community",
-"addr": "405 Highland St",
-"city": "Mt. Dora",
-"st": "FL",
-"lat": 28.7938,
-"lng": -81.6364,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/11406642",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "Riverside Taphouse",
-"addr": "635 E Elk Ave",
-"city": "Elizabethton",
-"st": "TN",
-"lat": 36.3484,
-"lng": -82.2134,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/8937756",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "(423) 213-5564",
-"ev": "tap",
-"checked": "2026-11-27"
+"checked": "2026-12-26"
 },
 {
 "name": "Wyrd Sisters Brewing",
@@ -4794,15 +4336,15 @@
 "lng": -75.5172,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 20",
+"price": "On draft as of Dec 27",
 "url": "https://untappd.com/venue/11643704",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 20",
+"src": "Untappd: on draft Dec 27",
 "phone": "(484) 924-9112",
 "ev": "tap",
-"checked": "2026-12-20"
+"checked": "2026-12-27"
 },
 {
 "name": "Village Idiot Pub",
@@ -4824,63 +4366,6 @@
 "checked": "2026-12-20"
 },
 {
-"name": "JL Beers - Burnsville",
-"addr": "1230 County Rd 42 W",
-"city": "Burnsville",
-"st": "MN",
-"lat": 44.7476,
-"lng": -93.2941,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/3970921",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "(952) 456-6939",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "Capone's Restaurant",
-"addr": "224 W Germantown Pike",
-"city": "Norristown",
-"st": "PA",
-"lat": 40.1467,
-"lng": -75.3257,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/3767",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "(610) 279-4748",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "Beach & Brew",
-"addr": "10343 E County Highway 30A Bldg F110",
-"city": "Rosemary Beach",
-"st": "FL",
-"lat": 30.2812,
-"lng": -86.0183,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 26",
-"url": "https://untappd.com/venue/9058460",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 26",
-"phone": "(850) 534-0844",
-"ev": "tap",
-"checked": "2026-11-26"
-},
-{
 "name": "Brewhouse Grille",
 "addr": "2050 State Rd",
 "city": "Camp Hill",
@@ -4898,44 +4383,6 @@
 "phone": "(717) 737-0030",
 "ev": "tap",
 "checked": "2026-12-22"
-},
-{
-"name": "Warehouse at Vaughn's Taproom",
-"addr": "109 West Trade Street",
-"city": "Simpsonville",
-"st": "SC",
-"lat": 34.7352,
-"lng": -82.2555,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 26",
-"url": "https://untappd.com/venue/14292740",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 26",
-"phone": "(864) 209-1247",
-"ev": "tap",
-"checked": "2026-11-26"
-},
-{
-"name": "Apothecurious",
-"addr": "8554 E Broadway Blvd",
-"city": "Tucson",
-"st": "AZ",
-"lat": 32.2199,
-"lng": -110.8094,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 26",
-"url": "https://untappd.com/venue/14376505",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 26",
-"phone": "(520) 372-2279",
-"ev": "tap",
-"checked": "2026-11-26"
 },
 {
 "name": "Home Plate Bar & Grill",
@@ -4965,15 +4412,15 @@
 "lng": -83.5718,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 7",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/5726902",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 7",
+"src": "Untappd: on draft Dec 29",
 "phone": "(865) 366-1411",
 "ev": "tap",
-"checked": "2026-12-07"
+"checked": "2026-12-29"
 },
 {
 "name": "Laser Wolf",
@@ -5013,63 +4460,6 @@
 "phone": "(843) 297-8131",
 "ev": "tap",
 "checked": "2026-12-06"
-},
-{
-"name": "The Community Tap",
-"addr": "217 Wade Hampton Blvd",
-"city": "Greenville",
-"st": "SC",
-"lat": 34.8623,
-"lng": -82.3858,
-"flavor": "Orange Marmalade",
-"status": "in",
-"price": "On draft as of Nov 28",
-"url": "https://untappd.com/venue/2291",
-"fl": [
-"Orange Marmalade"
-],
-"src": "Untappd: on draft Nov 28",
-"phone": "(864) 631-2525",
-"ev": "tap",
-"checked": "2026-11-28"
-},
-{
-"name": "Dog and Pony Show Brewing",
-"addr": "14661 W 11 Mile Rd Ste 200",
-"city": "Oak Park",
-"st": "MI",
-"lat": 42.4884,
-"lng": -83.1936,
-"flavor": "Orange Marmalade",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/10500582",
-"fl": [
-"Orange Marmalade"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "(248) 850-8910",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "The Beer Den at Lowes Foods",
-"addr": "",
-"city": "Clemmons",
-"st": "NC",
-"lat": 36.03,
-"lng": -80.3807,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 29",
-"url": "https://untappd.com/venue/6298437",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 29",
-"phone": "(336) 766-1608",
-"ev": "tap",
-"checked": "2026-11-29"
 },
 {
 "name": "The Blue Door Bottleshop & Beer Hall",
@@ -5167,101 +4557,6 @@
 "checked": "2026-11-30"
 },
 {
-"name": "Atomic Liquors",
-"addr": "917 Fremont St",
-"city": "Las Vegas",
-"st": "NV",
-"lat": 36.1669,
-"lng": -115.1356,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 29",
-"url": "https://untappd.com/venue/809191",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 29",
-"phone": "",
-"ev": "tap",
-"checked": "2026-11-29"
-},
-{
-"name": "The Grey Stone Fine Food and Spirits",
-"addr": "552 Washington Crossing Rd",
-"city": "Newtown",
-"st": "PA",
-"lat": 40.2557,
-"lng": -74.9167,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/1071619",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "Regal Avenues",
-"addr": "9525 Philips Hwy",
-"city": "Jacksonville",
-"st": "FL",
-"lat": 30.1925,
-"lng": -81.565,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/1118314",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "Regal Dania Pointe",
-"addr": "128 Sunset Dr",
-"city": "Dania Beach",
-"st": "FL",
-"lat": 26.0523,
-"lng": -80.161,
-"flavor": "Grape",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/11465437",
-"fl": [
-"Grape"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
-"name": "The Cavern",
-"addr": "9825 San Jose Blvd, Suite 18",
-"city": "Jacksonville",
-"st": "FL",
-"lat": 30.199,
-"lng": -81.6186,
-"flavor": "Strawberry",
-"status": "in",
-"price": "On draft as of Nov 27",
-"url": "https://untappd.com/venue/12814629",
-"fl": [
-"Strawberry"
-],
-"src": "Untappd: on draft Nov 27",
-"phone": "",
-"ev": "tap",
-"checked": "2026-11-27"
-},
-{
 "name": "Trevor's",
 "addr": "7340 E McDowell Rd",
 "city": "Scottsdale",
@@ -5289,15 +4584,15 @@
 "lng": -86.7794,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 16",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/13900041",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 16",
+"src": "Untappd: on draft Dec 29",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-16"
+"checked": "2026-12-29"
 },
 {
 "name": "Earl's",
@@ -5365,15 +4660,15 @@
 "lng": -87.9398,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 6",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/11744179",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 6",
+"src": "Untappd: on draft Dec 29",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-06"
+"checked": "2026-12-29"
 },
 {
 "name": "Lowes Foods #227 - NC Hwy 42 West",
@@ -5479,15 +4774,15 @@
 "lng": -112.072,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 16",
+"price": "On draft as of Dec 27",
 "url": "https://untappd.com/venue/9474701",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 16",
+"src": "Untappd: on draft Dec 27",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-16"
+"checked": "2026-12-27"
 },
 {
 "name": "The Sugar Bar",
@@ -5631,15 +4926,15 @@
 "lng": -82.6388,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 23",
+"price": "On draft as of Dec 26",
 "url": "https://untappd.com/venue/13047975",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 23",
+"src": "Untappd: on draft Dec 26",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-23"
+"checked": "2026-12-26"
 },
 {
 "name": "Hoppin' Gulch",
@@ -5650,15 +4945,15 @@
 "lng": -86.7818,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 5",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/13211537",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 5",
+"src": "Untappd: on draft Dec 29",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-05"
+"checked": "2026-12-29"
 },
 {
 "name": "Cask & Pig Kitchen & Alehouse",
@@ -5878,15 +5173,15 @@
 "lng": -81.7298,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 18",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/9204264",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 18",
+"src": "Untappd: on draft Dec 29",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-18"
+"checked": "2026-12-29"
 },
 {
 "name": "Saloon 16",
@@ -6049,16 +5344,16 @@
 "lng": -80.0611,
 "flavor": "Blueberry, Grape",
 "status": "in",
-"price": "On draft as of Dec 10",
+"price": "On draft as of Dec 28",
 "url": "https://untappd.com/venue/10590951",
 "fl": [
 "Blueberry",
 "Grape"
 ],
-"src": "Untappd: on draft Dec 10",
+"src": "Untappd: on draft Dec 28",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-10"
+"checked": "2026-12-28"
 },
 {
 "name": "Vince's Pizzeria & Taproom",
@@ -6487,15 +5782,15 @@
 "lng": -89.6218,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 10",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/11529453",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 10",
+"src": "Untappd: on draft Dec 29",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-10"
+"checked": "2026-12-29"
 },
 {
 "name": "Gator Zone Sports Bar & Grille",
@@ -6637,17 +5932,18 @@
 "st": "FL",
 "lat": 28.0255,
 "lng": -82.4713,
-"flavor": "Grape",
+"flavor": "Grape, Strawberry",
 "status": "in",
-"price": "On draft as of Dec 9",
+"price": "On draft as of Dec 27",
 "url": "https://untappd.com/venue/4385264",
 "fl": [
-"Grape"
+"Grape",
+"Strawberry"
 ],
-"src": "Untappd: on draft Dec 9",
+"src": "Untappd: on draft Dec 27",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-09"
+"checked": "2026-12-27"
 },
 {
 "name": "Jack Brown's Beer & Burger Joint - Murfreesboro",
@@ -6905,15 +6201,15 @@
 "lng": -77.4334,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 20",
+"price": "On draft as of Dec 27",
 "url": "https://untappd.com/venue/13659600",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 20",
+"src": "Untappd: on draft Dec 27",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-20"
+"checked": "2026-12-27"
 },
 {
 "name": "Mountain Haze Beer Garden",
@@ -6943,15 +6239,15 @@
 "lng": -81.4697,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 25",
+"price": "On draft as of Dec 27",
 "url": "https://untappd.com/venue/43125",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 25",
+"src": "Untappd: on draft Dec 27",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-25"
+"checked": "2026-12-27"
 },
 {
 "name": "Iron&Glass Minooka",
@@ -6981,15 +6277,15 @@
 "lng": -88.088,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 19",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/8610596",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 19",
+"src": "Untappd: on draft Dec 29",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-19"
+"checked": "2026-12-29"
 },
 {
 "name": "Charlotte Beer Garden",
@@ -7152,15 +6448,15 @@
 "lng": -71.0473,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 17",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/5778230",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 17",
+"src": "Untappd: on draft Dec 29",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-17"
+"checked": "2026-12-29"
 },
 {
 "name": "Fox & Turtle Restaurant",
@@ -7228,15 +6524,15 @@
 "lng": -86.765,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 12",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/12649851",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 12",
+"src": "Untappd: on draft Dec 29",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-12"
+"checked": "2026-12-29"
 },
 {
 "name": "Celestial Beerworks",
@@ -7553,15 +6849,15 @@
 "lng": -112.029,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 20",
+"price": "On draft as of Dec 26",
 "url": "https://untappd.com/venue/5711846",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 20",
+"src": "Untappd: on draft Dec 26",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-20"
+"checked": "2026-12-26"
 },
 {
 "name": "Draft City Taproom",
@@ -7572,15 +6868,15 @@
 "lng": -89.7861,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 20",
+"price": "On draft as of Dec 28",
 "url": "https://untappd.com/venue/14212964",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 20",
+"src": "Untappd: on draft Dec 28",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-20"
+"checked": "2026-12-28"
 },
 {
 "name": "Soco Tavern",
@@ -7608,17 +6904,18 @@
 "st": "FL",
 "lat": 28.4741,
 "lng": -81.6256,
-"flavor": "Grape",
+"flavor": "Grape, Strawberry",
 "status": "in",
-"price": "On draft as of Dec 20",
+"price": "On draft as of Dec 26",
 "url": "https://untappd.com/venue/11117782",
 "fl": [
-"Grape"
+"Grape",
+"Strawberry"
 ],
-"src": "Untappd: on draft Dec 20",
+"src": "Untappd: on draft Dec 26",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-20"
+"checked": "2026-12-26"
 },
 {
 "name": "Lowes Foods #287 - Winterville",
@@ -7743,15 +7040,15 @@
 "lng": -83.4493,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 19",
+"price": "On draft as of Dec 29",
 "url": "https://untappd.com/venue/8685167",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 19",
+"src": "Untappd: on draft Dec 29",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-19"
+"checked": "2026-12-29"
 },
 {
 "name": "City Tap - Logan Square",
@@ -7762,15 +7059,15 @@
 "lng": -75.1697,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 19",
+"price": "On draft as of Dec 26",
 "url": "https://untappd.com/venue/2244963",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 19",
+"src": "Untappd: on draft Dec 26",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-19"
+"checked": "2026-12-26"
 },
 {
 "name": "The Market at 7th Street",
@@ -8123,15 +7420,15 @@
 "lng": -88.0418,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 17",
+"price": "On draft as of Dec 26",
 "url": "https://untappd.com/venue/275971",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 17",
+"src": "Untappd: on draft Dec 26",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-17"
+"checked": "2026-12-26"
 },
 {
 "name": "CraftHouse - Reston",
@@ -8142,15 +7439,15 @@
 "lng": -77.3607,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 17",
+"price": "On draft as of Dec 27",
 "url": "https://untappd.com/venue/1692955",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 17",
+"src": "Untappd: on draft Dec 27",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-17"
+"checked": "2026-12-27"
 },
 {
 "name": "Rift Wine + Tap",
@@ -8484,15 +7781,15 @@
 "lng": -70.9535,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 24",
+"price": "On draft as of Dec 26",
 "url": "https://untappd.com/venue/15513",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 24",
+"src": "Untappd: on draft Dec 26",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-24"
+"checked": "2026-12-26"
 },
 {
 "name": "Tapster - Denver",
@@ -8560,15 +7857,15 @@
 "lng": -75.9449,
 "flavor": "Grape",
 "status": "in",
-"price": "On draft as of Dec 23",
+"price": "On draft as of Dec 28",
 "url": "https://untappd.com/venue/7411",
 "fl": [
 "Grape"
 ],
-"src": "Untappd: on draft Dec 23",
+"src": "Untappd: on draft Dec 28",
 "phone": "",
 "ev": "tap",
-"checked": "2026-12-23"
+"checked": "2026-12-28"
 },
 {
 "name": "Up Down",
@@ -8759,5 +8056,651 @@
 "phone": "",
 "ev": "seen",
 "checked": "2026-12-22"
+},
+{
+"name": "Sergio's Pizza",
+"addr": "4824 Market Square Ln",
+"city": "Midlothian",
+"st": "VA",
+"lat": 37.423,
+"lng": -77.6379,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 29",
+"url": "https://untappd.com/venue/184453",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-29"
+},
+{
+"name": "TapTown Acworth",
+"addr": "4443 Cherokee Street",
+"city": "Acworth",
+"st": "GA",
+"lat": 34.0674,
+"lng": -84.6767,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 29",
+"url": "https://untappd.com/venue/13854604",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-29"
+},
+{
+"name": "Looking Glass",
+"addr": "18 N Main St",
+"city": "Janesville",
+"st": "WI",
+"lat": 42.6835,
+"lng": -89.023,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 29",
+"url": "https://untappd.com/venue/103216",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-29"
+},
+{
+"name": "Lowes Foods #273 - Southport",
+"addr": "5011 Southport Crossing Way",
+"city": "Southport",
+"st": "NC",
+"lat": 33.9557,
+"lng": -78.0508,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 29",
+"url": "https://untappd.com/venue/9977012",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-29"
+},
+{
+"name": "Mellow Mushroom",
+"addr": "2485 Parkway",
+"city": "Pigeon Forge",
+"st": "TN",
+"lat": 35.8087,
+"lng": -83.5772,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 29",
+"url": "https://untappd.com/venue/76793",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-29"
+},
+{
+"name": "Rocklands Barbeque and Grilling Company",
+"addr": "3471 Washington Blvd",
+"city": "Arlington",
+"st": "VA",
+"lat": 38.8864,
+"lng": -77.1035,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 29",
+"url": "https://untappd.com/venue/98298",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-29"
+},
+{
+"name": "Lowes Foods #291 - Waxhaw",
+"addr": "3412 South Providence Road, Building 100",
+"city": "Waxhaw",
+"st": "NC",
+"lat": 34.9502,
+"lng": -80.7556,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 29",
+"url": "https://untappd.com/venue/13767293",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-29"
+},
+{
+"name": "Salty Turtle Raleigh",
+"addr": "13100 Falls of Neuse Rd Ste 130",
+"city": "Raleigh",
+"st": "NC",
+"lat": 35.9408,
+"lng": -78.562,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 29",
+"url": "https://untappd.com/venue/11824980",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 29",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-29"
+},
+{
+"name": "Rebellion Brew Haus",
+"addr": "1528 3rd Avenue A",
+"city": "Moline",
+"st": "IL",
+"lat": 41.508,
+"lng": -90.5163,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 28",
+"url": "https://untappd.com/venue/4234057",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-28"
+},
+{
+"name": "HOMES Brewery",
+"addr": "2321 Jackson Ave",
+"city": "Ann Arbor",
+"st": "MI",
+"lat": 42.2803,
+"lng": -83.7784,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 28",
+"url": "https://untappd.com/venue/5129314",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-28"
+},
+{
+"name": "Enrico's Brick Oven Pizzeria",
+"addr": "500 Main St",
+"city": "Sturbridge",
+"st": "MA",
+"lat": 42.1153,
+"lng": -72.1079,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 28",
+"url": "https://untappd.com/venue/247020",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-28"
+},
+{
+"name": "Tuckaway Tavern and Butchery",
+"addr": "58 Route 27",
+"city": "Raymond",
+"st": "NH",
+"lat": 43.0392,
+"lng": -71.1645,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 28",
+"url": "https://untappd.com/venue/327454",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 28",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-28"
+},
+{
+"name": "WindRiver Golf Club",
+"addr": "2698 Oakum Ct",
+"city": "Lenoir City",
+"st": "TN",
+"lat": 35.7436,
+"lng": -84.2453,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 27",
+"url": "https://untappd.com/venue/1473939",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-27"
+},
+{
+"name": "Ansari's Mediterranean Grill & Lounge",
+"addr": "1960 Rahncliff Ct.",
+"city": "Eagan",
+"st": "MN",
+"lat": 44.788,
+"lng": -93.2054,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 27",
+"url": "https://untappd.com/venue/283270",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-27"
+},
+{
+"name": "Thirsty Moose Tap House - Portsmouth",
+"addr": "21 Congress Street",
+"city": "Portsmouth",
+"st": "NH",
+"lat": 43.0769,
+"lng": -70.7586,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 27",
+"url": "https://untappd.com/venue/315038",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-27"
+},
+{
+"name": "Mighty Fine!",
+"addr": "1018 E Cass St",
+"city": "Tampa",
+"st": "FL",
+"lat": 27.9531,
+"lng": -82.4541,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 27",
+"url": "https://untappd.com/venue/12944714",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-27"
+},
+{
+"name": "Regal Pinnacle",
+"addr": "11240 Parkside Dr",
+"city": "Knoxville",
+"st": "TN",
+"lat": 35.9,
+"lng": -84.1558,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 27",
+"url": "https://untappd.com/venue/853830",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 27",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-27"
+},
+{
+"name": "The Humble Hog",
+"addr": "312 S Gay St",
+"city": "Knoxville",
+"st": "TN",
+"lat": 35.9667,
+"lng": -83.919,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 26",
+"url": "https://untappd.com/venue/12533340",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-26"
+},
+{
+"name": "Oak & Stone Naples",
+"addr": "2270 Logan Blvd",
+"city": "Naples",
+"st": "FL",
+"lat": 26.2726,
+"lng": -81.7197,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 26",
+"url": "https://untappd.com/venue/9706457",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-26"
+},
+{
+"name": "Schwarzbär Ale Haus",
+"addr": "305 1st Avenue S",
+"city": "Conover",
+"st": "NC",
+"lat": 35.7046,
+"lng": -81.2199,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 26",
+"url": "https://untappd.com/venue/13486302",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-26"
+},
+{
+"name": "British Beer Company",
+"addr": "6 Middle St",
+"city": "Plymouth",
+"st": "MA",
+"lat": 41.9569,
+"lng": -70.6643,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 26",
+"url": "https://untappd.com/venue/11353064",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-26"
+},
+{
+"name": "Cofer's Garage",
+"addr": "141 Front Street",
+"city": "Rockwood",
+"st": "TN",
+"lat": 35.8667,
+"lng": -84.6882,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 26",
+"url": "https://untappd.com/venue/12069519",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-26"
+},
+{
+"name": "Publix 2113 - Silverleaf Market",
+"addr": "1975 Silverleaf Pkwy Ste 101",
+"city": "St. Augustine",
+"st": "FL",
+"lat": 29.9901,
+"lng": -81.5117,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 26",
+"url": "https://untappd.com/venue/13859417",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-26"
+},
+{
+"name": "The Pour Farm Tavern",
+"addr": "196 Main Street",
+"city": "Wareham",
+"st": "MA",
+"lat": 41.7579,
+"lng": -70.7152,
+"flavor": "Grape",
+"status": "in",
+"price": "On draft as of Dec 26",
+"url": "https://untappd.com/venue/13834069",
+"fl": [
+"Grape"
+],
+"src": "Untappd: on draft Dec 26",
+"phone": "",
+"ev": "tap",
+"checked": "2026-12-26"
+},
+{
+"name": "Liquor Boy",
+"addr": "5620 Cedar Lake Rd S",
+"city": "Saint Louis Park",
+"st": "MN",
+"lat": 44.9639,
+"lng": -93.3504,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/572538",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 29",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-29"
+},
+{
+"name": "Cheers Wine & Liquor",
+"addr": "325 Highway 109 N",
+"city": "Lebanon",
+"st": "TN",
+"lat": 36.1891,
+"lng": -86.4086,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/2845376",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 29",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-29"
+},
+{
+"name": "Reveler Beverage Co.",
+"addr": "250 Chestnut St",
+"city": "Needham",
+"st": "MA",
+"lat": 42.2761,
+"lng": -71.2373,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/6964333",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 29",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-29"
+},
+{
+"name": "Barrel Chest Wine and Beer",
+"addr": "4035 Electric Rd Ste B",
+"city": "Roanoke",
+"st": "VA",
+"lat": 37.2237,
+"lng": -79.983,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/1973032",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 29",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-29"
+},
+{
+"name": "Stompers Wine and Beverage Superstore",
+"addr": "23 Main Rd",
+"city": "Holden",
+"st": "ME",
+"lat": 44.7664,
+"lng": -68.7114,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/7258756",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 28",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-28"
+},
+{
+"name": "Brand’s Beverage",
+"addr": "4355 FAIRGROUNDS AVE.",
+"city": "Windsor",
+"st": "CO",
+"lat": 40.4373,
+"lng": -104.9819,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/8011811",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 28",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-28"
+},
+{
+"name": "Village Beverage Co",
+"addr": "1015 NC 150 W",
+"city": "Summerfield",
+"st": "NC",
+"lat": 36.1993,
+"lng": -79.8469,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/10262401",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 28",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-28"
+},
+{
+"name": "Lowes Foods #274 - Pittsboro",
+"addr": "65 Ramseur Road, Suite 100",
+"city": "Pittsboro",
+"st": "NC",
+"lat": 35.7541,
+"lng": -79.1705,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/12052825",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 27",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-27"
+},
+{
+"name": "Womelsdorf Beverage",
+"addr": "440 N 3rd St",
+"city": "Womelsdorf",
+"st": "PA",
+"lat": 40.3717,
+"lng": -76.1896,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/2169303",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 26",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-26"
+},
+{
+"name": "Adamstown Beverage Inc",
+"addr": "Route 272",
+"city": "Adamstown",
+"st": "PA",
+"lat": 40.2408,
+"lng": -76.0589,
+"flavor": "Grape",
+"status": "in",
+"price": "Ask in store",
+"url": "https://untappd.com/venue/3233835",
+"fl": [
+"Grape"
+],
+"src": "Untappd: bought here Dec 26",
+"phone": "",
+"ev": "seen",
+"checked": "2026-12-26"
 }
 ]
